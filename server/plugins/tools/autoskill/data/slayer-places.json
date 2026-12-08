@@ -1,0 +1,11 @@
+{
+  "_description": "Corrections to the places Auto Skill finds for a slayer task by itself, by task name as the master says it (\"monkeys\"). exclude: never go there. prefer: try these first. Each entry is { x, y, z, radius, why }; a place within `radius` tiles of it on that floor is meant. Only for what the automatic list gets wrong: places nobody can walk into (a cage) are left out already.",
+  "tasks": {
+    "monkeys": {
+      "exclude": [
+        { "x": 2755, "y": 2750, "z": 0, "radius": 75, "why": "Ape Atoll: needs Monkey Madness, which the route table does not know" },
+        { "x": 2755, "y": 9120, "z": 0, "radius": 75, "why": "Ape Atoll's dungeon: the same, and its monkey zombies are far above a monkeys task" }
+      ]
+    }
+  }
+}
