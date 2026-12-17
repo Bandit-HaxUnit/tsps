@@ -45,6 +45,24 @@ object ClientCachePatches {
         }
     }
 
+    /**
+     * DIAGNOSTIC for issue 7629, not a fix: the Blast Furnace belt ores (2924-2933, size 3) get
+     * height-sampling footprint 0 (NPC opcode 126, u16), so the client samples the ground at their
+     * centre only. Without it the default footprint (0.4 * size * 128) reaches the bridge tile at
+     * 1942,4967 during the first belt step, which would lift the ore. Appended before the
+     * definition's terminating 0; the ores' definitions have no 126 of their own.
+     */
+    private val beltOreFootprints = (BELT_ORE_FIRST..BELT_ORE_LAST).map { id ->
+        FilePatch.of(EnumTypes.CONFIG_ARCHIVE, NpcTypes.NPC_GROUP, id) { definition ->
+            require(definition.last() == 0.toByte()) { "npc $id: definition doesn't end in opcode 0" }
+            definition.copyOfRange(0, definition.size - 1) + byteArrayOf(FOOTPRINT_OPCODE.toByte(), 0, 0, 0)
+        }
+    }
+
+    private const val BELT_ORE_FIRST = 2924
+    private const val BELT_ORE_LAST = 2933
+    private const val FOOTPRINT_OPCODE = 126
+
     /** Every world's patches; a league world's content data comes on top ([ServedCache]). */
-    val ALL: List<FilePatch> = listOf(groupingWorlds, spellQuestBypass)
+    val ALL: List<FilePatch> = listOf(groupingWorlds, spellQuestBypass) + beltOreFootprints
 }
