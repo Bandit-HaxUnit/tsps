@@ -93,8 +93,14 @@ class EntityWorld(allocator: ByteBufAllocator, huffman: HuffmanCodecProvider) {
 
     fun releasePlayer(infos: Infos) = protocols.dealloc(infos)
 
-    fun allocNpc(index: Int, id: Int, level: Int, x: Int, z: Int, direction: Int = 0): NpcAvatar =
-        npcAvatars.alloc(index, id, level, x, z, direction = direction)
+    /**
+     * [spawnCycle] is the map clock (varp 3079) on the tick the NPC appeared; 0 sends none. rsprot
+     * writes it on the add and on every in-view teleport, which goes out as a re-add, as live does
+     * (local 1003147: the Blast Furnace ores). Without it, RuneLite drew a belt ore higher once it
+     * started moving (issue 7629).
+     */
+    fun allocNpc(index: Int, id: Int, level: Int, x: Int, z: Int, direction: Int = 0, spawnCycle: Int = 0): NpcAvatar =
+        npcAvatars.alloc(index, id, level, x, z, spawnCycle = spawnCycle, direction = direction)
 
     fun releaseNpc(avatar: NpcAvatar) = npcAvatars.release(avatar)
 

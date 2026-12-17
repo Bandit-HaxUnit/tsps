@@ -24,6 +24,8 @@ class EntityMirror(
     private val selfIndex: Int,
     /** The local player's appearance, the only place tsps sends worn equipment to the browser. */
     private val onSelfAppearance: (AppearanceBlock) -> Unit,
+    /** The map clock (varp 3079) now: an NPC's spawn cycle is the clock on the tick it was added. */
+    private val mapClock: () -> Int = { 0 },
     /** Whether a tile is on a boat's deck, where OSRS has actors on level 1 and tsps on 0. */
     private val onDeck: (Int, Int) -> Boolean = { _, _ -> false },
 ) {
@@ -98,7 +100,7 @@ class EntityMirror(
                         existing.setId(npc.type)
                         existing.teleport(npc.level, npc.x, npc.z, change.jump)
                     } else {
-                        npcs[change.index] = world.allocNpc(change.index, npc.type, npc.level, npc.x, npc.z, change.direction)
+                        npcs[change.index] = world.allocNpc(change.index, npc.type, npc.level, npc.x, npc.z, change.direction, mapClock())
                     }
                 }
                 is NpcSync.Change.Moved -> {

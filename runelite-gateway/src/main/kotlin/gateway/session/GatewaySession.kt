@@ -403,7 +403,7 @@ class GatewaySession(
         infos.npcInfo.setZoneSearchRadius(SCENE_RADIUS_ZONES + 1)
         infos.worldEntityInfo.updateRenderDistance(BOAT_RENDER_DISTANCE)
         self = infos
-        mirror = EntityMirror(world, context.objs, context.npcTypes, infos, handshake.index, items::selfAppearance) { x, z -> boats.deckAt(x, z) != null }
+        mirror = EntityMirror(world, context.objs, context.npcTypes, infos, handshake.index, items::selfAppearance, { varps[MAP_CLOCK_VARP] }) { x, z -> boats.deckAt(x, z) != null }
 
         val ok =
             LoginResponse.Ok(
@@ -583,6 +583,7 @@ class GatewaySession(
         const val IN_WILDERNESS_VARBIT = 5963
         const val NAME_SET_VARBIT = 8119
         const val RUN_VARP = 173
+        const val MAP_CLOCK_VARP = 3079
         const val GAME_MESSAGE = 0
 
         const val FOLLOW_OP = 3
