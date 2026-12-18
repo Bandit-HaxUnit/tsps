@@ -38,6 +38,14 @@ class MapRebuildTest {
         assertFalse(region(1024, 2044, reload = true).canKeep(region(1024, 2044)), "tsps asked to reload")
     }
 
+    /** Issue 7629 diagnostic: live sends world area 8 for Blast Furnace scenes, 0 for the main world. */
+    @Test
+    fun `a blast furnace scene goes out in world area 8`() {
+        assertEquals(8, MapRebuild.Normal(243, 619).toMessage().worldArea, "the reporter's scene")
+        assertEquals(8, MapRebuild.Normal(242, 619).toMessage().worldArea)
+        assertEquals(0, MapRebuild.Normal(402, 402).toMessage().worldArea, "Lumbridge")
+    }
+
     /**
      * A REBUILD_REGION tsps sent in a Chambers of Xeric raid (PlayerSession, the Thieving room's
      * floor, Vasa Nistirio's room to its north). tsps asks every instance rebuild to reload, so the

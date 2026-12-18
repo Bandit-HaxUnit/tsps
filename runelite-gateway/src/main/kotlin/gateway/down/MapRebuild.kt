@@ -28,7 +28,7 @@ sealed class MapRebuild(val zoneX: Int, val zoneZ: Int) {
 
     /** `REBUILD_NORMAL` (141): `u16 zoneX, u16 zoneZ, u8 keep, u16 keyCount, keys`. */
     class Normal(zoneX: Int, zoneZ: Int) : MapRebuild(zoneX, zoneZ) {
-        override fun toMessage() = RebuildNormalV3(zoneX, zoneZ, MAIN_WORLD_AREA)
+        override fun toMessage() = RebuildNormalV3(zoneX, zoneZ, worldArea(zoneX, zoneZ))
     }
 
     /**
@@ -73,6 +73,15 @@ sealed class MapRebuild(val zoneX: Int, val zoneZ: Int) {
          * -1 went out as 65535 (rsprot packs it unsigned), an area the client can't find.
          */
         const val MAIN_WORLD_AREA = 0
+
+        /**
+         * DIAGNOSTIC (issue 7629): live sends world area 8 for every scene centred in map squares
+         * 30_77 and 31_77 (the Blast Furnace; rsprox rev 241-243), and 0 for the main world.
+         */
+        fun worldArea(zoneX: Int, zoneZ: Int): Int =
+            if (zoneX shr 3 in 30..31 && zoneZ shr 3 == 77) BLAST_FURNACE_WORLD_AREA else MAIN_WORLD_AREA
+
+        private const val BLAST_FURNACE_WORLD_AREA = 8
 
         /** How far (in zones) a new scene's centre may be from the client's for it to stay. */
         const val KEEP_ZONES = 3
