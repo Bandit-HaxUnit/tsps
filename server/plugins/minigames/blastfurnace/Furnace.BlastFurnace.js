@@ -658,6 +658,9 @@ function tickBelt() {
     ore.load.tiles++;
     if (ore.load.tiles <= BELT_TILES) {
       ore.npc?.teleportInView(new core.Location(BELT_START[0], BELT_START[1] - ore.load.tiles, 0));
+      // DIAGNOSTIC (issue 7629): live resets the ore's facing on its first step and on no other
+      // (local 1003147: 2,477 of 2,477 first steps).
+      if (ore.load.tiles === 1) ore.npc?.setMobileInteraction?.(null);
       continue;
     }
     // rsprox 105653: the fall plays the tick after the last step, with the ore standing still. Sent
