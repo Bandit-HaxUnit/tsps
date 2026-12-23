@@ -1661,6 +1661,12 @@ export class PlayerEcs {
         }
     }
 
+    /** While a frame is drawn: exactly where it shows the player, instead of a glide between two cycles. */
+    setFramePosition(i: number, x: number, y: number): void {
+        this.x[i] = this.glideFromX[i] = Math.round(x);
+        this.y[i] = this.glideFromY[i] = Math.round(y);
+    }
+
     clearContinuousPosition(i: number): void { this.continuousPositions.delete(i); }
 
     isMoving(i: number): boolean {

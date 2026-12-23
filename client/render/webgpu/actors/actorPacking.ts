@@ -899,7 +899,7 @@ export function isPlayerSceneTileMarkerCandidate(client: OsrsClient, pid: number
 /** Port of tick2.ts isNpcSceneTileMarkerCandidate: size 1 and perfectly centred on a tile. */
 export function isNpcSceneTileMarkerCandidate(client: OsrsClient, ecsId: number): boolean {
     const npcEcs = client.npcEcs;
-    if ((npcEcs.getSize(ecsId) | 0) !== 1) {
+    if ((npcEcs.getSize(ecsId) | 0) !== 1 || npcEcs.isPlacedFreely?.(ecsId)) {
         return false;
     }
     const worldX = npcEcs.getWorldX(ecsId) | 0;

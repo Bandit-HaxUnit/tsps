@@ -74,11 +74,15 @@ module.exports = {
         configure: (webpackConfig) => {
             // Share the pure geometry and item rules with the server plugins.
             const motionPath = path.resolve(appRoot, "../server/plugins/world/ContinuousMotion.FreeMovement.js");
+            const actionArenaPath = path.resolve(appRoot, "../server/plugins/minigames/actionarena/Motion.ActionArena.js");
+            const actionFoesPath = path.resolve(appRoot, "../server/plugins/minigames/actionarena/Foes.ActionArena.js");
             const blightedItemsPath = path.resolve(appRoot, "../server/plugins/items/BlightedItems.js");
             const foodDataPath = path.resolve(appRoot, "../server/plugins/items/data/food.json");
             for (const plugin of webpackConfig.resolve.plugins ?? []) {
                 if (plugin.constructor.name === "ModuleScopePlugin") {
                     plugin.allowedFiles.add(motionPath);
+                    plugin.allowedFiles.add(actionArenaPath);
+                    plugin.allowedFiles.add(actionFoesPath);
                     plugin.allowedFiles.add(blightedItemsPath);
                     plugin.allowedFiles.add(foodDataPath);
                 }

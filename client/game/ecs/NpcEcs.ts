@@ -35,6 +35,7 @@ export class NpcEcs {
         for (const listener of this.mutationListeners) listener(event);
     }
     private readonly modelHeightOverrides=new Map<number,number>();
+    private readonly placedFreely = new Set<number>();
     getModelHeightOverride(index:number):number|undefined { return this.modelHeightOverrides.get(index); }
     setModelHeightOverride(index:number,height:number):void { this.modelHeightOverrides.set(index,height|0); }
     private readonly movementOverrides=new Map<number, Partial<Record<string,number>>>();
@@ -384,7 +385,7 @@ export class NpcEcs {
     ): number {
         const id = this.allocId();
         const mid = getMapSquareId(mapX, mapY);
-        this.movementOverrides.delete(id);this.modelHeightOverrides.delete(id);this.fades.delete(id);
+        this.movementOverrides.delete(id);this.modelHeightOverrides.delete(id);this.fades.delete(id);this.placedFreely.delete(id);
         this.active[id] = 1;
         this.mapId[id] = mid;
         this.npcTypeId[id] = npcTypeId | 0;
@@ -450,7 +451,7 @@ export class NpcEcs {
             if (idx !== -1) list.splice(idx, 1);
             if (list.length === 0) this.perMap.delete(mid);
         }
-        this.movementOverrides.delete(id);this.modelHeightOverrides.delete(id);this.fades.delete(id);
+        this.movementOverrides.delete(id);this.modelHeightOverrides.delete(id);this.fades.delete(id);this.placedFreely.delete(id);
         this.active[id] = 0;
         this.freeList.push(id);
         const sid = this.serverId[id] | 0;
@@ -557,7 +558,7 @@ export class NpcEcs {
                 continue;
             }
             this.notifyMutation({ kind: "despawn", index: id });
-            this.movementOverrides.delete(id);this.modelHeightOverrides.delete(id);this.fades.delete(id);
+            this.movementOverrides.delete(id);this.modelHeightOverrides.delete(id);this.fades.delete(id);this.placedFreely.delete(id);
             this.active[id] = 0;
             this.freeList.push(id);
             this.interactionIndex[id] = NO_INTERACTION;
@@ -969,6 +970,11 @@ export class NpcEcs {
                 const id = idRaw | 0;
                 if (!this.isActive(id)) continue;
                 this.tickOverheadText(id);
+                // Placed frame by frame from outside: only its animation goes on.
+                if (this.placedFreely.has(id)) {
+                    this.advanceSequence(id);
+                    continue;
+                }
                 // A glide replaces path stepping until it ends.
                 if (this.exactActive[id] === 1) {
                     this.stepExactMove(id);
@@ -1101,6 +1107,19 @@ export class NpcEcs {
         this.occTileX[id] = ((x | 0) >> 7) & 63;
         this.occTileY[id] = ((y | 0) >> 7) & 63;
         this.occPlane[id] = this.level[id] & 3;
+    }
+    /**
+     * Puts an NPC exactly here (world sub-tiles) for the frame being drawn, facing `rotation`, walking or standing. From
+     * then on it no longer follows path steps; destroying it ends that.
+     */
+    setFreePosition(id: number, worldX: number, worldY: number, rotation: number, walking: boolean): void {
+        this.placedFreely.add(id);
+        this.setXY(id, Math.round(worldX) - (this.getMapX(id) << 13), Math.round(worldY) - (this.getMapY(id) << 13));
+        this.glideFromX[id] = this.cycleEndX[id] = this.cycleWorldX(id);
+        this.glideFromY[id] = this.cycleEndY[id] = this.cycleWorldY(id);
+        this.targetX[id] = this.x[id]; this.targetY[id] = this.y[id];
+        this.rotation[id] = this.targetRot[id] = this.currentStepRot[id] = Math.round(rotation) & 2047;
+        this.useWalkAnim[id] = walking ? 1 : 0;
     }
     setLevel(id: number, level: number): void {
         this.level[id] = (level | 0) & 3;
@@ -1435,7 +1454,10 @@ export class NpcEcs {
         return undefined;
     }
 
+    /** Whether something else than the walking queue places this NPC (setFreePosition). */
+    isPlacedFreely(id: number): boolean { return this.placedFreely.has(id); }
     getPathLengthLike(id: number): number {
+        if (this.placedFreely.has(id)) return this.useWalkAnim[id];
         return ((this.stepActive[id] ? 1 : 0) + (this.stepQueueLen[id] | 0)) | 0;
     }
 

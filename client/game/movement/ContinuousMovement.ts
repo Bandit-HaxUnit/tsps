@@ -9,6 +9,16 @@ const MASKS = [CollisionFlag.BLOCK_SOUTH_WEST, CollisionFlag.BLOCK_SOUTH,
     CollisionFlag.BLOCK_SOUTH_EAST, CollisionFlag.BLOCK_WEST, CollisionFlag.BLOCK_EAST,
     CollisionFlag.BLOCK_NORTH_WEST, CollisionFlag.BLOCK_NORTH, CollisionFlag.BLOCK_NORTH_EAST];
 
+/** Whether collision lets a player step from one tile to the one beside it. */
+export function canCrossTiles(flags: (level: number, x: number, y: number) => number, plane: number,
+    ax: number, ay: number, bx: number, by: number): boolean {
+    const dx = bx - ax, dy = by - ay, direction = deltaToDirection(dx, dy);
+    if (direction === undefined) return false;
+    return !(flags(plane, bx, by) & MASKS[direction]) &&
+        !(dx && dy && ((flags(plane, bx, ay) & (dx < 0 ? CollisionFlag.BLOCK_WEST : CollisionFlag.BLOCK_EAST)) ||
+            (flags(plane, ax, by) & (dy < 0 ? CollisionFlag.BLOCK_SOUTH : CollisionFlag.BLOCK_NORTH))));
+}
+
 type LocalMovement = {
     serverId: number; x: number; y: number; level: number; correctionX: number; correctionY: number;
     pending: ContinuousMovementInput[]; blocked: boolean; ack: number;
@@ -88,12 +98,8 @@ export class ContinuousMovement {
     private move(position: { x: number; y: number }, input: ContinuousMovementInput, level: number, local = false) {
         return moveContinuous(position, input.dx, input.dy, WALK_SPEED * input.duration * (input.running ? 2 : 1),
             (ax, ay, bx, by) => {
-                const dx = bx - ax, dy = by - ay, direction = deltaToDirection(dx, dy);
-                if (direction === undefined) return false;
                 const plane = this.resolvePlane?.(bx, by, level) ?? level;
-                const allowed = !(this.flags(plane, bx, by) & MASKS[direction]) &&
-                    !(dx && dy && ((this.flags(plane, bx, ay) & (dx < 0 ? CollisionFlag.BLOCK_WEST : CollisionFlag.BLOCK_EAST)) ||
-                        (this.flags(plane, ax, by) & (dy < 0 ? CollisionFlag.BLOCK_SOUTH : CollisionFlag.BLOCK_NORTH))));
+                const allowed = canCrossTiles(this.flags, plane, ax, ay, bx, by);
                 if (!allowed && local) this.lastRefusal = { fromX: ax, fromY: ay, toX: bx, toY: by, level, at: performance.now() };
                 return allowed;
             });

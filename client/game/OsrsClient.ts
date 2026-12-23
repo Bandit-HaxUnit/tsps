@@ -375,6 +375,7 @@ import {
     shouldStartScheduledLoginMusic,
 } from "./login";
 import { NpcMovementSync } from "./movement/NpcMovementSync";
+import { ActionArena } from "./plugins/actionarena/ActionArena";
 import { ContinuousMovement, type ContinuousMovementRefusal } from "./movement/ContinuousMovement";
 import { PlayerMovementSync } from "./movement/PlayerMovementSync";
 import { NpcInstanceFlushController } from "./npc/NpcInstanceFlushController";
@@ -1043,6 +1044,7 @@ export class OsrsClient {
     hitpointsXpUnmultiplied = 0;
     playerEcs: PlayerEcs = new PlayerEcs();
     private continuousMovement?: ContinuousMovement;
+    private actionArena?: ActionArena;
     playerAnimController!: PlayerAnimController;
     npcMovementSync!: NpcMovementSync;
     playerMovementSync!: PlayerMovementSync;
@@ -2912,6 +2914,7 @@ export class OsrsClient {
         );
         this.continuousMovement = new ContinuousMovement(this.playerEcs, () => this.controlledPlayerServerId,
             sendMovementInput, (plane, x, y) => this.renderer.getCollisionFlagAt(plane, x, y), this.resolvePlayerPlane);
+        if (!this.actionArena) this.clientPlugins.add(this.actionArena = new ActionArena(this));
         this.playerSyncManager = new PlayerSyncManager({
             ecs: this.playerEcs,
             movementSync: this.playerMovementSync,
@@ -7259,6 +7262,7 @@ export class OsrsClient {
             } catch {}
             try {
                 this.continuousMovement?.tick();
+                this.actionArena?.tick();
                 this.playerEcs.updateClient(1);
             } catch {}
             // Before the frame sounds below: positional sounds are heard from here.

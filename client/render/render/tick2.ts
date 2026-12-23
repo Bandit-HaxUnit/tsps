@@ -236,7 +236,8 @@ export function isPlayerSceneTileMarkerCandidate(host: WebGLOsrsRendererHost, pi
 export function isNpcSceneTileMarkerCandidate(host: WebGLOsrsRendererHost, ecsId: number): boolean {
 
         const npcEcs = host.osrsClient.npcEcs;
-        if ((npcEcs.getSize(ecsId) | 0) !== 1) {
+        // Freely placed NPCs only cross a tile's centre by chance; they never claim or lose the tile.
+        if ((npcEcs.getSize(ecsId) | 0) !== 1 || npcEcs.isPlacedFreely?.(ecsId)) {
             return false;
         }
 
