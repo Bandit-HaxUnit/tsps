@@ -1,3 +1,4 @@
+import { easeSceneTint } from "../../game/AreaMood";
 import type { SnowActorSubmissions } from "../npc/NpcGroundContact";
 import { recorder } from "../../common/debug/FrameRecorder";
 import { LocAnimated, type LocFrameSoundHandler } from "../loc/LocAnimated";
@@ -915,6 +916,7 @@ export class WebGPURenderer extends GameRenderer<WebGPUMapSquare> {
     }
 
     private updateSkyColor(deltaFrames: number = 1): void {
+        easeSceneTint(this.sceneHslOverride, Math.min(1, SKY_BLEND_PER_FRAME * deltaFrames));
         if (this.skyColorOverride) return;
         const playerX = this.playerPosUni[0];
         const playerZ = this.playerPosUni[1];

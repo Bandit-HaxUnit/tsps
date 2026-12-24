@@ -301,5 +301,177 @@
     "models": {
       "1003964": "saltmourn/handbell.dat"
     }
+  },
+  {
+    "id": 50710,
+    "baseItemId": 10828,
+    "objType": {
+      "note": -1,
+      "noteTemplate": -1,
+      "unnotedId": -1,
+      "notedId": -1,
+      "placeholder": -1,
+      "placeholderTemplate": -1,
+      "isTradable": false,
+      "recolorFrom": [],
+      "recolorTo": [],
+      "retextureFrom": [],
+      "retextureTo": [],
+      "offsetX2d": 0,
+      "offsetY2d": 6,
+      "zan2d": 0,
+      "name": "Yule's antlered hood",
+      "examine": "The antlers are not part of the hood. They grow through it.",
+      "model": 1004960,
+      "maleModel": 1004961,
+      "femaleModel": 1004961,
+      "maleModel1": -1,
+      "maleModel2": -1,
+      "femaleModel1": -1,
+      "femaleModel2": -1,
+      "maleOffset": 0,
+      "femaleOffset": 0,
+      "zoom2d": 1500,
+      "xan2d": 90,
+      "yan2d": 170,
+      "inventoryActions": [
+        "Wear",
+        null,
+        null,
+        null,
+        "Drop"
+      ]
+    },
+    "itemDef": {
+      "tradeable": false,
+      "bonuses": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        34,
+        32,
+        36,
+        12,
+        34,
+        5,
+        2,
+        2,
+        4
+      ],
+      "value": 250000
+    },
+    "models": {
+      "1004960": "yulemourne/hood_drop.dat",
+      "1004961": "yulemourne/hood_worn.dat"
+    }
+  },
+  {
+    "id": 50711,
+    "baseItemId": 3842,
+    "objType": {
+      "note": -1,
+      "noteTemplate": -1,
+      "unnotedId": -1,
+      "notedId": -1,
+      "placeholder": -1,
+      "placeholderTemplate": -1,
+      "isTradable": false,
+      "recolorFrom": [],
+      "recolorTo": [],
+      "retextureFrom": [],
+      "retextureTo": [],
+      "offsetX2d": 0,
+      "offsetY2d": 0,
+      "zan2d": 0,
+      "name": "Everburning lantern",
+      "examine": "It has not gone out in forty years. It would very much like to.",
+      "model": 1004962,
+      "maleModel": 1004963,
+      "femaleModel": 1004963,
+      "maleModel1": -1,
+      "maleModel2": -1,
+      "femaleModel1": -1,
+      "femaleModel2": -1,
+      "maleOffset": 0,
+      "femaleOffset": 0,
+      "zoom2d": 780,
+      "xan2d": 90,
+      "yan2d": 160,
+      "inventoryActions": [
+        "Wield",
+        null,
+        null,
+        null,
+        "Drop"
+      ]
+    },
+    "itemDef": {
+      "tradeable": false,
+      "bonuses": [
+        6,
+        6,
+        6,
+        14,
+        6,
+        14,
+        14,
+        14,
+        20,
+        14,
+        3,
+        2,
+        2,
+        8
+      ],
+      "value": 200000
+    },
+    "models": {
+      "1004962": "yulemourne/lantern_drop.dat",
+      "1004963": "yulemourne/lantern_worn.dat"
+    }
+  },
+  {
+    "id": 50712,
+    "baseItemId": 1767,
+    "objType": {
+      "note": -1,
+      "noteTemplate": -1,
+      "unnotedId": -1,
+      "notedId": -1,
+      "placeholder": -1,
+      "placeholderTemplate": -1,
+      "isTradable": false,
+      "recolorFrom": [],
+      "recolorTo": [],
+      "retextureFrom": [],
+      "retextureTo": [],
+      "offsetX2d": 0,
+      "offsetY2d": 0,
+      "zan2d": 0,
+      "name": "Tatters",
+      "examine": "A sewn bear. It is warm, and it is holding on to your thumb.",
+      "model": 1004964,
+      "maleModel": -1,
+      "femaleModel": -1,
+      "zoom2d": 1100,
+      "xan2d": 90,
+      "yan2d": 1900,
+      "inventoryActions": [
+        null,
+        null,
+        null,
+        null,
+        "Drop"
+      ]
+    },
+    "itemDef": {
+      "tradeable": false,
+      "value": 1
+    },
+    "models": {
+      "1004964": "yulemourne/toy.dat"
+    }
   }
 ]

@@ -11345,6 +11345,152 @@
         "block": 50846,
         "death": 50847
       }
+    },
+    "60303": {
+      "name": "Snowman",
+      "maxHit": 6,
+      "attackSpeed": 4,
+      "attackType": "crush",
+      "deathTicks": 2,
+      "anims": {
+        "attack": 50880,
+        "block": 50878,
+        "death": 50879
+      }
+    },
+    "60304": {
+      "name": "Gingerbread brute",
+      "maxHit": 9,
+      "attackSpeed": 5,
+      "attackType": "crush",
+      "deathTicks": 3,
+      "anims": {
+        "attack": 50898,
+        "block": 50894,
+        "death": 50895
+      }
+    },
+    "60305": {
+      "name": "Starved reindeer",
+      "maxHit": 6,
+      "attackSpeed": 5,
+      "attackType": "stab",
+      "deathTicks": 3,
+      "anims": {
+        "attack": 50918,
+        "block": 50910,
+        "death": 50911
+      }
+    },
+    "60307": {
+      "name": "Faceless caller",
+      "maxHit": 8,
+      "attackSpeed": 4,
+      "attackType": "magic",
+      "attackRange": 7,
+      "projectile": 109,
+      "deathTicks": 3,
+      "anims": {
+        "attack": 50451,
+        "block": 50446,
+        "death": 50447
+      }
+    },
+    "60308": {
+      "name": "Nutcracker",
+      "maxHit": 7,
+      "attackSpeed": 4,
+      "attackType": "slash",
+      "deathTicks": 3,
+      "anims": {
+        "attack": 50864,
+        "block": 50862,
+        "death": 50863
+      }
+    },
+    "60309": {
+      "name": "Lost toy",
+      "maxHit": 4,
+      "attackSpeed": 4,
+      "attackType": "crush",
+      "deathTicks": 3,
+      "anims": {
+        "attack": 50928,
+        "block": 50926,
+        "death": 50927
+      }
+    },
+    "60310": {
+      "name": "Lost toy",
+      "maxHit": 4,
+      "attackSpeed": 4,
+      "attackType": "crush",
+      "deathTicks": 3,
+      "anims": {
+        "attack": 50928,
+        "block": 50926,
+        "death": 50927
+      }
+    },
+    "60311": {
+      "name": "Lost toy",
+      "maxHit": 4,
+      "attackSpeed": 4,
+      "attackType": "crush",
+      "deathTicks": 3,
+      "anims": {
+        "attack": 50928,
+        "block": 50926,
+        "death": 50927
+      }
+    },
+    "60313": {
+      "name": "The Under-Ice",
+      "maxHit": 10,
+      "attackSpeed": 5,
+      "attackType": "stab",
+      "deathTicks": 3,
+      "anims": {
+        "attack": 50949,
+        "block": 50942,
+        "death": 50943
+      }
+    },
+    "60314": {
+      "name": "The Hunter",
+      "maxHit": 21,
+      "attackSpeed": 5,
+      "attackType": "slash",
+      "deathTicks": 3,
+      "anims": {
+        "attack": 50960,
+        "block": 50958,
+        "death": 50959
+      }
+    },
+    "60315": {
+      "name": "Old Father Yule",
+      "maxHit": 40,
+      "attackSpeed": 6,
+      "attackType": "crush",
+      "deathTicks": 5,
+      "anims": {
+        "attack": 50976,
+        "block": 50974,
+        "death": 50975
+      }
+    },
+    "60316": {
+      "name": "Old Father Yule",
+      "maxHit": 40,
+      "attackSpeed": 6,
+      "attackType": "crush",
+      "deathTicks": 5,
+      "anims": {
+        "attack": 50976,
+        "block": 50974,
+        "death": 50975
+      }
     }
   },
   "refs": {

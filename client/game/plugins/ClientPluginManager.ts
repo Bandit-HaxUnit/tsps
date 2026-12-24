@@ -32,6 +32,7 @@ import type { HdColorGradeOptions } from "./hd/HdColorGrade";
 import type { ShaderFxRuntime } from "./shaderfx/ShaderFxState";
 import type { AtmosphereFrame } from "./realweather/WeatherAtmosphere";
 import type { WeatherOptions } from "./realweather/WeatherConfig";
+import { areaWeather } from "./realweather/AreaWeather";
 import type { OsrsRendererType } from "../GameRenderers";
 import type { InteractHighlightPluginConfig } from "./interacthighlight/InteractHighlightConfig";
 import { DISABLED_TILE_MARKERS_CONFIG, type TileMarkersPluginConfig } from "./tilemarkers/types";
@@ -777,7 +778,10 @@ export class ClientPluginManager {
         return undefined;
     }
 
+    /** A place with weather of its own (the "mood" channel) goes before what the player has switched on. */
     realWeather(): WeatherOptions | undefined {
+        const local = areaWeather();
+        if (local) return local;
         for (const plugin of this.implementing("realWeather")) {
             const options = plugin.realWeather!();
             if (options) return options;

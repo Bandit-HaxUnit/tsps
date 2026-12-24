@@ -444,7 +444,8 @@ fn decodeVertex(v0: u32, v1: u32, v2: u32, brightness: f32, actorHslOverride: ve
     // Textured faces are never overridden natively, and one override applies, not both.
     let texturedLight = hsl & 0x7F;
     // A negative actor amount marks terrain, which the native client draws without any override.
-    let sceneOverride = actorHslOverride.w >= 0.0 && scene.u_sceneHslOverride.w > 0.0 && scene.u_sceneHslOverride.w <= 127.0;
+    // An area's own light (AreaMood, marked by a hue of -2) falls on the ground as well.
+    let sceneOverride = (actorHslOverride.w >= 0.0 || scene.u_sceneHslOverride.x < -1.5) && scene.u_sceneHslOverride.w > 0.0 && scene.u_sceneHslOverride.w <= 127.0;
     if (sceneOverride) {
         hsl = applyHslOverride(hsl, scene.u_sceneHslOverride);
     } else {

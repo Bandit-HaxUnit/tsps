@@ -2,7 +2,7 @@ import { type HdEnvironment, resolveHdEnvironmentForArea, resolveHdEnvironmentFo
 import { resolveHdSkyArea, type HdSkyAreaHost, type HdSkyAreaOptions } from "../../game/plugins/hd/HdSkyAreas";
 import type { HdOptions } from "../../game/plugins/hd/HdConfig";
 import { resolveHdSeason, resolveHdSeasonalEnvironment, type HdSeasonOptions } from "../../game/plugins/hd/HdSeasons";
-import { areaMood } from "../../game/AreaMood";
+import { areaMood, easeSceneTint } from "../../game/AreaMood";
 import { sceneAtmosphereEnabled } from "../RenderDistancePolicy";
 import type { WebGLOsrsRendererHost } from "./hostInterface";
 
@@ -93,6 +93,7 @@ export function skyColorTarget(
  * picked in the dev panel. Changes blend over a few frames rather than snapping.
  */
 export function updateSkyColor(host: WebGLOsrsRendererHost): void {
+    easeSceneTint(host.sceneHslOverride as Float32Array, SKY_BLEND_PER_FRAME);
     if (host.skyColorOverride) return;
     const target = skyColorTarget(host, host.osrsClient?.clientPlugins, host.playerPosUni[0], host.playerPosUni[1]);
     for (let i = 0; i < 3; i++) {

@@ -6,10 +6,14 @@
   voice.py --lite ...      with the smaller model (its own daily allowance: the free tier gives ten a day each)
   voice.py --area saltmourn ...   the other tour (harrowfield without it)
   voice.py --fish wife ...  with Fish Audio's Drama 3 through OpenRouter (paid), in the voice of the line "wife" that is already there
+  voice.py --area yulemourne --fish saltmourn/wife ...  a line of another area will do as well
+  voice.py --area yulemourne --spoken ybread ...  what somebody in <area>/spoken.json says, in the voice described in SPEAKERS
+  voice.py --area yulemourne --router eve ...  Gemini through OpenRouter (paid), several lines at once
   voice.py --from DIR      no recording: take DIR/<name>.wav
 The words are the captions of the tour. The keys are read from ~/.config/harrowfield/{gemini,openrouter}.key and never stored here.
 """
 import base64, json, os, re, subprocess, sys, time, urllib.error, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 AREA_NAME = sys.argv.pop(sys.argv.index("--area") + 1) if "--area" in sys.argv else "harrowfield"
 if "--area" in sys.argv: sys.argv.remove("--area")
@@ -17,10 +21,17 @@ AREA = os.path.join(HERE, "../../server/plugins/areas", AREA_NAME)
 OUT = os.path.join(AREA, "voice")
 MODEL = "gemini-3.8-flash-tts"
 NARRATOR = ("Gacrux", "slow, hushed and warm, a storyteller by a fire, slightly ominous")
+"""An area with a narrator of its own; the others share the one above."""
+NARRATORS = {"yulemourne": ("Alnilam", "A deep male storyteller telling an old dark tale by the fire: low chest voice, slow, hushed and warm, slightly ominous, unhurried pauses between sentences")}
 
-def lines():
-    tour = open(os.path.join(AREA, f"Tour.{AREA_NAME.title()}.js")).read()
-    return {n: (c, *NARRATOR) for n, c in re.findall(r'\{ name: "([a-z]+)",.*?caption: "([^"]+)"', tour)}
+"""Who speaks <area>/spoken.json: directions for an invented voice (nobody's recording goes with them), and what is done to it: slower and lower, in a big hall."""
+SPEAKERS = {"yulemourne": ("a gigantic, ancient, weary old man, extremely deep gravelly bass, slow and gentle, almost kind, breath like cold wind, very quiet menace",
+                           "asetrate=44100*0.84,aresample=44100,atempo=1.06,aecho=0.85:0.55:70|130:0.22|0.12,lowpass=f=6500,bass=g=5:f=95")}
+def spoken(): return {n: (t, None, SPEAKERS[AREA_NAME][0]) for n, t in json.load(open(os.path.join(AREA, "spoken.json"))).items()}
+
+def lines(area=None):
+    area = area or AREA_NAME; tour = open(os.path.join(AREA, "..", area, f"Tour.{area.title()}.js")).read()
+    return {n: (c, *NARRATORS.get(area, NARRATOR)) for n, c in re.findall(r'\{ name: "([a-z]+)",.*?caption: "([^"]+)"', tour)}
 
 def record(text, voice, style, wav):
     body = {"model": MODEL, "response_format": {"type": "audio"}, "generation_config": {"speech_config": [{"voice": voice}]},
@@ -39,11 +50,10 @@ def record(text, voice, style, wav):
     audio = [c for s in reply["steps"] if s["type"] == "model_output" for c in s["content"] if c["type"] == "audio"]
     open(wav, "wb").write(base64.b64decode(audio[-1]["data"]))
 
-def record_fish(text, style, wav, like, said):
-    """The same narrator from another model: `like` is a line of his that we have, `said` its words."""
-    clip = base64.b64encode(open(like, "rb").read()).decode()
-    body = {"model": "fish-audio/drama-3", "response_format": "mp3", "speed": 1, "input": f"[{style}] " + text.replace(". ", ". [short pause] "),
-            "input_references": [{"type": "input_audio", "input_audio": {"data": "data:audio/mpeg;base64," + clip}, "text": said}]}
+def record_fish(text, style, wav, like=None, said=None, speed=1):
+    """The same narrator from another model: `like` is a line of his that we have, `said` its words. Without them it is a voice made from the directions alone."""
+    body = {"model": "fish-audio/drama-3", "response_format": "mp3", "speed": speed, "input": f"[{style}] " + text.replace(". ", ". [short pause] ")}
+    if like: body["input_references"] = [{"type": "input_audio", "input_audio": {"data": "data:audio/mpeg;base64," + base64.b64encode(open(like, "rb").read()).decode()}, "text": said}]
     key = open(os.path.expanduser("~/.config/harrowfield/openrouter.key")).read().strip()
     req = urllib.request.Request("https://openrouter.ai/api/v1/audio/speech", json.dumps(body).encode(), {"Authorization": "Bearer " + key, "Content-Type": "application/json"})
     try: reply = urllib.request.urlopen(req, timeout=90)
@@ -51,11 +61,20 @@ def record_fish(text, style, wav, like, said):
     if not reply.headers.get("Content-Type", "").startswith("audio/"): sys.exit("no audio: " + reply.read()[:300].decode(errors="replace"))
     open(wav, "wb").write(reply.read())
 
-def keep(name, wav):
+def record_router(text, voice, style, wav):
+    """The same Gemini model through OpenRouter: the style goes in `instructions`, the text is read as it stands."""
+    body = {"model": "google/gemini-3.8-flash-tts", "voice": voice, "instructions": style, "response_format": "wav", "input": text}
+    key = open(os.path.expanduser("~/.config/harrowfield/openrouter.key")).read().strip()
+    req = urllib.request.Request("https://openrouter.ai/api/v1/audio/speech", json.dumps(body).encode(), {"Authorization": "Bearer " + key, "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=90) as reply:
+        if not reply.headers.get("Content-Type", "").startswith("audio/"): raise RuntimeError("no audio: " + reply.read()[:300].decode(errors="replace"))
+        open(wav, "wb").write(reply.read())
+
+def keep(name, wav, shape=None):
     """Trims the silence at both ends, evens out the loudness and saves a small mp3; returns its length."""
     mp3 = os.path.join(OUT, f"{name}.mp3")
     cut = "silenceremove=start_periods=1:start_threshold=-50dB"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav, "-af", f"{cut},areverse,{cut},areverse,loudnorm=I=-17:TP=-1.5,apad=pad_dur=0.15",
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav, "-af", f"{cut},areverse,{cut},areverse,{shape + ',' if shape else ''}loudnorm=I=-17:TP=-1.5,apad=pad_dur=0.15",
                     "-ar", "24000", "-ac", "1", "-b:a", "64k", mp3], check=True)
     return round(float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp3])), 2)
 
@@ -65,16 +84,26 @@ def main(args):
     os.makedirs(OUT, exist_ok=True); index = os.path.join(OUT, "lines.json"); raw = os.path.join(HERE, "../../tmp/voice/raw"); os.makedirs(raw, exist_ok=True)
     lengths = json.load(open(index)) if os.path.exists(index) else {}
     like = None
-    if "--fish" in args: k = args.index("--fish"); like = args[k + 1]; del args[k:k + 2]
+    if "--fish" in args: k = args.index("--fish"); like = args[k + 1].split("/") if "/" in args[k + 1] else [AREA_NAME, args[k + 1]]; del args[k:k + 2]
     source = args.pop(1) if args[:1] == ["--from"] else None
+    his = "--spoken" in args
+    if his: args.remove("--spoken")
+    if "--router" in args:                                    # all recordings first, then saved in one go
+        args.remove("--router"); todo = {n: l for n, l in lines().items() if (n in args if args else n not in lengths)}; source = os.path.join(raw, AREA_NAME); os.makedirs(source, exist_ok=True)
+        for old in os.listdir(source): os.remove(os.path.join(source, old))
+        with ThreadPoolExecutor(4) as pool:
+            for n, job in [(n, pool.submit(record_router, *l, os.path.join(source, n + ".wav"))) for n, l in todo.items()]:
+                if job.exception(): print("not recorded:", n, job.exception())
     names = [] if source else args
-    for name, (text, voice, style) in lines().items():
+    for name, (text, voice, style) in (spoken() if his else lines()).items():
         if source:
             wav = os.path.join(source, f"{name}.wav")
             if not os.path.exists(wav): continue
         else:
             if (names and name not in names) or (not names and name in lengths): continue
-            wav = os.path.join(raw, f"{name}.wav"); record_fish(text, style, wav, os.path.join(OUT, f"{like}.mp3"), lines()[like][0]) if like else record(text, voice, style, wav)
-        lengths[name] = keep(name, wav); print(name, lengths[name], "s", flush=True)
+            wav = os.path.join(raw, f"{name}.wav")
+            if his: record_fish(text, style, wav, speed=0.9)
+            else: record_fish(text, style, wav, os.path.join(AREA, "..", like[0], "voice", like[1] + ".mp3"), lines(like[0])[like[1]][0]) if like else record(text, voice, style, wav)
+        lengths[name] = keep(name, wav, SPEAKERS[AREA_NAME][1] if his else None); print(name, lengths[name], "s", flush=True)
         json.dump(lengths, open(index, "w"), indent=2, sort_keys=True)
 main(sys.argv[1:])

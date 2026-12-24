@@ -1,6 +1,7 @@
 import { strict as assert } from "node:assert";
 
-import { areaMood, clearAreaMood, handleAreaMood } from "../game/AreaMood";
+import { areaMood, clearAreaMood, easeSceneTint, handleAreaMood } from "../game/AreaMood";
+import { areaWeather } from "../game/plugins/realweather/AreaWeather";
 import { skyColorTarget } from "../render/render/environment";
 import { fogSettings, resolveFogRange } from "../render/RenderDistancePolicy";
 
@@ -33,4 +34,34 @@ assert.deepEqual(range(40), plainFog);
 handleAreaMood({ channel: "mood", data: { sky: 1, fog: [1, 2] } } as any);
 clearAreaMood();
 assert.equal(areaMood(), undefined);
+
+// Its light: eased in, eased out, and nothing is left of it afterwards.
+const tint = new Float32Array([-1, -1, -1, 0]), untouched = [...tint];
+easeSceneTint(tint, 0.1);
+assert.deepEqual([...tint], untouched, "a place without a mood is left alone");
+handleAreaMood({ channel: "mood", data: { sky: 1, fog: [1, 2], tint: [-1, 10, 60] } } as any);
+easeSceneTint(tint, 0.1);
+assert.ok(tint[2] === 10 && tint[3] > 0 && tint[3] < 60, "it comes on slowly");
+for (let k = 0; k < 200; k++) easeSceneTint(tint, 0.1);
+assert.deepEqual([...tint], [-2, -1, 10, 60], "marked as an area's own light");
+clearAreaMood();
+for (let k = 0; k < 200; k++) easeSceneTint(tint, 0.1);
+assert.deepEqual([...tint], untouched);
+for (const bad of [[1, 2], [9, 1, 1], "dark", [0, 0, 200]]) {
+    handleAreaMood({ channel: "mood", data: { sky: 1, fog: [1, 2], tint: bad } } as any);
+    assert.equal(areaMood()?.tint, undefined);
+}
+clearAreaMood();
 console.log("area-mood: ok");
+
+// A place may bring its own weather, from a short list; the sky and the clock stay as they are.
+{
+    clearAreaMood();
+    assert.equal(areaWeather(), undefined);
+    const mood = (weather: unknown) => { handleAreaMood({ channel: "mood", data: { sky: 1, fog: [1, 2], weather } } as any); return areaWeather(); };
+    assert.equal(mood("Blizzard")?.previewWeather, "Blizzard");
+    assert.equal(mood("Blizzard")?.lighting, false);
+    assert.equal(mood("Blizzard"), mood("Blizzard"), "one object per kind, so that nothing is rebuilt every frame");
+    for (const nonsense of ["Hurricane", 4, undefined]) assert.equal(mood(nonsense), undefined);
+    clearAreaMood();
+}

@@ -8,7 +8,7 @@ const Document = require(path.join(root, "plugins/tools/cache-editor/Document.Ca
 const START = { npc: 60200, model: 1000500, animation: 50300, head: 1002000, twin: 200 }, ROOM = 400, MOVES = 16, PREFIX = "library";   // a build has room for 16 animations
 const SHOT = { magic: 109, ranged: 10 };                         // the game's own projectiles: a dark curse, an arrow
 const ORDER = ["idle", "walk", "block", "death", "swing", "stab", "slam", "cast", "shoot", "bite", "ram", "rear", "peck", "invoke"];
-const WHOLE = new Set(["harvest_king", "osric", "osric_bare", "siren"]);                       // fights with a script of his own, so he gets every move he has
+const WHOLE = new Set(["harvest_king", "osric", "osric_bare", "siren", "y_yule", "y_yule_night", "y_hunter", "y_lakething", "y_caller", "y_toy_doll"]);                       // fights with a script of his own, so he gets every move he has
 const read = (file) => JSON.parse(fs.readFileSync(file, "utf8")), digest = (hash) => hash.digest("hex").slice(0, 32);
 
 /** Fitting numbers for a combat level: all levels alike, a little more health on what is big. */

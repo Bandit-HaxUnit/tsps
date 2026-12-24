@@ -97,7 +97,7 @@ function createTour({ command, help, name, area: S, shots, title, credits, retur
     api.registerCommand(command, start, api.core.PlayerRights.NONE, help);
     api.onPlayerLogout(loggedOut);
   }
-  const self = { name, shots, register, isTouring, skip, step, get scenes() { return scenes; }, shake(player, amount) { for (const slot of [0, 1, 2]) player.getPacketSender().sendCameraShake(slot, 0, amount, 40); }, clear(player) { Widget.write(player, {}); } };
+  const self = { name, shots, register, isTouring, skip, step, stateOf: (player) => touring.get(player), get scenes() { return scenes; }, shake(player, amount) { for (const slot of [0, 1, 2]) player.getPacketSender().sendCameraShake(slot, 0, amount, 40); }, clear(player) { Widget.write(player, {}); } };
   return self;
 }
 module.exports = { createTour };
