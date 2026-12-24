@@ -87,6 +87,8 @@ test("leaving: in danger without food at once, otherwise between kills once the 
   assert.equal(reasonToLeave({ ...calm, looting: true, food: 1 }), null);
   assert.equal(reasonToLeave({ ...calm, food: 1 }), "supplies are low");
   assert.equal(reasonToLeave({ ...calm, enoughKills: true }), "kills done");
+  assert.equal(reasonToLeave({ ...calm, full: true }), "the bag is full");
+  assert.equal(reasonToLeave({ ...calm, full: true, fighting: true }), null);
 });
 
 test("skill: a plan's reaction and mistakes replace the level's, zero included", () => {

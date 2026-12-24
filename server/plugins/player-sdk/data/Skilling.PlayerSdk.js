@@ -33,7 +33,7 @@ class QueriesDataSkilling {
 
   /**
    * What a player learns about a boss's fight from the wiki, by the boss's name; null for one TSPS has not described:
-   * `{ minions, minionWeapon?, healers?, lair?, centre?, floor?, projectiles, fallingGraphics, animations?, entrance?, exit?, arena?, calledBy?, wokenBy?, haunts?, healing?, quest? }`. `projectiles` and
+   * `{ minions, minionWeapon?, healers?, lair?, centre?, floor?, projectiles, fallingGraphics, animations?, entrance?, exit?, arena?, calledBy?, wokenBy?, haunts?, healing?, quest?, prize?, remains?, lairs?, follow? }`. `projectiles` and
    * `fallingGraphics` are by id: the `style` to protect from, `immuneFor` how long the boss then takes no damage, or the `area` (tiles around where it lands) to step out of, and `landsAfter`
    * in ticks. `pools` are the ids of objects that hurt
    * whoever stands on them. `fromAfar`: the style it uses on a player
@@ -45,7 +45,10 @@ class QueriesDataSkilling {
    * `minionWeapon` the kind of weapon only which kills the minions; `wokenBy` the NPCs (ids, in order) to use
    * `option` on until it comes up; `haunts` the tiles a boss that moves about its lair turns up
    * at, its spawn first; `quest` the quest of a boss that is gone once it is complete. An exit that `shows` is there only inside: the lair lies
-   * over open ground. An entrance with an `item` is gone in by using that item's option on the entrance's tile.
+   * over open ground. An entrance with an `item` is gone in by using that item's option on the entrance's tile, and `prize` is an
+   * item to open for the reward after the kill. An entrance or exit with `confirm` asks first: the answer to click. A boss that is never
+   * killed leaves `remains` (an NPC id, the option on it, the bag slots it fills); one that moves between `lairs` has the object in
+   * each that leads after it in `follow`.
    */
   bossFight(npc) {
     return require("./DataServer.PlayerSdk").DataServer.bossFight(npc);

@@ -202,7 +202,19 @@
       "covers": [
         "Bosses/Gemstone Crab"
       ],
-      "status": "todo"
+      "status": "done",
+      "plans": [
+        "server/plugins/bots/plans/solo/boss_fighter_solo.json",
+        "server/plugins/bots/plans/default/default-boss_fighter.json"
+      ],
+      "tests": [
+        "server/tests/boss-fighter-bosses.test.cjs"
+      ],
+      "live": {
+        "date": "2026-12-24",
+        "result": "On a local server a plan bot fought the Gemstone Crab until it burrowed, mined its shell for three gems and was fighting the next one"
+      },
+      "notes": "Expert 10 of 10, average and learner 8 of 8. The crab cannot be killed: a win is outlasting it and mining the shell. Following it to the next mine by the cave and banking the gems are covered by the trip test, not seen live."
     },
     {
       "id": "giant-mole",
@@ -301,7 +313,19 @@
       "covers": [
         "Bosses/The Mimic"
       ],
-      "status": "todo"
+      "status": "done",
+      "plans": [
+        "server/plugins/bots/plans/solo/boss_fighter_solo.json",
+        "server/plugins/bots/plans/default/default-boss_fighter.json"
+      ],
+      "tests": [
+        "server/tests/boss-fighter-bosses.test.cjs"
+      ],
+      "live": {
+        "date": "2026-12-24",
+        "result": "On a local server a plan bot walked from Hosidius up to Watson's strange casket and beat the Mimic five times, opening each casket for its reward and fetching a new one from the bank"
+      },
+      "notes": "Expert 10 of 10, average 8 of 8. The trident of the seas: it is weak to magic. A learner loses (0 of 8). Its helpers are left alone. Caskets come from the plan's bank, not from clue scrolls. Hosidius' staircases were missing from the travel data and are added."
     },
     {
       "id": "moons-of-peril",

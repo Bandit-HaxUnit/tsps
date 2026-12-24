@@ -44,10 +44,13 @@ function loadNpcDefinitions() {
 /**
  * A player set up as the default plan sets up a new bot with these parameters, and, for a boss of the spawn table
  * (`boss`, its NPC id), that boss and every NPC that stands around it. `passes` are places on the way whose people it
- * needs (a banker, a ship's captain): those of the spawn table stand there.
+ * needs (a banker, a ship's captain): those of the spawn table stand there. `world` sets up what the server itself starts
+ * (a world boss's cycle), before the player is there.
  */
-async function bossScenario(t, { at, seed, params, boss, respawns = true, passes = [] }) {
-  const clear = clearsAfter(await boot());
+async function bossScenario(t, { at, seed, params, boss, respawns = true, passes = [], world }) {
+  const core = await boot();
+  world?.(core);
+  const clear = clearsAfter(core);
   const s = await scenario(t, { at, seed });
   loadNpcDefinitions();
   const PM = s.core.PluginManager;

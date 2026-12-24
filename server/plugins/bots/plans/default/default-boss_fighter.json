@@ -2528,6 +2528,278 @@
                 ]
               ]
             }
+          },
+          {
+            "params": {
+              "boss": "gemstone-crab",
+              "skill": "expert"
+            },
+            "setup": {
+              "replace": [
+                "inventory"
+              ],
+              "skills": {
+                "mining": 60
+              },
+              "inventory": [
+                "Rune pickaxe",
+                "Super combat potion(4)",
+                "Super combat potion(4)",
+                "Super combat potion(4)",
+                "Super combat potion(4)",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ]
+            }
+          },
+          {
+            "params": {
+              "boss": "gemstone-crab",
+              "skill": "average"
+            },
+            "setup": {
+              "replace": [
+                "inventory"
+              ],
+              "skills": {
+                "mining": 60
+              },
+              "inventory": [
+                "Rune pickaxe",
+                "Super combat potion(4)",
+                "Super combat potion(4)",
+                "Super combat potion(4)",
+                "Super combat potion(4)",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ]
+            }
+          },
+          {
+            "params": {
+              "boss": "gemstone-crab",
+              "skill": "learner"
+            },
+            "setup": {
+              "replace": [
+                "inventory"
+              ],
+              "skills": {
+                "mining": 60
+              },
+              "inventory": [
+                "Rune pickaxe",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish"
+              ]
+            }
+          },
+          {
+            "params": {
+              "boss": "the-mimic",
+              "skill": "expert"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "magic": 99
+              },
+              "equipment": [
+                "Trident of the seas (full)",
+                "Ancestral hat",
+                "Occult necklace",
+                "Ancestral robe top",
+                "Ancestral robe bottom",
+                "Tormented bracelet",
+                "Eternal boots",
+                "Mage's book"
+              ],
+              "inventory": [
+                "Mimic",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "bank": [
+                [
+                  "Mimic",
+                  20
+                ]
+              ]
+            }
+          },
+          {
+            "params": {
+              "boss": "the-mimic",
+              "skill": "average"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "magic": 85
+              },
+              "equipment": [
+                "Trident of the seas (full)",
+                "Ahrim's hood",
+                "Amulet of glory(4)",
+                "Ahrim's robetop",
+                "Ahrim's robeskirt",
+                "Barrows gloves",
+                "Infinity boots",
+                "Mage's book"
+              ],
+              "inventory": [
+                "Mimic",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "bank": [
+                [
+                  "Mimic",
+                  20
+                ]
+              ]
+            }
+          },
+          {
+            "params": {
+              "boss": "the-mimic",
+              "skill": "learner"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "magic": 75
+              },
+              "equipment": [
+                "Trident of the seas (full)",
+                "Mystic hat",
+                "Amulet of glory(4)",
+                "Mystic robe top",
+                "Mystic robe bottom",
+                "Mystic gloves",
+                "Mystic boots",
+                "Unholy book"
+              ],
+              "inventory": [
+                "Mimic",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish"
+              ],
+              "bank": [
+                [
+                  "Mimic",
+                  20
+                ]
+              ]
+            }
           }
         ]
       }

@@ -30,9 +30,12 @@ const BOSSES = Object.freeze(Object.fromEntries([
   require("./boss-fighter/data/thermonuclear-smoke-devil.json"),
   require("./boss-fighter/data/shellbane-gryphon.json"),
   require("./boss-fighter/data/vorkath.json"),
+  require("./boss-fighter/data/gemstone-crab.json"),
+  require("./boss-fighter/data/the-mimic.json"),
 ].map((boss) => [boss.id, boss])));
 
 const ENTER_TRIES = 8;
+const PRIZE_TICKS = 3;
 /** A bank and a boss can be the whole Wilderness apart. */
 const TRAVEL_TICKS = 2000;
 /** How long a player who died waits for its gear to be handed back before the script ends. */
@@ -124,6 +127,15 @@ async function enter(ctx, boss) {
   return "stop";
 }
 
+/** Opens what a beaten boss's reward is in (`prize`): the item that let the player in, once it is out again. */
+async function takePrize({ sdk }, { prize }) {
+  const held = prize && sdk.client.read.getInventory().find((item) => item.name === prize.item);
+  if (!held) return;
+  sdk.client.write.useItem(held.slot, prize.option);
+  await sdk.client.actions.waitForTicks(PRIZE_TICKS);
+  await sdk.client.actions.closeInterface?.();
+}
+
 /**
  * A boss as the script plays it: what `sdk.data` knows about it (its size and fire, its attacks, its lair), and over that the
  * script's own table: where it fights a boss that has no lair, where it banks, when it eats, what it always picks up.
@@ -134,6 +146,7 @@ function bossTable(data, id) {
   if (!monster) throw new Error(`sdk.data.db.monsters does not know ${table.npc}`);
   const fight = data.server.bossFight(table.npc) ?? { minions: [], projectiles: {}, fallingGraphics: {} };
   const boss = { ...fight, ...table, size: monster.size, dragonfire: monster.attackTypes.includes("dragonfire") };
+  if (boss.lairs) boss.entrance = { ...boss.entrance, inside: boss.entrance.tile };
   return { ...boss, floor: boss.floor ?? boss.lair };
 }
 const bossOf = (ctx) => ctx.state.boss;
@@ -181,7 +194,7 @@ const bossFighter = {
     },
     {
       name: "fight",
-      when: (ctx) => Fight.inLair(ctx.sdk, bossOf(ctx)),
+      when: (ctx) => Fight.inLair(ctx.sdk, bossOf(ctx)) && !(bossOf(ctx).lairs && (ctx.state.visit?.leaving || ctx.state.needsRestock)),
       async run(ctx) {
         ctx.state.visit ??= Fight.newVisit();
         if (ctx.sdk.client.read.getPlayer().hitpoints <= 0) noteDeath(ctx);
@@ -193,12 +206,13 @@ const bossFighter = {
       name: "come out",
       when: ({ state }) => state.visit !== null,
       async run(ctx) {
-        const { leaving } = ctx.state.visit;
+        const { leaving, killedAt } = ctx.state.visit;
         ctx.state.visit = null;
         Fight.rest(ctx);
         // A lair with a way out is only left by it or by dying; in the open the player can also stray.
         if (!leaving && bossOf(ctx).exit) noteDeath(ctx);
         if (!leaving || ctx.state.diedAt !== null) return undefined;
+        if (killedAt > -Infinity) await takePrize(ctx, bossOf(ctx));
         if (leaving === "kills done" || leaving === Fight.CANNOT_HURT || !ctx.params.restock) return "stop";
         // Its one kill made, it goes straight back in while it has the food and the thing that lets it in.
         const { sdk, params } = ctx;

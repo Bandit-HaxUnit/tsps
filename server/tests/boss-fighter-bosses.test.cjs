@@ -10,8 +10,19 @@ const { ANIMATION } = require("../plugins/quests/quests/IdesOfMilk.Quest");
 const { inLair } = require("../plugins/bots/bot-scripts/boss-fighter/Fight.BotScripts");
 const { BOSSES, bossTable } = require("../plugins/bots/bot-scripts/BossFighter.script");
 
+const { _test: crab } = require("../plugins/bosses/GemstoneCrab.plugin");
+/** Each fight has a crab just risen at one of its mines, not one the last fight left half way through its time. */
+function freshCrab({ World }) {
+  if (crab.state.crab) World.getNpcs().remove(crab.state.crab);
+  if (crab.state.shell) crab.removeShell();
+  crab.state.burrow = null;
+  crab.spawnCrab();
+}
+
 // Where the fight starts, and the NPC id of a boss that npc-spawns.json places (a lair of its own spawns its own).
 const FIGHTS = {
+  "the-mimic": { at: [1645, 3570] },
+  "gemstone-crab": { at: [1277, 3168], maxTicks: 3000, world: freshCrab },
   vorkath: { at: [2272, 4052] },
   "shellbane-gryphon": { at: [3176, 2476] },
   scurrius: { at: [3277, 9870] },
@@ -185,6 +196,28 @@ test("a whole trip: from the Great Conch's bank into the Shellbane gryphon's cav
 test("a whole trip: from Seers' Village by boat to Vorkath, poked awake kill after kill, home and back", async (t) => {
   const food = await twoTrips(t, "vorkath", { at: [2725, 3493], minFood: 13, maxTicks: 6000 });
   assert.equal(food[1], food[0], "it packed the trip it set out with again");
+});
+
+test("a whole trip: from Hosidius up to Watson's strange casket, the Mimic beaten and opened, a new casket from the bank and back", async (t) => {
+  const food = await twoTrips(t, "the-mimic", { at: [1676, 3616], minFood: 10 });
+  assert.equal(food[1], food[0], "it packed the trip it set out with again");
+});
+
+test("the Gemstone Crab: mines its share of the shell, follows it to the next mine, and banks the gems", async (t) => {
+  const params = { boss: "gemstone-crab", skill: "expert", minFood: 6 };
+  const s = await bossScenario(t, { at: [1277, 3168], seed: 3, params, world: freshCrab });
+  const gems = (sdk) => sdk.client.read.getInventory().filter((item) => item.name.startsWith("Uncut")).length;
+  let mined = 0;
+  const run = await s.runScript("boss_fighter", params, {
+    maxTicks: 6000,
+    until: (sdk) => {
+      mined = Math.max(mined, gems(sdk));
+      return mined > 0 && gems(sdk) === 0 && inLair(sdk, bossTable(sdk.data, "gemstone-crab"));
+    },
+  });
+  assert.equal(run.reached, true, run.why);
+  assert.ok(mined >= 6, `${mined} gems of two shells\n${run.logs.join("\n")}`);
+  assert.deepEqual(run.logs.map(String).filter((line) => /ran short/.test(line)), []);
 });
 
 test("the last kill's loot is waited for: nothing worth taking stays on the floor", async (t) => {

@@ -31,6 +31,8 @@ const RESPAWN_WAIT_TICKS = 30;
 /** Climbing in or out of the arena, and a boss that was called coming up, take this long before a click is made again. */
 const WAY_TICKS = 6;
 const CALL_TICKS = 25;
+/** A boss that moves on to another place is followed when it has been out of sight this long. */
+const FOLLOW_TICKS = 8;
 const SLAYER_TOO_LOW = "You need a higher Slayer level to know how to wound this monster.";
 /** Why it left, when another trip would end the same way. */
 const CANNOT_HURT = "its Slayer level is too low for this boss";
@@ -54,6 +56,10 @@ const mapTile = (sdk) => sdk.client.read.getTemplateTile() ?? sdk.client.read.ge
 function placed(sdk, boss) {
   const at = sdk.client.read.getPlayer();
   const map = mapTile(sdk);
+  if (boss.lairs) {
+    const lair = boss.lairs.find((bounds) => within(bounds, map)) ?? boss.lairs[0];
+    return { ...boss, lair, floor: lair, centre: lair.centre };
+  }
   const by = { x: at.x - map.x, y: at.y - map.y, z: at.z - map.z };
   if (!by.x && !by.y && !by.z) return boss;
   const tile = (from) => from && { ...from, x: from.x + by.x, y: from.y + by.y, ...(from.z !== undefined && { z: from.z + by.z }) };
@@ -70,7 +76,7 @@ function placed(sdk, boss) {
  * Whether the player is in the boss's lair. One laid over open ground (`exit.shows`) covers the same tiles as the world outside
  * it: its way out is there only inside.
  */
-const inLair = (sdk, boss) => within(boss.lair, mapTile(sdk))
+const inLair = (sdk, boss) => (boss.lairs ?? [boss.lair]).some((lair) => within(lair, mapTile(sdk)))
   && (!boss.exit?.shows || !!sdk.client.read.findNearbyLoc(boss.exit.object, { radius: EXIT_SIGHT, option: boss.exit.option }));
 
 /** Whether a quest's boss is gone for this player: their quest list shows the quest complete. */
@@ -78,7 +84,7 @@ const beaten = (sdk, boss) => !!boss.quest && sdk.client.queries.questComplete(s
 
 /** What the script remembers of this visit; a fresh one each time it goes in. */
 function newVisit() {
-  return { memory: Cues.newMemory(), deadIndex: null, killedAt: -Infinity, leaving: null, refusal: null, heldBy: null, clicked: {}, lootTries: new Map(), healTries: 0, wounded: false, mainIndex: null, lastSeen: null, searched: new Set(), struckAt: -Infinity, emptySince: null };
+  return { memory: Cues.newMemory(), deadIndex: null, killedAt: -Infinity, leaving: null, refusal: null, heldBy: null, clicked: {}, lootTries: new Map(), healTries: 0, wounded: false, mainIndex: null, lastSeen: null, searched: new Set(), struckAt: -Infinity, emptySince: null, remains: null };
 }
 
 /** Whether a quest's boss has not shown itself for long enough to be dead already, the quest not yet handed in. */
@@ -189,6 +195,27 @@ function holder(sdk, visit, main, attackers) {
   return held;
 }
 
+/**
+ * What a boss that is never killed leaves behind (`remains`): one that was fought counts as beaten when they appear, and
+ * they are worked until the player's share is in the bag. True while there is something to take.
+ */
+function takeRemains(sdk, boss, visit, tick) {
+  if (!boss.remains) return false;
+  const left = sdk.client.read.getNearbyNpcs({ radius: SIGHT }).find((npc) => npc.id === boss.remains.npc);
+  if (!left) return false;
+  const slots = sdk.client.read.getInventory().length;
+  if (visit.remains?.index !== left.index) {
+    // Somebody else's, from before this player came.
+    visit.remains = { index: left.index, slots, taken: !visit.wounded };
+    if (visit.wounded) visit.killedAt = tick;
+    visit.wounded = false;
+  }
+  if (slots > visit.remains.slots) visit.remains.taken = true;
+  if (visit.remains.taken || BAG_SLOTS - slots < boss.remains.slots) return false;
+  if (clickDue(visit, "remains", tick, WAY_TICKS)) sdk.client.write.interactNpc(left.index, boss.remains.option);
+  return true;
+}
+
 /** Clicks one of the lair's objects, when it is due and in view. */
 function clickObject(sdk, visit, kind, { object, option }, tick, every) {
   const at = sdk.client.read.findNearbyLoc(object, { radius: SIGHT, option });
@@ -275,6 +302,11 @@ function clickExit(sdk, boss, visit, me, tick) {
     if (clickDue(visit, "exit", tick)) sdk.client.write.walk(x, y, true);
     return;
   }
+  const dialog = boss.exit.confirm && sdk.client.read.getDialog();
+  if (dialog?.options?.includes(boss.exit.confirm)) {
+    sdk.client.write.clickDialog(dialog.options.indexOf(boss.exit.confirm));
+    return;
+  }
   if (boss.exit.tile && apart(me, boss.exit.tile) > STRIDE_TILES) walkTowards(sdk, visit, me, boss.exit.tile, tick);
   else clickObject(sdk, visit, "exit", boss.exit, tick);
 }
@@ -293,12 +325,13 @@ function refused(sdk, visit) {
 }
 
 /** Why the player should go now, or null: out of food in danger, or too little left to start (another) kill. */
-function reasonToLeave({ fighting, looting, hurt, food, minFood, enoughKills, killed = false }) {
+function reasonToLeave({ fighting, looting, hurt, food, minFood, enoughKills, killed = false, full = false }) {
   if (hurt && food === 0) return "out of food";
   if (looting) return null;
   if (enoughKills) return "kills done";
   if (killed) return KILLED;
   if (fighting) return null;
+  if (full) return "the bag is full";
   return food < minFood ? "supplies are low" : null;
 }
 
@@ -317,6 +350,7 @@ function turn(ctx, onMap, skill, random = Math.random) {
     pools: boss.pools ? read.getNearbyLocs({ radius: SIGHT }).filter((loc) => boss.pools.includes(loc.id)) : [],
     bodies: boss.animations ? read.getNearbyNpcs({ radius: SIGHT }).filter((npc) => npc.name === boss.npc && npc.hitpoints > 0) : [],
   }, skill, random);
+  const taking = takeRemains(sdk, boss, visit, tick);
   const { main, minions, attackers } = look(sdk, boss, visit, me, lairOf(boss, params), tick);
   if (visit.killedAt === tick) {
     state.kills += 1;
@@ -326,6 +360,7 @@ function turn(ctx, onMap, skill, random = Math.random) {
     // A health bar that has faded shows as full: one seen wounded stays wounded.
     visit.wounded = main.hitpoints < main.maxHitpoints || (visit.wounded && visit.mainIndex === main.index);
     visit.mainIndex = main.index;
+    visit.seenAt = tick;
     visit.lastSeen = { x: main.x, y: main.y };
     visit.searched.clear();
   }
@@ -352,12 +387,14 @@ function turn(ctx, onMap, skill, random = Math.random) {
     return;
   }
 
-  const looting = !main && !visit.leaving && loot(sdk, boss, visit, me, params.lootValue, tick);
-  const awaited = !main && tick - visit.killedAt < LOOT_LANDS_TICKS;
+  const looting = !main && !visit.leaving && (taking || loot(sdk, boss, visit, me, params.lootValue, tick));
+  // What is left to mine is there at once; loot can take a while to land.
+  const awaited = !main && !boss.remains && tick - visit.killedAt < LOOT_LANDS_TICKS;
   const why = visit.leaving ?? (refused(sdk, visit) ? CANNOT_HURT : null) ?? reasonToLeave({
     // One that is untouched is not a fight yet; one that went out of sight wounded is looked for.
     fighting: visit.wounded && (!!main || !!boss.haunts), looting: looting || awaited, hurt, food: Supplies.foodCount(sdk), minFood: params.minFood,
     killed: !!boss.oneKill && visit.killedAt > -Infinity,
+    full: !!boss.remains && BAG_SLOTS - read.getInventory().length < boss.remains.slots,
     enoughKills: (params.kills > 0 && state.kills >= params.kills) || beaten(sdk, boss) || (!!boss.quest && (state.kills > 0 || gone(visit, main, tick))),
   });
   if (why) {
@@ -365,6 +402,8 @@ function turn(ctx, onMap, skill, random = Math.random) {
     visit.leaving = why;
     // Out with its own weapon in hand: the bank would keep one still in the bag.
     if (Supplies.wearAgain(sdk, state.worn)) return;
+    // Mines in the open: it just walks off (the script's own travel).
+    if (boss.lairs) return;
     clickExit(sdk, boss, visit, me, tick);
     return;
   }
@@ -385,7 +424,8 @@ function turn(ctx, onMap, skill, random = Math.random) {
     healAtLair(sdk, boss, visit, me, tick);
     if (boss.wokenBy) wake(sdk, boss, visit, tick);
     if (boss.calledBy) clickObject(sdk, visit, "call", boss.calledBy, tick, CALL_TICKS);
-    if (boss.haunts) search(sdk, boss, visit, me, tick);
+    if (boss.follow && tick - (visit.seenAt ??= tick) > FOLLOW_TICKS) clickObject(sdk, visit, "follow", boss.follow, tick, WAY_TICKS);
+    else if (boss.haunts) search(sdk, boss, visit, me, tick);
     else goToCentre(sdk, boss, visit, me, tick);
   } else if (longWayTo(sdk, boss, me, target, reach)) {
     walkTowards(sdk, visit, me, target, tick);

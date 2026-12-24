@@ -1554,6 +1554,38 @@
       "menu": "Quick-escape Stairs",
       "id": 53003,
       "added": { "ticks": 5 }
+    },
+    {
+      "table": "transports",
+      "from": [1644, 3571, 0],
+      "to": [1643, 3572, 1],
+      "menu": "Climb-up Staircase",
+      "id": 24250,
+      "added": { "ticks": 1 }
+    },
+    {
+      "table": "transports",
+      "from": [1643, 3572, 1],
+      "to": [1644, 3571, 0],
+      "menu": "Climb-down Staircase",
+      "id": 24252,
+      "added": { "ticks": 1 }
+    },
+    {
+      "table": "transports",
+      "from": [1646, 3571, 0],
+      "to": [1647, 3572, 1],
+      "menu": "Climb-up Staircase",
+      "id": 24251,
+      "added": { "ticks": 1 }
+    },
+    {
+      "table": "transports",
+      "from": [1647, 3572, 1],
+      "to": [1646, 3571, 0],
+      "menu": "Climb-down Staircase",
+      "id": 24254,
+      "added": { "ticks": 1 }
     }
   ]
 }

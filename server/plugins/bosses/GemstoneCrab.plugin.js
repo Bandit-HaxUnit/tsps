@@ -507,11 +507,23 @@ function describeEncounters({ npcIds }) {
   npcIds.add(CRAB);
 }
 
+/** The fight's facts as a player can learn them, exported to sdk.data.server.bossFight (scripts/player-sdk-data.cjs). */
+const bossFight = {
+  npc: CRAB,
+  // It is never killed: it burrows when its time is up, and whoever fought it mines what it leaves.
+  remains: { npc: SHELL, option: "Mine", slots: GEM_ROLLS },
+  lairs: SPOTS.map(({ area, crab: [x, y] }) => ({ ...area, z: 0, centre: [x + 2, y - 1, 0] })),
+  // Every mine's cave leads to the mine it is at, or rises at next.
+  follow: { object: CAVE, option: "Crawl-through" },
+  entrance: { tile: [...SPOTS[0].exit, 0] },
+};
+
 module.exports = {
+  bossFight,
   name: "GemstoneCrab",
   description: "The Gemstone Crab world boss in the Tlati Rainforest: a ten-minute timer that burrows between three mines and leaves a shell to mine for gems.",
   members: true,
-  _test: { state, tick, attack, inReach, rollGem, spawnCrab, startBurrow, topDealers, recordDamage, locate, pickSpot, SPOTS },
+  _test: { removeShell, state, tick, attack, inReach, rollGem, spawnCrab, startBurrow, topDealers, recordDamage, locate, pickSpot, SPOTS },
   register(api) {
     api.onCustomEvent("bestiary:encounters", describeEncounters);
     api.persistAttribute(KILLS_ATTRIBUTE, 0);

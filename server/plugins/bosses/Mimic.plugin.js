@@ -29,7 +29,26 @@ const Dialogue = require("./mimic/Dialogue.Mimic");
 const Reward = require("./mimic/Reward.Mimic");
 const Retrieval = require("./mimic/Retrieval.Mimic");
 
+/** The fight's facts as a player can learn them, exported to sdk.data.server.bossFight (scripts/player-sdk-data.cjs). */
+function bossFight(core) {
+  const ids = Shared.ids(core);
+  const lands = Fight.CANDY_LANDS_AFTER;
+  return {
+    npc: ids.BOSS,
+    lair: Shared.ARENA,
+    // Its helpers are left alone: they drop nothing and come back with the next volley.
+    projectiles: { [Shared.CANDY.PINK.projectile]: { area: 0, landsAfter: lands } },
+    wokenBy: { npcs: [ids.CHALLENGE], option: "Challenge" },
+    oneKill: true,
+    entrance: { object: "Strange casket", item: "Mimic", tile: Shared.WATSON_TILE, options: { private: "Use" }, confirm: "Fight the Mimic" },
+    exit: { object: ids.KEYHOLE, option: "Exit", confirm: "Yes, leave this place." },
+    // The beaten casket holds the reward, outside.
+    prize: { item: "Mimic", option: "Open" },
+  };
+}
+
 module.exports = {
+  bossFight,
   name: "Mimic",
   description: "The Mimic, the elite clue casket boss: the Strange casket dialogue and the fight.",
   members: true,
