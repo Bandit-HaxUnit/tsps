@@ -244,6 +244,12 @@ export class SoundEffectSystem {
         }
     }
 
+    /** Where spoken lines play: at the sound effects volume. */
+    voiceOutput(): GainNode | undefined {
+        if (this.disposed || !this.ensureContext()) return undefined;
+        return this.gainNode;
+    }
+
     /** Shares the game's volume and tab lifecycle with procedural area ambience. */
     ambientOutput(): GainNode | undefined {
         if (this.disposed || !this.ensureContext()) return undefined;

@@ -345,8 +345,15 @@ export class MusicSystem {
         );
     }
 
+    /** Turns the music down (1 is not at all) under a spoken line, whatever the player's volume. */
+    public setDucking(level: number): void {
+        this.ducking = Math.max(0.05, Math.min(1, level));
+        this.applyOutputVolume();
+    }
+    private ducking = 1;
+
     private outputVolume(): number {
-        return this.muted ? 0 : this.volume;
+        return this.muted ? 0 : this.volume * this.ducking;
     }
 
     private applyOutputVolume(): void {

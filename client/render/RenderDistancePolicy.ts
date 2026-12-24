@@ -1,3 +1,4 @@
+import { areaMood } from "../game/AreaMood";
 import { clamp } from "../common/utils/MathUtil";
 import type { SceneryFog, ScenerySettings } from "../game/plugins/ScenePresentation";
 import type { HdOptions } from "../game/plugins/hd/HdConfig";
@@ -147,7 +148,8 @@ export function fogSettings(host: {
         ? undefined : osrsClient.clientPlugins.scenerySettings?.();
     // The skybox is drawn separately. Distant World's ring can fog the
     // foreground while a scripted skybox remains visible behind it.
-    const sceneryFog = scenery?.fog;
+    // A place with a mood of its own (game/AreaMood.ts) brings its fog.
+    const sceneryFog = areaMood()?.fog ?? scenery?.fog;
     const hdFogDepth = hd?.fogDepthMode === undefined ? undefined
         : scriptedSky || hd.fogDepthMode === "NONE" ? 0
         : hd.fogDepthMode === "USER_DEFINED" ? hd.fogDepth

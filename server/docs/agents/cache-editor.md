@@ -119,7 +119,7 @@ The existing overlay loader clones the base definition and sends it to the clien
 and their cache definitions are not changed.
 
 For registered custom NPC IDs only, `npc-combat-defs.json` may also set `maxHit` (an integer from
-0 to 10000) and `attackType`. The latter is resolved by the same `resolveAttackType` rule as the
+0 to 10000), `attackSpeed` (ticks between attacks, 1 to 100) and `attackType`. The last is resolved by the same `resolveAttackType` rule as the
 monster dump: `ranged` and `magic` select those combat methods; melee tokens select melee, while
 other tokens such as `dragonfire` fall through to melee. These values take effect after a server
 restart. The external web-based NPC editor is outside this repository and needs its own authoring

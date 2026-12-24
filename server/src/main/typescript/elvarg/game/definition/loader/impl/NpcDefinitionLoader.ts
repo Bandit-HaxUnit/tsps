@@ -75,6 +75,7 @@ type CombatAnimation = {
     blockWalk?: string;
     /** Manager-authored combat values, applied only to cloned custom NPC IDs. */
     maxHit?: number;
+    attackSpeed?: number;
     attackType?: string;
 };
 
@@ -241,6 +242,10 @@ export class NpcDefinitionLoader extends DefinitionLoader {
         const maxHit = entry.maxHit;
         if (typeof maxHit === "number" && Number.isSafeInteger(maxHit) && maxHit >= 0 && maxHit <= 10000) {
             target.maxHit = maxHit;
+        }
+        const attackSpeed = entry.attackSpeed;
+        if (typeof attackSpeed === "number" && Number.isSafeInteger(attackSpeed) && attackSpeed >= 1 && attackSpeed <= 100) {
+            target.attackSpeed = attackSpeed;
         }
         const style = typeof entry.attackType === "string" ? entry.attackType.trim().toLowerCase() : "";
         if (["crush", "slash", "stab", "melee", "ranged", "magic", "fire", "water", "earth", "air", "dragonfire"].includes(style)) {

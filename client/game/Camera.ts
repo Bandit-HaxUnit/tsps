@@ -362,25 +362,26 @@ export class Camera {
         return current + Math.sign(target - current) * Math.min(distance, Math.trunc(distance * rate2 / 1000) + rate);
     }
 
-    private advanceScriptedLook(look = this.scriptedLook): void {
+    private advanceScriptedLook(look = this.scriptedLook, exact = false): void {
         if (!look) return;
-        const dx = Math.trunc((look.target[0] - this.pos[0]) * 128);
-        const dy = Math.trunc((look.target[1] - this.pos[1]) * 128);
-        const dz = Math.trunc((look.target[2] - this.pos[2]) * 128);
-        const horizontal = Math.trunc(Math.hypot(dx, dz));
+        const whole = exact ? (value: number) => value : Math.trunc, nearest = exact ? whole : Math.round;
+        const dx = whole((look.target[0] - this.pos[0]) * 128);
+        const dy = whole((look.target[1] - this.pos[1]) * 128);
+        const dz = whole((look.target[2] - this.pos[2]) * 128);
+        const horizontal = whole(Math.hypot(dx, dz));
         const angleScale = 325.9490051269531;
-        let pitch = Math.trunc(Math.atan2(dy, horizontal) * angleScale) & 2047;
+        let pitch = this.wrapYawInternal(whole(Math.atan2(dy, horizontal) * angleScale));
         if (this.scriptedPitchUnlocked) {
             if (pitch > 1024) pitch -= 2048;
         } else pitch = clamp(pitch, 128, 383);
-        const yaw = Math.trunc(Math.atan2(dx, dz) * angleScale) & 2047;
+        const yaw = this.wrapYawInternal(whole(Math.atan2(dx, dz) * angleScale));
         if (look.tween) {
             const tween = look.tween;
             const angles = tween.angles ??= { pitch: this.getScenePitchAngle(), yaw: this.yaw, targetPitch: pitch, targetYaw: yaw };
             if (tween.trackTarget) { angles.targetPitch = pitch; angles.targetYaw = yaw; }
             const progress = this.tweenProgress(tween);
-            this.viewPitchOverride = Math.round(angles.pitch + (angles.targetPitch - angles.pitch) * progress);
-            this.snapToYaw(Math.round(angles.yaw + this.normalizeYawDelta(angles.targetYaw - angles.yaw) * progress));
+            this.viewPitchOverride = nearest(angles.pitch + (angles.targetPitch - angles.pitch) * progress);
+            this.snapToYaw(nearest(angles.yaw + this.normalizeYawDelta(angles.targetYaw - angles.yaw) * progress));
         } else if (look.snapPending) {
             this.viewPitchOverride = pitch;
             this.snapToYaw(yaw);
@@ -391,6 +392,40 @@ export class Camera {
         }
         look.snapPending = false;
         this.updated = true;
+    }
+
+    /** Where a timed move is now, in whole fine units (1/128 tile) as OSRS steps it, or exactly. */
+    private scriptedTweenPosition(move: ScriptedCameraShot, tween: CameraTween, fineUnits: boolean): vec3 {
+        const progress = this.tweenProgress(tween);
+        const place = (value: number) => fineUnits ? Math.round(value * 128) / 128 : value;
+        const position = vec3.clone(this.pos);
+        for (let axis = 0; axis < 3; axis++) position[axis] = place(tween.start[axis] + (move.target[axis] - tween.start[axis]) * progress);
+        if (tween.arc) {
+            const { cx, cz } = tween.arc;
+            const startAngle = Math.atan2(tween.start[2] - cz, tween.start[0] - cx);
+            let turn = Math.atan2(move.target[2] - cz, move.target[0] - cx) - startAngle;
+            if (turn > Math.PI) turn -= 2 * Math.PI;
+            else if (turn < -Math.PI) turn += 2 * Math.PI;
+            const startRadius = Math.hypot(tween.start[0] - cx, tween.start[2] - cz);
+            const radius = startRadius + (Math.hypot(move.target[0] - cx, move.target[2] - cz) - startRadius) * progress;
+            const angle = startAngle + turn * progress;
+            position[0] = place(cx + Math.cos(angle) * radius);
+            position[2] = place(cz + Math.sin(angle) * radius);
+        }
+        return position;
+    }
+
+    /**
+     * A timed move that keeps its eye on a target (trackTarget), advanced by every frame's own time and never rounded.
+     * Whole angle units (0.18 degrees, a few pixels) against a gliding position make the picture wobble from side to side.
+     */
+    private advanceSmoothShot(move: ScriptedCameraShot, look: ScriptedCameraShot, deltaTimeMs: number): void {
+        const cycles = Math.max(0, deltaTimeMs) / 20;
+        for (const tween of [move.tween!, look.tween!]) tween.elapsed = Math.min(tween.cycles, tween.elapsed + cycles);
+        vec3.copy(this.pos, this.scriptedTweenPosition(move, move.tween!, false));
+        vec3.copy(this.targetPos, this.pos);
+        this.updatedPosition = this.updated = true;
+        this.advanceScriptedLook(look, true);
     }
 
     private advanceScriptedCamera(deltaTimeMs: number): void {
@@ -404,6 +439,11 @@ export class Camera {
         }
         if (!this.resolveScriptedLookStart()) { this.scriptedCycleMs = 0; return; }
         if (look?.snapPending || (look?.tween && !look.tween.angles)) this.advanceScriptedLook();
+        if (move?.tween?.ignoreTerrain && look?.tween?.trackTarget) {
+            this.scriptedCycleMs = 0;
+            this.advanceSmoothShot(move, look, deltaTimeMs);
+            return;
+        }
         // OSRS applies the constant + proportional rates in integer fine units every 20ms.
         this.scriptedCycleMs += Math.max(0, deltaTimeMs);
         while (this.scriptedCycleMs >= 20) {
@@ -421,20 +461,7 @@ export class Camera {
                     const previousElapsed = tween.elapsed;
                     tween.elapsed = nextElapsed;
                     const progress = this.tweenProgress(tween);
-                    const position = vec3.clone(this.pos);
-                    for (let axis = 0; axis < 3; axis++) position[axis] = Math.round((tween.start[axis] + (move.target[axis] - tween.start[axis]) * progress) * 128) / 128;
-                    if (tween.arc) {
-                        const { cx, cz } = tween.arc;
-                        const startAngle = Math.atan2(tween.start[2] - cz, tween.start[0] - cx);
-                        let turn = Math.atan2(move.target[2] - cz, move.target[0] - cx) - startAngle;
-                        if (turn > Math.PI) turn -= 2 * Math.PI;
-                        else if (turn < -Math.PI) turn += 2 * Math.PI;
-                        const startRadius = Math.hypot(tween.start[0] - cx, tween.start[2] - cz);
-                        const radius = startRadius + (Math.hypot(move.target[0] - cx, move.target[2] - cz) - startRadius) * progress;
-                        const angle = startAngle + turn * progress;
-                        position[0] = Math.round((cx + Math.cos(angle) * radius) * 128) / 128;
-                        position[2] = Math.round((cz + Math.sin(angle) * radius) * 128) / 128;
-                    }
+                    const position = this.scriptedTweenPosition(move, tween, true);
                     if (!tween.ignoreTerrain) {
                         const ground = move.heightAt?.(position[0], position[2]);
                         if (ground === undefined) { tween.elapsed = previousElapsed; return; }

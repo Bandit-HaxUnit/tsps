@@ -643,11 +643,14 @@ test("manager NPC recolours and damage stay on the new ID, leaving its cache bas
     const warn = console.warn;
     console.warn = (line) => warnings.push(String(line));
     try {
-      NpcDefinitionLoader.applyCustomCombat(50000, customCombat, { maxHit: 37, attackType: "fire" });
+      NpcDefinitionLoader.applyCustomCombat(50000, customCombat, { maxHit: 37, attackSpeed: 6, attackType: "fire" });
     } finally {
       console.warn = warn;
     }
     assert.equal(customCombat.getMaxHit(), 37);
+    assert.equal(customCombat.getAttackSpeed(), 6);
+    NpcDefinitionLoader.applyCustomCombat(50000, customCombat, { attackSpeed: 0 });
+    assert.equal(customCombat.getAttackSpeed(), 6, "no such speed: left alone");
     assert.equal(customCombat.getAttackType(), CombatType.MELEE);
     // An element is no combat style: accepted, but the load says it attacks in melee.
     assert.equal(warnings.length, 1);

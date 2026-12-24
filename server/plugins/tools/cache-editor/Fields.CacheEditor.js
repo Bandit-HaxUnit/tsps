@@ -45,6 +45,7 @@ const FIELDS = {
     field("modelSizeX", "int"), field("modelSizeHeight", "int"), field("modelSizeY", "int"),
     field("offsetX", "int"), field("offsetHeight", "int"), field("offsetY", "int"),
     field("randomSeqDelays", "int[]"),
+    field("seqRandomStart", "boolean", { note: "false: the animation starts at its first frame, not at a random one" }),
     field("sizeX", "int"), field("sizeY", "int"),
     field("seqId", "int", { ref: "seq", note: "the loc's animation" }),
     field("randomSeqIds", "int[]", { ref: "seq", many: true, note: "played at random when the loc is interacted with" }),

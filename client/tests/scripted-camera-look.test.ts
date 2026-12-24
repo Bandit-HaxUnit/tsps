@@ -318,3 +318,26 @@ terrainArc.setScriptedPositionArc(0, 0, -10, 0, 10, "linear", x => x * x, 0, fal
 terrainArc.applySmoothing(100);
 assert.ok(Math.abs(terrainArc.pos[1]) < 0.01, "terrain-aware arcs follow the ground along the curve");
 console.log("cycle camera easing and rotation: ok");
+
+// A shot that glides and keeps looking at one tile must turn evenly at any frame rate: whole angle units made the
+// picture wobble from side to side (the Harrowfield tour).
+for (const frameMs of [1000 / 60, 1000 / 144]) for (const arc of [false, true]) {
+    const shot = new Camera(0, 0, 0, 256, 0), flat = () => -4;
+    shot.setScriptedPosition(0, -4, 0, 232, 100, flat);
+    shot.setScriptedLook(6, 0, 12, 232, 100, () => -1);
+    if (arc) shot.setScriptedPositionArc(6, 12, 12, 0, 300, "linear", flat, 512);
+    else shot.setScriptedPositionCycles(12, 0, 300, "linear", true, flat, 512);
+    shot.setScriptedLookCycles(6, 12, 300, "linear", true, () => -1);
+    const turns: number[] = [];
+    let last = shot.yaw;
+    for (let frame = 0; frame * frameMs < 5900; frame++) {
+        shot.applySmoothing(frameMs);
+        const yaw = shot.yaw;
+        turns.push(((yaw - last + 3072) % 2048) - 1024);
+        last = yaw;
+    }
+    turns.shift(); // the first frame also takes over the opening angle
+    for (let k = 1; k < turns.length; k++) assert.ok(Math.abs(turns[k] - turns[k - 1]) < 0.1, `uneven turn at frame ${k}: ${turns[k - 1]} then ${turns[k]}`);
+    shot.applySmoothing(1000);
+    assert.deepEqual([...shot.pos], [12, -4, 0], "the shot ends exactly on its last tile");
+}

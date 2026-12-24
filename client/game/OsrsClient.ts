@@ -344,6 +344,8 @@ import { AudioVarpController } from "./audio/AudioVarpController";
 import { MusicSystem } from "./audio/MusicSystem";
 import { AmbientSoundCollector } from "./audio/AmbientSoundCollector";
 import { type SequenceSoundContext, SoundEffectSystem } from "./audio/SoundEffectSystem";
+import { clearAreaMood, handleAreaMood } from "./AreaMood";
+import { VoiceLines } from "./audio/VoiceLines";
 import { ChatTextMetrics } from "./chat/ChatTextMetrics";
 import { isInTouchScrollLayer } from "./widgets/input/widgetTouchScrollInput";
 import { MobileChatKeyboard } from "./chat/MobileChatKeyboard";
@@ -661,6 +663,11 @@ export class OsrsClient {
         () => this.varManager,
     );
     musicSystem?: MusicSystem;
+    private readonly voiceLines = new VoiceLines({
+        output: () => this.soundEffectSystem?.voiceOutput(),
+        fetch: (path) => fetchContent(path),
+        duckMusic: (level) => this.musicSystem?.setDucking(level),
+    });
 
     // Master volume multiplier (0-1, from deviceoption 19)
     // Individual volumes are multiplied by this value
@@ -3606,6 +3613,7 @@ export class OsrsClient {
         // Subscribe to server-side GFX (spot) messages and forward to renderer
         try {
             const unsubVisual=subscribePluginMessages(message => {
+                if (this.voiceLines.handle(message) || handleAreaMood(message)) return;
                 if (
                     handleChatIconsPluginMessage(message, {
                         getLocalChatIcons: () => this.localChatNameIcons,
@@ -9534,6 +9542,8 @@ export class OsrsClient {
     resetWorld(fullReset: boolean = false): void {
         this.continuousMovement?.reset();
         if (fullReset) {
+            this.voiceLines.stop();
+            clearAreaMood();
             this.modelHighlightManager.reset();
             this.highlightedAgilityCourse = undefined;
         }
@@ -9757,6 +9767,8 @@ export class OsrsClient {
         } catch {}
 
         // Dispose audio systems (stops playback, closes AudioContext, removes listeners)
+        this.voiceLines.dispose();
+        clearAreaMood();
         if (this.musicSystem) {
             this.musicSystem.dispose();
             this.musicSystem = undefined;

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Creature library</title>
+<style>
+:root { --ground: #17170f; --panel: #22221a; --raised: #2d2d22; --line: #44432f; --ink: #ece6d0; --soft: #aaa48a; --gold: #e2b548; --yes: #87b85a; --maybe: #dba23f; --no: #cf6a55; }
+* { box-sizing: border-box; } body { margin: 0; background: var(--ground); color: var(--ink); font: 15px/1.45 "Segoe UI", system-ui, sans-serif; }
+button, input, textarea, select { font: inherit; color: inherit; } button { cursor: pointer; background: var(--raised); border: 1px solid var(--line); border-radius: 4px; padding: 5px 11px; } button:hover { border-color: var(--soft); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; } button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: #1b1809; }
+header { position: sticky; top: 0; z-index: 2; background: var(--ground); border-bottom: 1px solid var(--line); padding: 14px 22px 12px; } .top { display: flex; gap: 14px 20px; align-items: center; flex-wrap: wrap; } h1 { font: 600 23px/1.1 Georgia, serif; margin: 0; } .top p { margin: 0; color: var(--soft); }
+.filters { display: flex; gap: 6px 18px; flex-wrap: wrap; margin-top: 11px; } .filters div { display: flex; gap: 5px; flex-wrap: wrap; } .filters button { padding: 3px 10px; } input[type=search], select, textarea { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 5px 10px; } input[type=search] { width: 210px; }
+.push { margin-left: auto; display: flex; gap: 10px; align-items: center; } #install { background: var(--gold); border-color: var(--gold); color: #1b1809; font-weight: 600; } #install:disabled { background: var(--raised); border-color: var(--line); color: var(--soft); cursor: default; }
+main { padding: 20px 22px 60px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(258px, 1fr)); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; } .card.keep { border-color: var(--yes); } .card.change { border-color: var(--maybe); } .card.drop { border-color: var(--no); } .card.drop canvas { opacity: .35; }
+.card .see { display: block; width: 100%; padding: 0; border: 0; border-radius: 0; background: none; text-align: left; } .card canvas { display: block; width: 100%; aspect-ratio: 1; background: radial-gradient(circle at 50% 42%, #3b3b2d, #22221a 72%); } .card .words { padding: 9px 12px 3px; } .card h2 { font: 600 17px/1.2 Georgia, serif; margin: 0; } .card small { color: var(--soft); font-size: 13px; }
+.row { display: flex; gap: 5px; padding: 8px 12px 11px; align-items: center; } .row button { padding: 2px 9px; font-size: 13px; } .card .row { flex-wrap: wrap; } .row label { margin-left: auto; white-space: nowrap; font-size: 13px; color: var(--soft); display: flex; gap: 5px; align-items: center; } input[type=checkbox] { accent-color: var(--gold); width: 16px; height: 16px; }
+[data-say=keep][aria-pressed=true] { background: var(--yes); border-color: var(--yes); } [data-say=change][aria-pressed=true] { background: var(--maybe); border-color: var(--maybe); } [data-say=drop][aria-pressed=true] { background: var(--no); border-color: var(--no); }
+dialog { width: min(1120px, 96vw); height: min(760px, 94vh); padding: 0; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; } dialog::backdrop { background: #0d0d08cc; } .big { display: grid; grid-template-columns: 1fr 320px; height: 100%; } .stage { position: relative; min-width: 0; min-height: 0; background: radial-gradient(circle at 50% 40%, #45452f, #1d1d14 78%); } .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; } .stage canvas:active { cursor: grabbing; }
+.moves { position: absolute; left: 14px; bottom: 14px; right: 14px; display: flex; flex-wrap: wrap; gap: 6px; } .hint { position: absolute; left: 16px; top: 13px; color: var(--soft); font-size: 13px; } .side { padding: 20px; overflow: auto; display: flex; flex-direction: column; gap: 14px; } .side h2 { font: 600 26px/1.15 Georgia, serif; margin: 0; } .side p { margin: 0; } .side .quote { color: var(--soft); font-style: italic; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 0; } dt { color: var(--soft); } dd { margin: 0; } .side .row { padding: 0; } .side textarea { width: 100%; min-height: 92px; resize: vertical; } .foot { margin-top: auto; display: flex; gap: 8px; } .foot .close { margin-left: auto; }
+#said { position: fixed; right: 20px; bottom: 20px; max-width: 420px; background: var(--raised); border: 1px solid var(--gold); border-radius: 6px; padding: 12px 16px; z-index: 5; } .empty { grid-column: 1 / -1; color: var(--soft); padding: 40px 0; }
+@media (max-width: 800px) { .big { grid-template-columns: 1fr; grid-template-rows: 55% 1fr; } header { position: static; } .push { margin-left: 0; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><h1>Creature library</h1><p id="count"></p><input type="search" id="find" placeholder="Find a creature" aria-label="Find a creature">
+    <select id="sort" aria-label="Order"><option value="theme">By theme</option><option value="level">By level</option><option value="size">By size</option><option value="name">By name</option></select>
+    <div class="push"><span id="picked"></span><button id="install" disabled>Put in the game</button></div></div>
+  <div class="filters"><div id="themes"></div><div id="families"></div><div id="verdicts"></div></div>
+</header>
+<main id="grid"></main>
+<dialog id="one" aria-label="Creature"><div class="big"><div class="stage"><canvas></canvas><div class="hint">Drag to turn, wheel to zoom. One floor square is one tile.</div><div class="moves"></div></div><div class="side"></div></div></dialog>
+<div id="said" role="status" hidden></div>
+<script type="module" src="gallery.js"></script>
+</body>
+</html>
