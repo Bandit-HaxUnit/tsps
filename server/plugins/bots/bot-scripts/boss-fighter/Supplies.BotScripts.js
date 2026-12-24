@@ -20,6 +20,8 @@ const CURES = Object.freeze(["Extended anti-venom+", "Anti-venom+", "Anti-venom"
 const ANTIFIRES = Object.freeze([["Extended super antifire", 600], ["Super antifire", 300], ["Super antifire potion", 300], ["Extended antifire", 1200], ["Antifire potion", 600]]);
 const ANTIFIRE_MARGIN = 10;
 const RESTORE_AT_RATIO = 0.3;
+/** It goes for more ammunition with less than this much of what it set out with. */
+const AMMO_LEFT_RATIO = 0.2;
 
 const self = (sdk) => sdk.client.read.self();
 const bag = (sdk) => sdk.client.read.inventory(self(sdk));
@@ -90,6 +92,15 @@ function wearAgain(sdk, names) {
   return Gear.equip(sdk, item.id);
 }
 
+/** Takes in hand the weapon it carries for a style and puts on what goes with it; true while there is something to put on. */
+function dressFor(sdk, style) {
+  const armed = sdk.client.queries.attackReach(self(sdk)).style === style;
+  const weapon = armed ? null : Gear.otherWeapon(sdk, null, [style]);
+  const drawn = !!weapon && Gear.equip(sdk, weapon.id);
+  if (!armed && !weapon) return false;
+  return Gear.equipStyleGear(sdk, style) || drawn;
+}
+
 /** Drops an empty vial it is left with; true when it clicked. */
 function dropVial(sdk) {
   const vial = sdk.client.read.getInventory().find((item) => item.name === "Vial");
@@ -105,6 +116,36 @@ function packed(sdk) {
   return [...list].map(([name, amount]) => ({ name, amount }));
 }
 
+/** The ammunition it wears, by name: the stacks among what it has on. */
+const wornAmmo = (sdk) => sdk.client.read.getEquipment().filter((item) => item.count > 1).map(({ name, count }) => ({ name, amount: count }));
+
+/** Whether what it set out with to fire is nearly gone. */
+function ammoLow(sdk, ammo) {
+  const left = new Map(wornAmmo(sdk).map(({ name, amount }) => [name, amount]));
+  return ammo.some(({ name, amount }) => (left.get(name) ?? 0) < amount * AMMO_LEFT_RATIO);
+}
+
+/** Takes what was fired of its ammunition out of the open bank and puts it on, while the bag is empty; the bank is open again after. Returns the names that ran short. */
+async function refillAmmo(sdk, ammo) {
+  const { actions, read } = sdk.client;
+  const left = new Map(wornAmmo(sdk).map(({ name, amount }) => [name, amount]));
+  const fired = ammo.map(({ name, amount }) => ({ name, missing: amount - (left.get(name) ?? 0) })).filter(({ missing }) => missing > 0);
+  const short = [];
+  for (const { name, missing } of fired) {
+    const taken = await actions.withdrawItem(name, missing);
+    if (!taken.success || (taken.withdrawn ?? missing) < missing) short.push(name);
+  }
+  if (short.length === fired.length) return short;
+  await actions.closeBank();
+  for (const { name } of fired) {
+    const held = read.getInventory().find((item) => item.name === name);
+    if (held && Gear.equip(sdk, held.id)) await actions.waitForTicks(1);
+  }
+  const opened = await actions.openBank();
+  if (!opened.success) throw new Error(`Could not open the bank: ${opened.message}`);
+  return short;
+}
+
 /** The bank's name for a packed item: itself, or the full potion when that dose is not there. */
 function bankName(sdk, name) {
   const inBank = (wanted) => sdk.client.read.getBankItems().some((item) => item.name === wanted);
@@ -113,14 +154,14 @@ function bankName(sdk, name) {
   return full !== name && inBank(full) ? full : null;
 }
 
-/** At a bank: puts everything away and takes the trip's list out again. Returns the names that ran short. */
-async function restock(sdk, list) {
+/** At a bank: puts everything away and takes the trip's list out again. With `ammo`, what it fired of that is worn again. Returns the names that ran short. */
+async function restock(sdk, list, ammo = []) {
   const actions = sdk.client.actions;
   const opened = await actions.openBank();
   if (!opened.success) throw new Error(`Could not open the bank: ${opened.message}`);
   const stored = await actions.depositAll();
   if (!stored.success) throw new Error(`Could not empty the inventory: ${stored.message}`);
-  const short = [];
+  const short = await refillAmmo(sdk, ammo);
   for (const { name, amount } of list) {
     const from = bankName(sdk, name);
     const taken = from ? await actions.withdrawItem(from, amount) : null;
@@ -130,4 +171,4 @@ async function restock(sdk, list) {
   return short;
 }
 
-module.exports = { foodCount, eat, curePoison, antifire, wearAgain, dropVial, restorePrayer, boost, packed, restock, bankName };
+module.exports = { foodCount, eat, curePoison, antifire, wearAgain, dressFor, dropVial, restorePrayer, boost, packed, wornAmmo, ammoLow, restock, bankName };

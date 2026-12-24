@@ -10,7 +10,7 @@ const Cues = require("../plugins/bots/bot-scripts/boss-fighter/Cues.BotScripts")
 const Supplies = require("../plugins/bots/bot-scripts/boss-fighter/Supplies.BotScripts");
 const { attackDue, newVisit, reasonToLeave } = require("../plugins/bots/bot-scripts/boss-fighter/Fight.BotScripts");
 const { skillOf } = require("../plugins/bots/bot-scripts/boss-fighter/Skill.BotScripts");
-const { bossTable } = require("../plugins/bots/bot-scripts/BossFighter.script");
+const { bossTable, script } = require("../plugins/bots/bot-scripts/BossFighter.script");
 const { DataServer } = require("../plugins/player-sdk/data/DataServer.PlayerSdk");
 const scurrius = bossTable({ server: DataServer, db: { monsters: () => [{ size: 3, attackTypes: [] }] } }, "scurrius");
 const Lair = require("../plugins/bosses/scurrius/Common.Scurrius");
@@ -89,6 +89,8 @@ test("leaving: in danger without food at once, otherwise between kills once the 
   assert.equal(reasonToLeave({ ...calm, enoughKills: true }), "kills done");
   assert.equal(reasonToLeave({ ...calm, full: true }), "the bag is full");
   assert.equal(reasonToLeave({ ...calm, full: true, fighting: true }), null);
+  assert.equal(reasonToLeave({ ...calm, ammoLow: true }), "ammunition is low");
+  assert.equal(reasonToLeave({ ...calm, ammoLow: true, fighting: true }), null);
 });
 
 test("skill: a plan's reaction and mistakes replace the level's, zero included", () => {
@@ -137,6 +139,54 @@ test("cues: a pool on the floor hurts at once: stepped out of, and never stepped
   assert.deepEqual(Cues.dodgeTile(memory, boss, { tick: 100, me, corner: null, reach: 1, blocked: () => false }), { x: 2, y: 0, z: undefined });
   Cues.remember(memory, boss, seen(101), SHARP, never);
   assert.equal(Cues.landsOnIn(memory, me, 101), null, "gone with the pool");
+});
+
+test("started again right after a death with the same gear on, it throws away what the service holds; at any other time it leaves it", () => {
+  const start = (state, tick, worn = ["Whip"]) => {
+    const read = { tick: () => tick, getEquipment: () => worn.map((name) => ({ name, count: 1 })), getInventory: () => [], inventory: () => [], self: () => 1,
+      getPlayer: () => ({ x: 3200, y: 3200, z: 0 }), getTemplateTile: () => null };
+    const sdk = { client: { read }, data: { server: DataServer, db: { monsters: () => [{ size: 4, attackTypes: [] }] } } };
+    script.onStart({ sdk, state, params: { boss: "grotesque-guardians", skill: "expert", minFood: 4 } });
+    return state.belongings;
+  };
+  assert.equal(start({ lastDeath: 100, worn: ["Whip"] }, 130), "discard");
+  assert.equal(start({ lastDeath: 100, worn: ["Whip"] }, 1000), null, "long ago: those may be the player's own things");
+  assert.equal(start({ lastDeath: 100, worn: ["Whip", "Helm"] }, 130), null, "without its gear nothing is thrown away");
+  assert.equal(start({}, 130), null);
+});
+
+test("cues: a blast round the boss is left, and so is the ground under it", () => {
+  const boss = { ...scurrius, size: 2, floor: { minX: 0, maxX: 9, minY: 0, maxY: 9 }, animations: { 5: { shape: "around", length: 1, landsAfter: 2 } } };
+  const memory = Cues.newMemory();
+  const me = { x: 3, y: 4, z: 0 };
+  // A body that has grown since: its own size counts.
+  Cues.remember(memory, boss, { ...seen(100), me, bodies: [{ index: 7, animation: 5, animationTick: 100, x: 4, y: 4, size: 3 }] }, SHARP, never);
+  assert.equal(Cues.landsOnIn(memory, me, 100), 2);
+  assert.equal(Cues.landsOnIn(memory, { x: 7, y: 7 }, 100), 2);
+  assert.equal(Cues.landsOnIn(memory, { x: 2, y: 4 }, 100), null);
+  const aside = Cues.stepAside(Cues.newMemory(), boss, { tick: 100, me: { x: 4, y: 5, z: 0 }, corner: { x: 4, y: 4 }, size: 3, blocked: () => false });
+  assert.deepEqual(aside, { x: 3, y: 5, z: 0 });
+});
+
+test("cues: a cell with one opening is left by it, and an orb is walked into before it arrives", () => {
+  const boss = { ...scurrius, size: 1, cage: { graphic: 8, closesAfter: 4 }, orbs: { 9: { landsAfter: 10 } } };
+  const memory = Cues.newMemory();
+  const me = { x: 5, y: 5, z: 0 };
+  const graphics = [{ id: 9, tick: 100, x: 8, y: 5 }, { id: 9, tick: 100, x: 5, y: 9 }];
+  for (let x = 3; x <= 7; x++) for (let y = 3; y <= 7; y++) {
+    if (Math.max(Math.abs(x - 5), Math.abs(y - 5)) === 2 && !(x === 7 && y === 4)) graphics.push({ id: 8, tick: 100, x, y });
+  }
+  Cues.remember(memory, boss, { ...seen(100), me, graphics }, SHARP, never);
+  const open = () => false;
+  assert.deepEqual(Cues.wayOut(memory, { tick: 100, me, blocked: open }), { x: 8, y: 4, z: 0 });
+  assert.deepEqual(Cues.wayOut(memory, { tick: 100, me, blocked: () => true }), { x: 7, y: 4, z: 0 }, "a wall beyond: the opening itself is safe");
+  assert.equal(Cues.wayOut(memory, { tick: 100, me: { x: 8, y: 4 }, blocked: open }), null, "out already");
+  assert.deepEqual([Cues.orbToTake(memory, 100, me).x, Cues.orbToTake(memory, 100, me).y], [8, 5]);
+  Cues.remember(memory, boss, { ...seen(101), me: { x: 8, y: 5, z: 0 }, graphics: [] }, SHARP, never);
+  assert.equal(memory.orbs.length, 1, "the one it stands on is taken");
+  Cues.remember(memory, boss, { ...seen(111), me, graphics: [] }, SHARP, never);
+  assert.equal(memory.orbs.length, 0);
+  assert.equal(memory.cage, null, "the flames are out");
 });
 
 test("cues: a volley after its wind-up: never standing still, never into a pool, and noticed late at worst", () => {

@@ -14,6 +14,7 @@ const OUT = path.join(ROOT, "plugins", "player-sdk", "data");
 
 /** The boss plugins that describe their fight (`bossFight`, one or a list): sdk.data.server.bossFight. */
 const BOSS_FIGHTS = [
+  "bosses/GrotesqueGuardians.plugin",
   "bosses/Mimic.plugin",
   "bosses/GemstoneCrab.plugin",
   "bosses/Vorkath.plugin",
@@ -93,14 +94,20 @@ async function build() {
     ...(at.object && { object: typeof at.object === "string" ? at.object : core.CacheDefinitions.getObject(at.object).name }),
     ...(at.tile && { tile: tile(at.tile) }),
   };
+  // The Slayer gear a monster asks for, by its name (player-sdk-skill-methods.cjs slayerNeeds): the combat rows' `needs`.
+  const slayerNeeds = require("./player-sdk-skill-methods.cjs").slayerNeeds(core);
+  const finishOf = ({ finish } = {}) => finish && { threshold: finish.threshold, items: [...finish.items, ...finish.consumed] };
   const bossFights = Object.fromEntries(BOSS_FIGHTS.map((file) => req(file).bossFight).flatMap((facts) => (typeof facts === "function" ? facts(core) : facts)).map(({ npc, entrance, ...fight }) => [npcName(npc), JSON.parse(JSON.stringify({
     minions: [], projectiles: {}, fallingGraphics: {}, ...fight,
     ...(fight.minions && { minions: [...new Set(fight.minions.map(npcName))] }),
     ...(fight.healers && { healers: fight.healers.map(npcName) }),
     ...(entrance && { entrance: way(entrance) }),
     exit: way(fight.exit),
+    finish: finishOf(new Map(slayerNeeds).get(npcName(npc))),
+    names: fight.names?.map(npcName),
     calledBy: way(fight.calledBy),
     follow: way(fight.follow),
+    retrieval: way(fight.retrieval),
     lairs: fight.lairs?.map((lair) => ({ ...lair, centre: tile(lair.centre) })),
     haunts: fight.haunts?.map(tile),
     centre: fight.centre && tile(fight.centre),
@@ -118,8 +125,7 @@ async function build() {
     fireNames: [...(Cooking.FIRE_OBJECT_NAMES ?? [])].sort(),
     smeltingRecipes: (Smithing.SMELTING_RECIPES ?? []).map((r) => JSON.parse(JSON.stringify(r))),
     objectCatalogues,
-    // The Slayer gear a monster asks for, by its name (player-sdk-skill-methods.cjs slayerNeeds): the combat rows' `needs`.
-    slayerNeeds: Object.fromEntries([...require("./player-sdk-skill-methods.cjs").slayerNeeds(core)].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))),
+    slayerNeeds: Object.fromEntries([...slayerNeeds].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))),
   };
   // The quest each item is worn after, by item id (Equipment.Quests' own table): sdk.data.canWearWithStats' `questDone`.
   const { quests: wornAfter } = req("quests/data/quest-equipment.json");

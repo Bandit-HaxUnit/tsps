@@ -6,6 +6,7 @@ const assert = require("node:assert/strict");
 const { test } = require("node:test");
 const { bossScenario, seededFights } = require("./helpers/seeded-fights.cjs");
 const { applySetup } = require("../plugins/accounts/setup/Setup.AccountSetup");
+const Plan = require("../plugins/player-sdk/plan/Plan.PlayerSdk");
 const { ANIMATION } = require("../plugins/quests/quests/IdesOfMilk.Quest");
 const { inLair } = require("../plugins/bots/bot-scripts/boss-fighter/Fight.BotScripts");
 const { BOSSES, bossTable } = require("../plugins/bots/bot-scripts/BossFighter.script");
@@ -23,6 +24,7 @@ function freshCrab({ World }) {
 const FIGHTS = {
   "the-mimic": { at: [1645, 3570] },
   "gemstone-crab": { at: [1277, 3168], maxTicks: 3000, world: freshCrab },
+  "grotesque-guardians": { at: [3426, 3539, 2] },
   vorkath: { at: [2272, 4052] },
   "shellbane-gryphon": { at: [3176, 2476] },
   scurrius: { at: [3277, 9870] },
@@ -57,7 +59,7 @@ for (const [id, fight] of Object.entries(FIGHTS)) {
 }
 
 /** Runs a boss's trips from its bank until the bot has gone in a second time; the food it had each time. */
-async function twoTrips(t, id, { at, minFood, maxTicks = 4000, passes = [], skill = "expert" }) {
+async function twoTrips(t, id, { at, minFood, maxTicks = 4000, passes = [], skill = "expert", onTrip = () => {} }) {
   const params = { boss: id, skill, minFood };
   const s = await bossScenario(t, { at, seed: 3, params, boss: FIGHTS[id].boss, passes });
   const table = bossTable(s.sdk.data, id);
@@ -67,7 +69,10 @@ async function twoTrips(t, id, { at, minFood, maxTicks = 4000, passes = [], skil
     maxTicks,
     until: (sdk) => {
       const now = inLair(sdk, table);
-      if (now && !inside) food.push(sdk.client.read.countInventoryItems(/^(shark|swordfish)$/i));
+      if (now && !inside) {
+        food.push(sdk.client.read.countInventoryItems(/^(shark|swordfish)$/i));
+        onTrip(sdk);
+      }
       inside = now;
       return food.length === 2;
     },
@@ -202,6 +207,45 @@ test("a whole trip: from Hosidius up to Watson's strange casket, the Mimic beate
   const food = await twoTrips(t, "the-mimic", { at: [1676, 3616], minFood: 10 });
   assert.equal(food[1], food[0], "it packed the trip it set out with again");
 });
+
+test("a whole trip: from Canifis up the Slayer Tower to the Grotesque Guardians, home for food and bolts and back", async (t) => {
+  const bolts = [];
+  const food = await twoTrips(t, "grotesque-guardians", { at: [3512, 3480], minFood: 14, skill: "average", maxTicks: 6000,
+    onTrip: (sdk) => { bolts.push(sdk.client.read.getEquipment().find((item) => /bolts/.test(item.name))?.count); } });
+  assert.equal(food[1], food[0], "it packed the trip it set out with again");
+  assert.deepEqual(bolts, [150, 150], "with the bolts it fired replaced");
+});
+
+for (const regeared of [true, false]) {
+  test(`a death on the Slayer Tower roof: ${regeared ? "geared again by its plan, it throws the chest's things away" : "it pays the chest and wears its gear again"}, and goes back up`, async (t) => {
+    const params = { boss: "grotesque-guardians", skill: "expert", minFood: 14 };
+    const s = await bossScenario(t, { at: FIGHTS["grotesque-guardians"].at, seed: 3, params });
+    applySetup(s.player, { bank: [["Coins", 60000]] }, s.core);
+    const table = bossTable(s.sdk.data, "grotesque-guardians");
+    const held = () => s.player.getAttribute("grotesque-guardians:retrieval");
+    let died = false;
+    let kept = 0;
+    const run = await s.runScript("boss_fighter", params, {
+      maxTicks: 6000,
+      until: (sdk) => {
+        const inside = inLair(sdk, table);
+        if (inside && !died) {
+          died = true;
+          s.player.setHitpoints(0);
+          s.player.appendDeath();
+        } else if (died && !inside && !kept && held()) {
+          kept = held().items.length;
+          if (regeared) for (const part of Plan.expandSetup({ script: "boss_fighter", params })) applySetup(s.player, part, s.core);
+        }
+        return kept > 0 && inside;
+      },
+    });
+    assert.equal(run.reached, true, `${run.why}\n${run.logs.join("\n")}`);
+    assert.ok(kept > 5, `the chest held ${kept} items`);
+    assert.equal(held() ?? null, null, "the chest is empty");
+    assert.ok(s.sdk.client.read.getEquipment().some((item) => item.name === "Ghrazi rapier"));
+  });
+}
 
 test("the Gemstone Crab: mines its share of the shell, follows it to the next mine, and banks the gems", async (t) => {
   const params = { boss: "gemstone-crab", skill: "expert", minFood: 6 };

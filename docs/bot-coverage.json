@@ -247,7 +247,19 @@
       "covers": [
         "Bosses/Grotesque Guardians"
       ],
-      "status": "todo"
+      "status": "done",
+      "plans": [
+        "server/plugins/bots/plans/solo/boss_fighter_solo.json",
+        "server/plugins/bots/plans/default/default-boss_fighter.json"
+      ],
+      "tests": [
+        "server/tests/boss-fighter-bosses.test.cjs"
+      ],
+      "live": {
+        "date": "2026-12-25",
+        "result": "On a local server an expert plan bot walked from Canifis up the Slayer Tower, beat the Grotesque Guardians twice in a row, banked and went back to the roof; an average one beat them too, and three learners that died emptied the magical chest and went back up"
+      },
+      "notes": "Expert 20 of 20, average 8 of 8. A learner loses (0 of 8). Bow or crossbow for Dawn, melee for Dusk, a rock hammer to finish both. The kit has the roof unlocked and a gargoyle task. It rings the bell: Quick-start is not offered to a player who has not unlocked it. Bolts it fired are replaced at the bank."
     },
     {
       "id": "hespori",

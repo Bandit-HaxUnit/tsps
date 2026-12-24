@@ -2800,6 +2800,245 @@
                 ]
               ]
             }
+          },
+          {
+            "params": {
+              "boss": "grotesque-guardians",
+              "skill": "expert"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "slayer": 99,
+                "ranged": 99,
+                "agility": 80
+              },
+              "varps": {
+                "slayer_count": 5000,
+                "slayer_count_original": 5000,
+                "slayer_target": 46
+              },
+              "varbits": {
+                "slayer_master": 5,
+                "gargboss_unlocked_roof": 1
+              },
+              "attributes": {
+                "grotesque-guardians:roof-unlocked": true
+              },
+              "equipment": [
+                "Ghrazi rapier",
+                "Avernic defender",
+                "Slayer helmet (i)",
+                "Amulet of torture",
+                "Infernal cape",
+                "Bandos chestplate",
+                "Bandos tassets",
+                "Primordial boots",
+                "Ferocious gloves",
+                "Berserker ring (i)"
+              ],
+              "inventory": [
+                "Bow of faerdhinen (c)",
+                "Rock hammer",
+                "Super combat potion(4)",
+                "Ranging potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "bank": [
+                [
+                  "Ranging potion(4)",
+                  50
+                ]
+              ]
+            }
+          },
+          {
+            "params": {
+              "boss": "grotesque-guardians",
+              "skill": "average"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "slayer": 85,
+                "ranged": 85
+              },
+              "varps": {
+                "slayer_count": 5000,
+                "slayer_count_original": 5000,
+                "slayer_target": 46
+              },
+              "varbits": {
+                "slayer_master": 5,
+                "gargboss_unlocked_roof": 1
+              },
+              "attributes": {
+                "grotesque-guardians:roof-unlocked": true
+              },
+              "equipment": [
+                "Abyssal whip",
+                "Dragon defender",
+                "Slayer helmet (i)",
+                "Amulet of fury",
+                "Fire cape",
+                "Fighter torso",
+                "Obsidian platelegs",
+                "Dragon boots",
+                "Barrows gloves",
+                "Berserker ring",
+                [
+                  "Diamond bolts (e)",
+                  150
+                ]
+              ],
+              "inventory": [
+                "Dragon crossbow",
+                "Rock hammer",
+                "Super combat potion(4)",
+                "Ranging potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "bank": [
+                [
+                  "Ranging potion(4)",
+                  50
+                ],
+                [
+                  "Diamond bolts (e)",
+                  2000
+                ]
+              ]
+            }
+          },
+          {
+            "params": {
+              "boss": "grotesque-guardians",
+              "skill": "learner"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "slayer": 75,
+                "ranged": 75
+              },
+              "varps": {
+                "slayer_count": 5000,
+                "slayer_count_original": 5000,
+                "slayer_target": 46
+              },
+              "varbits": {
+                "slayer_master": 5,
+                "gargboss_unlocked_roof": 1
+              },
+              "attributes": {
+                "grotesque-guardians:roof-unlocked": true
+              },
+              "equipment": [
+                "Abyssal whip",
+                "Rune defender",
+                "Slayer helmet (i)",
+                "Amulet of glory(4)",
+                "Obsidian cape",
+                "Rune platebody",
+                "Rune platelegs",
+                "Rune boots",
+                "Mithril gloves",
+                [
+                  "Broad bolts",
+                  150
+                ]
+              ],
+              "inventory": [
+                "Rune crossbow",
+                "Rock hammer",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish"
+              ],
+              "bank": [
+                [
+                  "Broad bolts",
+                  2000
+                ]
+              ]
+            }
           }
         ]
       }

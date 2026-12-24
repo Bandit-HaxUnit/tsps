@@ -1,0 +1,13 @@
+{
+  "id": "grotesque-guardians",
+  "name": "Grotesque Guardians",
+  "npc": "Dusk",
+  "restingStyle": "melee",
+  "safeHitpoints": 45,
+  "bank": {
+    "x": 3512,
+    "y": 3480,
+    "z": 0
+  },
+  "alwaysLoot": []
+}

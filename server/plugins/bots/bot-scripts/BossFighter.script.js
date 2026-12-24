@@ -7,6 +7,7 @@
 
 const Fight = require("./boss-fighter/Fight.BotScripts");
 const Supplies = require("./boss-fighter/Supplies.BotScripts");
+const Belongings = require("./boss-fighter/Belongings.BotScripts");
 const { LEVEL_IDS, skillOf } = require("./boss-fighter/Skill.BotScripts");
 
 const BOSSES = Object.freeze(Object.fromEntries([
@@ -32,6 +33,7 @@ const BOSSES = Object.freeze(Object.fromEntries([
   require("./boss-fighter/data/vorkath.json"),
   require("./boss-fighter/data/gemstone-crab.json"),
   require("./boss-fighter/data/the-mimic.json"),
+  require("./boss-fighter/data/grotesque-guardians.json"),
 ].map((boss) => [boss.id, boss])));
 
 const ENTER_TRIES = 8;
@@ -40,6 +42,8 @@ const PRIZE_TICKS = 3;
 const TRAVEL_TICKS = 2000;
 /** How long a player who died waits for its gear to be handed back before the script ends. */
 const REGEAR_TICKS = 60;
+/** A plan that gears its bot again after a death starts the script anew within this many ticks. */
+const RESTART_TICKS = 100;
 /** At the bank it eats up to this much of its hitpoints before it packs, for at most this long. */
 const MENDED_RATIO = 0.9;
 const MEND_TICKS = 40;
@@ -51,8 +55,12 @@ function noteDeath({ sdk, state, log }) {
   if (state.diedAt !== null) return;
   state.deaths += 1;
   state.diedAt = sdk.client.read.tick();
+  state.lastDeath = state.diedAt;
   log(`Died (${state.deaths})`);
 }
+
+/** Whether it died a moment ago, in this run or the one before, and has not seen to what that left behind. */
+const justDied = (state, tick) => Number.isInteger(state.lastDeath) && tick - state.lastDeath <= RESTART_TICKS;
 
 /** What a player keeps an eye on wherever it is: dying, poison and hitpoints. The fight has its own (Fight.turn). */
 function lookAfter(ctx) {
@@ -176,10 +184,15 @@ const bossFighter = {
       state.packed = Supplies.packed(sdk);
       state.packedFood = food;
     }
-    state.worn = wornNames(sdk);
+    const worn = wornNames(sdk);
+    const regeared = justDied(state, sdk.client.read.tick()) && state.worn.every((name) => worn.includes(name));
+    state.worn = worn;
+    const ammo = Supplies.wornAmmo(sdk);
+    if (!state.ammo || !Supplies.ammoLow(sdk, state.ammo)) state.ammo = ammo;
     state.kills = 0;
     state.deaths = 0;
     state.diedAt = null;
+    state.belongings = regeared && bossOf(ctx).retrieval ? "discard" : null;
     state.needsRestock = food < Math.min(ctx.params.minFood, state.packedFood);
     state.visit = Fight.inLair(sdk, bossOf(ctx)) ? Fight.newVisit() : null;
   },
@@ -240,13 +253,43 @@ const bossFighter = {
         if (state.worn.every((name) => worn.includes(name))) {
           state.diedAt = null;
           state.needsRestock = Supplies.foodCount(sdk) < state.packedFood;
+          state.belongings = bossOf(ctx).retrieval ? "discard" : null;
           return undefined;
         }
         if (sdk.client.read.tick() - state.diedAt > REGEAR_TICKS) {
+          if (bossOf(ctx).retrieval) {
+            state.diedAt = null;
+            state.belongings = "collect";
+            return undefined;
+          }
           log("Its gear is gone: fetch it from the grave, then start the script again");
           return "stop";
         }
         await sdk.client.actions.waitForTicks(1);
+        return undefined;
+      },
+    },
+    {
+      name: "belongings",
+      when: ({ state }) => state.belongings !== null,
+      async run(ctx) {
+        const { sdk, state, log } = ctx;
+        const { retrieval, name } = bossOf(ctx);
+        await walkTo(ctx, retrieval.tile, 2, `what it left at ${name}`);
+        if (state.diedAt !== null) return undefined;
+        const { belongings } = state;
+        state.belongings = null;
+        state.lastDeath = null;
+        if (belongings === "discard") {
+          await Belongings.discard(sdk, retrieval);
+          return undefined;
+        }
+        if (!await Belongings.collect(sdk, retrieval, state.worn)) {
+          log("Could not get its gear back; is there enough in the bank for the fee?");
+          return "stop";
+        }
+        log("Got its gear back");
+        state.needsRestock = true;
         return undefined;
       },
     },
@@ -258,9 +301,9 @@ const bossFighter = {
         await walkTo(ctx, bossOf(ctx).bank, 1, "the bank");
         if (state.diedAt !== null) return undefined;
         await mend(ctx);
-        let short = await Supplies.restock(sdk, state.packed);
+        let short = await Supplies.restock(sdk, state.packed, state.ammo);
         // Still hurt with nothing left of the last trip: from the new one, which is then packed full again.
-        if (await mend(ctx)) short = await Supplies.restock(sdk, state.packed);
+        if (await mend(ctx)) short = await Supplies.restock(sdk, state.packed, state.ammo);
         if (short.length) log(`The bank ran short of ${short.join(", ")}`);
         if (Supplies.foodCount(sdk) < ctx.params.minFood) {
           log("Not enough food for another trip; stopping");

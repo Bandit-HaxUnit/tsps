@@ -7,7 +7,7 @@
 const randomBetween = ([min, max], random) => min + Math.floor(random() * (max - min + 1));
 
 function newMemory() {
-  return { seen: new Map(), attacks: [], falling: [], pools: new Set(), moving: null, immune: null };
+  return { seen: new Map(), attacks: [], falling: [], pools: new Set(), moving: null, immune: null, last: null, cage: null, orbs: [] };
 }
 
 /** One roll per cue: the tick it is noticed on, or Infinity for one the player misses. */
@@ -61,6 +61,10 @@ const SHAPES = {
     }
     return tiles;
   },
+  /** Its own tiles and as many more round them (`length`). */
+  around({ corner, size, length }) {
+    return new Set(bodyTiles({ x: corner.x - length, y: corner.y - length }, size + length * 2));
+  },
   /** Everything it runs over: its body moved `length` tiles along the axis it mostly faces. */
   dash({ corner, size, target, length }) {
     const aim = facing(corner, size, target);
@@ -91,8 +95,8 @@ function remember(memory, boss, { tick, myIndex, projectiles, graphics, me = nul
   };
   for (const projectile of projectiles) {
     const attack = boss.projectiles[projectile.id];
-    // Thrown at a tile (`area`: how far it bursts): step out of it. Thrown at a player: protect from it.
-    if (attack && projectile.target?.index === undefined && attack.area !== undefined) {
+    // It bursts where it lands (`area`: how far): step out of it. Else it follows a player: protect from it.
+    if (attack?.area !== undefined && (projectile.target?.index === undefined || !attack.style)) {
       if (firstSight(`p${projectile.id}@${projectile.tick}:${projectile.to.x},${projectile.to.y}`)) {
         falls(projectile.tick, flightTicks(projectile, attack), tilesAround(projectile.to, attack.area));
       }
@@ -105,10 +109,15 @@ function remember(memory, boss, { tick, myIndex, projectiles, graphics, me = nul
     memory.attacks.push({ style: attack.style, landsAt: projectile.tick + flightTicks(projectile, attack), noticedAt: noticedAt(tick, skill, random) });
   }
   for (const graphic of graphics) {
+    const orb = boss.orbs?.[graphic.id];
+    if (orb && firstSight(`o${graphic.id}@${graphic.tick}:${graphic.x},${graphic.y}`)) {
+      memory.orbs.push({ x: graphic.x, y: graphic.y, noticedAt: noticedAt(tick, skill, random), until: graphic.tick + orb.landsAfter });
+    }
     const fall = boss.fallingGraphics[graphic.id];
     if (!fall || !firstSight(`g${graphic.id}@${graphic.tick}:${graphic.x},${graphic.y}`)) continue;
     falls(graphic.tick, fall.landsAfter, tilesAround(graphic, fall.area ?? 0));
   }
+  shutIn(memory, boss, { tick, graphics, me }, skill, random);
   for (const body of bodies) {
     const windUp = boss.animations?.[body.animation];
     if (!windUp || tick - body.animationTick > windUp.landsAfter || !firstSight(`a${body.index}:${body.animation}@${body.animationTick}`)) continue;
@@ -118,21 +127,55 @@ function remember(memory, boss, { tick, myIndex, projectiles, graphics, me = nul
     } else if (windUp.style) {
       memory.attacks.push({ style: windUp.style, landsAt: body.animationTick + windUp.landsAfter, noticedAt: noticedAt(tick, skill, random) });
     } else {
-      falls(body.animationTick, windUp.landsAfter, SHAPES[windUp.shape]({ corner: body, size: boss.size, target: me, length: windUp.length }));
+      falls(body.animationTick, windUp.landsAfter, SHAPES[windUp.shape]({ corner: body, size: body.size ?? boss.size, target: me, length: windUp.length }));
     }
   }
   memory.falling.push(...showers.values());
+  const latest = memory.attacks.findLast((attack) => attack.noticedAt <= tick);
+  if (latest) memory.last = latest.style;
   memory.attacks = memory.attacks.filter((attack) => attack.landsAt >= tick);
+  memory.orbs = memory.orbs.filter((orb) => orb.until >= tick && !(me && orb.x === me.x && orb.y === me.y));
   memory.falling = memory.falling.filter((shower) => shower.landsAt >= tick);
   for (const [key, at] of memory.seen) if (tick - at > 30) memory.seen.delete(key);
 }
+
+/** A cell that went up round the player (`cage`: the graphic on each of its walls): where it is open, and until when it stands. */
+function shutIn(memory, boss, { tick, graphics, me }, skill, random) {
+  if (memory.cage && tick > memory.cage.until) memory.cage = null;
+  if (!boss.cage || !me) return;
+  const walls = graphics.filter((graphic) => graphic.id === boss.cage.graphic && tick - graphic.tick <= boss.cage.closesAfter);
+  if (!walls.length || memory.seen.has(`c@${walls[0].tick}`)) return;
+  memory.seen.set(`c@${walls[0].tick}`, tick);
+  const xs = walls.map(({ x }) => x);
+  const ys = walls.map(({ y }) => y);
+  const [minX, maxX, minY, maxY] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  const shut = new Set(walls.map(({ x, y }) => `${x},${y}`));
+  for (let x = minX; x <= maxX; x++) for (let y = minY; y <= maxY; y++) {
+    const out = { x: x === minX ? -1 : x === maxX ? 1 : 0, y: y === minY ? -1 : y === maxY ? 1 : 0 };
+    if ((!out.x && !out.y) || shut.has(`${x},${y}`)) continue;
+    // Nobody misses being shut in: at worst the way out is seen late.
+    memory.cage = { gap: { x, y, z: me.z }, beyond: { x: x + out.x, y: y + out.y, z: me.z }, inside: { minX: minX + 1, maxX: maxX - 1, minY: minY + 1, maxY: maxY - 1 },
+      from: tick + randomBetween(skill.reactionTicks, random), until: walls[0].tick + boss.cage.closesAfter };
+  }
+}
+
+/** The way out of a cell the player is in, once noticed: past its opening, or into it where nothing lies beyond. */
+function wayOut(memory, { tick, me, blocked }) {
+  const { cage } = memory;
+  if (!cage || tick < cage.from || me.x < cage.inside.minX || me.x > cage.inside.maxX || me.y < cage.inside.minY || me.y > cage.inside.maxY) return null;
+  return blocked(cage.beyond) ? cage.gap : cage.beyond;
+}
+
+/** The nearest of the orbs to walk into before they reach the boss, or null. */
+const orbToTake = (memory, tick, me) => memory.orbs.filter((orb) => orb.noticedAt <= tick)
+  .sort((a, b) => Math.max(Math.abs(a.x - me.x), Math.abs(a.y - me.y)) - Math.max(Math.abs(b.x - me.x), Math.abs(b.y - me.y)))[0] ?? null;
 
 /** The style to protect against now: the next noticed attack to land, else what the boss does between them (`afar`: to one out of its reach). */
 function incomingStyle(memory, boss, tick, afar = false) {
   const next = memory.attacks
     .filter((attack) => attack.noticedAt <= tick && attack.landsAt >= tick)
     .sort((a, b) => a.landsAt - b.landsAt)[0];
-  return next?.style ?? ((afar && boss.fromAfar) || boss.restingStyle);
+  return next?.style ?? ((boss.repeats && memory.last) || (afar && boss.fromAfar) || boss.restingStyle);
 }
 
 /** The ticks until something the player noticed lands on a tile (0: it already hurts there), or null when the tile is safe. */
@@ -235,4 +278,17 @@ function dodgeTile(memory, boss, { tick, me, corner, reach, blocked }) {
   return best.tile;
 }
 
-module.exports = { newMemory, remember, incomingStyle, landsOnIn, landsNear, dodgeTile, mustKeepMoving, isImmune, strideTile, inReach, distanceTo, LAST_MOMENT_TICKS };
+/** The nearest open tile clear of a body the player is under. */
+function stepAside(memory, boss, { tick, me, corner, size, blocked }) {
+  let best = null;
+  for (let dx = -size; dx <= size; dx++) for (let dy = -size; dy <= size; dy++) {
+    const tile = { x: me.x + dx, y: me.y + dy, z: me.z };
+    if (tile.x < boss.floor.minX || tile.x > boss.floor.maxX || tile.y < boss.floor.minY || tile.y > boss.floor.maxY) continue;
+    if (distanceTo(tile, corner, size).tiles === 0 || blocked(tile)) continue;
+    const score = Math.max(Math.abs(dx), Math.abs(dy)) + (Math.abs(dx) + Math.abs(dy)) / 10 + (landsOnIn(memory, tile, tick) === null ? 0 : 5);
+    if (!best || score < best.score) best = { tile, score };
+  }
+  return best?.tile ?? null;
+}
+
+module.exports = { stepAside, newMemory, remember, incomingStyle, landsOnIn, landsNear, dodgeTile, mustKeepMoving, isImmune, strideTile, wayOut, orbToTake, inReach, distanceTo, LAST_MOMENT_TICKS };
