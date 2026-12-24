@@ -1,4 +1,4057 @@
 {
   "version": 1,
-  "rows": []
+  "rows": [
+    {
+      "kind": "loc",
+      "id": 64690,
+      "baseId": null,
+      "fields": {
+        "name": "Forge barrel",
+        "desc": "Freshly forged, by script rather than cooper.",
+        "models": [
+          [
+            1000002
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 10,
+        "contrast": 30,
+        "clipType": 2,
+        "blocksProjectile": false
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64700,
+      "baseId": null,
+      "fields": {
+        "name": "Molten rift",
+        "desc": "It smells of home. Somebody's home, anyway.",
+        "models": [
+          [
+            1000100
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 2,
+        "sizeY": 1,
+        "ambient": 25,
+        "contrast": 20,
+        "clipType": 2,
+        "actions": [
+          "Leave",
+          null,
+          null,
+          null,
+          null
+        ],
+        "isInteractive": 1
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64701,
+      "baseId": 26185,
+      "fields": {
+        "name": "Brazier",
+        "offsetHeight": -104,
+        "modelSizeHeight": 190,
+        "clipType": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64702,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000101
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 8,
+        "sizeY": 8,
+        "ambient": 15,
+        "contrast": 25,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64703,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000102
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 8,
+        "sizeY": 8,
+        "ambient": 15,
+        "contrast": 25,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64704,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000103
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 8,
+        "sizeY": 8,
+        "ambient": 15,
+        "contrast": 25,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64705,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000104
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 8,
+        "sizeY": 8,
+        "ambient": 15,
+        "contrast": 25,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64706,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000105
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 8,
+        "sizeY": 8,
+        "ambient": 15,
+        "contrast": 25,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64707,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000106
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 8,
+        "sizeY": 8,
+        "ambient": 15,
+        "contrast": 25,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64708,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000107
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 8,
+        "sizeY": 8,
+        "ambient": 15,
+        "contrast": 25,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64709,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000108
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 8,
+        "sizeY": 8,
+        "ambient": 15,
+        "contrast": 25,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64710,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000109
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 8,
+        "sizeY": 8,
+        "ambient": 15,
+        "contrast": 25,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64711,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000110
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 8,
+        "sizeY": 8,
+        "ambient": 15,
+        "contrast": 25,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64712,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000111
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 8,
+        "sizeY": 8,
+        "ambient": 15,
+        "contrast": 25,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64713,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000112
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 8,
+        "sizeY": 8,
+        "ambient": 15,
+        "contrast": 25,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64714,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000113
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 8,
+        "sizeY": 8,
+        "ambient": 15,
+        "contrast": 25,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64715,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000114
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 8,
+        "sizeY": 8,
+        "ambient": 15,
+        "contrast": 25,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64716,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000115
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 8,
+        "sizeY": 8,
+        "ambient": 15,
+        "contrast": 25,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64717,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000116
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 8,
+        "sizeY": 8,
+        "ambient": 15,
+        "contrast": 25,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64718,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000117
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 8,
+        "sizeY": 8,
+        "ambient": 15,
+        "contrast": 25,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64719,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000118
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 8,
+        "sizeY": 8,
+        "ambient": 15,
+        "contrast": 25,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64720,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000119
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 8,
+        "sizeY": 8,
+        "ambient": 15,
+        "contrast": 25,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64721,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000120
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 8,
+        "sizeY": 8,
+        "ambient": 15,
+        "contrast": 25,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64722,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000121
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 8,
+        "sizeY": 8,
+        "ambient": 15,
+        "contrast": 25,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64723,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000122
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 8,
+        "sizeY": 8,
+        "ambient": 15,
+        "contrast": 25,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64724,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000123
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 8,
+        "sizeY": 8,
+        "ambient": 15,
+        "contrast": 25,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64725,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000124
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 8,
+        "sizeY": 8,
+        "ambient": 15,
+        "contrast": 25,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64726,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000125
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 8,
+        "sizeY": 8,
+        "ambient": 15,
+        "contrast": 25,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64727,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000126
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 8,
+        "sizeY": 8,
+        "ambient": 15,
+        "contrast": 25,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64728,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000127
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 8,
+        "sizeY": 8,
+        "ambient": 15,
+        "contrast": 25,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64729,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000128
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 8,
+        "sizeY": 8,
+        "ambient": 15,
+        "contrast": 25,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64730,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000129
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 8,
+        "sizeY": 8,
+        "ambient": 15,
+        "contrast": 25,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64731,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000130
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 8,
+        "sizeY": 8,
+        "ambient": 15,
+        "contrast": 25,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64732,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000131
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 8,
+        "sizeY": 8,
+        "ambient": 15,
+        "contrast": 25,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64733,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000132
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 8,
+        "sizeY": 8,
+        "ambient": 15,
+        "contrast": 25,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64750,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000334
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 25,
+        "contrast": 20,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64751,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000333
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 25,
+        "contrast": 20,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64752,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000332
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 25,
+        "contrast": 20,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "seqId": 50011
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64753,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000342
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 25,
+        "contrast": 20,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64754,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000341
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 25,
+        "contrast": 20,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64755,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000346
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 25,
+        "contrast": 20,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "seqId": 50012
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64756,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000324
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 25,
+        "contrast": 20,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64757,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000325
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 25,
+        "contrast": 20,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64758,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000326
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 25,
+        "contrast": 20,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64759,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000335
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 25,
+        "contrast": 20,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64760,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000336
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 25,
+        "contrast": 20,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64761,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000343
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 25,
+        "contrast": 20,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64762,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000344
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 25,
+        "contrast": 20,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64763,
+      "baseId": null,
+      "fields": {
+        "name": "Tear in reality",
+        "desc": "The other side of here.",
+        "models": [
+          [
+            1000338
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 25,
+        "contrast": 20,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          "Cross",
+          null,
+          null,
+          null,
+          null
+        ],
+        "seqId": 50047
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64764,
+      "baseId": null,
+      "fields": {
+        "name": "Fading rift",
+        "desc": "It leads somewhere that is only one place at a time.",
+        "models": [
+          [
+            1000338
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 25,
+        "contrast": 20,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          "Leave",
+          null,
+          null,
+          null,
+          null
+        ],
+        "seqId": 50047
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64765,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000330
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 25,
+        "contrast": 20,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "seqId": 50036
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64766,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000331
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 25,
+        "contrast": 20,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "seqId": 50037
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64767,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000328
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 25,
+        "contrast": 20,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "seqId": 50034
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64768,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000329
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 25,
+        "contrast": 20,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "seqId": 50035
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64769,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000337
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 25,
+        "contrast": 20,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "seqId": 50046
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64770,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000345
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 25,
+        "contrast": 20,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "seqId": 50062
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64771,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1000327
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 25,
+        "contrast": 20,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "seqId": 50028
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60000,
+      "baseId": null,
+      "fields": {
+        "name": "Magma golem",
+        "desc": "It has a warm heart. And everything else.",
+        "modelIds": [
+          1000200
+        ],
+        "size": 4,
+        "combatLevel": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "idleSeqId": 50000,
+        "walkSeqId": 50000,
+        "ambient": 30,
+        "contrast": 30,
+        "widthScale": 128,
+        "heightScale": 128,
+        "spawnDirection": 6,
+        "rotationSpeed": 32,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60010,
+      "baseId": null,
+      "fields": {
+        "actions": [
+          null,
+          "Attack",
+          null,
+          null,
+          null
+        ],
+        "combatLevel": 0,
+        "ambient": 30,
+        "contrast": 20,
+        "widthScale": 128,
+        "heightScale": 128,
+        "spawnDirection": 6,
+        "rotationSpeed": 24,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true,
+        "name": "The Sundered God",
+        "desc": "It was whole once. So was everything else.",
+        "size": 5,
+        "modelIds": [
+          1000319,
+          1000321,
+          1000322,
+          1000320
+        ],
+        "idleSeqId": 50029,
+        "walkSeqId": 50029
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60011,
+      "baseId": null,
+      "fields": {
+        "actions": [
+          null,
+          "Attack",
+          null,
+          null,
+          null
+        ],
+        "combatLevel": 0,
+        "ambient": 30,
+        "contrast": 20,
+        "widthScale": 128,
+        "heightScale": 128,
+        "spawnDirection": 6,
+        "rotationSpeed": 24,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true,
+        "name": "The Sundered God",
+        "desc": "It was whole once. So was everything else.",
+        "size": 5,
+        "modelIds": [
+          1000319,
+          1000322,
+          1000320
+        ],
+        "idleSeqId": 50029,
+        "walkSeqId": 50029
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60012,
+      "baseId": null,
+      "fields": {
+        "actions": [
+          null,
+          "Attack",
+          null,
+          null,
+          null
+        ],
+        "combatLevel": 0,
+        "ambient": 30,
+        "contrast": 20,
+        "widthScale": 128,
+        "heightScale": 128,
+        "spawnDirection": 6,
+        "rotationSpeed": 24,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true,
+        "name": "The Sundered God",
+        "desc": "It was whole once. So was everything else.",
+        "size": 5,
+        "modelIds": [
+          1000319,
+          1000321,
+          1000320
+        ],
+        "idleSeqId": 50029,
+        "walkSeqId": 50029
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60013,
+      "baseId": null,
+      "fields": {
+        "actions": [
+          null,
+          "Attack",
+          null,
+          null,
+          null
+        ],
+        "combatLevel": 0,
+        "ambient": 30,
+        "contrast": 20,
+        "widthScale": 128,
+        "heightScale": 128,
+        "spawnDirection": 6,
+        "rotationSpeed": 24,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true,
+        "name": "The Sundered God",
+        "desc": "It was whole once. So was everything else.",
+        "size": 5,
+        "modelIds": [
+          1000319,
+          1000320
+        ],
+        "idleSeqId": 50029,
+        "walkSeqId": 50029
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60014,
+      "baseId": null,
+      "fields": {
+        "actions": [
+          null,
+          "Attack",
+          null,
+          null,
+          null
+        ],
+        "combatLevel": 0,
+        "ambient": 30,
+        "contrast": 20,
+        "widthScale": 128,
+        "heightScale": 128,
+        "spawnDirection": 6,
+        "rotationSpeed": 24,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true,
+        "name": "The Sundered God",
+        "desc": "It was whole once. So was everything else.",
+        "size": 5,
+        "modelIds": [
+          1000319,
+          1000321,
+          1000322
+        ],
+        "idleSeqId": 50029,
+        "walkSeqId": 50029
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60015,
+      "baseId": null,
+      "fields": {
+        "actions": [
+          null,
+          "Attack",
+          null,
+          null,
+          null
+        ],
+        "combatLevel": 0,
+        "ambient": 30,
+        "contrast": 20,
+        "widthScale": 128,
+        "heightScale": 128,
+        "spawnDirection": 6,
+        "rotationSpeed": 24,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true,
+        "name": "The Sundered God",
+        "desc": "It was whole once. So was everything else.",
+        "size": 5,
+        "modelIds": [
+          1000319,
+          1000322
+        ],
+        "idleSeqId": 50029,
+        "walkSeqId": 50029
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60016,
+      "baseId": null,
+      "fields": {
+        "actions": [
+          null,
+          "Attack",
+          null,
+          null,
+          null
+        ],
+        "combatLevel": 0,
+        "ambient": 30,
+        "contrast": 20,
+        "widthScale": 128,
+        "heightScale": 128,
+        "spawnDirection": 6,
+        "rotationSpeed": 24,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true,
+        "name": "The Sundered God",
+        "desc": "It was whole once. So was everything else.",
+        "size": 5,
+        "modelIds": [
+          1000319,
+          1000321
+        ],
+        "idleSeqId": 50029,
+        "walkSeqId": 50029
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60017,
+      "baseId": null,
+      "fields": {
+        "actions": [
+          null,
+          "Attack",
+          null,
+          null,
+          null
+        ],
+        "combatLevel": 0,
+        "ambient": 30,
+        "contrast": 20,
+        "widthScale": 128,
+        "heightScale": 128,
+        "spawnDirection": 6,
+        "rotationSpeed": 24,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true,
+        "name": "The Sundered God",
+        "desc": "It was whole once. So was everything else.",
+        "size": 5,
+        "modelIds": [
+          1000319
+        ],
+        "idleSeqId": 50029,
+        "walkSeqId": 50029
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60018,
+      "baseId": null,
+      "fields": {
+        "actions": [
+          null,
+          "Attack",
+          null,
+          null,
+          null
+        ],
+        "combatLevel": 0,
+        "ambient": 30,
+        "contrast": 20,
+        "widthScale": 128,
+        "heightScale": 128,
+        "spawnDirection": 6,
+        "rotationSpeed": 24,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true,
+        "name": "The Sundered God",
+        "desc": "This is what it looks like from behind the world.",
+        "size": 5,
+        "modelIds": [
+          1000319,
+          1000321,
+          1000322,
+          1000320
+        ],
+        "idleSeqId": 50029,
+        "walkSeqId": 50029,
+        "recolorFrom": [
+          6320,
+          6326,
+          6332,
+          6338,
+          6344,
+          6947,
+          6952,
+          6957,
+          6962,
+          6967,
+          7368,
+          7374,
+          7380,
+          7386,
+          7392,
+          48936,
+          49086,
+          49541,
+          49880
+        ],
+        "recolorTo": [
+          50572,
+          50573,
+          50574,
+          50576,
+          50577,
+          56235,
+          56240,
+          56245,
+          56250,
+          56255,
+          50577,
+          50579,
+          50580,
+          50582,
+          50583,
+          56244,
+          57052,
+          53900,
+          57844
+        ]
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60019,
+      "baseId": null,
+      "fields": {
+        "actions": [
+          null,
+          "Attack",
+          null,
+          null,
+          null
+        ],
+        "combatLevel": 0,
+        "ambient": 30,
+        "contrast": 20,
+        "widthScale": 128,
+        "heightScale": 128,
+        "spawnDirection": 6,
+        "rotationSpeed": 24,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true,
+        "name": "The Sundered God",
+        "desc": "This is what it looks like from behind the world.",
+        "size": 5,
+        "modelIds": [
+          1000319,
+          1000322,
+          1000320
+        ],
+        "idleSeqId": 50029,
+        "walkSeqId": 50029,
+        "recolorFrom": [
+          6320,
+          6326,
+          6332,
+          6338,
+          6344,
+          6947,
+          6952,
+          6957,
+          6962,
+          6967,
+          7368,
+          7374,
+          7380,
+          7386,
+          7392,
+          48936,
+          49086,
+          49541,
+          49880
+        ],
+        "recolorTo": [
+          50572,
+          50573,
+          50574,
+          50576,
+          50577,
+          56235,
+          56240,
+          56245,
+          56250,
+          56255,
+          50577,
+          50579,
+          50580,
+          50582,
+          50583,
+          56244,
+          57052,
+          53900,
+          57844
+        ]
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60020,
+      "baseId": null,
+      "fields": {
+        "actions": [
+          null,
+          "Attack",
+          null,
+          null,
+          null
+        ],
+        "combatLevel": 0,
+        "ambient": 30,
+        "contrast": 20,
+        "widthScale": 128,
+        "heightScale": 128,
+        "spawnDirection": 6,
+        "rotationSpeed": 24,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true,
+        "name": "The Sundered God",
+        "desc": "This is what it looks like from behind the world.",
+        "size": 5,
+        "modelIds": [
+          1000319,
+          1000321,
+          1000320
+        ],
+        "idleSeqId": 50029,
+        "walkSeqId": 50029,
+        "recolorFrom": [
+          6320,
+          6326,
+          6332,
+          6338,
+          6344,
+          6947,
+          6952,
+          6957,
+          6962,
+          6967,
+          7368,
+          7374,
+          7380,
+          7386,
+          7392,
+          48936,
+          49086,
+          49541,
+          49880
+        ],
+        "recolorTo": [
+          50572,
+          50573,
+          50574,
+          50576,
+          50577,
+          56235,
+          56240,
+          56245,
+          56250,
+          56255,
+          50577,
+          50579,
+          50580,
+          50582,
+          50583,
+          56244,
+          57052,
+          53900,
+          57844
+        ]
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60021,
+      "baseId": null,
+      "fields": {
+        "actions": [
+          null,
+          "Attack",
+          null,
+          null,
+          null
+        ],
+        "combatLevel": 0,
+        "ambient": 30,
+        "contrast": 20,
+        "widthScale": 128,
+        "heightScale": 128,
+        "spawnDirection": 6,
+        "rotationSpeed": 24,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true,
+        "name": "The Sundered God",
+        "desc": "This is what it looks like from behind the world.",
+        "size": 5,
+        "modelIds": [
+          1000319,
+          1000320
+        ],
+        "idleSeqId": 50029,
+        "walkSeqId": 50029,
+        "recolorFrom": [
+          6320,
+          6326,
+          6332,
+          6338,
+          6344,
+          6947,
+          6952,
+          6957,
+          6962,
+          6967,
+          7368,
+          7374,
+          7380,
+          7386,
+          7392,
+          48936,
+          49086,
+          49541,
+          49880
+        ],
+        "recolorTo": [
+          50572,
+          50573,
+          50574,
+          50576,
+          50577,
+          56235,
+          56240,
+          56245,
+          56250,
+          56255,
+          50577,
+          50579,
+          50580,
+          50582,
+          50583,
+          56244,
+          57052,
+          53900,
+          57844
+        ]
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60022,
+      "baseId": null,
+      "fields": {
+        "actions": [
+          null,
+          "Attack",
+          null,
+          null,
+          null
+        ],
+        "combatLevel": 0,
+        "ambient": 30,
+        "contrast": 20,
+        "widthScale": 128,
+        "heightScale": 128,
+        "spawnDirection": 6,
+        "rotationSpeed": 24,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true,
+        "name": "The Sundered God",
+        "desc": "This is what it looks like from behind the world.",
+        "size": 5,
+        "modelIds": [
+          1000319,
+          1000321,
+          1000322
+        ],
+        "idleSeqId": 50029,
+        "walkSeqId": 50029,
+        "recolorFrom": [
+          6320,
+          6326,
+          6332,
+          6338,
+          6344,
+          6947,
+          6952,
+          6957,
+          6962,
+          6967,
+          7368,
+          7374,
+          7380,
+          7386,
+          7392,
+          48936,
+          49086,
+          49541,
+          49880
+        ],
+        "recolorTo": [
+          50572,
+          50573,
+          50574,
+          50576,
+          50577,
+          56235,
+          56240,
+          56245,
+          56250,
+          56255,
+          50577,
+          50579,
+          50580,
+          50582,
+          50583,
+          56244,
+          57052,
+          53900,
+          57844
+        ]
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60023,
+      "baseId": null,
+      "fields": {
+        "actions": [
+          null,
+          "Attack",
+          null,
+          null,
+          null
+        ],
+        "combatLevel": 0,
+        "ambient": 30,
+        "contrast": 20,
+        "widthScale": 128,
+        "heightScale": 128,
+        "spawnDirection": 6,
+        "rotationSpeed": 24,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true,
+        "name": "The Sundered God",
+        "desc": "This is what it looks like from behind the world.",
+        "size": 5,
+        "modelIds": [
+          1000319,
+          1000322
+        ],
+        "idleSeqId": 50029,
+        "walkSeqId": 50029,
+        "recolorFrom": [
+          6320,
+          6326,
+          6332,
+          6338,
+          6344,
+          6947,
+          6952,
+          6957,
+          6962,
+          6967,
+          7368,
+          7374,
+          7380,
+          7386,
+          7392,
+          48936,
+          49086,
+          49541,
+          49880
+        ],
+        "recolorTo": [
+          50572,
+          50573,
+          50574,
+          50576,
+          50577,
+          56235,
+          56240,
+          56245,
+          56250,
+          56255,
+          50577,
+          50579,
+          50580,
+          50582,
+          50583,
+          56244,
+          57052,
+          53900,
+          57844
+        ]
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60024,
+      "baseId": null,
+      "fields": {
+        "actions": [
+          null,
+          "Attack",
+          null,
+          null,
+          null
+        ],
+        "combatLevel": 0,
+        "ambient": 30,
+        "contrast": 20,
+        "widthScale": 128,
+        "heightScale": 128,
+        "spawnDirection": 6,
+        "rotationSpeed": 24,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true,
+        "name": "The Sundered God",
+        "desc": "This is what it looks like from behind the world.",
+        "size": 5,
+        "modelIds": [
+          1000319,
+          1000321
+        ],
+        "idleSeqId": 50029,
+        "walkSeqId": 50029,
+        "recolorFrom": [
+          6320,
+          6326,
+          6332,
+          6338,
+          6344,
+          6947,
+          6952,
+          6957,
+          6962,
+          6967,
+          7368,
+          7374,
+          7380,
+          7386,
+          7392,
+          48936,
+          49086,
+          49541,
+          49880
+        ],
+        "recolorTo": [
+          50572,
+          50573,
+          50574,
+          50576,
+          50577,
+          56235,
+          56240,
+          56245,
+          56250,
+          56255,
+          50577,
+          50579,
+          50580,
+          50582,
+          50583,
+          56244,
+          57052,
+          53900,
+          57844
+        ]
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60025,
+      "baseId": null,
+      "fields": {
+        "actions": [
+          null,
+          "Attack",
+          null,
+          null,
+          null
+        ],
+        "combatLevel": 0,
+        "ambient": 30,
+        "contrast": 20,
+        "widthScale": 128,
+        "heightScale": 128,
+        "spawnDirection": 6,
+        "rotationSpeed": 24,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true,
+        "name": "The Sundered God",
+        "desc": "This is what it looks like from behind the world.",
+        "size": 5,
+        "modelIds": [
+          1000319
+        ],
+        "idleSeqId": 50029,
+        "walkSeqId": 50029,
+        "recolorFrom": [
+          6320,
+          6326,
+          6332,
+          6338,
+          6344,
+          6947,
+          6952,
+          6957,
+          6962,
+          6967,
+          7368,
+          7374,
+          7380,
+          7386,
+          7392,
+          48936,
+          49086,
+          49541,
+          49880
+        ],
+        "recolorTo": [
+          50572,
+          50573,
+          50574,
+          50576,
+          50577,
+          56235,
+          56240,
+          56245,
+          56250,
+          56255,
+          50577,
+          50579,
+          50580,
+          50582,
+          50583,
+          56244,
+          57052,
+          53900,
+          57844
+        ]
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60026,
+      "baseId": null,
+      "fields": {
+        "actions": [
+          null,
+          "Attack",
+          null,
+          null,
+          null
+        ],
+        "combatLevel": 0,
+        "ambient": 30,
+        "contrast": 20,
+        "widthScale": 128,
+        "heightScale": 128,
+        "spawnDirection": 6,
+        "rotationSpeed": 24,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true,
+        "name": "Severed hand",
+        "desc": "It knows the way back.",
+        "size": 2,
+        "modelIds": [
+          1000340
+        ],
+        "idleSeqId": 50055,
+        "walkSeqId": 50053
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60027,
+      "baseId": null,
+      "fields": {
+        "actions": [
+          null,
+          "Attack",
+          null,
+          null,
+          null
+        ],
+        "combatLevel": 0,
+        "ambient": 30,
+        "contrast": 20,
+        "widthScale": 128,
+        "heightScale": 128,
+        "spawnDirection": 6,
+        "rotationSpeed": 24,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true,
+        "name": "Crown shard",
+        "desc": "Heavy is the head it is looking for.",
+        "size": 2,
+        "modelIds": [
+          1000339
+        ],
+        "idleSeqId": 50065,
+        "walkSeqId": 50065
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60028,
+      "baseId": null,
+      "fields": {
+        "actions": [
+          null,
+          "Attack",
+          null,
+          null,
+          null
+        ],
+        "combatLevel": 0,
+        "ambient": 30,
+        "contrast": 20,
+        "widthScale": 128,
+        "heightScale": 128,
+        "spawnDirection": 6,
+        "rotationSpeed": 24,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true,
+        "name": "Heart of the Sundered God",
+        "desc": "It is the only part of it that was never broken.",
+        "size": 3,
+        "modelIds": [
+          1000323
+        ],
+        "idleSeqId": 50024,
+        "walkSeqId": 50024
+      }
+    }
+  ],
+  "assets": [
+    {
+      "kind": "model",
+      "id": 1000002,
+      "name": "forge-barrel",
+      "file": "model/6f8bfed346342df4721eda7c88ff20a0.dat",
+      "hash": "6f8bfed346342df4721eda7c88ff20a0",
+      "size": 5757
+    },
+    {
+      "kind": "model",
+      "id": 1000100,
+      "name": "cinder-maw/rift",
+      "file": "model/49e53ab40f2b1fa7832455f5295f1aad.dat",
+      "hash": "49e53ab40f2b1fa7832455f5295f1aad",
+      "size": 2208
+    },
+    {
+      "kind": "model",
+      "id": 1000101,
+      "name": "cinder-maw/chunk_1_2",
+      "file": "model/3e7d2169e8fa60abf3e06d545c8cfc0d.dat",
+      "hash": "3e7d2169e8fa60abf3e06d545c8cfc0d",
+      "size": 6653
+    },
+    {
+      "kind": "model",
+      "id": 1000102,
+      "name": "cinder-maw/chunk_1_3",
+      "file": "model/65cd407af6a8f5fe609462e7723ec83a.dat",
+      "hash": "65cd407af6a8f5fe609462e7723ec83a",
+      "size": 22651
+    },
+    {
+      "kind": "model",
+      "id": 1000103,
+      "name": "cinder-maw/chunk_1_4",
+      "file": "model/a8e91c3f5ce9fbf3223e624458398303.dat",
+      "hash": "a8e91c3f5ce9fbf3223e624458398303",
+      "size": 22062
+    },
+    {
+      "kind": "model",
+      "id": 1000104,
+      "name": "cinder-maw/chunk_1_5",
+      "file": "model/f7748a8ea60d2541d7d1e1b0e0a67451.dat",
+      "hash": "f7748a8ea60d2541d7d1e1b0e0a67451",
+      "size": 6324
+    },
+    {
+      "kind": "model",
+      "id": 1000105,
+      "name": "cinder-maw/chunk_2_1",
+      "file": "model/c9d2e8b6e844f49e402ae6b9fec3b85b.dat",
+      "hash": "c9d2e8b6e844f49e402ae6b9fec3b85b",
+      "size": 2727
+    },
+    {
+      "kind": "model",
+      "id": 1000106,
+      "name": "cinder-maw/chunk_2_2",
+      "file": "model/998521177f0f31b29caf4a73dc675d2f.dat",
+      "hash": "998521177f0f31b29caf4a73dc675d2f",
+      "size": 19062
+    },
+    {
+      "kind": "model",
+      "id": 1000107,
+      "name": "cinder-maw/chunk_2_3",
+      "file": "model/8387d360f4c0d93b82ddd0612ceea782.dat",
+      "hash": "8387d360f4c0d93b82ddd0612ceea782",
+      "size": 9018
+    },
+    {
+      "kind": "model",
+      "id": 1000108,
+      "name": "cinder-maw/chunk_2_4",
+      "file": "model/e5e6adb1420b083b909683038e5ac43a.dat",
+      "hash": "e5e6adb1420b083b909683038e5ac43a",
+      "size": 9826
+    },
+    {
+      "kind": "model",
+      "id": 1000109,
+      "name": "cinder-maw/chunk_2_5",
+      "file": "model/76469c6419385b5a6c697e8f624f59e8.dat",
+      "hash": "76469c6419385b5a6c697e8f624f59e8",
+      "size": 28605
+    },
+    {
+      "kind": "model",
+      "id": 1000110,
+      "name": "cinder-maw/chunk_2_6",
+      "file": "model/7bec1c9508b3dc3cc5bdeaf3aa90e4d9.dat",
+      "hash": "7bec1c9508b3dc3cc5bdeaf3aa90e4d9",
+      "size": 6461
+    },
+    {
+      "kind": "model",
+      "id": 1000111,
+      "name": "cinder-maw/chunk_3_1",
+      "file": "model/f2f35d3f7eec9797a853230d031f7d77.dat",
+      "hash": "f2f35d3f7eec9797a853230d031f7d77",
+      "size": 14262
+    },
+    {
+      "kind": "model",
+      "id": 1000112,
+      "name": "cinder-maw/chunk_3_2",
+      "file": "model/a24e5ab53b066190799fefcf214075a5.dat",
+      "hash": "a24e5ab53b066190799fefcf214075a5",
+      "size": 14434
+    },
+    {
+      "kind": "model",
+      "id": 1000113,
+      "name": "cinder-maw/chunk_3_3",
+      "file": "model/beafa5e717d0def37e729e7ec06424da.dat",
+      "hash": "beafa5e717d0def37e729e7ec06424da",
+      "size": 20390
+    },
+    {
+      "kind": "model",
+      "id": 1000114,
+      "name": "cinder-maw/chunk_3_4",
+      "file": "model/2a50c7817fae9994e37ae4e93eb1d5e9.dat",
+      "hash": "2a50c7817fae9994e37ae4e93eb1d5e9",
+      "size": 20844
+    },
+    {
+      "kind": "model",
+      "id": 1000115,
+      "name": "cinder-maw/chunk_3_5",
+      "file": "model/bee5228e54a1c23a4150a5cdc14d763a.dat",
+      "hash": "bee5228e54a1c23a4150a5cdc14d763a",
+      "size": 12410
+    },
+    {
+      "kind": "model",
+      "id": 1000116,
+      "name": "cinder-maw/chunk_3_6",
+      "file": "model/0fd7db88d59692d4e4255751a0991d6b.dat",
+      "hash": "0fd7db88d59692d4e4255751a0991d6b",
+      "size": 4505
+    },
+    {
+      "kind": "model",
+      "id": 1000117,
+      "name": "cinder-maw/chunk_4_1",
+      "file": "model/7f9bdcdd1eebf4c0c1a13974b541032e.dat",
+      "hash": "7f9bdcdd1eebf4c0c1a13974b541032e",
+      "size": 13592
+    },
+    {
+      "kind": "model",
+      "id": 1000118,
+      "name": "cinder-maw/chunk_4_2",
+      "file": "model/ff87c8d1284492bfe0a86ce6052ac364.dat",
+      "hash": "ff87c8d1284492bfe0a86ce6052ac364",
+      "size": 13946
+    },
+    {
+      "kind": "model",
+      "id": 1000119,
+      "name": "cinder-maw/chunk_4_3",
+      "file": "model/830eb820910bc19dc2fa0fdae9cd7da9.dat",
+      "hash": "830eb820910bc19dc2fa0fdae9cd7da9",
+      "size": 21825
+    },
+    {
+      "kind": "model",
+      "id": 1000120,
+      "name": "cinder-maw/chunk_4_4",
+      "file": "model/3228bd14509d68e08156a2dfdf943fb2.dat",
+      "hash": "3228bd14509d68e08156a2dfdf943fb2",
+      "size": 19650
+    },
+    {
+      "kind": "model",
+      "id": 1000121,
+      "name": "cinder-maw/chunk_4_5",
+      "file": "model/9bf5866139f564cd8960767cd435dcf2.dat",
+      "hash": "9bf5866139f564cd8960767cd435dcf2",
+      "size": 16432
+    },
+    {
+      "kind": "model",
+      "id": 1000122,
+      "name": "cinder-maw/chunk_4_6",
+      "file": "model/cb8dacb148d6ec0d07590a762076dea6.dat",
+      "hash": "cb8dacb148d6ec0d07590a762076dea6",
+      "size": 3899
+    },
+    {
+      "kind": "model",
+      "id": 1000123,
+      "name": "cinder-maw/chunk_5_1",
+      "file": "model/4da67f48f0b5609b21d985a4bd5828f5.dat",
+      "hash": "4da67f48f0b5609b21d985a4bd5828f5",
+      "size": 2735
+    },
+    {
+      "kind": "model",
+      "id": 1000124,
+      "name": "cinder-maw/chunk_5_2",
+      "file": "model/a36f9a078ac95a78e83a1d8bb1effac4.dat",
+      "hash": "a36f9a078ac95a78e83a1d8bb1effac4",
+      "size": 18296
+    },
+    {
+      "kind": "model",
+      "id": 1000125,
+      "name": "cinder-maw/chunk_5_3",
+      "file": "model/b789ca54cf71db0d9040d5f341a0e90b.dat",
+      "hash": "b789ca54cf71db0d9040d5f341a0e90b",
+      "size": 11442
+    },
+    {
+      "kind": "model",
+      "id": 1000126,
+      "name": "cinder-maw/chunk_5_4",
+      "file": "model/1a5b99a85751e327554861b3c6be6c68.dat",
+      "hash": "1a5b99a85751e327554861b3c6be6c68",
+      "size": 8428
+    },
+    {
+      "kind": "model",
+      "id": 1000127,
+      "name": "cinder-maw/chunk_5_5",
+      "file": "model/96e64c33f804729e3440437a86152ddd.dat",
+      "hash": "96e64c33f804729e3440437a86152ddd",
+      "size": 26955
+    },
+    {
+      "kind": "model",
+      "id": 1000128,
+      "name": "cinder-maw/chunk_5_6",
+      "file": "model/7cfdd373f193ce0ba8d3fad51326c631.dat",
+      "hash": "7cfdd373f193ce0ba8d3fad51326c631",
+      "size": 6454
+    },
+    {
+      "kind": "model",
+      "id": 1000129,
+      "name": "cinder-maw/chunk_6_2",
+      "file": "model/4158b15ddcca62aed9c1300708e7df95.dat",
+      "hash": "4158b15ddcca62aed9c1300708e7df95",
+      "size": 5621
+    },
+    {
+      "kind": "model",
+      "id": 1000130,
+      "name": "cinder-maw/chunk_6_3",
+      "file": "model/4bf0fdd00a2c0063ee5f57820239c087.dat",
+      "hash": "4bf0fdd00a2c0063ee5f57820239c087",
+      "size": 23594
+    },
+    {
+      "kind": "model",
+      "id": 1000131,
+      "name": "cinder-maw/chunk_6_4",
+      "file": "model/b2028e5208c06e642a54b74b57123166.dat",
+      "hash": "b2028e5208c06e642a54b74b57123166",
+      "size": 21654
+    },
+    {
+      "kind": "model",
+      "id": 1000132,
+      "name": "cinder-maw/chunk_6_5",
+      "file": "model/42e3def6ece36ea6a8e01a7c049b8e6a.dat",
+      "hash": "42e3def6ece36ea6a8e01a7c049b8e6a",
+      "size": 7290
+    },
+    {
+      "kind": "model",
+      "id": 1000200,
+      "name": "magma-golem",
+      "file": "model/a7a9d341f6115714ed2bc37328a95f26.dat",
+      "hash": "a7a9d341f6115714ed2bc37328a95f26",
+      "size": 23574
+    },
+    {
+      "kind": "animation",
+      "id": 50000,
+      "name": "magma_golem_idle",
+      "file": "animation/263d2437ae0c7d304722fb61abcae267",
+      "hash": "263d2437ae0c7d304722fb61abcae267",
+      "size": 4395,
+      "frames": 30,
+      "framemaps": [
+        30000
+      ]
+    },
+    {
+      "kind": "model",
+      "id": 1000300,
+      "name": "sundered/fx_blade_arc",
+      "file": "model/f74983af24037299637850f6c986fc3e.dat",
+      "hash": "f74983af24037299637850f6c986fc3e",
+      "size": 1119
+    },
+    {
+      "kind": "model",
+      "id": 1000301,
+      "name": "sundered/fx_column",
+      "file": "model/a010c612a57fa9659abfde7b57c6bf8a.dat",
+      "hash": "a010c612a57fa9659abfde7b57c6bf8a",
+      "size": 3623
+    },
+    {
+      "kind": "model",
+      "id": 1000302,
+      "name": "sundered/fx_danger",
+      "file": "model/35a583dd0f47965cd4505f3d020a239e.dat",
+      "hash": "35a583dd0f47965cd4505f3d020a239e",
+      "size": 302
+    },
+    {
+      "kind": "model",
+      "id": 1000303,
+      "name": "sundered/fx_danger_long",
+      "file": "model/35a583dd0f47965cd4505f3d020a239e.dat",
+      "hash": "35a583dd0f47965cd4505f3d020a239e",
+      "size": 302
+    },
+    {
+      "kind": "model",
+      "id": 1000304,
+      "name": "sundered/fx_danger_quick",
+      "file": "model/35a583dd0f47965cd4505f3d020a239e.dat",
+      "hash": "35a583dd0f47965cd4505f3d020a239e",
+      "size": 302
+    },
+    {
+      "kind": "model",
+      "id": 1000305,
+      "name": "sundered/fx_gather",
+      "file": "model/705760a8e8bc6a3fceea2721fc81bb3a.dat",
+      "hash": "705760a8e8bc6a3fceea2721fc81bb3a",
+      "size": 7467
+    },
+    {
+      "kind": "model",
+      "id": 1000306,
+      "name": "sundered/fx_impact",
+      "file": "model/f4721ce0154dfc0b1f5e428fff96b65e.dat",
+      "hash": "f4721ce0154dfc0b1f5e428fff96b65e",
+      "size": 11024
+    },
+    {
+      "kind": "model",
+      "id": 1000307,
+      "name": "sundered/fx_lance",
+      "file": "model/488fcb087a45c097a92a3e8b6471a297.dat",
+      "hash": "488fcb087a45c097a92a3e8b6471a297",
+      "size": 1063
+    },
+    {
+      "kind": "model",
+      "id": 1000308,
+      "name": "sundered/fx_lance_hit",
+      "file": "model/09e91b619818db95f2ce9a14404a00e5.dat",
+      "hash": "09e91b619818db95f2ce9a14404a00e5",
+      "size": 1614
+    },
+    {
+      "kind": "model",
+      "id": 1000309,
+      "name": "sundered/fx_mote",
+      "file": "model/405d69d8aca943e1043d4051397f50c7.dat",
+      "hash": "405d69d8aca943e1043d4051397f50c7",
+      "size": 476
+    },
+    {
+      "kind": "model",
+      "id": 1000310,
+      "name": "sundered/fx_orb",
+      "file": "model/d6a92e9620cf249f64a43dea033ce7f1.dat",
+      "hash": "d6a92e9620cf249f64a43dea033ce7f1",
+      "size": 3506
+    },
+    {
+      "kind": "model",
+      "id": 1000311,
+      "name": "sundered/fx_orb_hit",
+      "file": "model/00a46d7ec619ce3f4105d3cf0c04796d.dat",
+      "hash": "00a46d7ec619ce3f4105d3cf0c04796d",
+      "size": 1621
+    },
+    {
+      "kind": "model",
+      "id": 1000312,
+      "name": "sundered/fx_pulse",
+      "file": "model/96d668d1106e516c9fee97bc6c025061.dat",
+      "hash": "96d668d1106e516c9fee97bc6c025061",
+      "size": 1228
+    },
+    {
+      "kind": "model",
+      "id": 1000313,
+      "name": "sundered/fx_rays",
+      "file": "model/265e83087954466e5071bb1cc3f1543c.dat",
+      "hash": "265e83087954466e5071bb1cc3f1543c",
+      "size": 2730
+    },
+    {
+      "kind": "model",
+      "id": 1000314,
+      "name": "sundered/fx_scar",
+      "file": "model/869fbc6ae33d8e6f874628928b594707.dat",
+      "hash": "869fbc6ae33d8e6f874628928b594707",
+      "size": 489
+    },
+    {
+      "kind": "model",
+      "id": 1000315,
+      "name": "sundered/fx_shatter",
+      "file": "model/ee7a9910c7a131bad662bfe3c582a65a.dat",
+      "hash": "ee7a9910c7a131bad662bfe3c582a65a",
+      "size": 878
+    },
+    {
+      "kind": "model",
+      "id": 1000316,
+      "name": "sundered/fx_spikes",
+      "file": "model/70ae07f6e341542f60c6e856eeeea8d9.dat",
+      "hash": "70ae07f6e341542f60c6e856eeeea8d9",
+      "size": 1751
+    },
+    {
+      "kind": "model",
+      "id": 1000317,
+      "name": "sundered/fx_star",
+      "file": "model/43c061dcc3f50e3bf830a9f8b548bac7.dat",
+      "hash": "43c061dcc3f50e3bf830a9f8b548bac7",
+      "size": 4150
+    },
+    {
+      "kind": "model",
+      "id": 1000318,
+      "name": "sundered/fx_wave",
+      "file": "model/844a2dbe15865c3a62954ab6ffd16b8f.dat",
+      "hash": "844a2dbe15865c3a62954ab6ffd16b8f",
+      "size": 3911
+    },
+    {
+      "kind": "model",
+      "id": 1000319,
+      "name": "sundered/god_base",
+      "file": "model/aebb0ca0de8a57d521601aa0da6af3fb.dat",
+      "hash": "aebb0ca0de8a57d521601aa0da6af3fb",
+      "size": 15801
+    },
+    {
+      "kind": "model",
+      "id": 1000320,
+      "name": "sundered/god_crown",
+      "file": "model/5dc2b4249d972c2e78e1302895fc5860.dat",
+      "hash": "5dc2b4249d972c2e78e1302895fc5860",
+      "size": 6232
+    },
+    {
+      "kind": "model",
+      "id": 1000321,
+      "name": "sundered/god_hand_l",
+      "file": "model/6e5c43dc9dfaa850fada11590ec52b55.dat",
+      "hash": "6e5c43dc9dfaa850fada11590ec52b55",
+      "size": 8623
+    },
+    {
+      "kind": "model",
+      "id": 1000322,
+      "name": "sundered/god_hand_r",
+      "file": "model/a6cddb6d14630673ef34c8f6b4e1937f.dat",
+      "hash": "a6cddb6d14630673ef34c8f6b4e1937f",
+      "size": 8627
+    },
+    {
+      "kind": "model",
+      "id": 1000323,
+      "name": "sundered/heart",
+      "file": "model/edfb006cd8e6e4b1b7a1ecb8b2cd6afe.dat",
+      "hash": "edfb006cd8e6e4b1b7a1ecb8b2cd6afe",
+      "size": 9489
+    },
+    {
+      "kind": "model",
+      "id": 1000324,
+      "name": "sundered/heart_far",
+      "file": "model/22a0e08581a2a4b3cfcb31d911204e44.dat",
+      "hash": "22a0e08581a2a4b3cfcb31d911204e44",
+      "size": 36413
+    },
+    {
+      "kind": "model",
+      "id": 1000325,
+      "name": "sundered/heart_ring0",
+      "file": "model/fe9bd889aa86885b271f444d575f254f.dat",
+      "hash": "fe9bd889aa86885b271f444d575f254f",
+      "size": 10134
+    },
+    {
+      "kind": "model",
+      "id": 1000326,
+      "name": "sundered/heart_ring1",
+      "file": "model/7219eba98d1b75bca3b3046a7caa893b.dat",
+      "hash": "7219eba98d1b75bca3b3046a7caa893b",
+      "size": 11608
+    },
+    {
+      "kind": "model",
+      "id": 1000327,
+      "name": "sundered/heart_sky",
+      "file": "model/8700ba05d7f33097c774201069f7b3a3.dat",
+      "hash": "8700ba05d7f33097c774201069f7b3a3",
+      "size": 40487
+    },
+    {
+      "kind": "model",
+      "id": 1000328,
+      "name": "sundered/mark_doom_n",
+      "file": "model/0e5bf8ce4efb9433651085454b0a90ad.dat",
+      "hash": "0e5bf8ce4efb9433651085454b0a90ad",
+      "size": 823
+    },
+    {
+      "kind": "model",
+      "id": 1000329,
+      "name": "sundered/mark_doom_ne",
+      "file": "model/f7aa3a2371d70c2462a261ae084fcc06.dat",
+      "hash": "f7aa3a2371d70c2462a261ae084fcc06",
+      "size": 826
+    },
+    {
+      "kind": "model",
+      "id": 1000330,
+      "name": "sundered/mark_safe_n",
+      "file": "model/634c78cead25ee832a3696994ba52694.dat",
+      "hash": "634c78cead25ee832a3696994ba52694",
+      "size": 1357
+    },
+    {
+      "kind": "model",
+      "id": 1000331,
+      "name": "sundered/mark_safe_ne",
+      "file": "model/8fd0835b3fe6132ea711419bd7ec9481.dat",
+      "hash": "8fd0835b3fe6132ea711419bd7ec9481",
+      "size": 1358
+    },
+    {
+      "kind": "model",
+      "id": 1000332,
+      "name": "sundered/reliquary_astrolabe",
+      "file": "model/779907219865c1e2a01957241e07ff1a.dat",
+      "hash": "779907219865c1e2a01957241e07ff1a",
+      "size": 19433
+    },
+    {
+      "kind": "model",
+      "id": 1000333,
+      "name": "sundered/reliquary_far",
+      "file": "model/09bfdb5d7a70d1eeaa7c424bb4a39328.dat",
+      "hash": "09bfdb5d7a70d1eeaa7c424bb4a39328",
+      "size": 39086
+    },
+    {
+      "kind": "model",
+      "id": 1000334,
+      "name": "sundered/reliquary_inner",
+      "file": "model/6edb622cf0c6c2480b5fdd4de5d46466.dat",
+      "hash": "6edb622cf0c6c2480b5fdd4de5d46466",
+      "size": 19175
+    },
+    {
+      "kind": "model",
+      "id": 1000335,
+      "name": "sundered/reliquary_sector_n",
+      "file": "model/6949ccf4935d4842aa0463f73f921f95.dat",
+      "hash": "6949ccf4935d4842aa0463f73f921f95",
+      "size": 7263
+    },
+    {
+      "kind": "model",
+      "id": 1000336,
+      "name": "sundered/reliquary_sector_ne",
+      "file": "model/a86c4455f52b23f85b79c49b2467949c.dat",
+      "hash": "a86c4455f52b23f85b79c49b2467949c",
+      "size": 7406
+    },
+    {
+      "kind": "model",
+      "id": 1000337,
+      "name": "sundered/reliquary_sky",
+      "file": "model/727031510d4931a4838aec2fbb0b7602.dat",
+      "hash": "727031510d4931a4838aec2fbb0b7602",
+      "size": 75991
+    },
+    {
+      "kind": "model",
+      "id": 1000338,
+      "name": "sundered/rift",
+      "file": "model/6220e96d89b8023f938eccdc9c269968.dat",
+      "hash": "6220e96d89b8023f938eccdc9c269968",
+      "size": 1951
+    },
+    {
+      "kind": "model",
+      "id": 1000339,
+      "name": "sundered/shard_crown",
+      "file": "model/c40dbf61623f73e594f459c8858bc49d.dat",
+      "hash": "c40dbf61623f73e594f459c8858bc49d",
+      "size": 6430
+    },
+    {
+      "kind": "model",
+      "id": 1000340,
+      "name": "sundered/shard_hand",
+      "file": "model/400c17c749f759b3b370b3ee41ca4a5d.dat",
+      "hash": "400c17c749f759b3b370b3ee41ca4a5d",
+      "size": 6979
+    },
+    {
+      "kind": "model",
+      "id": 1000341,
+      "name": "sundered/unmade_far",
+      "file": "model/a183fc980b9743aec646916ac6532ba3.dat",
+      "hash": "a183fc980b9743aec646916ac6532ba3",
+      "size": 34739
+    },
+    {
+      "kind": "model",
+      "id": 1000342,
+      "name": "sundered/unmade_inner",
+      "file": "model/e32e816faf9b11611f5ff96617d9c3bd.dat",
+      "hash": "e32e816faf9b11611f5ff96617d9c3bd",
+      "size": 25718
+    },
+    {
+      "kind": "model",
+      "id": 1000343,
+      "name": "sundered/unmade_sector_n",
+      "file": "model/20f0d961a87e11b8d842cb4a74a9b962.dat",
+      "hash": "20f0d961a87e11b8d842cb4a74a9b962",
+      "size": 7788
+    },
+    {
+      "kind": "model",
+      "id": 1000344,
+      "name": "sundered/unmade_sector_ne",
+      "file": "model/bb053ff29b63669e7571f5adde22bf62.dat",
+      "hash": "bb053ff29b63669e7571f5adde22bf62",
+      "size": 7894
+    },
+    {
+      "kind": "model",
+      "id": 1000345,
+      "name": "sundered/unmade_sky",
+      "file": "model/4c0c1025808990d62dc9261f0c2477fa.dat",
+      "hash": "4c0c1025808990d62dc9261f0c2477fa",
+      "size": 71862
+    },
+    {
+      "kind": "model",
+      "id": 1000346,
+      "name": "sundered/unmade_sun",
+      "file": "model/2d58b5c64baf7da09594168cddbb6966.dat",
+      "hash": "2d58b5c64baf7da09594168cddbb6966",
+      "size": 8889
+    },
+    {
+      "kind": "animation",
+      "id": 50010,
+      "name": "sundered_annihilate",
+      "file": "animation/e50641a2ab18392a80a37ff08890cd23",
+      "hash": "e50641a2ab18392a80a37ff08890cd23",
+      "size": 24861,
+      "frames": 54,
+      "framemaps": [
+        30001
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50011,
+      "name": "sundered_astrolabe",
+      "file": "animation/ba7aad1faf5d02ec4b7a5413126534a2",
+      "hash": "ba7aad1faf5d02ec4b7a5413126534a2",
+      "size": 3864,
+      "frames": 100,
+      "framemaps": [
+        30012
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50012,
+      "name": "sundered_black_sun",
+      "file": "animation/f14477627a31e780fa2a0064f550182c",
+      "hash": "f14477627a31e780fa2a0064f550182c",
+      "size": 3636,
+      "frames": 75,
+      "framemaps": [
+        30013
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50013,
+      "name": "sundered_blade",
+      "file": "animation/dca18a3c7555836e59e2fc3d2ce68b0f",
+      "hash": "dca18a3c7555836e59e2fc3d2ce68b0f",
+      "size": 34868,
+      "frames": 78,
+      "framemaps": [
+        30001
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50014,
+      "name": "sundered_blade_arc_anim",
+      "file": "animation/5912eb4034c70abaf3ec5756e9d59987",
+      "hash": "5912eb4034c70abaf3ec5756e9d59987",
+      "size": 2949,
+      "frames": 130,
+      "framemaps": [
+        30060
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50015,
+      "name": "sundered_burst",
+      "file": "animation/f1aee90b1806fcb0c3f2077b2407f4c5",
+      "hash": "f1aee90b1806fcb0c3f2077b2407f4c5",
+      "size": 15551,
+      "frames": 30,
+      "framemaps": [
+        30001
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50016,
+      "name": "sundered_column_anim",
+      "file": "animation/5963840a3072c773684355012cf6487a",
+      "hash": "5963840a3072c773684355012cf6487a",
+      "size": 1677,
+      "frames": 30,
+      "framemaps": [
+        30064
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50017,
+      "name": "sundered_danger_anim",
+      "file": "animation/c8a741f82189a309ce6d5691b70fc6e7",
+      "hash": "c8a741f82189a309ce6d5691b70fc6e7",
+      "size": 921,
+      "frames": 34,
+      "framemaps": [
+        30030
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50018,
+      "name": "sundered_danger_long_anim",
+      "file": "animation/ad5b82e97a259c51d7fbf859804dabf3",
+      "hash": "ad5b82e97a259c51d7fbf859804dabf3",
+      "size": 1436,
+      "frames": 54,
+      "framemaps": [
+        30032
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50019,
+      "name": "sundered_danger_quick_anim",
+      "file": "animation/76daefe0cbf1378ab48e3d3d78f88af5",
+      "hash": "76daefe0cbf1378ab48e3d3d78f88af5",
+      "size": 661,
+      "frames": 24,
+      "framemaps": [
+        30031
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50020,
+      "name": "sundered_death",
+      "file": "animation/a35ec99b1585ce4c3f9a5180261bdf4c",
+      "hash": "a35ec99b1585ce4c3f9a5180261bdf4c",
+      "size": 29651,
+      "frames": 60,
+      "framemaps": [
+        30001
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50021,
+      "name": "sundered_flip",
+      "file": "animation/650c7efe1ba59241220ee7f064a5896a",
+      "hash": "650c7efe1ba59241220ee7f064a5896a",
+      "size": 20524,
+      "frames": 45,
+      "framemaps": [
+        30001
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50022,
+      "name": "sundered_gather_anim",
+      "file": "animation/bb29804396f05691bd20a70348597d68",
+      "hash": "bb29804396f05691bd20a70348597d68",
+      "size": 4542,
+      "frames": 60,
+      "framemaps": [
+        30063
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50023,
+      "name": "sundered_heart_attack",
+      "file": "animation/3b29ae12bbff410f757ff79ae59ed867",
+      "hash": "3b29ae12bbff410f757ff79ae59ed867",
+      "size": 1068,
+      "frames": 20,
+      "framemaps": [
+        30016
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50024,
+      "name": "sundered_heart_beat",
+      "file": "animation/1cc29436327c6d2e3c978fac1201ebd3",
+      "hash": "1cc29436327c6d2e3c978fac1201ebd3",
+      "size": 899,
+      "frames": 20,
+      "framemaps": [
+        30016
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50025,
+      "name": "sundered_heart_death",
+      "file": "animation/cdf1bc7fbf3f85b44893f178bf747af6",
+      "hash": "cdf1bc7fbf3f85b44893f178bf747af6",
+      "size": 1577,
+      "frames": 30,
+      "framemaps": [
+        30016
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50026,
+      "name": "sundered_heart_ring0_fall",
+      "file": "animation/8265b4071197ce5f4ea31638e521ed94",
+      "hash": "8265b4071197ce5f4ea31638e521ed94",
+      "size": 6902,
+      "frames": 40,
+      "framemaps": [
+        30014
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50027,
+      "name": "sundered_heart_ring1_fall",
+      "file": "animation/cd4a365eeac8eb5b035c9326bcbe2a92",
+      "hash": "cd4a365eeac8eb5b035c9326bcbe2a92",
+      "size": 7727,
+      "frames": 40,
+      "framemaps": [
+        30015
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50028,
+      "name": "sundered_heart_sky",
+      "file": "animation/ebf412a15eeada4e96cc08581e0ecdd6",
+      "hash": "ebf412a15eeada4e96cc08581e0ecdd6",
+      "size": 6383,
+      "frames": 150,
+      "framemaps": [
+        30052
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50029,
+      "name": "sundered_idle",
+      "file": "animation/50cce1e58f01919827b85f76760f535a",
+      "hash": "50cce1e58f01919827b85f76760f535a",
+      "size": 15340,
+      "frames": 36,
+      "framemaps": [
+        30001
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50030,
+      "name": "sundered_impact_anim",
+      "file": "animation/5e38882e6fbc7a58d597701e289fb1ee",
+      "hash": "5e38882e6fbc7a58d597701e289fb1ee",
+      "size": 2031,
+      "frames": 40,
+      "framemaps": [
+        30061
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50031,
+      "name": "sundered_lance_anim",
+      "file": "animation/b119f93def08b52426b9b0ebfa3ad4fc",
+      "hash": "b119f93def08b52426b9b0ebfa3ad4fc",
+      "size": 167,
+      "frames": 10,
+      "framemaps": [
+        30038
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50032,
+      "name": "sundered_lance_hit_anim",
+      "file": "animation/db1369c3c5cb8d21487b121a88636b21",
+      "hash": "db1369c3c5cb8d21487b121a88636b21",
+      "size": 350,
+      "frames": 10,
+      "framemaps": [
+        30040
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50033,
+      "name": "sundered_magic",
+      "file": "animation/1f4e65fa3520005c745d3efc16f8d814",
+      "hash": "1f4e65fa3520005c745d3efc16f8d814",
+      "size": 13490,
+      "frames": 30,
+      "framemaps": [
+        30001
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50034,
+      "name": "sundered_mark_doom_n",
+      "file": "animation/9a373732c28a6dd48560f0d624228411",
+      "hash": "9a373732c28a6dd48560f0d624228411",
+      "size": 258,
+      "frames": 12,
+      "framemaps": [
+        30046
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50035,
+      "name": "sundered_mark_doom_ne",
+      "file": "animation/0b93751d2d41069be8d76788a81091f2",
+      "hash": "0b93751d2d41069be8d76788a81091f2",
+      "size": 258,
+      "frames": 12,
+      "framemaps": [
+        30047
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50036,
+      "name": "sundered_mark_safe_n",
+      "file": "animation/32418fd98473d2ae79425e2f23b04994",
+      "hash": "32418fd98473d2ae79425e2f23b04994",
+      "size": 258,
+      "frames": 12,
+      "framemaps": [
+        30044
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50037,
+      "name": "sundered_mark_safe_ne",
+      "file": "animation/2725093ccf54c4ce62be2ee31ca2d038",
+      "hash": "2725093ccf54c4ce62be2ee31ca2d038",
+      "size": 258,
+      "frames": 12,
+      "framemaps": [
+        30045
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50038,
+      "name": "sundered_mote_anim",
+      "file": "animation/4d71c7a6092f07a4806af779d28cb466",
+      "hash": "4d71c7a6092f07a4806af779d28cb466",
+      "size": 193,
+      "frames": 10,
+      "framemaps": [
+        30066
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50039,
+      "name": "sundered_orb_anim",
+      "file": "animation/283b500fbd02dd8cc44c83713f3e6abd",
+      "hash": "283b500fbd02dd8cc44c83713f3e6abd",
+      "size": 582,
+      "frames": 20,
+      "framemaps": [
+        30037
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50040,
+      "name": "sundered_orb_hit_anim",
+      "file": "animation/23ecd8af135aa2d9150faf87d000eefa",
+      "hash": "23ecd8af135aa2d9150faf87d000eefa",
+      "size": 350,
+      "frames": 10,
+      "framemaps": [
+        30039
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50041,
+      "name": "sundered_pieces",
+      "file": "animation/cfa18828930352e7e341a7ffd511a80c",
+      "hash": "cfa18828930352e7e341a7ffd511a80c",
+      "size": 17251,
+      "frames": 36,
+      "framemaps": [
+        30001
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50042,
+      "name": "sundered_pulse_anim",
+      "file": "animation/f043758e066e9e29ea4b3d374f776ed8",
+      "hash": "f043758e066e9e29ea4b3d374f776ed8",
+      "size": 450,
+      "frames": 18,
+      "framemaps": [
+        30043
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50043,
+      "name": "sundered_ranged",
+      "file": "animation/d476f96b64f589256e0ac0fc52de498e",
+      "hash": "d476f96b64f589256e0ac0fc52de498e",
+      "size": 13451,
+      "frames": 30,
+      "framemaps": [
+        30001
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50044,
+      "name": "sundered_rays_anim",
+      "file": "animation/e676772491cff20badd89a58bd988dd2",
+      "hash": "e676772491cff20badd89a58bd988dd2",
+      "size": 4467,
+      "frames": 60,
+      "framemaps": [
+        30065
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50045,
+      "name": "sundered_rebuild",
+      "file": "animation/4e8a30e5ec9bbfbd978263aa39044b96",
+      "hash": "4e8a30e5ec9bbfbd978263aa39044b96",
+      "size": 15591,
+      "frames": 30,
+      "framemaps": [
+        30001
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50046,
+      "name": "sundered_reliquary_sky",
+      "file": "animation/0b47100366de8b88a26466f0e5266d22",
+      "hash": "0b47100366de8b88a26466f0e5266d22",
+      "size": 12706,
+      "frames": 300,
+      "framemaps": [
+        30050
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50047,
+      "name": "sundered_rift",
+      "file": "animation/27acaed2d4f65dd7a69e863a3fb35302",
+      "hash": "27acaed2d4f65dd7a69e863a3fb35302",
+      "size": 1136,
+      "frames": 30,
+      "framemaps": [
+        30017
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50048,
+      "name": "sundered_scar_anim",
+      "file": "animation/e9555f886a6db3f1ed52407bf19a3f65",
+      "hash": "e9555f886a6db3f1ed52407bf19a3f65",
+      "size": 866,
+      "frames": 30,
+      "framemaps": [
+        30062
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50049,
+      "name": "sundered_sector_n_fall",
+      "file": "animation/2025adb5743a03833ba3d35cbb750c6e",
+      "hash": "2025adb5743a03833ba3d35cbb750c6e",
+      "size": 4241,
+      "frames": 40,
+      "framemaps": [
+        30010
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50050,
+      "name": "sundered_sector_n_rise",
+      "file": "animation/3db83671a79e9162d27dc4e72d08d89a",
+      "hash": "3db83671a79e9162d27dc4e72d08d89a",
+      "size": 3316,
+      "frames": 30,
+      "framemaps": [
+        30010
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50051,
+      "name": "sundered_sector_ne_fall",
+      "file": "animation/f63ffd1b05667257fde78f199cdf0338",
+      "hash": "f63ffd1b05667257fde78f199cdf0338",
+      "size": 4321,
+      "frames": 40,
+      "framemaps": [
+        30011
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50052,
+      "name": "sundered_sector_ne_rise",
+      "file": "animation/631637e482bf764e4f6d77020a41cbc8",
+      "hash": "631637e482bf764e4f6d77020a41cbc8",
+      "size": 3376,
+      "frames": 30,
+      "framemaps": [
+        30011
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50053,
+      "name": "sundered_shard_crawl",
+      "file": "animation/3d64e1aa55d193b2b4bfa63e773c1b17",
+      "hash": "3d64e1aa55d193b2b4bfa63e773c1b17",
+      "size": 2688,
+      "frames": 20,
+      "framemaps": [
+        30002
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50054,
+      "name": "sundered_shard_death",
+      "file": "animation/513cf915fd7904cb1ae9cad65b2d93cb",
+      "hash": "513cf915fd7904cb1ae9cad65b2d93cb",
+      "size": 2808,
+      "frames": 20,
+      "framemaps": [
+        30002
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50055,
+      "name": "sundered_shard_idle",
+      "file": "animation/3070eab0686e3aca24b32536bbbe38ab",
+      "hash": "3070eab0686e3aca24b32536bbbe38ab",
+      "size": 2430,
+      "frames": 18,
+      "framemaps": [
+        30002
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50056,
+      "name": "sundered_shatter_anim",
+      "file": "animation/6a965966a9fff4c7259259c631878d37",
+      "hash": "6a965966a9fff4c7259259c631878d37",
+      "size": 614,
+      "frames": 15,
+      "framemaps": [
+        30042
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50057,
+      "name": "sundered_slam",
+      "file": "animation/42b18bbe36ed9a1a18509a60eb60c861",
+      "hash": "42b18bbe36ed9a1a18509a60eb60c861",
+      "size": 22571,
+      "frames": 50,
+      "framemaps": [
+        30001
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50058,
+      "name": "sundered_spikes_anim",
+      "file": "animation/5b0c5491905266f79c822a522d3396fa",
+      "hash": "5b0c5491905266f79c822a522d3396fa",
+      "size": 480,
+      "frames": 15,
+      "framemaps": [
+        30035
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50059,
+      "name": "sundered_star_anim",
+      "file": "animation/22644edcd881237f05a43fa435074d09",
+      "hash": "22644edcd881237f05a43fa435074d09",
+      "size": 1920,
+      "frames": 42,
+      "framemaps": [
+        30036
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50060,
+      "name": "sundered_stars",
+      "file": "animation/de71dc44eb27399d937802a2857e8da5",
+      "hash": "de71dc44eb27399d937802a2857e8da5",
+      "size": 19619,
+      "frames": 42,
+      "framemaps": [
+        30001
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50061,
+      "name": "sundered_swallow",
+      "file": "animation/0aeec51318f100d2b1bba391d5620811",
+      "hash": "0aeec51318f100d2b1bba391d5620811",
+      "size": 20656,
+      "frames": 42,
+      "framemaps": [
+        30001
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50062,
+      "name": "sundered_unmade_sky",
+      "file": "animation/75e6431b429079630cae27a5f8a7a417",
+      "hash": "75e6431b429079630cae27a5f8a7a417",
+      "size": 12706,
+      "frames": 300,
+      "framemaps": [
+        30051
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50063,
+      "name": "sundered_wave_anim",
+      "file": "animation/9dd95cf0285c9d0c0ecdee796d4851a5",
+      "hash": "9dd95cf0285c9d0c0ecdee796d4851a5",
+      "size": 895,
+      "frames": 30,
+      "framemaps": [
+        30041
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50064,
+      "name": "sundered_wheel_death",
+      "file": "animation/d993f96acc4909acb50c00fb5a001a7c",
+      "hash": "d993f96acc4909acb50c00fb5a001a7c",
+      "size": 583,
+      "frames": 20,
+      "framemaps": [
+        30003
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 50065,
+      "name": "sundered_wheel_roll",
+      "file": "animation/4143923c2dc69d7a54ed601f96e36c96",
+      "hash": "4143923c2dc69d7a54ed601f96e36c96",
+      "size": 465,
+      "frames": 20,
+      "framemaps": [
+        30003
+      ]
+    },
+    {
+      "kind": "graphic",
+      "id": 50010,
+      "name": "sundered_danger",
+      "file": "graphic/4a2243184a50d2ee7d39d7536e924158",
+      "hash": "4a2243184a50d2ee7d39d7536e924158",
+      "size": 5,
+      "model": 1000302,
+      "animation": 50017
+    },
+    {
+      "kind": "graphic",
+      "id": 50011,
+      "name": "sundered_danger_quick",
+      "file": "graphic/902cc415443e6da8048c117bc68ffc56",
+      "hash": "902cc415443e6da8048c117bc68ffc56",
+      "size": 5,
+      "model": 1000304,
+      "animation": 50019
+    },
+    {
+      "kind": "graphic",
+      "id": 50012,
+      "name": "sundered_danger_long",
+      "file": "graphic/6609f2c077a5c762eb6940cd6b3fd4b2",
+      "hash": "6609f2c077a5c762eb6940cd6b3fd4b2",
+      "size": 5,
+      "model": 1000303,
+      "animation": 50018
+    },
+    {
+      "kind": "graphic",
+      "id": 50013,
+      "name": "sundered_spikes",
+      "file": "graphic/8badd991e008773eaddc17562906524a",
+      "hash": "8badd991e008773eaddc17562906524a",
+      "size": 5,
+      "model": 1000316,
+      "animation": 50058
+    },
+    {
+      "kind": "graphic",
+      "id": 50014,
+      "name": "sundered_star",
+      "file": "graphic/3b3ca637b06166402a792c302658a5a0",
+      "hash": "3b3ca637b06166402a792c302658a5a0",
+      "size": 5,
+      "model": 1000317,
+      "animation": 50059
+    },
+    {
+      "kind": "graphic",
+      "id": 50015,
+      "name": "sundered_orb",
+      "file": "graphic/9f3f0170b72edae050360897da68d493",
+      "hash": "9f3f0170b72edae050360897da68d493",
+      "size": 5,
+      "model": 1000310,
+      "animation": 50039
+    },
+    {
+      "kind": "graphic",
+      "id": 50016,
+      "name": "sundered_lance",
+      "file": "graphic/0cade46dc4f84bf86f854349f6417607",
+      "hash": "0cade46dc4f84bf86f854349f6417607",
+      "size": 5,
+      "model": 1000307,
+      "animation": 50031
+    },
+    {
+      "kind": "graphic",
+      "id": 50017,
+      "name": "sundered_orb_hit",
+      "file": "graphic/976a3d6050cf1f7f56f8580eff144246",
+      "hash": "976a3d6050cf1f7f56f8580eff144246",
+      "size": 5,
+      "model": 1000311,
+      "animation": 50040
+    },
+    {
+      "kind": "graphic",
+      "id": 50018,
+      "name": "sundered_lance_hit",
+      "file": "graphic/3ef9a682ce2febe1edc0a14264d52d4d",
+      "hash": "3ef9a682ce2febe1edc0a14264d52d4d",
+      "size": 5,
+      "model": 1000308,
+      "animation": 50032
+    },
+    {
+      "kind": "graphic",
+      "id": 50019,
+      "name": "sundered_wave",
+      "file": "graphic/810c3aea13a091792be9e85de5df3fb3",
+      "hash": "810c3aea13a091792be9e85de5df3fb3",
+      "size": 5,
+      "model": 1000318,
+      "animation": 50063
+    },
+    {
+      "kind": "graphic",
+      "id": 50020,
+      "name": "sundered_shatter",
+      "file": "graphic/bceadd9c919c52f8d0ae44774ebaa00e",
+      "hash": "bceadd9c919c52f8d0ae44774ebaa00e",
+      "size": 5,
+      "model": 1000315,
+      "animation": 50056
+    },
+    {
+      "kind": "graphic",
+      "id": 50021,
+      "name": "sundered_pulse",
+      "file": "graphic/c341ee029005eaa69ebe7fd983c173b8",
+      "hash": "c341ee029005eaa69ebe7fd983c173b8",
+      "size": 5,
+      "model": 1000312,
+      "animation": 50042
+    },
+    {
+      "kind": "graphic",
+      "id": 50022,
+      "name": "sundered_blade_arc",
+      "file": "graphic/498bfab135edb858ef4ba6c12184d36f",
+      "hash": "498bfab135edb858ef4ba6c12184d36f",
+      "size": 5,
+      "model": 1000300,
+      "animation": 50014
+    },
+    {
+      "kind": "graphic",
+      "id": 50023,
+      "name": "sundered_impact",
+      "file": "graphic/fcde31d63cff1af4a0f3190259e722d7",
+      "hash": "fcde31d63cff1af4a0f3190259e722d7",
+      "size": 5,
+      "model": 1000306,
+      "animation": 50030
+    },
+    {
+      "kind": "graphic",
+      "id": 50024,
+      "name": "sundered_scar",
+      "file": "graphic/c6df0cb6ccc5b70eee5ebb0f46254ad7",
+      "hash": "c6df0cb6ccc5b70eee5ebb0f46254ad7",
+      "size": 5,
+      "model": 1000314,
+      "animation": 50048
+    },
+    {
+      "kind": "graphic",
+      "id": 50025,
+      "name": "sundered_gather",
+      "file": "graphic/ca7d316ae10be108f40f1357c44116be",
+      "hash": "ca7d316ae10be108f40f1357c44116be",
+      "size": 5,
+      "model": 1000305,
+      "animation": 50022
+    },
+    {
+      "kind": "graphic",
+      "id": 50026,
+      "name": "sundered_column",
+      "file": "graphic/4de0f642e5d194cb2280cc6e8ec87752",
+      "hash": "4de0f642e5d194cb2280cc6e8ec87752",
+      "size": 5,
+      "model": 1000301,
+      "animation": 50016
+    },
+    {
+      "kind": "graphic",
+      "id": 50027,
+      "name": "sundered_rays",
+      "file": "graphic/4bbfc4e2ee4beb668c9be28b792033d4",
+      "hash": "4bbfc4e2ee4beb668c9be28b792033d4",
+      "size": 5,
+      "model": 1000313,
+      "animation": 50044
+    },
+    {
+      "kind": "graphic",
+      "id": 50028,
+      "name": "sundered_mote",
+      "file": "graphic/d84126a9cdd970d6bbfc658b6901dd4a",
+      "hash": "d84126a9cdd970d6bbfc658b6901dd4a",
+      "size": 5,
+      "model": 1000309,
+      "animation": 50038
+    }
+  ]
 }

@@ -1,3 +1,4 @@
 [
-  {"id":27433,"position":{"x":1708,"y":3545,"z":0},"type":10,"face":0}
+  {"id":27433,"position":{"x":1708,"y":3545,"z":0},"type":10,"face":0},
+  {"id":64690,"position":{"x":3224,"y":3220,"z":0},"type":10,"face":0,"source":"agent-mcp"}
 ]

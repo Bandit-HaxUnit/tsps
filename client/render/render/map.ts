@@ -276,9 +276,15 @@ export function loadMap(host: WebGLOsrsRendererHost,
         const mapId = getMapSquareId(mapX, mapY);
         const existing = host.mapManager.getMap(mapX, mapY);
         const isLocUpdate = host.pendingLocUpdates.has(mapId);
-        const isLocGeometryUpdate = !isLocUpdate && host.pendingLocGeometryUpdates.has(mapId);
-        const isDoorOnlyUpdate =
-            !isLocUpdate && !isLocGeometryUpdate && host.pendingDoorLocUpdates.has(mapId);
+        // Two partial builds can be on their way at once, and the first to be applied clears the
+        // square's flag. The second still fits (isValidMapData rejects one a later change replaced):
+        // building the whole square for it left an instance a frame without its NPCs and players.
+        const noneFlagged = !isLocUpdate && !host.pendingLocGeometryUpdates.has(mapId) &&
+            !host.pendingDoorLocUpdates.has(mapId);
+        const isLocGeometryUpdate = !isLocUpdate &&
+            (host.pendingLocGeometryUpdates.has(mapId) || (noneFlagged && !!mapData.locOnly));
+        const isDoorOnlyUpdate = !isLocUpdate && !isLocGeometryUpdate &&
+            (host.pendingDoorLocUpdates.has(mapId) || (noneFlagged && !!mapData.doorOnly));
 
         // A door-only payload is valid only while the original map square is
         // still resident and no broader loc update has superseded it.

@@ -492,6 +492,20 @@ test("one overlay row that fails its checks is skipped on startup, the rest stil
   assert.deepEqual(Document.read(root).rows, [npc, bad, dependent, loc, badId], "the document on disk is left as authored");
 });
 
+test("a row may use the document's own animation, which loads after the rows are checked", (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "cache-editor-own-animation-"));
+  t.after(() => {
+    core.CacheDefinitions.registerCustomDefinitions([]);
+    fs.rmSync(root, { recursive: true, force: true });
+  });
+  const npc = (id, seq) => ({ kind: "npc", id, baseId: null, fields: { name: `Animated ${id}`, idleSeqId: seq } });
+  const document = { version: 1, rows: [npc(60000, 50000), npc(60001, 50001)], assets: [{ kind: "animation", id: 50000, name: "own_idle" }] };
+  assert.deepEqual(Document.check(core, document).problems, ["npc 60001: idleSeqId points at missing seq 50001"]);
+  Document.write(root, document);
+  assert.equal(Document.apply(core, root), 1, "only the row whose animation nobody defines is skipped");
+  assert.equal(core.CacheDefinitions.getNpc(60000).idleSeqId, 50000);
+});
+
 test("the field table is served so a picker can search a target kind by name", () => {
   const endpoints = new Map();
   const api = { core, registerContentEndpoint: (name, handler) => endpoints.set(name, handler), onServerStartup: () => {}, onPlayerLogin: () => {} };

@@ -226,3 +226,30 @@ test("an existing-map refresh releases staging that began before its loc-update 
         WebGLMapSquare.cancelPreparedLoads(app);
     }
 });
+
+test("the second of two overlapping partial builds is applied, not turned into a whole rebuild", () => {
+    for (const kind of ["locOnly", "doorOnly"] as const) {
+        const first = { ...data(), [kind]: true }, second = { ...data(), [kind]: true };
+        const id = getMapSquareId(first.mapX, first.mapY);
+        const applied: string[] = [], rebuilds: string[] = [];
+        const existing = Object.create(WebGLMapSquare.prototype);
+        existing.refreshLocGeometry = () => { applied.push("locOnly"); };
+        existing.refreshDoorGeometry = () => { applied.push("doorOnly"); };
+        const host = { app: {}, osrsClient: {}, instanceActive: true, pendingLocUpdates: new Set(),
+            pendingLocGeometryUpdates: new Set(kind === "locOnly" ? [id] : []),
+            pendingDoorLocUpdates: new Set(kind === "doorOnly" ? [id] : []),
+            mapManager: { getMap: () => existing, addMap() {} },
+            registerMinimapData() {}, updateTextureArray() {},
+            scheduleInstanceLocRebuild: () => rebuilds.push("whole"),
+            rebuildGroundItemsForMap: () => false, groundItemStacks: new Map(),
+        } as any;
+        loadMap(host, {} as any, {} as any, {} as any, {} as any, {} as any, {} as any, {} as any, first as any);
+        loadMap(host, {} as any, {} as any, {} as any, {} as any, {} as any, {} as any, {} as any, second as any);
+        assert.deepEqual(applied, [kind, kind]);
+        assert.deepEqual(rebuilds, []);
+        // A broader change waiting for the square still wins over a partial build.
+        host.pendingLocUpdates.add(id);
+        loadMap(host, {} as any, {} as any, {} as any, {} as any, {} as any, {} as any, {} as any, second as any);
+        assert.deepEqual(rebuilds, ["whole"]);
+    }
+});

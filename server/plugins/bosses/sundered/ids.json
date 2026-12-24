@@ -1,0 +1,61 @@
+{
+  "npcs": {
+    "god_reliquary_0": 60010,
+    "god_reliquary_1": 60011,
+    "god_reliquary_2": 60012,
+    "god_reliquary_3": 60013,
+    "god_reliquary_4": 60014,
+    "god_reliquary_5": 60015,
+    "god_reliquary_6": 60016,
+    "god_reliquary_7": 60017,
+    "god_unmade_0": 60018,
+    "god_unmade_1": 60019,
+    "god_unmade_2": 60020,
+    "god_unmade_3": 60021,
+    "god_unmade_4": 60022,
+    "god_unmade_5": 60023,
+    "god_unmade_6": 60024,
+    "god_unmade_7": 60025,
+    "shard_hand": 60026,
+    "shard_crown": 60027,
+    "heart": 60028
+  },
+  "locs": {
+    "reliquary_inner": 64750,
+    "reliquary_far": 64751,
+    "reliquary_astrolabe": 64752,
+    "unmade_inner": 64753,
+    "unmade_far": 64754,
+    "unmade_sun": 64755,
+    "heart_far": 64756,
+    "heart_ring0": 64757,
+    "heart_ring1": 64758,
+    "reliquary_sector_n": 64759,
+    "reliquary_sector_ne": 64760,
+    "unmade_sector_n": 64761,
+    "unmade_sector_ne": 64762,
+    "rift": 64763,
+    "rift_leave": 64764,
+    "mark_safe_n": 64765,
+    "mark_safe_ne": 64766,
+    "mark_doom_n": 64767,
+    "mark_doom_ne": 64768,
+    "reliquary_sky": 64769,
+    "unmade_sky": 64770,
+    "heart_sky": 64771
+  },
+  "centre": {
+    "reliquary": [
+      1052,
+      5148
+    ],
+    "unmade": [
+      1108,
+      5148
+    ],
+    "heart": [
+      1052,
+      5204
+    ]
+  }
+}

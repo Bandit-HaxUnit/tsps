@@ -139,11 +139,20 @@ function audit(core, row) {
   return auditRow(core, row, new Set());
 }
 
+/** What a document defines itself: its rows, and its animation and graphic assets, which load after it. */
+function ownIds(rows, assets = []) {
+  const kinds = { animation: "seq", graphic: "spotanim" };
+  return new Set([
+    ...rows.map(row => `${row?.kind}:${row?.id}`),
+    ...assets.filter(asset => kinds[asset?.kind]).map(asset => `${kinds[asset.kind]}:${asset.id}`),
+  ]);
+}
+
 /** Validates the whole document, including the budget the client transport would impose. */
 function check(core, document) {
   const problems = [];
   const seen = new Set();
-  const known = new Set(document.rows.map(row => `${row?.kind}:${row?.id}`));
+  const known = ownIds(document.rows, document.assets);
   for (const row of document.rows) for (const problem of auditRow(core, row, seen, known)) problems.push(problem);
   if (!problems.length) {
     const bytes = deflateSync(Buffer.from(JSON.stringify({ gamemodeId: "server", datasets: [{ key: "customDefinitions", rows: document.rows }] })));
@@ -209,7 +218,7 @@ function apply(core, root) {
   let valid = rows;
   for (;;) {
     const seen = new Set();
-    const known = new Set(valid.map(row => `${row?.kind}:${row?.id}`));
+    const known = ownIds(valid, document.assets);
     const bad = new Set();
     for (const row of valid) {
       const problems = auditRow(core, row, seen, known);
