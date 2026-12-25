@@ -177,7 +177,18 @@
       "covers": [
         "Bosses/Corporeal Beast"
       ],
-      "status": "todo"
+      "status": "done",
+      "plans": [
+        "corporeal-beast-team"
+      ],
+      "tests": [
+        "server/tests/boss-fighter-bosses.test.cjs"
+      ],
+      "live": {
+        "date": "2026-12-25",
+        "result": "corporeal-beast-team (5 bots, expert) from Ferox Enclave: 3 kills over 3 trips, gathering at the passage each time, restocking and going back; one bot died and one ran out of food on the first trip, both rejoined"
+      },
+      "notes": "Team boss: 2,000 hp and healing make it no solo fight (0 of 10 alone). Team of 5: expert 10/10 with no deaths, average 2/5. Bots go in together (party), stand 3 tiles apart, kill the dark core only when beside it. Found on the way: health bars wider than 30 were misread (fixed in the SDK)."
     },
     {
       "id": "count-draynor",

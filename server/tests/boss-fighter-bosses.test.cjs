@@ -4,7 +4,7 @@
 // plan gives an expert wins at least 8 of 10 seeded fights with the real boss, in and out alive.
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
-const { bossScenario, seededFights } = require("./helpers/seeded-fights.cjs");
+const { bossScenario, seededFights, teamFights } = require("./helpers/seeded-fights.cjs");
 const { applySetup } = require("../plugins/accounts/setup/Setup.AccountSetup");
 const Plan = require("../plugins/player-sdk/plan/Plan.PlayerSdk");
 const { ANIMATION } = require("../plugins/quests/quests/IdesOfMilk.Quest");
@@ -22,6 +22,8 @@ function freshCrab({ World }) {
 
 // Where the fight starts, and the NPC id of a boss that npc-spawns.json places (a lair of its own spawns its own).
 const FIGHTS = {
+  // No one player brings it down: `team` players of the same kit.
+  "corporeal-beast": { at: [2970, 4254, 2], boss: 319, team: 5 },
   "vet-ion": { at: [3222, 3785], boss: 6611 },
   venenatis: { at: [3320, 3797], boss: 6610 },
   callisto: { at: [3292, 3847], boss: 6609 },
@@ -65,9 +67,9 @@ test("every boss of the script has its fight here", () => {
 });
 
 for (const [id, fight] of Object.entries(FIGHTS)) {
-  test(`${id}: the expert kit wins at least 8 of 10 seeded fights`, async (t) => {
+  test(`${id}: ${fight.team ? `a team of ${fight.team} with the expert kit` : "the expert kit"} wins at least 8 of 10 seeded fights`, async (t) => {
     const { kills = 1, ...setup } = fight;
-    const { won, lines } = await seededFights(t, { ...setup, params: { boss: id, kills } });
+    const { won, lines } = await (fight.team ? teamFights : seededFights)(t, { ...setup, params: { boss: id, kills, party: fight.team ?? 1 } });
     assert.ok(won >= 8, `won ${won} of 10\n${lines.join("\n")}`);
   });
 }
@@ -76,7 +78,7 @@ for (const [id, fight] of Object.entries(FIGHTS)) {
 async function twoTrips(t, id, options) {
   const { minFood, skill = "expert" } = options;
   // The way there, the bank and the way back are what is tested: no missed cue decides it (the fights above keep theirs).
-  const params = { boss: id, skill, minFood, mistakePercent: 0 };
+  const params = { boss: id, skill, minFood, mistakePercent: 0, party: FIGHTS[id].team ?? 1 };
   let trips = await setOut(t, id, params, options);
   // The best kit still loses a fight now and then, which says nothing about the way.
   if (trips.run.logs.some((line) => /^Died/.test(line))) trips = await setOut(t, id, params, options);
@@ -86,12 +88,20 @@ async function twoTrips(t, id, options) {
 }
 
 async function setOut(t, id, params, { at, maxTicks = 4000, passes = [], onTrip = () => {}, onTick = () => {} }) {
+  const { team: players = 1 } = FIGHTS[id];
   const s = await bossScenario(t, { at, seed: 3, params, boss: FIGHTS[id].boss, lair: FIGHTS[id].lair, squad: FIGHTS[id].squad, world: FIGHTS[id].world, passes });
+  const team = [];
+  const scenes = [s];
+  for (let n = 1; n < players; n++) {
+    const mate = await bossScenario(t, { at, seed: 3, params });
+    scenes.push(mate);
+    team.push(mate.startScript("boss_fighter", params));
+  }
   const table = bossTable(s.sdk.data, id);
   const food = [];
   let inside = false;
   const run = await s.runScript("boss_fighter", params, {
-    maxTicks,
+    maxTicks, team,
     until: (sdk) => {
       onTick(sdk);
       const now = inLair(sdk, table);
@@ -103,6 +113,8 @@ async function setOut(t, id, params, { at, maxTicks = 4000, passes = [], onTrip 
       return food.length === 2;
     },
   });
+  // Setting out again in the same world would meet a second boss beside the first.
+  for (const scene of scenes.reverse()) scene.clear();
   return { run, food };
 }
 
@@ -116,6 +128,11 @@ for (const [id, name, minFood] of [["callisto", "Callisto", 19], ["venenatis", "
     assert.equal(food[1], food[0], "it packed the trip it set out with again");
   });
 }
+
+test("a whole trip: a team from Ferox Enclave to the Corporeal Beast, out through the Wilderness and back", async (t) => {
+  const food = await twoTrips(t, "corporeal-beast", { at: [3130, 3631], minFood: 22, maxTicks: 6000, passes: [[3130, 3631]] });
+  assert.equal(food[1], food[0], "it packed the trip it set out with again");
+});
 
 test("a whole trip: from Lletya to Zulrah's boat, home by teleport or its scroll, packed again and back", async (t) => {
   const food = await twoTrips(t, "zulrah", { at: [2352, 3163], minFood: 17, maxTicks: 6000, passes: [[2352, 3163], [2196, 3056]] });

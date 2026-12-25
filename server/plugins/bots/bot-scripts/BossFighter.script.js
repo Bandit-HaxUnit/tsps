@@ -46,6 +46,7 @@ const BOSSES = Object.freeze(Object.fromEntries([
   require("./boss-fighter/data/callisto.json"),
   require("./boss-fighter/data/venenatis.json"),
   require("./boss-fighter/data/vet-ion.json"),
+  require("./boss-fighter/data/corporeal-beast.json"),
 ].map((boss) => [boss.id, boss])));
 
 const ENTER_TRIES = 8;
@@ -57,6 +58,9 @@ const TELEPORT_TICKS = 10;
 const TRAVEL_TICKS = 2000;
 const WALK_TRIES = 3;
 const WALK_AGAIN_TICKS = 5;
+/** How long a team waits at the way in for the last of it, and how near they stand. */
+const GATHER_TICKS = 500;
+const GATHER_TILES = 8;
 /** How long a player who died waits for its gear to be handed back before the script ends. */
 const REGEAR_TICKS = 60;
 /** A plan that gears its bot again after a death starts the script anew within this many ticks. */
@@ -102,7 +106,7 @@ async function walkTo(ctx, tile, tolerance, what) {
   const { actions, queries, write } = ctx.sdk.client;
   let walked = null;
   // walkTo leaves it to its caller to say yes to a warning on the way into the Wilderness (Ferox Enclave's barrier): it is where this one is going.
-  const stopOnQuestion = queries.wildernessLevelAt(tile.x, tile.y) > 0;
+  const stopOnQuestion = !!ctx.state.boss?.wilderness || queries.wildernessLevelAt(tile.x, tile.y) > 0;
   // Climbing out of a lair can hold the player a moment longer than the walk waits: it sets out again.
   for (let tries = 0; tries < WALK_TRIES && !walked?.success && ctx.state.diedAt === null; tries++) {
     if (tries) await actions.waitForTicks(WALK_AGAIN_TICKS);
@@ -141,6 +145,7 @@ async function enter(ctx, boss) {
     return undefined;
   }
   const option = entrance.options[Fight.lairOf(boss, params)];
+  await gather(ctx);
   await Supplies.readySpell(sdk, Object.values(boss.forms ?? {}).flatMap((form) => form.frozenBy ?? []));
   if (entrance.item) await walkTo(ctx, entrance.tile, 0, `the way in to ${boss.name}`);
   for (let attempt = 0; attempt < ENTER_TRIES; attempt++) {
@@ -167,6 +172,17 @@ async function enter(ctx, boss) {
   }
   log(`Could not get into ${boss.name}'s lair after ${ENTER_TRIES} tries`);
   return "stop";
+}
+
+/** At the way in, waits until the whole team (`party`) is in sight, or for as long as it is worth waiting for the last of them. */
+async function gather(ctx) {
+  const { state, params, sdk } = ctx;
+  const { actions, read } = sdk.client;
+  for (let waited = 0; waited < GATHER_TICKS && state.diedAt === null; waited++) {
+    if (read.getNearbyPlayers({ radius: GATHER_TILES }).length >= params.party - 1) return;
+    await actions.waitForTicks(1);
+    lookAfter(ctx);
+  }
 }
 
 /** Opens what a beaten boss's reward is in (`prize`): the item that let the player in, once it is out again. */
@@ -213,6 +229,7 @@ const bossFighter = {
     mistakePercent: { type: "number", label: "Chance (percent) it misses a cue; empty for the skill's", min: 0, max: 100 },
     kills: { type: "number", label: "Kills to get (0 = forever)", default: 0, min: 0 },
     minFood: { type: "number", label: "Leave between kills with less food than this", default: 4, min: 1, max: 28 },
+    party: { type: "number", label: "Go in together with so many players (1 = alone)", default: 1, min: 1, max: 40 },
     lootValue: { type: "number", label: "Least value (coins) of loot to pick up", default: 1000, min: 0 },
     restock: { type: "boolean", label: "Restock at a bank and go back; off ends after one trip", default: true },
   },

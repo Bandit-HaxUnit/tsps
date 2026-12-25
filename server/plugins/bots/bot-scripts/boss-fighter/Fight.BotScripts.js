@@ -164,7 +164,7 @@ function look(sdk, boss, visit, me, mode, tick) {
     main = null;
   }
   const minions = npcs.filter((npc) => npc.hitpoints > 0 && fightable(npc) && (boss.healers?.includes(npc.name) || (boss.minions.includes(npc.name)
-    && (mode === "private" || (npc.interactingPlayer && npc.interactingIndex === me.index)))));
+    && (mode === "private" || (boss.leeches && npc.distance <= 1) || (npc.interactingPlayer && npc.interactingIndex === me.index)))));
   const attackers = npcs.filter((npc) => npc.hitpoints > 0 && npc !== body && npc.interactingPlayer && npc.interactingIndex === me.index);
   return { main, minions, attackers };
 }
@@ -451,6 +451,9 @@ function turn(ctx, onMap, skill, random = Math.random) {
     ? around.filter((npc) => (boss.names ?? [boss.npc]).includes(npc.name) && npc.hitpoints > 0) : [];
   const objects = boss.pools || boss.pursuers || boss.cover ? read.getNearbyLocs({ radius: SIGHT }) : [];
   const blocked = (tile) => queries.tileBlocked(read.self(), tile);
+  // Where what lands on one player hurts those beside it: the others in view, who are each given room (`spread`).
+  const others = boss.spread ? read.getNearbyPlayers({ radius: SIGHT }) : [];
+  const crowded = (tile, by) => by.some((other) => apart(tile, other) < boss.spread);
   Cues.remember(visit.memory, boss, {
     tick, myIndex: me.index, projectiles: read.getProjectiles(), graphics: read.getGraphics(), me,
     pools: [
@@ -564,7 +567,8 @@ function turn(ctx, onMap, skill, random = Math.random) {
   const why = visit.leaving ?? refused(sdk, visit, boss) ?? (boss.rooms && main && isTaken(sdk, tick) ? TAKEN : null) ?? reasonToLeave({
     // One that is untouched is not a fight yet; one that went out of sight wounded is looked for.
     fighting: visit.wounded && (!!main || !!boss.haunts || (!!boss.forms && !boss.squad)), looting: looting || awaited, hurt, food: Supplies.foodCount(sdk), minFood: params.minFood,
-    killed: !!boss.oneKill && visit.killedAt > -Infinity,
+    // A team goes in together, so it goes home together: whoever stayed would begin the next one short of the others.
+    killed: (!!boss.oneKill || params.party > 1) && visit.killedAt > -Infinity,
     full: !!boss.remains && BAG_SLOTS - read.getInventory().length < boss.remains.slots,
     nearly: !!main && visit.wounded && main.hitpoints > 0 && main.hitpoints <= main.maxHitpoints * NEARLY_DEAD_RATIO && me.hitpoints > me.maxHitpoints * NERVE_RATIO,
     ammoLow: Supplies.ammoLow(sdk, state.ammo ?? []) || Supplies.runesOut(sdk),
@@ -629,6 +633,13 @@ function turn(ctx, onMap, skill, random = Math.random) {
   if (shelter && target && !Cues.inReach(me, target, target.size ?? 1, reach)) return;
   if (target && target === main && finishOff(sdk, boss, visit, target, tick)) return;
   let spot = null;
+  // Of two that stand too close the one with the lower index stays, so that they do not both step aside again and again.
+  const pressed = target === main && main && crowded(me, others.filter((other) => other.index < me.index));
+  const room = pressed && Cues.attackTile(visit.memory, boss, { tick, me, body: main, size: main.size, reach, blocked: (tile) => blocked(tile) || crowded(tile, others) });
+  if (room && !shelter) {
+    if (clickDue(visit, "room", tick, SPOT_TICKS)) write.walk(room.x, room.y, true);
+    return;
+  }
   if (target && boss.arena && !within(boss.arena, me)) {
     clickObject(sdk, visit, "way", boss.arena.way, tick, WAY_TICKS);
   } else if (!target && read.getDialog() && !read.getDialog().options?.length) {

@@ -1598,6 +1598,22 @@
       "menu": "Climb-up Exit",
       "id": 47149,
       "added": { "ticks": 2 }
+    },
+    {
+      "table": "transports",
+      "from": [3206, 3681, 0],
+      "to": [2964, 4254, 2],
+      "menu": "Enter Cave",
+      "id": 678,
+      "added": { "ticks": 2 }
+    },
+    {
+      "table": "transports",
+      "from": [2964, 4254, 2],
+      "to": [3206, 3681, 0],
+      "menu": "Exit Cave exit",
+      "id": 679,
+      "added": { "ticks": 2 }
     }
   ]
 }
