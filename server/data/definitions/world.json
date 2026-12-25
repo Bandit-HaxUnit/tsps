@@ -1,8 +1,10 @@
 {
   "name": "Old School RuneScape",
-  "plugins": { "PvpMode": false },
+  "plugins": { "PvpMode": false, "TutorialIsland": false },
   "pluginConfig": {
-    "Bots:allowedActivities": ["bounty-hunter", "last-man-standing", "castle-wars", "soul-wars", "pest-control", "developer"]
+    "Bots:allowedActivities": ["bounty-hunter", "last-man-standing", "castle-wars", "soul-wars", "pest-control", "developer"],
+    "Lampholm:start": true,
+    "HomeTeleports:cooldownMinutes": 0
   },
   "description": "",
   "experienceMultiplier": 1,

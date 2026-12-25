@@ -2,6 +2,7 @@
 
 /** The air and the light over Asterfell: violet by day with pale gold in it, and a colour for each thing the star can cry. */
 const S = require("./Shared.Asterfell");
+const Air = require("../Air.Areas");
 const Star = require("./Star.Asterfell");
 
 const MOODS = {
@@ -30,7 +31,7 @@ function moodOf(player) {
   if (!S.local(l)) return "none";
   return rule ? ruled(player, rule) : Star.phase() === "rule" ? "calm" : Star.phase();
 }
-const send = (player, mood) => player.getSession?.()?.sendClientPacket?.(S.core().encodePluginMessage("mood", MOODS[mood]));
+const send = (player, mood) => Air.give(S.core(), player, "asterfell", MOODS[mood]);
 function tick() {
   for (const player of S.present()) {
     const mood = scene(player) ?? moodOf(player);

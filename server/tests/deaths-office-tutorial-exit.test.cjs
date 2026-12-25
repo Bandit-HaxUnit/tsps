@@ -77,6 +77,9 @@ test("stepping into the office tells the league (Visit Death's Domain, rsprox 17
 
 test("an account the plan set up as onboarded skips Death's tutorial on its first grave; a player's goes to it", (t) => {
   const api = PM.createApi("DeathsOfficeTutorialBotTest");
+  // This world begins in Lampholm, where nobody is sent to Death's tutorial; the rule here is every other world's.
+  const configured = PM.getPluginConfig; t.after(() => { PM.getPluginConfig = configured; });
+  PM.getPluginConfig = function (key, fallback) { return key === "Lampholm:start" ? false : configured.call(this, key, fallback); };
   const firstGrave = (player) => { const ask = { player, accepted: false }; api.emitCustomEvent("gravestones:first-grave", ask); return ask.accepted; };
   assert.equal(firstGrave(actor(t)), true);
   const bot = actor(t);

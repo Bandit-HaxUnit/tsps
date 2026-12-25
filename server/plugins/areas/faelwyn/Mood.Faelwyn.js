@@ -2,6 +2,7 @@
 
 /** The air over Faelwyn: pale mornings under the leaves, violet in the east, a white stillness for the truce, and Seren's rain. */
 const S = require("./Shared.Faelwyn");
+const Air = require("../Air.Areas");
 
 const MOODS = {
   wood: { sky: 0xb4ccc8, fog: [30, 78], view: 80, tint: [22, 40, 14], weather: "Clear" },
@@ -25,7 +26,7 @@ function moodOf(player) {
   if (S.onCrown(l)) return "crown";
   return at[1] > 138 ? "peaks" : at[0] < 72 ? "silver" : at[0] > 120 ? "dusk" : "wood";
 }
-const send = (player, mood) => player.getSession?.()?.sendClientPacket?.(S.core().encodePluginMessage("mood", MOODS[mood]));
+const send = (player, mood) => Air.give(S.core(), player, "faelwyn", MOODS[mood]);
 function tick() {
   for (const player of S.present()) {
     const mood = moodOf(player);

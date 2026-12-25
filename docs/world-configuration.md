@@ -391,6 +391,7 @@ After changing a plugin's `description` or `config`, run `yarn --cwd server worl
 
 | Key | Type | Default | Description |
 | --- | --- | --- | --- |
+| `Lampholm:start` | boolean | `false` | **Start in Lampholm.** New players begin on the island and see its film; the dead and home teleports arrive there. |
 | `RevenantCaves:entryFee` | number (integer, >= 0, <= 2147483647) | `100000` | **Revenant Caves entry fee.** Coins paid once to enter, lost on a death in the caves or to a player in the Wilderness. 100,000 as in OSRS; 0 lets everyone in for free. |
 | `TutorialIsland:allowSkip` | boolean | `true` | **Allow skipping Tutorial Island.** The Gielinor Guide offers new players to skip the island, which misses some starter items and steps. Turn off to make everyone complete it. |
 | `TutorialIsland:starterKit` | json | *The OSRS starter kit (bronze tools and weapons, runes, food)* | **Starter kit.** The items new players get on finishing or skipping the island, replacing the OSRS kit, e.g. [{ "id": 1351, "amount": 1 }, { "id": "COINS", "amount": 5000 }]. An id is an item id or an item name such as BRONZE_AXE; amount defaults to 1, up to 2147483647. What doesn't fit the inventory goes to the bank, or to the floor (noted where it can be) for an Ultimate Ironman. An empty list gives nothing; the 25 bank coins are still given. |
@@ -537,6 +538,7 @@ This table lists bundled plugins that have a description. The world config page 
 | `AgentMcp` | AgentMcp | agent | yes | Runs an MCP server that lets a tool such as Claude Code drive an online player for testing. Active only when AGENT_MCP=1 is set. |
 | `AgilityPyramid` | AgilityPyramid | areas | yes | Moves the Agility Pyramid's sliding blocks on floors 1 and 3, which push players down a floor for 8 damage. The course itself is a separate plugin. (members only) |
 | `AncientPyramidMummies` | Ancient Pyramid Mummies | areas | yes | Ancient Pyramid mummy transformations: fire spells and lit fire arrows set them alight, water spells douse them. (members only) |
+| `Asterfell` | Asterfell | areas | yes | Asterfell, an original mountain village that prays to a fallen star, and what the star does to them: ::asterfell. |
 | `AuburnValleyGuide` | AuburnValleyGuide | areas | yes | The Mountain Guide's free walk between Quetzacalli Gorge and Nemus Retreat. (members only) |
 | `BabaYagasHouse` | BabaYagasHouse | areas | yes | Baba Yaga's walking house on Lunar Isle: Go-inside, its camera shake, and the door back out beside wherever the house has walked. (members only) |
 | `BlastMine` | BlastMine | areas | yes | Blast mining in Lovakengj: excavate, load, light, deposit and collect. (members only) |
@@ -564,6 +566,7 @@ This table lists bundled plugins that have a description. The world config page 
 | `EdgevilleDungeon` | EdgevilleDungeon | areas | yes | Edgeville Dungeon's brass key door, the Wilderness warning at its members' gate, and its achievement diary tasks. |
 | `EdgevilleMonastery` | EdgevilleMonastery | areas | yes | Edgeville Monastery's order: joining it with Abbot Langley at 31 Prayer, and the ladders only its members climb. |
 | `EnchantedValley` | EnchantedValley | areas | yes | Enchanted Valley's trees: chopping wakes a level-scaled tree spirit instead of cutting the tree. (members only) |
+| `Faelwyn` | Faelwyn | areas | yes | Faelwyn, an original elven forest where two bands of one people have been at war for a thousand years: ::faelwyn. |
 | `FeroxEnclave` | FeroxEnclave | areas | yes | Ferox Enclave: its barriers and safe ground, the Pools of Refreshment and the Clan Wars free-for-all arena behind the white portal. |
 | `ForthosDungeon` | ForthosDungeon | areas | yes | Forthos Dungeon: the Spider's Den's multi-combat room, the grubby gate's 57 Thieving unlock and the one-way east Temple Door. (members only) |
 | `ForthosTempleKey` | ForthosTempleKey | areas | yes | Forthos Dungeon's temple key: Olbertus' coin for dragonstones, the Stone Relief, the Sacred Bone Burner's faith, ashes and the key. (members only) |
@@ -573,6 +576,7 @@ This table lists bundled plugins that have a description. The world config page 
 | `FossilStorage` | FossilStorage | areas | yes | Fossil Island Museum Camp's fossil storage crates and the cleaning bench that cleans unidentified fossils. (members only) |
 | `GrandTree` | GrandTree | areas | yes | Opens and shuts the Grand Tree's front doors and the stronghold's main gate and walks the player through, as captured. (members only) |
 | `GrimstoneDungeon` | GrimstoneDungeon | areas | yes | Travel between Grimstone and its dungeon. (members only) |
+| `Harrowfield` | Harrowfield | areas | yes | Harrowfield, an original harvest village with its people, shops, creatures and the Harvest King: ::harrowfield. |
 | `HouseOnTheHillChest` | HouseOnTheHillChest | areas | yes | Fossil Island's House on the Hill stone chest: numulites for the ten Fossil Island Notes, or a clunk or a spike. (members only) |
 | `KalphiteCave` | KalphiteCave | areas | yes | Makes the Kalphite Cave multi-combat and lets only players on a kalphite Slayer task attack its kalphites, with Buggie warning the rest off. (members only) |
 | `Karamja` | Karamja | areas | yes | Karamja volcano access: the rocks, cave entrance and climbing rope between the surface and the TzHaar city. |
@@ -580,8 +584,10 @@ This table lists bundled plugins that have a description. The world config page 
 | `Keldagrim` | Keldagrim | areas | yes | Keldagrim: the cave exit to Rellekka, the cave-to-city passage, the house stairs, the ferrymen across the river and the Keldagrim tasks. (members only) |
 | `KillerwattPlane` | KillerwattPlane | areas | yes | Opens Professor Oddenstein's portal to the Killerwatt plane after Ernest the Chicken, with his warning for players without insulated boots, and the plane's Portal Home back. (members only) |
 | `KourendWoodland` | KourendWoodland | areas | yes | The Old Memorial in the Kourend Woodland: Inspect shows King Kharedst IV's inscription, then offers book recharging. (members only) |
+| `Lampholm` | Lampholm | areas | yes | Lampholm, the island between the worlds, where new players begin and a gate leads to every original area: ::lampholm. |
 | `LeagueNavigator` | LeagueNavigator | areas | yes | The League Navigator's free trip between Quetzacalli Gorge and the Stranglewood on Raging Echoes and Demonic Pacts worlds. (members only) |
 | `LizardmanTempleBarriers` | LizardmanTempleBarriers | areas | yes | Lizardman Temple mystical barriers: Pass into the shamans' chambers, with the barrier heating up on repeated passes. (members only) |
+| `Mascarelle` | Mascarelle | areas | yes | Mascarelle, an original canal city where the masked ball never ends, Doctor Corvane and Count Valcorin: ::mascarelle. |
 | `McGruborsWood` | McGruborsWood | areas | yes | Keeps McGrubor's Wood's main gate locked, so the wood is entered by the loose railing or a fairy ring. |
 | `MemoriamCrystals` | MemoriamCrystals | areas | yes | Finds Prifddinas' memoriam crystals and adds them to the Memoriam Device. (members only) |
 | `MiningGuild` | MiningGuild | areas | yes | Mining Guild entry needs 60 Mining; its members' area gives an invisible +7 Mining level, halves rock respawn times and rolls unidentified minerals; its amethyst cave opens once Belona grants access for the Elite Falador Diary; Belona combines mining gloves into Expert mining gloves. |
@@ -600,6 +606,8 @@ This table lists bundled plugins that have a description. The world config page 
 | `Rellekka` | Rellekka | areas | yes | Rellekka's tunnel entrance to Keldagrim's entrance cave. (members only) |
 | `ResourceArea` | ResourceArea | areas | yes | Wilderness Resource Area gate: Mandrith's 6,000 coin entry fee, the gate swinging open and free exit from inside. (members only) |
 | `RevenantCaves` | RevenantCaves | areas | yes | Revenant Caves entrances (100,000 coin fee), exits and teleport scroll, with the Wilderness rules applying inside. (members only) |
+| `Saltmourn` | Saltmourn | areas | yes | Saltmourn, an original drowned harbour town with its tide, people, creatures and Osric the Bellringer: ::saltmourn. |
+| `Sanctevere` | Sanctevere | areas | yes | Sanctevere, an original cathedral city that has kept the peace for two thousand years, and what that costs: ::sanctevere. |
 | `ScarEssenceMine` | ScarEssenceMine | areas | yes | The Scar essence mine: tainted essence from the amalgamations, turned into pure essence or runic extracts. (members only) |
 | `ShantayPass` | ShantayPass | areas | yes | Shantay Pass: the gate into the desert, Shantay and his pass, his jail, and the passes the Ruins of Unkah guards sell. |
 | `ShayzienCombatRing` | ShayzienCombatRing | areas | yes | The Shayzien Encampment's combat ring: duel the five soldiers with melee to earn Shayzien armour, one tier after another. (members only) |
@@ -623,6 +631,7 @@ This table lists bundled plugins that have a description. The world config page 
 | `WildernessSlayerCave` | WildernessSlayerCave | areas | yes | Only a matching Slayer task lets a player attack the Wilderness Slayer Cave's abyssal demons, dust devils, Greater Nechryaels and jellies; Peeve refuses everyone else. (members only) |
 | `Wyrmscraig` | Wyrmscraig | areas | yes | The cave under Ardeaglais on Wyrmscraig, with its Fallen From Grace cliff state; its shortcuts and the Mad Angel are separate plugins. (members only) |
 | `WyvernCave` | WyvernCave | areas | yes | Stops anyone without a Fossil Island wyvern Slayer task from attacking the wyverns in the northern Wyvern Cave, with Weve warning them off. (members only) |
+| `Yulemourne` | Yulemourne | areas | yes | Yulemourne, an original snowed-in village where it is always Christmas Eve, and Old Father Yule: ::yulemourne. |
 | `AbyssalSire` | AbyssalSire | bosses | yes | The Abyssal Sire in the Abyssal Nexus: its chambers, lungs, tentacles and miasma fight, the kill, the Font of Consumption and the Overseer. (members only) |
 | `AlchemicalHydra` | AlchemicalHydra | bosses | yes | The Alchemical Hydra in Karuulm Slayer Dungeon: its private chamber, four-phase fight with vents, poison, lightning and fire, the kill, its brimstone ring pieces in order, and Orrvor quo Maten's item retrieval service. (members only) |
 | `Amoxliatl` | Amoxliatl | bosses | yes | Amoxliatl beneath the Ruins of Tapoyauik: her door after The Heart of Darkness, a private chamber, the fight with unstable ice, and the kill. (members only) |
@@ -667,6 +676,7 @@ This table lists bundled plugins that have a description. The world config page 
 | `ShellbaneGryphon` | ShellbaneGryphon | bosses | yes | The Shellbane gryphon: its private cave under the Great Conch, its attacks, knockback, spit and whirlwind specials, the kill, and Elder Nama's clue-step entry and Statistics scoreboard. (members only) |
 | `SkeletalWyvern` | SkeletalWyvern | bosses | yes | Skeletal wyverns: bite and tail swipe, the iceball and the icy breath with its freeze. (members only) |
 | `Skotizo` | Skotizo | bosses | yes | Skotizo in the Catacombs of Kourend: dark totems, the altar that opens the lair, awakened altars, spawns, the kill and Combat Achievements. (members only) |
+| `SunderedGod` | SunderedGod | bosses | yes | The Sundered God, an original boss fight in two worlds: ::sundered starts it, ::sundered <name> joins someone's. |
 | `Whisperer` | The Whisperer | bosses | yes | The Whisperer: its site and the fight. (members only) |
 | `ThermonuclearSmokeDevil` | ThermonuclearSmokeDevil | bosses | yes | The Thermonuclear smoke devil boss room by Castle Wars: crevice entrance, 93 Slayer requirement, facemask rule and its single ranged-magic attack. (members only) |
 | `TormentedDemons` | TormentedDemons | bosses | yes | Tormented Demons in the Ancient Guthixian Temple: three styles, shield and defenceless phases, fire bombs, 1-3 demon rooms, kill count and Combat Achievements. (members only) |
@@ -1260,6 +1270,7 @@ This table lists bundled plugins that have a description. The world config page 
 | `Canoes` | Canoes | world | yes | Canoe travel: shape a canoe at a canoe station and paddle it to the other stations, from Lumbridge up to the Wilderness. |
 | `CharterShips` | CharterShips | world | yes | Charter ship crew: pay a fare to sail between ports on the map, or trade with them, with Ring of Charos discounts and Sailing ports. (members only) |
 | `ChristmasDinner` | ChristmasDinner | world | yes | The Christmas 2025 Dinner event: scene, NPC dialogue, serving platters, escort and completion cutscene and rewards, running only in its calendar window. |
+| `CinderMaw` | CinderMaw | world | yes | The Cinder Maw, an original lava boss room: ::cindermaw goes in, its Molten rift leads out. |
 | `CommemorativePlaques` | CommemorativePlaques | world | yes | Reading the Clan Cup Trophy on the Giants' Plateau or the Crack the Clue III noticeboard in Falador opens the cba_plaque winners list with live's text. |
 | `CrossFloor` | CrossFloor | world | no | See nearby players, NPCs, ground items and temporary objects on lower floors. |
 | `CustomAnimations` | CustomAnimations | world | yes | Loads the cache editor's animation and graphic assets as custom animations and graphics, and sends them to players at login. |

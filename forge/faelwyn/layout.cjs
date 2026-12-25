@@ -20,6 +20,7 @@ function treetops() {
   for (const n of Object.values(node)) {
     n.low = Math.round(height(n.x, n.y)); level(n.x - 2, n.y - 3, 5, 5, n.low, 4); n.high = n.low + G.LIFT;
     for (let y = -n.r; y <= n.r; y++) for (let x = -n.r; x <= n.r; x++) if (Math.hypot(x, y) <= n.r + .5) { const a = n.x + x, b = n.y + y; flags[i(a, b)] |= 4; used[i(a, b)] |= 2; if (Math.abs(x) <= 1 && Math.abs(y) <= 1) continue; map.floorTile(a, b, () => n.high, OPEN); up.push([a, b]); }
+    for (let y = 0; y <= 1; y++) for (let x = 0; x <= 1; x++) map.top.set(`${n.x + x},${n.y + y}`, n.high);    // under the trunk nobody walks, but a platform is drawn at the height of its middle
     put(`great_${n.who}`, n.x - 1, n.y - 1, (n.x + n.y) & 3); block(n.x - 1, n.y - 1, n.x + 1, n.y + 1); put("ladder", n.x, n.y - 2, 0); put("hatch", n.x, n.y - 2, 0, { plane: 1 }); keep(n.x - 1, n.y - 4, n.x + 1, n.y - 2);
     put(`plat${n.r}_${n.who}`, n.x - n.r, n.y - n.r, 0, { loose: true }); n.open = new Set();
   }
@@ -32,7 +33,7 @@ function treetops() {
       const kind = (v - p) % 4 === 2 ? "bridge3" : v % 2 ? "bridge1" : "bridge2"; put(kind, along ? v : across - 1, along ? across - 1 : v, along ? 0 : 1, { loose: true });
     }
   }
-  for (const n of Object.values(node)) for (let r = 0; r < 4; r++) for (let k = 0; k < 3; k++) if (k !== 0 || !n.open.has(r)) put(`rail${n.r}_${n.who}${k}`, n.x - n.r, n.y - n.r, r, { loose: true });
+  for (const n of Object.values(node)) [[-1, -n.r], [-n.r, -1], [-1, n.r], [n.r, -1]].forEach(([x, y], r) => { if (!n.open.has(r)) put(`rail${n.r}_${n.who}`, n.x + x, n.y + y, r, { loose: true }); });
 }
 function ground() {
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
@@ -122,5 +123,8 @@ function build() {
   soften([GRAVEL]);
 }
 build();
+/** The client draws no more than five locs on a tile and drops the rest without a word; one is left free for the dead. */
+const crowd = new Map(); for (const l of map.locs) { if ((map.PIECES[l.name].shape ?? 10) !== 10) continue; const [w, d] = map.size(l.name, l.rot); for (let x = l.x; x < l.x + w; x++) for (let y = l.y; y < l.y + d; y++) { const key = `${x},${y},${l.plane ?? 0}`, n = (crowd.get(key) ?? 0) + 1; crowd.set(key, n); if (n === 5) map.problems.push(`more than four locs at ${key}`); } }
+if (map.problems.some((p) => p.startsWith("more than four"))) throw new Error(map.problems.join("; ").slice(0, 400));
 module.exports = { ...map, G, node, up, steep, PLACE: { up, homes: HOMES, crown: CROWN, traps: TRAPS, grave: GRAVE } };
 if (require.main === module) { const n = {}; for (const l of map.locs) n[l.name] = (n[l.name] ?? 0) + 1; console.log(map.locs.length, "placed", up.length, "tiles in the trees", JSON.stringify(n)); if (map.problems.length) console.log("PROBLEMS", map.problems.length, map.problems.slice(0, 40)); }

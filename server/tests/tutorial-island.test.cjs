@@ -861,14 +861,15 @@ test("a new league or Grid Master character never starts the tutorial", () => {
   }
 });
 
-// OSRS starts every new account on Tutorial Island and has Lumbridge as the first respawn point.
-test("the shipped world.json runs Tutorial Island and spawns in Lumbridge", () => {
+// OSRS starts every new account on Tutorial Island; this world is a showcase of its own areas, and starts them in Lampholm instead.
+test("the shipped world.json starts in Lampholm, not on Tutorial Island, and keeps Lumbridge as its spawn", () => {
   const { resolvePluginEnabled } = require("../dist/plugins/PluginManager");
   const shipped = JSON.parse(require("node:fs").readFileSync(path.join(ROOT, "data/definitions/world.json"), "utf8"));
   const { switches, defaultEnabled } = PluginManager.parsePluginSwitches(shipped);
   const plugin = require("../plugins/areas/TutorialIsland.plugin");
-  assert.equal(resolvePluginEnabled(switches, defaultEnabled, plugin.name, "TutorialIsland", plugin.enabled), true, "the island is on");
-  assert.deepEqual(shipped.spawn, { x: 3222, y: 3218, z: 0 }, "Lumbridge, where the tutorial's Home Teleport lands");
+  assert.equal(resolvePluginEnabled(switches, defaultEnabled, plugin.name, "TutorialIsland", plugin.enabled), false, "the island is off");
+  assert.equal(shipped.pluginConfig["Lampholm:start"], true, "and Lampholm takes its place");
+  assert.deepEqual(shipped.spawn, { x: 3222, y: 3218, z: 0 }, "Lumbridge, where ::home and test accounts go");
 });
 
 test("a test account's onboarding skip ends an unstarted tutorial at the world's spawn, with nothing", () => {

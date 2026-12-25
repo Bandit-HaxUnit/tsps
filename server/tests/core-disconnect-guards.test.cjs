@@ -313,6 +313,26 @@ test('a critically backpressured socket is closed instead of buffering', () => {
   assert.deepEqual(closed, { code: 1013, reason: 'backpressure' });
 });
 
+test('a new login may have its custom content waiting, and only for a while', () => {
+  const channel = stubChannel();
+  channel.send = () => true;
+  const session = new PlayerSession(channel);
+  session.player = { getUsername: () => 'login' };
+  channel.bufferedAmount = NetworkConstants.OUTBOUND_WS_BUFFER_CRITICAL_BYTES * 2;
+  assert.equal(session.sendClientPacket(Buffer.from([1])), true);
+  assert.deepEqual(channel.closes, []);
+  const now = Date.now;
+  Date.now = () => now() + NetworkConstants.OUTBOUND_WS_LOGIN_GRACE_MS + 1;
+  try { assert.equal(session.sendClientPacket(Buffer.from([2])), false); } finally { Date.now = now; }
+  assert.deepEqual(channel.closes, [{ code: 1013, reason: 'backpressure' }]);
+
+  const flooded = stubChannel();
+  const other = new PlayerSession(flooded);
+  other.player = { getUsername: () => 'login' };
+  flooded.bufferedAmount = NetworkConstants.OUTBOUND_WS_BUFFER_LOGIN_BYTES;
+  assert.equal(other.sendClientPacket(Buffer.from([1])), false, 'even a login has a limit');
+});
+
 test('synchronous packets coalesce into a single browser frame', async () => {
   const frames = [];
   const channel = {

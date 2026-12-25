@@ -100,7 +100,7 @@ test("dying costs nothing but the fight; the other player goes on", async (t) =>
   for (let i = 0; i < 40 && fightOf(v.player); i++) { friend.player.setHitpoints(99); v.tick(); if (fightOf(v.player) && v.player.getHitpoints() > 1) v.player.setHitpoints(1); }
   v.ticks(4);
   assert.equal(fightOf(v.player), null, "out of it"); assert.equal(worn(), before, "with everything they wore");
-  assert.equal(v.player.getHitpoints(), 99); assert.ok(v.player.getLocation().getX() > 3000, `outside: ${v.player.getLocation()}`);
+  assert.equal(v.player.getHitpoints(), 99); assert.ok(v.player.getLocation().getX() < 832 && v.player.getLocation().getY() < 4928, `outside, on Lampholm: ${v.player.getLocation()}`);
   assert.deepEqual(fight.players, [friend.player]); fight.leave(friend.player); v.ticks(2); assert.equal(fights.size, 0);
 });
 

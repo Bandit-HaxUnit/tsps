@@ -125,7 +125,7 @@ class Fight {
   died(npc) {
     if (this.won || !this.foes.some((k) => up[k] === npc)) return; this.won = true; this.seen = null; const here = this.here, { mode } = this, spots = Object.fromEntries(Object.keys(up).map((k) => [k, local(up[k])])); away = TALKS + 10; this.end();
     for (const p of here) { Story.change(p, { beat: mode }); if (mode !== "both") Respect.add(p, mode, 5); }
-    E.later(5, () => { for (const side of Object.keys(LEADERS)) { const beaten = mode !== side, at = beaten ? spots[side] : LEADERS[side].at, them = make(side, 0, null, at, true); if (!them) continue; them.__beaten = beaten; kneeling.push(them); them.setPositionToFace(tile(...spots[S.other(side)])); if (beaten) E.pose(them, BUILD, "dance"); } for (const p of here) if (E.alive(p) && roomOf(p)) chosen(p); });
+    E.later(5, () => { for (const side of Object.keys(LEADERS)) { const beaten = mode !== side, at = beaten ? spots[side] : LEADERS[side].at, them = make(side, 0, null, at, true); if (!them) continue; them.__beaten = beaten; kneeling.push(them); them.setPositionToFace(tile(...spots[S.other(side)])); if (beaten) E.pose(them, BUILD, "kneel"); } for (const p of here) if (E.alive(p) && roomOf(p)) chosen(p); });
   }
 
   // ---------------------------------------------------------------- what Ithrenn does
@@ -182,7 +182,7 @@ class Fight {
   tick() {
     if (this.over) return; this.clock++; this.seen = null; const due = this.queue.filter((e) => e.at <= this.clock); this.queue = this.queue.filter((e) => e.at > this.clock); for (const e of due) { if (this.over) return; e.run(); }
     if (this.over || this.standing.some((side) => up[side].getHitpoints() <= 0)) return; this.seen = null; this.bar(); if (!this.here.length) { if (++this.alone > ALONE) this.end(); return; } this.alone = 0;
-    for (const side of this.downs) if (this.clock % KNEEL === 0) this.pose(side, "dance"); this.help(); if (this.immune || this.over) return;
+    for (const side of this.downs) if (this.clock % KNEEL === 0) this.pose(side, "kneel"); this.help(); if (this.immune || this.over) return;
     if (this.mode !== "both" && !this.phase && up[this.foes[0]].getHitpoints() <= this.maximum * this.spec.half) { const [side] = this.foes; this.phase = 1; this.turn = 0; this.queue = []; this.speak(side, side === "silver" ? "fwithhalf" : "fwmaehalf"); this.pose(side, "invoke"); E.shake(this.here, 3); this.next = this.clock + 5; return; }
     if (this.clock % 2 === 0) { for (const side of this.standing) { const to = this.target(side); this.walks(side, to && local(to), side === "silver" ? 1 : 3); if (to && !(this.held[side] > this.clock)) this.face(side, to); } if (this.ally) this.walks(this.ally, this.middle(this.foes[0]), this.ally === "silver" ? 1 : 4); }
     if (this.clock < this.next) return;
@@ -228,7 +228,7 @@ function playerDied(event) {
   const { player } = event; if (!S.isHere(player)) return; const { Skill } = S.core(), skills = player.getSkillManager(); event.handled = true; player.moveTo(S.at(...WAKES));
   for (const skill of [Skill.HITPOINTS, Skill.PRAYER]) if (skills.getCurrentLevel(skill) < skills.getMaxLevel(skill)) skills.setCurrentLevel(skill, skills.getMaxLevel(skill), true); player.sendMessage("You wake up on a bed of leaves, by the water. Somebody has carried you here, and folded your hands. When you sit up they are rather embarrassed. (You have lost nothing)");
 }
-function tick() { clock++; if (clock % KNEEL === 0) for (const npc of kneeling) if (npc.__beaten) E.pose(npc, BUILD, "dance"); if (away > 0 && --away === 0) rest(); duel(); }
+function tick() { clock++; if (clock % KNEEL === 0) for (const npc of kneeling) if (npc.__beaten) E.pose(npc, BUILD, "kneel"); if (away > 0 && --away === 0) rest(); duel(); }
 function register(api) {
   api.onCanAttack(mayStrike); api.onNpcBeforeDeath((event) => { if (fight?.survives(event.npc)) event.preventDeath = true; }); api.onNpcDeath((event) => { fight?.died(event.npc); });
   for (const side of Object.keys(LEADERS)) api.onNpcImmune(NPC[`fw_${LEADERS[side].key}`], (event) => { const k = sideOf(event.npc); if (k && (!fight || fight.immune || fight.ally === k || fight.downs.has(k))) event.immune = true; });

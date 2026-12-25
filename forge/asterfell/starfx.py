@@ -47,9 +47,9 @@ def ray(): c = Model(FX, 13); [flat(c, [(x0, -.5), (x1, -.5), (x1, .5), (x0, .5)
 @effect("wail", "shock", 100)                                 # the star screams: a wave across the bowl
 def wail(): c = Model(FX, 14); [ring_(c, r, w, z, col, "core", 30) for r, w, z, col in ((2.2, .12, .30, WHITE), (1.9, .10, .45, ROSE_), (1.6, .08, .60, VIO))]; return c
 @effect("bolt", "spin", 110)                                  # what the elder and the star throw: light
-def bolt(): c = Model(FX, 15); c.ball((0, 0, 1.0), .20, WHITE, 2, bone="core"); [c.tube([((0, 0, 1.0), .10), ((S_(a) * .5, C_(a) * .5, 1.0 + .3 * math.sin(a)), 0)], 4, [GOLDY, WHITE][k % 2], bone="core") for k, a in enumerate(range(0, 360, 45))]; return c
-@effect("splinter", "spin", 100)                              # and what is not light
-def splinter(): c = Model(FX, 16); [shard(c, (x, y, .8), h, .08, col, (0, 0), 20 * h) for x, y, h, col in ((0, 0, .8, WHITE), (.2, .1, .5, VIO), (-.18, .05, .6, LILAC))]; return c
+def bolt(): c = Model(FX, 15); c.ball((0, 0, .1), .20, WHITE, 2, bone="core"); [c.tube([((0, 0, .1), .10), ((S_(a) * .5, C_(a) * .5, .1 + .3 * math.sin(a)), 0)], 4, [GOLDY, WHITE][k % 2], bone="core") for k, a in enumerate(range(0, 360, 45))]; return c
+@effect("splinter", "drift", 100)                             # and what is not light: its points go first (-y is the front of whatever flies)
+def splinter(): c = Model(FX, 16); [c.tube([((x, y + .35 * h, z), 0), ((x, y + .12 * h, z), .085), ((x, y - .65 * h, z), 0)], 5, col, bone="core", flat=True) for x, y, z, h, col in ((0, 0, .1, 1.0, WHITE), (.18, .16, .06, .62, VIO), (-.17, .12, .16, .72, LILAC))]; return c
 @effect("hush", "shock", 110)                                 # it is calm
 def hush(): c = Model(FX, 17); ring_(c, 1.5, .10, .2, GOLDY, "core", 28); star(c, .25, 1.2, WHITE, "core", 8, .10); return c
 @effect("homeward", "homeward", 120)                          # it goes up, curled small, turning over and over
@@ -67,6 +67,7 @@ ANIMS = dict(
     burst=(45, 3, keyed([(0, {"core": {"scale": sc(.4, .05)}, "ring": {"scale": sc(.3)}}), (.20, {"core": {"scale": sc(1, 1.1)}, "ring": {"scale": sc(1.1)}}), (.6, {"core": {"scale": sc(1.1, .8), "turn": (0, 14, 0)}, "ring": {"scale": sc(1)}}), (1, {"core": {"scale": sc(1.15, .02), "turn": (0, 22, 0)}, "ring": {"scale": sc(.1)}})])),
     linger=(210, 7, keyed([(0, {"all": {"scale": sc(.3, 1)}}), (.08, {"all": {"scale": sc(1, 1)}}), (.90, {"all": {"scale": sc(1, 1)}}), (1, {"all": {"scale": sc(.05, 1)}})])),
     spin=(40, 4, keyed([(0, {"core": {"turn": (0, 0, 0)}}), (.5, {"core": {"turn": (0, 128, 0)}}), (1, {"core": {"turn": (0, 255, 0)}})])),
+    drift=(40, 4, keyed([(0, {"core": {"move": (0, 0, 0)}}), (.5, {"core": {"move": (0, -4, 0)}}), (1, {"core": {"move": (0, 0, 0)}})])),
     shock=(60, 4, keyed([(0, {"core": {"scale": sc(.1, .4)}}), (.3, {"core": {"scale": sc(.7, 1), "turn": (0, 20, 0)}}), (.75, {"core": {"scale": sc(1.8, .8), "turn": (0, 40, 0)}}), (1, {"core": {"scale": sc(2.6, .05), "turn": (0, 48, 0)}})])),
     rise=(60, 4, keyed([(0, {"core": {"scale": sc(.8, .05)}, "ring": {"scale": sc(.3)}}), (.45, {"core": {"scale": sc(1, 1.1), "turn": (0, 40, 0)}, "ring": {"scale": sc(1)}}), (.8, {"core": {"scale": sc(.9, 1), "turn": (0, 70, 0), "move": (0, -30, 0)}, "ring": {"scale": sc(1)}}), (1, {"core": {"scale": sc(.5, .1), "turn": (0, 90, 0), "move": (0, -90, 0)}, "ring": {"scale": sc(.05)}})])))
 def build(out, look=None):

@@ -38,11 +38,11 @@ def petals(): c = Model(FX, 12); [leaf(c, S_(137.5 * k) * .38, C_(137.5 * k) * .
 @effect("mend", "rise", 115)
 def mend(): c = Model(FX, 13); [leaf(c, S_(137.5 * k) * .34, C_(137.5 * k) * .34, .15 + .12 * k, .40, 70 * k, [LEAFL, WHITE][k % 2]) for k in range(11)]; ring_(c, .5, .08, .03, LEAFL, "ring"); return c
 @effect("moonbolt", "spin", 120)
-def moonbolt(): c = Model(FX, 14); c.tube([((S_(a) * .30, 0, 1 + C_(a) * .30), .02 + .07 * S_((a - 100) / 260 * 180)) for a in range(100, 361, 20)], 5, MOON, bone="core"); c.ball((0, 0, 1.0), .10, WHITE, 1, bone="core"); [c.tube([((0, 0, 1), .05), ((S_(a) * .55, C_(a) * .25, 1 + C_(a) * .3), 0)], 4, VIOLETL, bone="core") for a in (30, 150, 270)]; return c
+def moonbolt(): c = Model(FX, 14); c.tube([((S_(a) * .30, 0, .1 + C_(a) * .30), .02 + .07 * S_((a - 100) / 260 * 180)) for a in range(100, 361, 20)], 5, MOON, bone="core"); c.ball((0, 0, .1), .10, WHITE, 1, bone="core"); [c.tube([((0, 0, .1), .05), ((S_(a) * .55, C_(a) * .25, .1 + C_(a) * .3), 0)], 4, VIOLETL, bone="core") for a in (30, 150, 270)]; return c
 @effect("leafbolt", "spin", 115)
-def leafbolt(): c = Model(FX, 15); [leaf(c, S_(a) * .22, 0, 1 + C_(a) * .22, .7, a, [SILVER, WHITE, LEAFL][k]) for k, a in enumerate((0, 120, 240))]; return c
-@effect("shaft", "drift", 90)                                 # one arrow, flying
-def shaft(): c = Model(FX, 16); c.tube([((0, -.5, 1), .02), ((0, .45, 1), .02)], 5, WOODC, bone="core"); c.tube([((0, .45, 1), .05), ((0, .66, 1), 0)], 4, SILVER, bone="core"); [c.hull([(0, -.5, 1), (0, -.28, 1), (S_(a) * .10, -.54, 1 + C_(a) * .10), (S_(a) * .10, -.40, 1 + C_(a) * .10)], WHITE, bone="core") for a in (0, 120, 240)]; return c
+def leafbolt(): c = Model(FX, 15); [leaf(c, S_(a) * .22, 0, .1 + C_(a) * .22, .7, a, [SILVER, WHITE, LEAFL][k]) for k, a in enumerate((0, 120, 240))]; return c
+@effect("shaft", "drift", 90)                                 # one arrow, flying: whatever flies has its front at -y, as everything that walks, and lies on its line of flight
+def shaft(): c = Model(FX, 16); c.tube([((0, .5, .1), .02), ((0, -.45, .1), .02)], 5, WOODC, bone="core"); c.tube([((0, -.45, .1), .05), ((0, -.66, .1), 0)], 4, SILVER, bone="core"); [c.hull([(0, .5, .1), (0, .28, .1), (S_(a) * .10, .54, .1 + C_(a) * .10), (S_(a) * .10, .40, .1 + C_(a) * .10)], WHITE, bone="core") for a in (0, 120, 240)]; return c
 @effect("moon", "linger", 118)                                # a moon lies on the floor: it will go off
 def moon(): c = Model(FX, 17); [flat(c, [(S_(a) * .46, C_(a) * .46), (S_(a + 20) * .46, C_(a + 20) * .46), (S_(a + 20) * .30 + .10, C_(a + 20) * .30), (S_(a) * .30 + .10, C_(a) * .30)], .03, MOON, "all") for a in range(100, 440, 20)]; c.ball((0, 0, .42), .13, VIOLETL, 1, bone="all"); return c
 @effect("blood", "burst", 70)                                 # not gory: leaves, and a dark ring

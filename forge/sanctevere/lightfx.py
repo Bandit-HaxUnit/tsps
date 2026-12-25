@@ -37,7 +37,7 @@ def bell(): c = Model(FX, 8); ring_(c, 1.5, .12, .35, WHITE, "core", 28); ring_(
 @effect("verdict", "mark", 110)                               # the ring closes round somebody
 def verdict(): c = Model(FX, 9); ring_(c, 1.45, .12, .04, GOLDY, "all", 28); ring_(c, 1.2, .05, .04, WHITE, "all", 28); [tongue(c, S_(a) * 1.36, C_(a) * 1.36, .04, .9, WHITE, "all") for a in range(0, 360, 45)]; return c
 @effect("bolt", "spin", 115)
-def bolt(): c = Model(FX, 10); c.ball((0, 0, 1.0), .17, WHITE, 2, bone="core"); c.tube([((S_(a) * .34, 0, 1.0 + C_(a) * .34), .035) for a in range(0, 361, 30)], 4, GOLDY, bone="core"); [c.tube([((S_(a) * .34, 0, 1 + C_(a) * .34), .04), ((S_(a) * .52, 0, 1 + C_(a) * .52), 0)], 4, GOLDY, bone="core") for a in range(0, 360, 60)]; return c
+def bolt(): c = Model(FX, 10); c.ball((0, 0, .1), .17, WHITE, 2, bone="core"); c.tube([((S_(a) * .34, 0, .1 + C_(a) * .34), .035) for a in range(0, 361, 30)], 4, GOLDY, bone="core"); [c.tube([((S_(a) * .34, 0, .1 + C_(a) * .34), .04), ((S_(a) * .52, 0, .1 + C_(a) * .52), 0)], 4, GOLDY, bone="core") for a in range(0, 360, 60)]; return c
 @effect("steam", "rise", 100)
 def steam(): c = Model(FX, 11); [c.ball((S_(a) * .28, C_(a) * .28, .2 + .17 * k), .16 + .02 * (k % 3), (9, 0, 92 + 4 * (k % 4)), 1, bone="core", alpha=90) for k, a in enumerate(137.5 * k for k in range(9))]; return c
 @effect("flare", "rise", 115)                                 # a tomb's lamps take
@@ -45,7 +45,7 @@ def flare(): c = Model(FX, 12); [tongue(c, S_(a) * r, C_(a) * r, .1, h, col) for
 @effect("drain", "rise", 90)                                  # something goes out of somebody
 def drain(): c = Model(FX, 13); [c.ball((S_(a) * .30, C_(a) * .30, .2 + .14 * k), .06 - .002 * k, [(10, 2, 112), RED][k % 3 == 2], 1, bone="core") for k, a in enumerate(137.5 * k for k in range(12))]; ring_(c, .46, .08, .03, DRED, "ring"); return c
 @effect("shadow", "spin", 90)                                 # what Azrekhan throws
-def shadow(): c = Model(FX, 14); c.ball((0, 0, 1.0), .20, BLACK_, 2, bone="core"); [c.tube([((0, 0, 1.0), .11), ((S_(a) * .52, C_(a) * .52, 1.0 + .3 * math.sin(a)), 0)], 4, [RED, NIGHT_][k % 2], bone="core") for k, a in enumerate(range(0, 360, 45))]; return c
+def shadow(): c = Model(FX, 14); c.ball((0, 0, .1), .20, BLACK_, 2, bone="core"); [c.tube([((0, 0, .1), .11), ((S_(a) * .52, C_(a) * .52, .1 + .3 * math.sin(a)), 0)], 4, [RED, NIGHT_][k % 2], bone="core") for k, a in enumerate(range(0, 360, 45))]; return c
 @effect("claw", "burst", 90)                                  # it comes up through the floor
 def claw(): c = Model(FX, 15); [c.tube([((S_(a) * .30, C_(a) * .30, 0), .10), ((S_(a) * .42, C_(a) * .42, .7), .07), ((S_(a) * .12, C_(a) * .12, 1.35), 0)], 5, [NIGHT_, (0, 5, 16)][k % 2], bone="core") for k, a in enumerate(range(10, 370, 72))]; rays(c, 9, .1, .6, .03, 10, [RED, BLACK_], "ring"); return c
 @effect("rite", "linger", 90)                                 # his circle, for as long as it lasts

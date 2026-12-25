@@ -2,6 +2,7 @@
 
 /** The air and the light over Yulemourne: a blue evening, the black minute of midnight, and one morning. */
 const S = require("./Shared.Yulemourne");
+const Air = require("../Air.Areas");
 const Midnight = require("./Midnight.Yulemourne");
 const Cold = require("./Cold.Yulemourne");
 
@@ -38,7 +39,7 @@ function moodOf(player) {
   if (hour === "night") return hour;
   return Cold.windy(l) ? "mountain" : t[1] < 62 ? "forest" : "eve";
 }
-const send = (player, mood) => player.getSession?.()?.sendClientPacket?.(S.core().encodePluginMessage("mood", MOODS[mood]));
+const send = (player, mood) => Air.give(S.core(), player, "yulemourne", MOODS[mood]);
 function tick() {
   for (const player of S.present()) {
     const mood = scene(player) ?? moodOf(player);

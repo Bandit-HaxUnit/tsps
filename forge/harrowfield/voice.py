@@ -9,6 +9,7 @@
   voice.py --area yulemourne --fish saltmourn/wife ...  a line of another area will do as well
   voice.py --area yulemourne --spoken ybread ...  what somebody in <area>/spoken.json says, in the voice described in SPEAKERS
   voice.py --area yulemourne --router eve ...  Gemini through OpenRouter (paid), several lines at once
+  voice.py --area lampholm --talk [names]   the pages of a conversation (forge/<area>/talk.cjs lists them) into <area>/talk, through OpenRouter; drops those nobody says any more
   voice.py --from DIR      no recording: take DIR/<name>.wav
 The words are the captions of the tour. The keys are read from ~/.config/harrowfield/{gemini,openrouter}.key and never stored here.
 """
@@ -23,7 +24,7 @@ MODEL = "gemini-3.8-flash-tts"
 NARRATOR = ("Gacrux", "slow, hushed and warm, a storyteller by a fire, slightly ominous")
 """An area with a narrator of its own; the others share the one above."""
 NARRATORS = {"yulemourne": ("Alnilam", "A deep male storyteller telling an old dark tale by the fire: low chest voice, slow, hushed and warm, slightly ominous, unhurried pauses between sentences")}
-NARRATORS["mascarelle"] = NARRATORS["asterfell"] = NARRATORS["sanctevere"] = NARRATORS["faelwyn"] = NARRATORS["yulemourne"]
+NARRATORS["mascarelle"] = NARRATORS["asterfell"] = NARRATORS["sanctevere"] = NARRATORS["faelwyn"] = NARRATORS["lampholm"] = NARRATORS["yulemourne"]
 
 """Who speaks <area>/spoken.json: directions for an invented voice (nobody's recording goes with them), and what is done to it: slower and lower, in a big hall."""
 SPEAKERS = {"yulemourne": ("a gigantic, ancient, weary old man, extremely deep gravelly bass, slow and gentle, almost kind, breath like cold wind, very quiet menace",
@@ -43,6 +44,11 @@ SPEAKERS["sanctevere"] = {
 SPEAKERS["faelwyn"] = {
     "i": ("an ageless elven swordsmaster of no certain gender, low clear androgynous voice, dry and weary, a wry smile in it, short breath after long fighting, old grief kept well down", "asetrate=44100*0.97,aresample=44100,atempo=1.10,aecho=0.85:0.5:60|120:0.16|0.09,highpass=f=80,equalizer=f=2600:t=q:w=1.2:g=2"),
     "m": ("an ageless elven sorceress, cool silvery contralto, precise and proud, softly mocking, every word placed like glass, with heartbreak right under the surface", "aresample=44100,atempo=1.10,aecho=0.85:0.55:90|180:0.24|0.15,highpass=f=110,equalizer=f=4200:t=q:w=1.2:g=2")}
+"""Who talks in <area>/talk, by the beginning of a recording's name: a voice of Gemini's, directions, and what is done to it."""
+TALKERS = {"lampholm": {
+    "lk": ("Algenib", "A very old, gentle lamp keeper talking quietly to a visitor: kind, calm, a little amused, slightly absent-minded, soft gravelly voice, natural conversational pace, never ominous", None),
+    "lm": ("Orus", "A man in his thirties, an adventurer, in friendly conversation: relaxed low baritone, clear chest voice, curious, natural, brief, everyday tone, not theatrical, not whispering", None),
+    "lf": ("Sulafat", "A young adventurer in friendly conversation: curious, open, natural, brief, everyday tone, not theatrical", None)}}
 def speaker(name):
     if AREA_NAME == "faelwyn": return SPEAKERS["faelwyn"]["m" if "mae" in name else "i"]
     who = SPEAKERS[AREA_NAME]; return who[name[0]] if isinstance(who, dict) else who
@@ -97,7 +103,28 @@ def keep(name, wav, shape=None):
                     "-ar", "24000", "-ac", "1", "-b:a", "64k", mp3], check=True)
     return round(float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", mp3])), 2)
 
+def talk(names):
+    global OUT
+    OUT = os.path.join(AREA, "talk"); os.makedirs(OUT, exist_ok=True); index = os.path.join(OUT, "lines.json"); raw = os.path.join(HERE, "../../tmp/voice/raw", AREA_NAME + "-talk"); os.makedirs(raw, exist_ok=True)
+    said = json.loads(subprocess.check_output(["node", os.path.join(HERE, "..", AREA_NAME, "talk.cjs")])); lengths = json.load(open(index)) if os.path.exists(index) else {}
+    for old in [n for n in lengths if n not in said]:
+        del lengths[old]; mp3 = os.path.join(OUT, f"{old}.mp3"); os.path.exists(mp3) and os.remove(mp3)
+    def one(name):
+        who, text = said[name]; voice, style, shape = TALKERS[AREA_NAME][who]; wav = os.path.join(raw, f"{name}.wav")
+        for left in (2, 1, 0):
+            try: record_router(text, voice, style, wav); return keep(name, wav, shape)
+            except Exception:
+                if not left: raise
+                time.sleep(2)
+    todo = [n for n in said if (n in names if names else n not in lengths)]
+    with ThreadPoolExecutor(4) as pool:
+        for n, job in [(n, pool.submit(one, n)) for n in todo]:
+            if job.exception(): print("not recorded:", n, job.exception()); continue
+            lengths[n] = job.result(); print(n, lengths[n], "s", said[n][1][:60], flush=True)
+    json.dump(lengths, open(index, "w"), indent=2, sort_keys=True); print(len(lengths), "of", len(said))
+
 def main(args):
+    if "--talk" in args: args.remove("--talk"); return talk(args)
     global MODEL
     if "--lite" in args: args.remove("--lite"); MODEL = "gemini-3.8-flash-lite-tts"
     os.makedirs(OUT, exist_ok=True); index = os.path.join(OUT, "lines.json"); raw = os.path.join(HERE, "../../tmp/voice/raw"); os.makedirs(raw, exist_ok=True)

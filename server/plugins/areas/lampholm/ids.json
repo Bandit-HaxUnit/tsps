@@ -1,0 +1,41 @@
+{
+  "base": {
+    "x": 768,
+    "y": 4864
+  },
+  "npcs": {
+    "lh_lamplighter": 60670
+  },
+  "locs": {
+    "gate_harrowfield": 64772,
+    "back_harrowfield": 64773,
+    "gate_saltmourn": 64774,
+    "back_saltmourn": 64775,
+    "gate_yulemourne": 64776,
+    "back_yulemourne": 64777,
+    "gate_mascarelle": 64778,
+    "back_mascarelle": 64779,
+    "gate_asterfell": 64780,
+    "back_asterfell": 64781,
+    "gate_sanctevere": 64782,
+    "back_sanctevere": 64783,
+    "gate_faelwyn": 64784,
+    "back_faelwyn": 64785,
+    "gate_sundered": 64786,
+    "gate_unlit": 64787,
+    "isle": 64788,
+    "sky": 64789,
+    "firstlamp": 64790,
+    "kitchest": 64791,
+    "bankchest": 64792,
+    "lampbook": 64793,
+    "bench": 64794,
+    "lowlamp": 64795,
+    "boulder": 64796,
+    "tuft": 64797,
+    "starflower": 64798,
+    "drift1": 64799,
+    "drift2": 64800,
+    "drift3": 64801
+  }
+}

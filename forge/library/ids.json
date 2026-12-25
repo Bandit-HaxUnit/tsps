@@ -264,7 +264,8 @@
   "fw_restdusk": 261,
   "fw_restnight": 262,
   "fw_mender": 263,
-  "fw_keeper": 264
+  "fw_keeper": 264,
+  "lh_lamplighter": 265
  },
  "builds": {
   "man": 0,

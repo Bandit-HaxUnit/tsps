@@ -2,6 +2,7 @@
 
 /** The air and the light over Mascarelle: a gold evening that never ends, the grey minute, and what is under the streets. */
 const S = require("./Shared.Mascarelle");
+const Air = require("../Air.Areas");
 const Freeze = require("./Freeze.Mascarelle");
 
 const MOODS = {
@@ -24,7 +25,7 @@ function moodOf(player) {
   if (room) return rooms(player, room) ?? (room === "ballroom" && (Freeze.isStill() || Freeze.isSilent()) ? "ballroom_still" : room);
   return S.local(l) ? Freeze.phase() : "none";
 }
-const send = (player, mood) => player.getSession?.()?.sendClientPacket?.(S.core().encodePluginMessage("mood", MOODS[mood]));
+const send = (player, mood) => Air.give(S.core(), player, "mascarelle", MOODS[mood]);
 function tick() {
   for (const player of S.present()) {
     const mood = scene(player) ?? moodOf(player);

@@ -155,6 +155,8 @@ export class PlayerSession {
   private packetFlushScheduled = false;
   protected player?: Player;
   private lastBackpressureLogAt = 0;
+  /** When the first packet for a player was sent: the login's custom content follows at once. */
+  private playerSince = 0;
   private networkPerfStartedAt = Date.now();
   private networkPerfBytes = 0;
   private networkPerfMaxBufferedBytes = 0;
@@ -457,7 +459,7 @@ export class PlayerSession {
     if (!this.isBinaryChannelOpen() || typeof this.channel.send !== "function") {
       return false;
     }
-    if (this.getBufferedAmount() >= NetworkConstants.OUTBOUND_WS_BUFFER_CRITICAL_BYTES) {
+    if (this.isCriticallyBackpressured()) {
       this.closeBackpressuredWebSocket("critical_buffered_amount");
       return false;
     }
@@ -506,7 +508,7 @@ export class PlayerSession {
     this.pendingPackets = [];
     this.pendingPacketBytes = 0;
     if (!this.isBinaryChannelOpen() || typeof this.channel.send !== "function") return false;
-    if (this.getBufferedAmount() >= NetworkConstants.OUTBOUND_WS_BUFFER_CRITICAL_BYTES) {
+    if (this.isCriticallyBackpressured()) {
       this.closeBackpressuredWebSocket("critical_buffered_amount");
       return false;
     }
@@ -530,7 +532,7 @@ export class PlayerSession {
     // No world slot yet (a bot whose mirror started as it was spawned): a sync encoded now would be for index 0, and its encoder
     // state would stay wrong for the whole session. The first flush after the world adds the player starts the stream, as a login's does.
     if (typeof player.getIndex === "function" && !((player.getIndex() as number | undefined) ?? 0)) return;
-    if (this.getBufferedAmount() >= NetworkConstants.OUTBOUND_WS_BUFFER_CRITICAL_BYTES) {
+    if (this.isCriticallyBackpressured()) {
       this.closeBackpressuredWebSocket("critical_buffered_amount");
       return;
     }
@@ -1181,6 +1183,19 @@ export class PlayerSession {
     return typeof amount === "number" && Number.isFinite(amount) && amount > 0
       ? amount
       : 0;
+  }
+
+  /**
+   * A login sends every custom model in one go, more than a healthy browser can take in at once,
+   * so a new login may have more waiting for a short while. After that the usual limit holds.
+   */
+  private isCriticallyBackpressured(): boolean {
+    if (this.player && this.playerSince === 0) this.playerSince = Date.now();
+    const loggingIn = this.playerSince !== 0 && Date.now() - this.playerSince < NetworkConstants.OUTBOUND_WS_LOGIN_GRACE_MS;
+    const limit = loggingIn
+      ? Math.max(NetworkConstants.OUTBOUND_WS_BUFFER_LOGIN_BYTES, NetworkConstants.OUTBOUND_WS_BUFFER_CRITICAL_BYTES)
+      : NetworkConstants.OUTBOUND_WS_BUFFER_CRITICAL_BYTES;
+    return this.getBufferedAmount() >= limit;
   }
 
   private recordNetworkPerf(bytes: number, localPlayers: number, localNpcs: number): void {

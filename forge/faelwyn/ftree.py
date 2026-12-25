@@ -33,17 +33,17 @@ def platform(who, R, seed):
         for k in range(n): s, t = 360 * (k + .5 * (j % 2)) / n, 360 * (k + 1 + .5 * (j % 2)) / n; c.hull([(S_(v) * q, C_(v) * q, z) for v in (s + 3.6 / a1, t - 3.6 / a1) for q in (a0 + .02, a1 - .02) for z in (-.13, .0)], tone(WOODL if (k * 7 + j * 3) % 5 else WOOD, r.uniform(-6, 5) - (8 if j == 0 else 0)), flat=True)
     n = 28; [c.hull([(S_(v) * q, C_(v) * q, z) for v in (360 * k / n, 360 * (k + 1) / n) for q, z in ((out - .06, -.30), (out + .10, -.30), (out - .06, .07), (out + .12, .07))], W(BARK), flat=True) for k in range(n)]; [c.hull([(S_(v) * (out + .10 + d), C_(v) * (out + .10 + d), z) for v in (360 * k / n + 2, 360 * (k + 1) / n - 2) for d, z in ((0, -.24), (.03, -.24), (0, -.10), (.03, -.10))], W(MAIN[who] if k % 2 else TRIM[who])) for k in range(n)]
     for k in range(8): a = 45 * k + 22.5; curl(c, (S_(a) * .95, C_(a) * .95, -2.6), (S_(a) * (out - .3), C_(a) * (out - .3), -.2), .22, bark, bend=(S_(a) * .35, C_(a) * .35, -.62), n=4, sides=6); [curl(c, (S_(a) * out * .62, C_(a) * out * .62, -1.25), (S_(a + d) * (out - .4), C_(a + d) * (out - .4), -.2), .10, bark, bend=(0, 0, -.2), n=3) for d in (-16, 16)]
-    return c
-def railarc(who, R, k):
-    """A third of a quarter of the rail. Arc 0 lies to the south, where a bridge may take its place."""
-    c = new(300 + k); out = R + (.92 if R == 4 else .88); half0 = math.degrees(math.asin(1.62 / out)); a0, a1 = ((-half0, half0), (half0, 45), (45, 90 - half0))[k]; u = lambda a, z, q=0: (S_(a) * (out + q), -C_(a) * (out + q), z); n = 4 if k == 0 else 3; w = W(BARK)
+    [railarc(c, who, R, k, 90 * side) for side in range(4) for k in (1, 2)]; return c    # one piece with its rail: the client draws no more than five locs on a tile
+def railarc(c, who, R, k, turn=0, up=0):
+    """A third of a quarter of the rail, turned to one of the four sides. Arc 0 lies in the middle of a side, where a bridge may take its place."""
+    out = R + (.92 if R == 4 else .88); half0 = math.degrees(math.asin(1.62 / out)); a0, a1 = ((-half0, half0), (half0, 45), (45, 90 - half0))[k]; u = lambda a, z, q=0: (S_(a + turn) * (out + q), up - C_(a + turn) * (out + q), z); n = 4 if k == 0 else 3; w = W(BARK)
     for j in range(n + 1): a = a0 + (a1 - a0) * j / n; end = k == 0 and j in (0, n); c.tube([(u(a, -.05), .055), (u(a, .5, .05), .045), (u(a, .95 if not end else 1.5, -.02), .035 if not end else .05)], 5, w); end and lantern_(c, *u(a, 1.62, .10), who, .8, .05)
     for z, q in ((.92, .015), (.50, .012)): pts = np.linspace(a0, a1, n * 2 + 1); c.tube([(u(a, z - (.09 if j % 2 else 0)), .024) for j, a in enumerate(pts)], 4, W(ROPE if z < .9 else TRIM[who]))
     r = random.Random(k + R); [c.hull([u(a, .92 - (.05)), u(a + 1.2, .74), u(a - 1.2, .74), u(a, .58, .03)], tone(LEAVES[who][j % 4], 0)) for j, a in enumerate(np.linspace(a0 + 2, a1 - 2, 6))]; return c
 for who_ in ("silver", "dusk", "pale"):
     for R_ in (4, 5):
         piece(f"plat{R_}_{who_}", size=(2 * R_ + 1, 2 * R_ + 1), clip=0, plane=1, low=False)(lambda who=who_, R=R_: platform(who, R, 200 + R))
-        for k_ in range(3): piece(f"rail{R_}_{who_}{k_}", size=(2 * R_ + 1, 2 * R_ + 1), clip=0, plane=1, low=False)(lambda who=who_, R=R_, k=k_: railarc(who, R, k))
+        piece(f"rail{R_}_{who_}", size=(3, 1), clip=0, plane=1, low=False)(lambda who=who_, R=R_: railarc(new(300), who, R, 0, up=R))
 def bridge(seed):
     """One tile of a rope bridge three tiles wide; it runs along x."""
     c = new(seed); r = c.rng; [box(c, (-.5 + .25 * k + .02, -1.42, -.09), (-.5 + .25 * (k + 1) - .02, 1.42, .0), tone(WOODL if (k + seed) % 3 else WOOD, r.uniform(-8, 6)), turn=r.uniform(-1.2, 1.2)) for k in range(4)]

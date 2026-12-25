@@ -22,6 +22,9 @@ function command({ player, parts }) {
   }
   const fight = new Fight(); fight.add(player); fight.start(Number(wanted) || 1);
 }
+/** The dark gate on Lampholm asks whose fight can still be joined, and sends people in. */
+function openFights(request) { request.open.push(...[...fights].filter((fight) => fight.canJoin()).map((fight) => fight.players[0]?.getUsername()).filter(Boolean)); }
+const enter = ({ player, name }) => command({ player, parts: ["sundered", ...(name ? [name] : [])] });
 /** The rifts between the worlds. */
 function cross({ player }) {
   const fight = fightOf(player); if (!fight) return false;
@@ -55,5 +58,7 @@ module.exports = {
     api.onShouldDropItemsOnDeath(keepItems);
     api.onPlayerDeath(died);
     api.onPlayerLogin(login);
+    api.onCustomEvent("sundered-god:open-fights", openFights);
+    api.onCustomEvent("sundered-god:enter", enter);
   },
 };

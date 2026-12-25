@@ -2,6 +2,7 @@
 
 /** The air over Sanctevere: always a fine morning, wide and gold, so that the cathedral can be seen from everywhere. Underneath it isn't. */
 const S = require("./Shared.Sanctevere");
+const Air = require("../Air.Areas");
 
 const MOODS = {
   day: { sky: 0x9cc6ea, fog: [34, 84], view: 84, tint: [7, 90, 8], weather: "Clear" },
@@ -30,7 +31,7 @@ function moodOf(player) {
   const at = S.local(l); if (!at) return "none";
   return NAVE.some(([x0, y0, x1, y1]) => at[0] >= x0 && at[0] <= x1 && at[1] >= y0 && at[1] <= y1) ? "nave" : sky(player) ?? "day";
 }
-const send = (player, mood) => player.getSession?.()?.sendClientPacket?.(S.core().encodePluginMessage("mood", MOODS[mood]));
+const send = (player, mood) => Air.give(S.core(), player, "sanctevere", MOODS[mood]);
 function tick() {
   for (const player of S.present()) {
     const mood = scene(player) ?? moodOf(player);

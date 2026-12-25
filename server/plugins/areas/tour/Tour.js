@@ -16,12 +16,25 @@ const { createQuestScenes } = require("../../quests/QuestScenes");
 const LOADING = 2, FADE = 25, DARK = 1, CYCLES_PER_TICK = 30, EASING = "ease_in_out_sine", CARD_TICKS = 5;
 let shared = null, tours = [];
 
+/** Keeps an actor turned to the tile it was last told to face. A client that loads it again in the middle of a shot draws it facing south, and never hears of
+ *  a turn that was sent once; so its angle is sent for as long as it stands there. Once it walks, or watches somebody, it turns as anyone does. */
+function steady(npc) {
+  if (!npc?.getPositionToFace) return npc;
+  const turn = npc.setPositionToFace; let held = null;
+  const hold = (to, instant) => { const from = npc.getLocation(); held = to ? { from, instant, angle: npc.constructor.travelAngle(to.getX() - from.getX(), to.getY() - from.getY()) } : null; };
+  hold(npc.getPositionToFace(), true);
+  npc.setPositionToFace = (to, ...rest) => { hold(to, false); return turn.call(npc, to, ...rest); };
+  npc.getFaceAngle = () => { if (held && !held.from.equals(npc.getLocation())) held = null; return held && !npc.getInteractingMobile() ? { angle: held.angle, instant: held.instant } : null; };
+  return npc;
+}
+
 /** command, help, name; area: its Shared unit; shots, title, credits ({ title, under }); returnTo: the attribute that remembers where they were; voice: folder.
  *  Without a command it is a scene that something else starts, with `start({ player })`; after(player): once it has been seen to the end or skipped. */
 function createTour({ command, help, name, area: S, shots, title, credits, returnTo, voice, after = null }) {
   let scenes = null;
   const touring = new Map();                                  // player -> { from, at, mount, hidden }
-  const isTouring = (player) => touring.has(player);
+  /** Whether somebody is watching a film: this one, or any other that comes through here. */
+  const isTouring = (player) => touring.has(player) || tours.some((tour) => tour.stateOf(player));
   /** Ticks to add before whatever `waits`, so that it comes after the narrator. */
   const waits = (shot) => shot.waits ? Math.max(0, LOADING + Voice.ticks(shot.name) + 1 - shot.waits) : 0;
   const lasts = (shot) => shot.waits ? shot.ticks + waits(shot) : Math.max(shot.ticks, Voice.ticks(shot.name) + 1);
@@ -99,10 +112,11 @@ function createTour({ command, help, name, area: S, shots, title, credits, retur
     }
     tours.push(self); if (voice) Voice.add(voice);
     scenes = createQuestScenes(api, { recoveryAttribute: returnTo });
+    const { actor } = scenes; scenes.actor = (scene, id, at, face, options) => steady(actor(scene, id, at, face, options));
     if (command) api.registerCommand(command, start, api.core.PlayerRights.NONE, help);
     api.onPlayerLogout(loggedOut);
   }
   const self = { name, shots, register, start, isTouring, skip, step, stateOf: (player) => touring.get(player), get scenes() { return scenes; }, shake(player, amount) { for (const slot of [0, 1, 2]) player.getPacketSender().sendCameraShake(slot, 0, amount, 40); }, clear(player) { Widget.write(player, {}); } };
   return self;
 }
-module.exports = { createTour };
+module.exports = { createTour, steady };

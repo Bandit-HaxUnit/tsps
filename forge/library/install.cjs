@@ -7,7 +7,7 @@ const root = path.resolve(__dirname, "../../server"), out = path.join(__dirname,
 const Document = require(path.join(root, "plugins/tools/cache-editor/Document.CacheEditor.cjs")), Files = require(path.join(root, "plugins/world/CustomAnimationFiles.cjs"));
 const START = { npc: 60200, model: 1000500, animation: 50300, head: 1002000, twin: 200, more: 60600 }, ROOM = 800, MOVES = 16, PREFIX = "library";   // a build has room for 16 animations; creatures from number 195 on are NPCs from `more` on, clear of the twins
 const SHOT = { magic: 109, ranged: 10 };                         // the game's own projectiles: a dark curse, an arrow
-const ORDER = ["idle", "walk", "block", "death", "swing", "stab", "slam", "cast", "shoot", "bite", "ram", "rear", "peck", "invoke", "dance", "still"];
+const ORDER = ["idle", "walk", "block", "death", "swing", "stab", "slam", "cast", "shoot", "bite", "ram", "rear", "peck", "invoke", "dance", "still", "kneel"];     // "kneel" is the seventeenth: it takes the number of "peck", as nothing with a beak kneels
 const WHOLE = new Set(["harvest_king", "osric", "osric_bare", "siren", "y_yule", "y_yule_night", "y_hunter", "y_lakething", "y_caller", "y_toy_doll", "m_corvane", "m_valcorin", "m_valcorin_copy", "m_valcorin_bare", "m_death", "m_dancer", "m_guard", "st_oriel", "st_newborn", "st_newborn_calm", "st_husk", "sv_ansgar", "sv_ansgar_free", "sv_first", "sv_first_free", "sv_azrekhan", "sv_azrekhan_free", "sv_knight", "sv_knight2", "sv_roswitha", "fw_blade", "fw_bow", "fw_dancer", "fw_mage", "fw_night", "fw_weaver", "fw_ithrenn", "fw_ithrenn_free", "fw_maevara", "fw_maevara_free"]);                       // fights with a script of his own, so he gets every move he has
 const read = (file) => JSON.parse(fs.readFileSync(file, "utf8")), digest = (hash) => hash.digest("hex").slice(0, 32);
 
@@ -33,7 +33,7 @@ function install(keys) {
     const name = `${PREFIX}_${c.build}_${move}`; if (animations[name]) continue;
     const files = Files.readFolder(path.join(out, "anim", name)), checked = Files.animationFiles(files, name, { getFrameMapData: () => undefined }), hash = createHash("sha256");
     for (const file of [...files.keys()].sort()) hash.update(`${file}\0${files.get(file).length}\0`).update(files.get(file));
-    const id = digest(hash); put("animation", id, files); animations[name] = START.animation + c.buildId * MOVES + ORDER.indexOf(move) % MOVES;
+    const id = digest(hash); put("animation", id, files); animations[name] = START.animation + c.buildId * MOVES + ORDER.indexOf(move === "kneel" ? "peck" : move) % MOVES;
     if (assets.some((a) => a.kind === "animation" && a.id === animations[name])) throw new Error(`animation id ${animations[name]} is taken twice (${name})`);
     assets.push({ kind: "animation", id: animations[name], name, file: `animation/${id}`, hash: id, size: [...files.values()].reduce((n, b) => n + b.length, 0), frames: checked.ids.length, framemaps: checked.framemaps });
   }

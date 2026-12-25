@@ -6,7 +6,7 @@ class Location { constructor(x, y, z = 0) { Object.assign(this, { x, y, z }); } 
 class Item { constructor(id, amount) { Object.assign(this, { id, amount }); } }
 class GameObject { constructor(id, l) { this.id = id; this.l = l; } getLocation() { return this.l; } getId() { return this.id; } }
 class Animation { constructor(id) { this.id = id; } }
-S.bind({ core: { Location, Item, Animation, GameObject, ObjectManager: { register() {}, deregister() {} }, RegionManager: { blocked: () => false }, World: { getPlayers: () => [] }, PlayerRights: { NONE: 0 } }, emitCustomEvent() {} });
+S.bind({ core: { Location, Item, Animation, GameObject, ObjectManager: { register() {}, deregister() {} }, RegionManager: { blocked: () => false }, MapObjects: { getType: () => null }, World: { getPlayers: () => [] }, PlayerRights: { NONE: 0 } }, emitCustomEvent() {} });
 S.say = () => {};
 const sender = new Proxy({}, { get: () => () => sender });
 function person(at = [96, 40]) {
@@ -50,3 +50,9 @@ test("every fighter and beast has drops and something it can do; both at once is
 });
 test("the leaders have a move for everything in their order, and against both everything hurts more", () => { for (const list of [...Boss.ORDER.silver, ...Boss.ORDER.dusk, Boss.GRIEF.silver, Boss.GRIEF.dusk].flat()) assert.equal(typeof Boss.Fight.prototype[list], "function", list); for (const step of Boss.ORDER.both) { const [side, move] = step.split(" "); assert.ok(S.SIDES[side]); assert.equal(typeof Boss.Fight.prototype[move], "function"); } const { one, both } = Boss.SPEC; assert.ok(both.hitpoints * 2 > one.hitpoints); for (const k of ["SWEEP", "TIDE", "ECLIPSE", "SHOT"]) assert.ok(both[k][0] >= one[k][0]); });
 test("everything that is said aloud is written down and recorded", () => { const lines = require(`${D}voice/lines.json`); for (const key of Object.keys(SPOKEN)) assert.ok(lines[key] > 0, key); for (const { name } of [...Tour.SHOTS, ...Object.values(Tour.SCENES).flat()]) assert.ok(lines[name] > 0, name); });
+test("the client can draw every piece of the treetops: no crowded tiles, and a platform is as high as the floor on it", () => {
+  const map = require("../../forge/faelwyn/layout.cjs"), crowd = new Map(); assert.deepEqual(map.problems.filter((p) => /four locs|too low/.test(p)), []);
+  for (const l of map.locs) { if (map.PIECES[l.name].shape !== 10) continue; const [w, d] = map.size(l.name, l.rot); for (let x = l.x; x < l.x + w; x++) for (let y = l.y; y < l.y + d; y++) { const key = `${x},${y},${l.plane ?? 0}`; crowd.set(key, (crowd.get(key) ?? 0) + 1); } }
+  assert.ok(Math.max(...crowd.values()) <= 4, "a fifth is left for one of the dead");
+  for (const n of Object.values(map.node)) for (const [x, y] of [[0, 0], [1, 0], [0, 1], [1, 1], [0, -2], [n.r, 0]]) assert.equal(map.top.get(`${n.x + x},${n.y + y}`), n.high, `${n.name} ${x},${y}`);
+});

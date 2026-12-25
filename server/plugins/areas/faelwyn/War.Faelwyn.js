@@ -48,8 +48,10 @@ function takes(side) {
 }
 
 // ---------------------------------------------------------------- the dead
+/** A body takes the place of any piece of the map with its corner on the same tile, a stretch of bridge for one: it must lie beside it. */
+const bare = (tile) => !S.core().MapObjects.getType(tile, 10, null);
 function lay(side, location) {
-  const at = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1]].map(([x, y]) => E.beside(location, x, y)).find((l) => [l, E.beside(l, 0, 1)].every((t) => !S.core().RegionManager.blocked(t, null) && !fallen.some((f) => E.apart(f.at, t) < 2))); if (!at) return null;
+  const at = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1]].map(([x, y]) => E.beside(location, x, y)).find((l) => bare(l) && [l, E.beside(l, 0, 1)].every((t) => !S.core().RegionManager.blocked(t, null) && !fallen.some((f) => E.apart(f.at, t) < 2))); if (!at) return null;
   if (fallen.length >= BODIES) lift(fallen[0]); const { ObjectManager, GameObject } = S.core(), object = new GameObject(LOC[`fallen_${side}`], at, 10, S.pick([0, 2]), null), body = { side, at, object, until: clock + LIE, by: null };
   ObjectManager.register(object, true); fallen.push(body); return body;
 }

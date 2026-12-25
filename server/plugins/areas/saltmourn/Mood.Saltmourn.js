@@ -2,6 +2,7 @@
 
 /** The air over Saltmourn: a cold teal sky and sea fog, thicker in the low streets, and near dark under the ground. */
 const S = require("./Shared.Saltmourn");
+const Air = require("../Air.Areas");
 
 const MOODS = {
   town: { sky: 0x4a6568, fog: [9, 31] },
@@ -25,7 +26,7 @@ function tick() {
     const mood = moodOf(player);
     if ((given.get(player) ?? "none") === mood) continue;
     given.set(player, mood);
-    player.getSession?.()?.sendClientPacket?.(S.core().encodePluginMessage("mood", MOODS[mood]));
+    Air.give(S.core(), player, "saltmourn", MOODS[mood]);
   }
 }
 module.exports = { MOODS, moodOf, tick };

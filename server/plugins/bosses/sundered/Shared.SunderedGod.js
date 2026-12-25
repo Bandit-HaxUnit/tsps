@@ -8,8 +8,8 @@ const bind = (api) => { state.api = api; };
 const api = () => state.api;
 const core = () => state.api.core;
 
-/** Where players go when they fall, leave or win. */
-const OUTSIDE = { x: 3222, y: 3218, z: 0 };
+/** Where players go when they fall, leave or win: in front of the dark gate on Lampholm. */
+const OUTSIDE = { x: 800, y: 4905, z: 0 };
 const MUSIC = { FIGHT: 894, HEART: 893 };
 const SOUND = { SLAM: 12513, SHATTER: 12454, BLAST: 12512, STAR: 12543, ROAR: 12619 };
 /** Animation lengths and hit moments, in ticks, as forge/sundered/god.py times them. */

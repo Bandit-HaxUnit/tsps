@@ -16,6 +16,9 @@ export class NetworkConstants {
     // single Node event loop spend every tick building and flushing stale updates.
     public static readonly OUTBOUND_WS_BUFFER_HIGH_WATER_BYTES: number = parseInt(process.env.OUTBOUND_WS_BUFFER_HIGH_WATER_BYTES || "1048576", 10) || 1048576;
     public static readonly OUTBOUND_WS_BUFFER_CRITICAL_BYTES: number = parseInt(process.env.OUTBOUND_WS_BUFFER_CRITICAL_BYTES || "4194304", 10) || 4194304;
+    // The custom content sent at login may wait for this long, up to this much.
+    public static readonly OUTBOUND_WS_BUFFER_LOGIN_BYTES: number = 33554432;
+    public static readonly OUTBOUND_WS_LOGIN_GRACE_MS: number = 60000;
     public static readonly OUTBOUND_WS_QUEUE_HIGH_WATER_BYTES: number = parseInt(process.env.OUTBOUND_WS_QUEUE_HIGH_WATER_BYTES || "524288", 10) || 524288;
     public static readonly OUTBOUND_WS_QUEUE_MAX_FRAMES: number = parseInt(process.env.OUTBOUND_WS_QUEUE_MAX_FRAMES || "512", 10) || 512;
     public static readonly OUTBOUND_WS_MAX_FRAMES_PER_FLUSH: number = parseInt(process.env.OUTBOUND_WS_MAX_FRAMES_PER_FLUSH || "256", 10) || 256;
