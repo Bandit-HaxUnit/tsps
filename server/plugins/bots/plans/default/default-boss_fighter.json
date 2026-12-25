@@ -6192,6 +6192,1385 @@
                 ]
               ]
             }
+          },
+          {
+            "params": {
+              "boss": "general-graardor",
+              "skill": "expert"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "attack": 99,
+                "strength": 99,
+                "agility": 80,
+                "magic": 80
+              },
+              "equipment": [
+                "Ghrazi rapier",
+                "Avernic defender",
+                "Torva full helm",
+                "Amulet of torture",
+                "Infernal cape",
+                "Torva platebody",
+                "Torva platelegs",
+                "Primordial boots",
+                "Ferocious gloves",
+                "Ultor ring",
+                "War blessing"
+              ],
+              "inventory": [
+                "Super combat potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Ecumenical key",
+                [
+                  "Law rune",
+                  3
+                ],
+                [
+                  "Fire rune",
+                  2
+                ],
+                [
+                  "Water rune",
+                  1
+                ],
+                [
+                  "Air rune",
+                  3
+                ],
+                "Hammer",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "bank": [
+                [
+                  "Super combat potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ],
+                [
+                  "Ecumenical key",
+                  20
+                ],
+                [
+                  "Law rune",
+                  500
+                ],
+                [
+                  "Fire rune",
+                  500
+                ],
+                [
+                  "Water rune",
+                  500
+                ],
+                [
+                  "Air rune",
+                  500
+                ]
+              ],
+              "varbits": {
+                "godwars_entrance": 1,
+                "godwars_entrance_rope": 1,
+                "godwars_saradomin_rope1": 1,
+                "godwars_saradomin_rope2": 1
+              },
+              "attributes": {
+                "godwars:entrance-rope": true,
+                "godwars:rope-3967": true,
+                "godwars:rope-3968": true
+              }
+            }
+          },
+          {
+            "params": {
+              "boss": "general-graardor",
+              "skill": "average"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "attack": 90,
+                "strength": 90,
+                "agility": 80,
+                "magic": 80
+              },
+              "equipment": [
+                "Abyssal whip",
+                "Dragon defender",
+                "Helm of neitiznot",
+                "Amulet of fury",
+                "Fire cape",
+                "Fighter torso",
+                "Obsidian platelegs",
+                "Dragon boots",
+                "Barrows gloves",
+                "Berserker ring",
+                "War blessing"
+              ],
+              "inventory": [
+                "Super combat potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Ecumenical key",
+                [
+                  "Law rune",
+                  3
+                ],
+                [
+                  "Fire rune",
+                  2
+                ],
+                [
+                  "Water rune",
+                  1
+                ],
+                [
+                  "Air rune",
+                  3
+                ],
+                "Hammer",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "bank": [
+                [
+                  "Super combat potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ],
+                [
+                  "Ecumenical key",
+                  20
+                ],
+                [
+                  "Law rune",
+                  500
+                ],
+                [
+                  "Fire rune",
+                  500
+                ],
+                [
+                  "Water rune",
+                  500
+                ],
+                [
+                  "Air rune",
+                  500
+                ]
+              ],
+              "varbits": {
+                "godwars_entrance": 1,
+                "godwars_entrance_rope": 1,
+                "godwars_saradomin_rope1": 1,
+                "godwars_saradomin_rope2": 1
+              },
+              "attributes": {
+                "godwars:entrance-rope": true,
+                "godwars:rope-3967": true,
+                "godwars:rope-3968": true
+              }
+            }
+          },
+          {
+            "params": {
+              "boss": "general-graardor",
+              "skill": "learner"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "attack": 80,
+                "strength": 80,
+                "agility": 80,
+                "magic": 80
+              },
+              "equipment": [
+                "Dragon scimitar",
+                "Rune defender",
+                "Helm of neitiznot",
+                "Amulet of glory(4)",
+                "Obsidian cape",
+                "Rune platebody",
+                "Rune platelegs",
+                "Rune boots",
+                "Rune gloves",
+                "Warrior ring",
+                "War blessing"
+              ],
+              "inventory": [
+                "Super combat potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Ecumenical key",
+                [
+                  "Law rune",
+                  3
+                ],
+                [
+                  "Fire rune",
+                  2
+                ],
+                [
+                  "Water rune",
+                  1
+                ],
+                [
+                  "Air rune",
+                  3
+                ],
+                "Hammer",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish"
+              ],
+              "bank": [
+                [
+                  "Super combat potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ],
+                [
+                  "Ecumenical key",
+                  20
+                ],
+                [
+                  "Law rune",
+                  500
+                ],
+                [
+                  "Fire rune",
+                  500
+                ],
+                [
+                  "Water rune",
+                  500
+                ],
+                [
+                  "Air rune",
+                  500
+                ]
+              ],
+              "varbits": {
+                "godwars_entrance": 1,
+                "godwars_entrance_rope": 1,
+                "godwars_saradomin_rope1": 1,
+                "godwars_saradomin_rope2": 1
+              },
+              "attributes": {
+                "godwars:entrance-rope": true,
+                "godwars:rope-3967": true,
+                "godwars:rope-3968": true
+              }
+            }
+          },
+          {
+            "params": {
+              "boss": "kree-arra",
+              "skill": "expert"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "ranged": 99,
+                "agility": 80,
+                "magic": 80
+              },
+              "equipment": [
+                "Bow of faerdhinen (c)",
+                "Crystal helm",
+                "Necklace of anguish",
+                "Ava's assembler",
+                "Crystal body",
+                "Crystal legs",
+                "Armadyl d'hide boots",
+                "Barrows gloves",
+                "Archers ring (i)"
+              ],
+              "inventory": [
+                "Ranging potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Ecumenical key",
+                [
+                  "Law rune",
+                  3
+                ],
+                [
+                  "Fire rune",
+                  2
+                ],
+                [
+                  "Water rune",
+                  1
+                ],
+                [
+                  "Air rune",
+                  3
+                ],
+                9419,
+                "Rune crossbow",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "bank": [
+                [
+                  "Ranging potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ],
+                [
+                  "Ecumenical key",
+                  20
+                ],
+                [
+                  "Law rune",
+                  500
+                ],
+                [
+                  "Fire rune",
+                  500
+                ],
+                [
+                  "Water rune",
+                  500
+                ],
+                [
+                  "Air rune",
+                  500
+                ],
+                [
+                  9419,
+                  20
+                ]
+              ],
+              "varbits": {
+                "godwars_entrance": 1,
+                "godwars_entrance_rope": 1,
+                "godwars_saradomin_rope1": 1,
+                "godwars_saradomin_rope2": 1
+              },
+              "attributes": {
+                "godwars:entrance-rope": true,
+                "godwars:rope-3967": true,
+                "godwars:rope-3968": true
+              }
+            }
+          },
+          {
+            "params": {
+              "boss": "kree-arra",
+              "skill": "average"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "ranged": 90,
+                "agility": 80,
+                "magic": 80
+              },
+              "equipment": [
+                "Rune crossbow",
+                [
+                  "Diamond bolts (e)",
+                  200
+                ],
+                "Archer helm",
+                "Amulet of fury",
+                "Ava's accumulator",
+                "Black d'hide body",
+                "Black d'hide chaps",
+                "Snakeskin boots",
+                "Barrows gloves",
+                "Archers ring",
+                "Book of law"
+              ],
+              "inventory": [
+                "Ranging potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Ecumenical key",
+                [
+                  "Law rune",
+                  3
+                ],
+                [
+                  "Fire rune",
+                  2
+                ],
+                [
+                  "Water rune",
+                  1
+                ],
+                [
+                  "Air rune",
+                  3
+                ],
+                9419,
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "bank": [
+                [
+                  "Ranging potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ],
+                [
+                  "Ecumenical key",
+                  20
+                ],
+                [
+                  "Law rune",
+                  500
+                ],
+                [
+                  "Fire rune",
+                  500
+                ],
+                [
+                  "Water rune",
+                  500
+                ],
+                [
+                  "Air rune",
+                  500
+                ],
+                [
+                  9419,
+                  20
+                ]
+              ],
+              "varbits": {
+                "godwars_entrance": 1,
+                "godwars_entrance_rope": 1,
+                "godwars_saradomin_rope1": 1,
+                "godwars_saradomin_rope2": 1
+              },
+              "attributes": {
+                "godwars:entrance-rope": true,
+                "godwars:rope-3967": true,
+                "godwars:rope-3968": true
+              }
+            }
+          },
+          {
+            "params": {
+              "boss": "kree-arra",
+              "skill": "learner"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "ranged": 80,
+                "agility": 80,
+                "magic": 80
+              },
+              "equipment": [
+                "Rune crossbow",
+                [
+                  "Runite bolts",
+                  200
+                ],
+                "Archer helm",
+                "Amulet of glory(4)",
+                "Ava's accumulator",
+                "Red d'hide body",
+                "Red d'hide chaps",
+                "Snakeskin boots",
+                "Rune gloves"
+              ],
+              "inventory": [
+                "Ranging potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Ecumenical key",
+                [
+                  "Law rune",
+                  3
+                ],
+                [
+                  "Fire rune",
+                  2
+                ],
+                [
+                  "Water rune",
+                  1
+                ],
+                [
+                  "Air rune",
+                  3
+                ],
+                9419,
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish"
+              ],
+              "bank": [
+                [
+                  "Ranging potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ],
+                [
+                  "Ecumenical key",
+                  20
+                ],
+                [
+                  "Law rune",
+                  500
+                ],
+                [
+                  "Fire rune",
+                  500
+                ],
+                [
+                  "Water rune",
+                  500
+                ],
+                [
+                  "Air rune",
+                  500
+                ],
+                [
+                  9419,
+                  20
+                ]
+              ],
+              "varbits": {
+                "godwars_entrance": 1,
+                "godwars_entrance_rope": 1,
+                "godwars_saradomin_rope1": 1,
+                "godwars_saradomin_rope2": 1
+              },
+              "attributes": {
+                "godwars:entrance-rope": true,
+                "godwars:rope-3967": true,
+                "godwars:rope-3968": true
+              }
+            }
+          },
+          {
+            "params": {
+              "boss": "commander-zilyana",
+              "skill": "expert"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "attack": 99,
+                "strength": 99,
+                "agility": 80,
+                "magic": 80
+              },
+              "equipment": [
+                "Ghrazi rapier",
+                "Avernic defender",
+                "Torva full helm",
+                "Amulet of torture",
+                "Infernal cape",
+                "Torva platebody",
+                "Torva platelegs",
+                "Primordial boots",
+                "Ferocious gloves",
+                "Ultor ring",
+                "Holy blessing"
+              ],
+              "inventory": [
+                "Super combat potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Ecumenical key",
+                [
+                  "Law rune",
+                  3
+                ],
+                [
+                  "Fire rune",
+                  2
+                ],
+                [
+                  "Water rune",
+                  1
+                ],
+                [
+                  "Air rune",
+                  3
+                ],
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "bank": [
+                [
+                  "Super combat potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ],
+                [
+                  "Ecumenical key",
+                  20
+                ],
+                [
+                  "Law rune",
+                  500
+                ],
+                [
+                  "Fire rune",
+                  500
+                ],
+                [
+                  "Water rune",
+                  500
+                ],
+                [
+                  "Air rune",
+                  500
+                ]
+              ],
+              "varbits": {
+                "godwars_entrance": 1,
+                "godwars_entrance_rope": 1,
+                "godwars_saradomin_rope1": 1,
+                "godwars_saradomin_rope2": 1
+              },
+              "attributes": {
+                "godwars:entrance-rope": true,
+                "godwars:rope-3967": true,
+                "godwars:rope-3968": true
+              }
+            }
+          },
+          {
+            "params": {
+              "boss": "commander-zilyana",
+              "skill": "average"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "attack": 90,
+                "strength": 90,
+                "agility": 80,
+                "magic": 80
+              },
+              "equipment": [
+                "Abyssal whip",
+                "Dragon defender",
+                "Helm of neitiznot",
+                "Amulet of fury",
+                "Fire cape",
+                "Fighter torso",
+                "Obsidian platelegs",
+                "Dragon boots",
+                "Barrows gloves",
+                "Berserker ring",
+                "Holy blessing"
+              ],
+              "inventory": [
+                "Super combat potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Ecumenical key",
+                [
+                  "Law rune",
+                  3
+                ],
+                [
+                  "Fire rune",
+                  2
+                ],
+                [
+                  "Water rune",
+                  1
+                ],
+                [
+                  "Air rune",
+                  3
+                ],
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "bank": [
+                [
+                  "Super combat potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ],
+                [
+                  "Ecumenical key",
+                  20
+                ],
+                [
+                  "Law rune",
+                  500
+                ],
+                [
+                  "Fire rune",
+                  500
+                ],
+                [
+                  "Water rune",
+                  500
+                ],
+                [
+                  "Air rune",
+                  500
+                ]
+              ],
+              "varbits": {
+                "godwars_entrance": 1,
+                "godwars_entrance_rope": 1,
+                "godwars_saradomin_rope1": 1,
+                "godwars_saradomin_rope2": 1
+              },
+              "attributes": {
+                "godwars:entrance-rope": true,
+                "godwars:rope-3967": true,
+                "godwars:rope-3968": true
+              }
+            }
+          },
+          {
+            "params": {
+              "boss": "commander-zilyana",
+              "skill": "learner"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "attack": 80,
+                "strength": 80,
+                "agility": 80,
+                "magic": 80
+              },
+              "equipment": [
+                "Dragon scimitar",
+                "Rune defender",
+                "Helm of neitiznot",
+                "Amulet of glory(4)",
+                "Obsidian cape",
+                "Rune platebody",
+                "Rune platelegs",
+                "Rune boots",
+                "Rune gloves",
+                "Warrior ring",
+                "Holy blessing"
+              ],
+              "inventory": [
+                "Super combat potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Ecumenical key",
+                [
+                  "Law rune",
+                  3
+                ],
+                [
+                  "Fire rune",
+                  2
+                ],
+                [
+                  "Water rune",
+                  1
+                ],
+                [
+                  "Air rune",
+                  3
+                ],
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish"
+              ],
+              "bank": [
+                [
+                  "Super combat potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ],
+                [
+                  "Ecumenical key",
+                  20
+                ],
+                [
+                  "Law rune",
+                  500
+                ],
+                [
+                  "Fire rune",
+                  500
+                ],
+                [
+                  "Water rune",
+                  500
+                ],
+                [
+                  "Air rune",
+                  500
+                ]
+              ],
+              "varbits": {
+                "godwars_entrance": 1,
+                "godwars_entrance_rope": 1,
+                "godwars_saradomin_rope1": 1,
+                "godwars_saradomin_rope2": 1
+              },
+              "attributes": {
+                "godwars:entrance-rope": true,
+                "godwars:rope-3967": true,
+                "godwars:rope-3968": true
+              }
+            }
+          },
+          {
+            "params": {
+              "boss": "kril-tsutsaroth",
+              "skill": "expert"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "attack": 99,
+                "strength": 99,
+                "agility": 80,
+                "magic": 80
+              },
+              "equipment": [
+                "Ghrazi rapier",
+                "Avernic defender",
+                "Torva full helm",
+                "Amulet of torture",
+                "Infernal cape",
+                "Torva platebody",
+                "Torva platelegs",
+                "Primordial boots",
+                "Ferocious gloves",
+                "Ultor ring",
+                "Unholy blessing"
+              ],
+              "inventory": [
+                "Super combat potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Ecumenical key",
+                [
+                  "Law rune",
+                  3
+                ],
+                [
+                  "Fire rune",
+                  2
+                ],
+                [
+                  "Water rune",
+                  1
+                ],
+                [
+                  "Air rune",
+                  3
+                ],
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "bank": [
+                [
+                  "Super combat potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ],
+                [
+                  "Ecumenical key",
+                  20
+                ],
+                [
+                  "Law rune",
+                  500
+                ],
+                [
+                  "Fire rune",
+                  500
+                ],
+                [
+                  "Water rune",
+                  500
+                ],
+                [
+                  "Air rune",
+                  500
+                ]
+              ],
+              "varbits": {
+                "godwars_entrance": 1,
+                "godwars_entrance_rope": 1,
+                "godwars_saradomin_rope1": 1,
+                "godwars_saradomin_rope2": 1
+              },
+              "attributes": {
+                "godwars:entrance-rope": true,
+                "godwars:rope-3967": true,
+                "godwars:rope-3968": true
+              }
+            }
+          },
+          {
+            "params": {
+              "boss": "kril-tsutsaroth",
+              "skill": "average"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "attack": 90,
+                "strength": 90,
+                "agility": 80,
+                "magic": 80
+              },
+              "equipment": [
+                "Abyssal whip",
+                "Dragon defender",
+                "Helm of neitiznot",
+                "Amulet of fury",
+                "Fire cape",
+                "Fighter torso",
+                "Obsidian platelegs",
+                "Dragon boots",
+                "Barrows gloves",
+                "Berserker ring",
+                "Unholy blessing"
+              ],
+              "inventory": [
+                "Super combat potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Ecumenical key",
+                [
+                  "Law rune",
+                  3
+                ],
+                [
+                  "Fire rune",
+                  2
+                ],
+                [
+                  "Water rune",
+                  1
+                ],
+                [
+                  "Air rune",
+                  3
+                ],
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "bank": [
+                [
+                  "Super combat potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ],
+                [
+                  "Ecumenical key",
+                  20
+                ],
+                [
+                  "Law rune",
+                  500
+                ],
+                [
+                  "Fire rune",
+                  500
+                ],
+                [
+                  "Water rune",
+                  500
+                ],
+                [
+                  "Air rune",
+                  500
+                ]
+              ],
+              "varbits": {
+                "godwars_entrance": 1,
+                "godwars_entrance_rope": 1,
+                "godwars_saradomin_rope1": 1,
+                "godwars_saradomin_rope2": 1
+              },
+              "attributes": {
+                "godwars:entrance-rope": true,
+                "godwars:rope-3967": true,
+                "godwars:rope-3968": true
+              }
+            }
+          },
+          {
+            "params": {
+              "boss": "kril-tsutsaroth",
+              "skill": "learner"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "attack": 80,
+                "strength": 80,
+                "agility": 80,
+                "magic": 80
+              },
+              "equipment": [
+                "Dragon scimitar",
+                "Rune defender",
+                "Helm of neitiznot",
+                "Amulet of glory(4)",
+                "Obsidian cape",
+                "Rune platebody",
+                "Rune platelegs",
+                "Rune boots",
+                "Rune gloves",
+                "Warrior ring",
+                "Unholy blessing"
+              ],
+              "inventory": [
+                "Super combat potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Ecumenical key",
+                [
+                  "Law rune",
+                  3
+                ],
+                [
+                  "Fire rune",
+                  2
+                ],
+                [
+                  "Water rune",
+                  1
+                ],
+                [
+                  "Air rune",
+                  3
+                ],
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish"
+              ],
+              "bank": [
+                [
+                  "Super combat potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ],
+                [
+                  "Ecumenical key",
+                  20
+                ],
+                [
+                  "Law rune",
+                  500
+                ],
+                [
+                  "Fire rune",
+                  500
+                ],
+                [
+                  "Water rune",
+                  500
+                ],
+                [
+                  "Air rune",
+                  500
+                ]
+              ],
+              "varbits": {
+                "godwars_entrance": 1,
+                "godwars_entrance_rope": 1,
+                "godwars_saradomin_rope1": 1,
+                "godwars_saradomin_rope2": 1
+              },
+              "attributes": {
+                "godwars:entrance-rope": true,
+                "godwars:rope-3967": true,
+                "godwars:rope-3968": true
+              }
+            }
           }
         ]
       }

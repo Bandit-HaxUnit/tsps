@@ -265,6 +265,16 @@ const orbToTake = (memory, tick, me) => memory.orbs.filter((orb) => orb.noticedA
 /** Prayed instead of a protection: what `incomingStyle` answers for a boss whose shield a Smite drains. */
 const SMITE = "smite";
 
+/**
+ * The style to protect against while the boss is after someone else: what it does to the whole room (`roomStyle`), else that of
+ * whoever is after this player (`minionStyles`). Null when it is after this player, or the boss has neither.
+ */
+function bystanderStyle(boss, { main, attackers, myIndex }) {
+  if (!boss.minionStyles || (main?.interactingPlayer && main.interactingIndex === myIndex)) return null;
+  if (main && boss.roomStyle) return boss.roomStyle;
+  return attackers.map((npc) => boss.minionStyles[npc.name]).find(Boolean) ?? null;
+}
+
 /** The style to protect against now: the next noticed attack to land (of two at once the one that hits harder), else what the boss does between them (`afar`: to one out of its reach). */
 function incomingStyle(memory, boss, tick, afar = false) {
   // The prayer that counts is the one up as it attacks: what flies is past changing, what comes next is what it last did, or the other.
@@ -575,4 +585,4 @@ function stepAside(memory, boss, { tick, me, corner, size, blocked }) {
   return best?.tile ?? null;
 }
 
-module.exports = { bodyTiles, walkable, lureTile, SMITE, KITE_TILES, cleanStep, kiteTile, runTile, runInto, coverTile, attackTile, shelterNow, stepAside, newMemory, remember, incomingStyle, landsOnIn, landsNear, dodgeTile, mustKeepMoving, isImmune, strideTile, wayOut, orbToTake, inReach, distanceTo, LAST_MOMENT_TICKS };
+module.exports = { bodyTiles, walkable, lureTile, SMITE, KITE_TILES, cleanStep, kiteTile, runTile, runInto, coverTile, attackTile, shelterNow, stepAside, newMemory, remember, incomingStyle, bystanderStyle, landsOnIn, landsNear, dodgeTile, mustKeepMoving, isImmune, strideTile, wayOut, orbToTake, inReach, distanceTo, LAST_MOMENT_TICKS };

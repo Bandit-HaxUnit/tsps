@@ -499,7 +499,7 @@ function turn(ctx, onMap, skill, random = Math.random) {
   // Some forms punish whoever shoots from further off (`within`).
   const reach = Math.min(distance, form?.within ?? distance);
   const afar = main ? !Cues.inReach(me, main, boss.size, 1) : !!visit.leaving;
-  pray(sdk, state, { style: fighting ? Cues.incomingStyle(visit.memory, boss, tick, afar) : null, fighting }, own, skill);
+  pray(sdk, state, { style: fighting ? Cues.bystanderStyle(boss, { main, attackers, myIndex: me.index }) ?? Cues.incomingStyle(visit.memory, boss, tick, afar) : null, fighting }, own, skill);
 
   const eatAt = Math.min(me.maxHitpoints * 0.75, Math.max(boss.safeHitpoints, me.maxHitpoints * skill.eatAtRatio));
   const hurt = me.hitpoints <= eatAt;

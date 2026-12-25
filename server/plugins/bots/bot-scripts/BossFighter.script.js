@@ -47,6 +47,10 @@ const BOSSES = Object.freeze(Object.fromEntries([
   require("./boss-fighter/data/venenatis.json"),
   require("./boss-fighter/data/vet-ion.json"),
   require("./boss-fighter/data/corporeal-beast.json"),
+  require("./boss-fighter/data/general-graardor.json"),
+  require("./boss-fighter/data/kree-arra.json"),
+  require("./boss-fighter/data/commander-zilyana.json"),
+  require("./boss-fighter/data/kril-tsutsaroth.json"),
 ].map((boss) => [boss.id, boss])));
 
 const ENTER_TRIES = 8;
@@ -58,6 +62,12 @@ const TELEPORT_TICKS = 10;
 const TRAVEL_TICKS = 2000;
 const WALK_TRIES = 3;
 const WALK_AGAIN_TICKS = 5;
+/** How long it may take to change into what the way there or the fight asks for, and to drink for it. */
+const DRESS_TICKS = 20;
+/** The least prayer it goes in with, while it has something to drink. */
+const READY_PRAYER_RATIO = 0.6;
+/** With less than this it eats before it goes in. */
+const READY_HITPOINTS_RATIO = 0.75;
 /** How long a team waits at the way in for the last of it, and how near they stand. */
 const GATHER_TICKS = 500;
 const GATHER_TILES = 8;
@@ -91,7 +101,7 @@ function lookAfter(ctx) {
   else if (!Supplies.curePoison(sdk) && me.hitpoints <= me.maxHitpoints * skillOf(params).eatAtRatio) Supplies.eat(sdk);
 }
 
-/** At the bank, eats what is left of the last trip before it is put away (the bank's own food is Supplies.restock's). */
+/** Eats from the bag until it is well: at the bank what is left of the last trip, before it is put away (the bank's own food is Supplies.restock's). */
 async function mend({ sdk }) {
   for (let tick = 0; tick < MEND_TICKS; tick++) {
     const { hitpoints, maxHitpoints } = sdk.client.read.getPlayer();
@@ -109,9 +119,13 @@ async function walkTo(ctx, tile, tolerance, what) {
   const stopOnQuestion = !!ctx.state.boss?.wilderness || queries.wildernessLevelAt(tile.x, tile.y) > 0;
   // Climbing out of a lair can hold the player a moment longer than the walk waits: it sets out again.
   for (let tries = 0; tries < WALK_TRIES && !walked?.success && ctx.state.diedAt === null; tries++) {
-    if (tries) await actions.waitForTicks(WALK_AGAIN_TICKS);
+    if (tries) {
+      // Some ways ask for hitpoints it may have lost on the road (the God Wars ice bridge: 70).
+      await mend(ctx);
+      await actions.waitForTicks(WALK_AGAIN_TICKS);
+    }
     walked = null;
-    const walk = actions.walkTo(tile.x, tile.y, tolerance, { z: tile.z, timeoutTicks: TRAVEL_TICKS, stopOnQuestion }).then(
+    const walk = actions.walkTo(tile.x, tile.y, tolerance, { z: tile.z, timeoutTicks: TRAVEL_TICKS, stopOnQuestion, teleports: !!ctx.state.boss?.bySpell }).then(
       (result) => { walked = result; },
       (error) => { walked = { success: false, message: error.message }; },
     );
@@ -145,7 +159,9 @@ async function enter(ctx, boss) {
     return undefined;
   }
   const option = entrance.options[Fight.lairOf(boss, params)];
+  await makeReady(ctx);
   await gather(ctx);
+  await makeReady(ctx);
   await Supplies.readySpell(sdk, Object.values(boss.forms ?? {}).flatMap((form) => form.frozenBy ?? []));
   if (entrance.item) await walkTo(ctx, entrance.tile, 0, `the way in to ${boss.name}`);
   for (let attempt = 0; attempt < ENTER_TRIES; attempt++) {
@@ -172,6 +188,21 @@ async function enter(ctx, boss) {
   }
   log(`Could not get into ${boss.name}'s lair after ${ENTER_TRIES} tries`);
   return "stop";
+}
+
+/** Puts on what the way there asks to be worn (`entrance.wears`: a crossbow and a grapple for a gap to swing over). */
+async function dressForWay({ sdk }, { entrance }) {
+  for (let tick = 0; entrance.wears && tick < DRESS_TICKS && Supplies.wearAgain(sdk, entrance.wears); tick++) await sdk.client.actions.waitForTicks(1);
+}
+
+/** At the way in, its own gear on again, its prayer back (some ways there drain it) and what it lost on the road eaten back. */
+async function makeReady({ sdk, state }) {
+  for (let tick = 0; tick < DRESS_TICKS; tick++) {
+    const { hitpoints, maxHitpoints } = sdk.client.read.getPlayer();
+    const ate = hitpoints < maxHitpoints * READY_HITPOINTS_RATIO && Supplies.eat(sdk);
+    if (!Supplies.wearAgain(sdk, state.worn) && !Supplies.restorePrayer(sdk, READY_PRAYER_RATIO) && !ate) return;
+    await sdk.client.actions.waitForTicks(1);
+  }
 }
 
 /** At the way in, waits until the whole team (`party`) is in sight, or for as long as it is worth waiting for the last of them. */
@@ -290,8 +321,8 @@ const bossFighter = {
         if (leaving === "kills done" || [Fight.CANNOT_HURT, Fight.NOT_ITS_TASK].includes(leaving) || !ctx.params.restock) return "stop";
         // Its one kill made, it goes straight back in while it has the food and the thing that lets it in.
         const { sdk, params } = ctx;
-        const { item } = bossOf(ctx).entrance;
-        const ready = Supplies.foodCount(sdk) >= params.minFood && (!item || sdk.client.read.getInventory().some((held) => held.name === item));
+        const { item, key = item } = bossOf(ctx).entrance;
+        const ready = Supplies.foodCount(sdk) >= params.minFood && (!key || sdk.client.read.getInventory().some((held) => held.name === key));
         ctx.state.needsRestock = ![Fight.KILLED, Fight.TAKEN].includes(leaving) || !ready;
         await ctx.sdk.client.actions.waitForTicks(1);
         return undefined;
@@ -376,6 +407,7 @@ const bossFighter = {
       name: "travel",
       when: (ctx) => !near(ctx.sdk.client.read.getPlayer(), bossOf(ctx).entrance.tile, 4),
       async run(ctx) {
+        await dressForWay(ctx, bossOf(ctx));
         await teleportThere(ctx, bossOf(ctx));
         await walkTo(ctx, bossOf(ctx).entrance.tile, 2, `${bossOf(ctx).name}'s lair`);
       },

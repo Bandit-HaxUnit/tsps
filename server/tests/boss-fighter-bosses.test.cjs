@@ -22,6 +22,10 @@ function freshCrab({ World }) {
 
 // Where the fight starts, and the NPC id of a boss that npc-spawns.json places (a lair of its own spawns its own).
 const FIGHTS = {
+  "kril-tsutsaroth": { at: [2925, 5333, 2], boss: 3129, team: 4 },
+  "commander-zilyana": { at: [2909, 5265, 0], boss: 2205, team: 4 },
+  "kree-arra": { at: [2839, 5294, 2], boss: 3162, team: 4 },
+  "general-graardor": { at: [2862, 5354, 2], boss: 2215, team: 4 },
   // No one player brings it down: `team` players of the same kit.
   "corporeal-beast": { at: [2970, 4254, 2], boss: 319, team: 5 },
   "vet-ion": { at: [3222, 3785], boss: 6611 },
@@ -74,7 +78,7 @@ for (const [id, fight] of Object.entries(FIGHTS)) {
   });
 }
 
-/** Runs a boss's trips from its bank until the bot has gone in a second time; the food it had each time. */
+/** Runs a boss's trips from its bank until the bot has gone in a second time; the food it had packed for each. */
 async function twoTrips(t, id, options) {
   const { minFood, skill = "expert" } = options;
   // The way there, the bank and the way back are what is tested: no missed cue decides it (the fights above keep theirs).
@@ -100,13 +104,17 @@ async function setOut(t, id, params, { at, maxTicks = 4000, passes = [], onTrip 
   const table = bossTable(s.sdk.data, id);
   const food = [];
   let inside = false;
+  // The most it carried on the way: it may eat before it goes in.
+  let packed = 0;
   const run = await s.runScript("boss_fighter", params, {
     maxTicks, team,
     until: (sdk) => {
       onTick(sdk);
       const now = inLair(sdk, table);
+      if (!now) packed = Math.max(packed, sdk.client.read.countInventoryItems(/^(shark|swordfish)$/i));
       if (now && !inside) {
-        food.push(sdk.client.read.countInventoryItems(/^(shark|swordfish)$/i));
+        food.push(packed);
+        packed = 0;
         onTrip(sdk);
       }
       inside = now;
@@ -125,6 +133,13 @@ test("a whole trip: from Edgeville to the King Black Dragon, home poisoned, pack
 for (const [id, name, minFood] of [["callisto", "Callisto", 19], ["venenatis", "Venenatis", 19], ["vet-ion", "Vet'ion", 19]]) {
   test(`a whole trip: from Ferox Enclave to ${name}'s lair, the fee paid, home through the Escape Caves and back`, async (t) => {
     const food = await twoTrips(t, id, { at: [3130, 3631], minFood, maxTicks: 6000, passes: [[3130, 3631]] });
+    assert.equal(food[1], food[0], "it packed the trip it set out with again");
+  });
+}
+
+for (const [id, name] of [["general-graardor", "General Graardor"], ["kree-arra", "Kree'arra"], ["commander-zilyana", "Commander Zilyana"], ["kril-tsutsaroth", "K'ril Tsutsaroth"]]) {
+  test(`a whole trip: a team from Falador by Trollheim to ${name}, home by spell and back`, async (t) => {
+    const food = await twoTrips(t, id, { at: [2946, 3368], minFood: 16, maxTicks: 3000 });
     assert.equal(food[1], food[0], "it packed the trip it set out with again");
   });
 }

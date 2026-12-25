@@ -14,6 +14,7 @@ const OUT = path.join(ROOT, "plugins", "player-sdk", "data");
 
 /** The boss plugins that describe their fight (`bossFight`, one or a list): sdk.data.server.bossFight. */
 const BOSS_FIGHTS = [
+  "bosses/godwars/Facts.GodWars",
   "bosses/corporealbeast/Facts.CorporealBeast",
   "bosses/wildernessbosses/Facts.WildernessBosses",
   "bosses/Zulrah.plugin.js",
@@ -114,6 +115,7 @@ async function build() {
   const bossFights = Object.fromEntries(BOSS_FIGHTS.map((file) => req(file).bossFight).flatMap((facts) => (typeof facts === "function" ? facts(core) : facts)).map(({ npc, entrance, ...fight }) => [npcName(npc), JSON.parse(JSON.stringify({
     minions: [], projectiles: {}, fallingGraphics: {}, restingStyle: null, ...fight,
     ...(fight.minions && { minions: [...new Set(fight.minions.map(npcName))] }),
+    ...(fight.minionStyles && { minionStyles: Object.fromEntries(Object.entries(fight.minionStyles).map(([id, style]) => [npcName(Number(id)), style])) }),
     ...(fight.healers && { healers: fight.healers.map(npcName) }),
     ...(entrance && { entrance: way(entrance) }),
     exit: way(fight.exit),

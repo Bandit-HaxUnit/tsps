@@ -68,9 +68,9 @@ function drinkFor(sdk, wanted, order) {
   return doses.length && use(sdk, doses[0].slot) ? doses[0].effect : null;
 }
 
-function restorePrayer(sdk) {
+function restorePrayer(sdk, ratio = RESTORE_AT_RATIO) {
   const { prayerPoints, maxPrayerPoints } = sdk.client.read.getPlayer();
-  return prayerPoints <= Math.floor(maxPrayerPoints * RESTORE_AT_RATIO) && drink(sdk, RESTORES);
+  return prayerPoints <= Math.floor(maxPrayerPoints * ratio) && drink(sdk, RESTORES);
 }
 
 /** Has its run on while there is energy for it, and drinks for more when that is nearly gone; true when it drank. */

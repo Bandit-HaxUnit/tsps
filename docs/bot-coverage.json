@@ -323,7 +323,18 @@
       "covers": [
         "Bosses/God Wars Dungeon generals"
       ],
-      "status": "todo"
+      "status": "done",
+      "plans": [
+        "server/plugins/bots/plans/god-wars-team.json"
+      ],
+      "tests": [
+        "server/tests/boss-fighter-bosses.test.cjs"
+      ],
+      "live": {
+        "date": "2026-12-25",
+        "result": "god-wars-team, 4 expert bots per general, all four at once from Falador: General Graardor 4 kills, Kree'arra 4, Commander Zilyana 4, K'ril Tsutsaroth 3 in 16 minutes, each a trip of its own with a bank stop; one bot restarted once"
+      },
+      "notes": "All four generals. Teams of 4: expert 10/10 each; average 6/6 against three of them and 5/6 against K'ril. Alone the expert kit wins 0 of 6, so there is no solo bot. Each visit takes an ecumenical key (the 40 essence is the other way in and is not farmed). Default taken: the shared chamber, not the 150,000 coin private one."
     },
     {
       "id": "grotesque-guardians",
