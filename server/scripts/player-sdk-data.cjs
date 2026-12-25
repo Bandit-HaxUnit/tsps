@@ -14,6 +14,7 @@ const OUT = path.join(ROOT, "plugins", "player-sdk", "data");
 
 /** The boss plugins that describe their fight (`bossFight`, one or a list): sdk.data.server.bossFight. */
 const BOSS_FIGHTS = [
+  "bosses/KalphiteQueen.plugin.js",
   "bosses/AbyssalSire.plugin.js",
   "bosses/AlchemicalHydra.plugin.js",
   "bosses/PhantomMuspah.plugin.js",

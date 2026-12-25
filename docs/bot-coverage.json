@@ -340,7 +340,19 @@
       "covers": [
         "Bosses/Kalphite Queen"
       ],
-      "status": "todo"
+      "status": "done",
+      "plans": [
+        "server/plugins/bots/plans/solo/boss_fighter_solo.json",
+        "server/plugins/bots/plans/default/default-boss_fighter.json"
+      ],
+      "tests": [
+        "server/tests/boss-fighter-bosses.test.cjs"
+      ],
+      "live": {
+        "date": "2026-12-25",
+        "result": "Expert bot from the Shantay Pass: tied its own rope in both holes, killed her on its first trip, went home when its food ran out, restocked and killed her again on the second. No death."
+      },
+      "notes": "Seeded fights: expert 20 of 20 from a tired start, average 4 of 20, learner 0 of 20. Melee for the crawling form, ranged for the airborne one, Protect from Magic throughout. One kill a trip. Content gap, not fixed here: her overhead protections (Wiki: ranged and magic, then melee) are not in the encounter; the bot already uses the right styles."
     },
     {
       "id": "king-black-dragon",

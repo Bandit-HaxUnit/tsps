@@ -22,6 +22,7 @@ function freshCrab({ World }) {
 
 // Where the fight starts, and the NPC id of a boss that npc-spawns.json places (a lair of its own spawns its own).
 const FIGHTS = {
+  "kalphite-queen": { at: [3508, 9493], boss: 963 },
   // Its chambers are filled when the server starts, and each fight's world is emptied after it.
   "abyssal-sire": { at: [2980, 4816], world: () => { for (const lair of require("../plugins/bosses/abyssalsire/Lair.AbyssalSire").lairs) lair.reset(); } },
   "alchemical-hydra": { at: [1354, 10259] },
@@ -387,4 +388,9 @@ test("the Abyssal Sire from a tired start, as after the walk there: no run energ
   const run = await s.runScript("boss_fighter", params, { maxTicks: 1500 });
   assert.equal(run.status, "finished", run.why);
   assert.ok(run.logs.some((line) => /^Kill 1/.test(line)) && !run.logs.some((line) => /^Died/.test(line)), run.logs.join("; "));
+});
+
+test("a whole trip: from the Shantay Pass down two ropes of its own to the Kalphite Queen, home and back", async (t) => {
+  const food = await twoTrips(t, "kalphite-queen", { at: [3308, 3120], minFood: 14, maxTicks: 5000, passes: [[3308, 3120], [3304, 3117]] });
+  assert.deepEqual(food, [15, 15]);
 });

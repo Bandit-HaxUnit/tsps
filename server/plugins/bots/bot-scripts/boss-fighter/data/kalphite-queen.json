@@ -1,0 +1,18 @@
+{
+  "id": "kalphite-queen",
+  "name": "Kalphite Queen",
+  "npc": "Kalphite Queen",
+  "restingStyle": "melee",
+  "safeHitpoints": 50,
+  "bank": {
+    "x": 3308,
+    "y": 3120,
+    "z": 0
+  },
+  "alwaysLoot": [
+    "Dragon chainbody",
+    "Dragon 2h sword",
+    "Kq head",
+    "Jar of sand"
+  ]
+}

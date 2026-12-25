@@ -115,6 +115,9 @@ const PICK_LOCK_TICKS = 150;
 const TRANSPORT_ARRIVE_REACH = 2;
 const TRANSPORT_WAIT_TICKS = 30;
 // A web is cut by chance, one try a click: the walk up to it and the try, before the next click.
+/** Holes with no way down until a rope hangs in them, by the id the map gives them: the two of the Kalphite Lair. */
+const ROPED_HOLES = new Set([3827, 23609]);
+const ROPE_TICKS = 10;
 /** What a player takes away and then walks across: webs, and the plants of the Tar Swamp. */
 const CLEARED_WAY = /^(slash web|chop (thick vines?|tendrils)|clear vines)$/i;
 const WEB_CUT_TICKS = 6;
@@ -791,6 +794,20 @@ class PlayerActions {
     return fail(read.tick() >= deadline ? "timeout" : "blocked", `Did not get through ${clicked?.name ?? transport.menu}`, { clicked });
   }
 
+  /** Ties a rope from the bag in a hole that has none; true once it hangs there or the player is down. */
+  async _hangRope(transport, landed) {
+    const { read, write } = this.sdk.client;
+    const ropes = () => read.getInventory().filter((item) => item.name === "Rope");
+    const [rope] = ropes();
+    const hole = read.getNearbyLocs({ radius: 4 }).find((loc) => loc.id === transport.id);
+    if (!rope || !hole) return false;
+    const had = ropes().length;
+    write.useItemOnLoc(rope.slot, hole.x, hole.y, hole.id);
+    if (!await this._waitUntil(() => landed() || ropes().length < had, ROPE_TICKS)) return false;
+    await this.sdk.client.actions.waitForTicks(1);
+    return true;
+  }
+
   /** Click a planned transport and wait to land near where it goes. */
   async _takeTransport({ transport, arrive }, deadline, { stopOnQuestion = false } = {}) {
     if (transport.type === CHARTER_SHIPS) return this._charterTo(transport, arrive, deadline);
@@ -805,7 +822,12 @@ class PlayerActions {
     };
     const ride = Math.min(Math.max(1, deadline - this.sdk.client.read.tick()), (transport.ticks ?? 1) * 2 + TRANSPORT_WAIT_TICKS);
     for (let click = 0; click < 2; click++) {
-      const clicked = this.sdk.client.actions.clickTransport(transport);
+      let clicked = this.sdk.client.actions.clickTransport(transport);
+      if (clicked.error && ROPED_HOLES.has(transport.id) && await this._hangRope(transport, landed)) {
+        // Tying it takes the player down with it, or leaves it hanging there to climb.
+        if (landed()) return ok(`Rope on ${transport.menu}`, { clicked: { id: transport.id, option: "Rope", name: transport.menu } });
+        clicked = this.sdk.client.actions.clickTransport(transport);
+      }
       if (clicked.error) return fail("blocked", clicked.error);
       // A warning screen (Shantay Pass's desert) holds the click until it is answered. One this walk does not agree to is closed as before,
       // and a script that means to go answers it (answerWarning).

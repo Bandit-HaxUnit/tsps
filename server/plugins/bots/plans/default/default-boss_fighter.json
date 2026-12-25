@@ -4621,6 +4621,270 @@
                 "slayer_master": 5
               }
             }
+          },
+          {
+            "params": {
+              "boss": "kalphite-queen",
+              "skill": "expert"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "ranged": 99
+              },
+              "equipment": [
+                "Keris partisan of breaching",
+                "Avernic defender",
+                "Serpentine helm",
+                "Amulet of torture",
+                "Infernal cape",
+                "Bandos chestplate",
+                "Bandos tassets",
+                "Primordial boots",
+                "Barrows gloves",
+                "Berserker ring (i)"
+              ],
+              "inventory": [
+                "Bow of faerdhinen (c)",
+                "Ava's assembler",
+                "Super combat potion(4)",
+                "Ranging potion(4)",
+                "Superantipoison(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Rope",
+                "Rope",
+                [
+                  "Shantay pass",
+                  5
+                ],
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "bank": [
+                [
+                  "Ranging potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ],
+                [
+                  "Superantipoison(4)",
+                  50
+                ],
+                [
+                  "Rope",
+                  100
+                ],
+                [
+                  "Shantay pass",
+                  200
+                ],
+                [
+                  "Super combat potion(4)",
+                  50
+                ]
+              ]
+            }
+          },
+          {
+            "params": {
+              "boss": "kalphite-queen",
+              "skill": "average"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "ranged": 85
+              },
+              "equipment": [
+                "Abyssal whip",
+                "Dragon defender",
+                "Helm of neitiznot",
+                "Amulet of fury",
+                "Fire cape",
+                "Fighter torso",
+                "Dragon platelegs",
+                "Dragon boots",
+                "Barrows gloves",
+                "Berserker ring"
+              ],
+              "inventory": [
+                "Bow of faerdhinen",
+                "Ava's accumulator",
+                "Super combat potion(4)",
+                "Ranging potion(4)",
+                "Superantipoison(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Rope",
+                "Rope",
+                [
+                  "Shantay pass",
+                  5
+                ],
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "bank": [
+                [
+                  "Ranging potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ],
+                [
+                  "Superantipoison(4)",
+                  50
+                ],
+                [
+                  "Rope",
+                  100
+                ],
+                [
+                  "Shantay pass",
+                  200
+                ],
+                [
+                  "Super combat potion(4)",
+                  50
+                ]
+              ]
+            }
+          },
+          {
+            "params": {
+              "boss": "kalphite-queen",
+              "skill": "learner"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "ranged": 75
+              },
+              "equipment": [
+                "Dragon scimitar",
+                "Rune defender",
+                "Helm of neitiznot",
+                "Amulet of glory(4)",
+                "Obsidian cape",
+                "Rune platebody",
+                "Rune platelegs",
+                "Rune boots",
+                "Combat bracelet"
+              ],
+              "inventory": [
+                "Magic shortbow (i)",
+                [
+                  "Rune arrow",
+                  300
+                ],
+                "Super strength(4)",
+                "Ranging potion(4)",
+                "Superantipoison(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Rope",
+                "Rope",
+                [
+                  "Shantay pass",
+                  5
+                ],
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish"
+              ],
+              "bank": [
+                [
+                  "Ranging potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ],
+                [
+                  "Superantipoison(4)",
+                  50
+                ],
+                [
+                  "Rope",
+                  100
+                ],
+                [
+                  "Shantay pass",
+                  200
+                ],
+                [
+                  "Super strength(4)",
+                  50
+                ],
+                [
+                  "Rune arrow",
+                  5000
+                ]
+              ]
+            }
           }
         ]
       }
