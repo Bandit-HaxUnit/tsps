@@ -7,7 +7,7 @@
 const randomBetween = ([min, max], random) => min + Math.floor(random() * (max - min + 1));
 
 function newMemory() {
-  return { seen: new Map(), attacks: [], falling: [], pools: new Set(), moving: null, immune: null, last: null, cage: null, orbs: [] };
+  return { seen: new Map(), attacks: [], falling: [], pools: new Set(), moving: null, immune: null, last: null, cage: null, orbs: [], shelter: null };
 }
 
 /** One roll per cue: the tick it is noticed on, or Infinity for one the player misses. */
@@ -79,7 +79,7 @@ const SHAPES = {
 };
 
 /** Adds what the client shows now to the memory and forgets what has landed. `me` and `bodies` (the boss) are for its wind-ups, `pools` the objects that hurt whoever stands on them. */
-function remember(memory, boss, { tick, myIndex, projectiles, graphics, me = null, bodies = [], pools = [] }, skill, random = Math.random) {
+function remember(memory, boss, { tick, myIndex, projectiles, graphics, me = null, bodies = [], pools = [], shelter = null }, skill, random = Math.random) {
   memory.pools = new Set(pools.map(({ x, y }) => `${x},${y}`));
   const firstSight = (key) => {
     if (memory.seen.has(key)) return false;
@@ -116,6 +116,10 @@ function remember(memory, boss, { tick, myIndex, projectiles, graphics, me = nul
     const fall = boss.fallingGraphics[graphic.id];
     if (!fall || !firstSight(`g${graphic.id}@${graphic.tick}:${graphic.x},${graphic.y}`)) continue;
     falls(graphic.tick, fall.landsAfter, tilesAround(graphic, fall.area ?? 0));
+  }
+  if (shelter && firstSight(`s${shelter.x},${shelter.y}`)) {
+    // Nobody misses the only safe tile: at worst it is seen late.
+    memory.shelter = { x: shelter.x, y: shelter.y, from: tick + randomBetween(skill.reactionTicks, random), until: tick + boss.shelter.lasts };
   }
   shutIn(memory, boss, { tick, graphics, me }, skill, random);
   for (const body of bodies) {
@@ -165,6 +169,9 @@ function wayOut(memory, { tick, me, blocked }) {
   if (!cage || tick < cage.from || me.x < cage.inside.minX || me.x > cage.inside.maxX || me.y < cage.inside.minY || me.y > cage.inside.maxY) return null;
   return blocked(cage.beyond) ? cage.gap : cage.beyond;
 }
+
+/** The tile a blast spares, from when it is noticed until the blast is over; or null. */
+const shelterNow = (memory, tick) => (memory.shelter && tick >= memory.shelter.from && tick <= memory.shelter.until ? memory.shelter : null);
 
 /** The nearest of the orbs to walk into before they reach the boss, or null. */
 const orbToTake = (memory, tick, me) => memory.orbs.filter((orb) => orb.noticedAt <= tick)
@@ -291,4 +298,4 @@ function stepAside(memory, boss, { tick, me, corner, size, blocked }) {
   return best?.tile ?? null;
 }
 
-module.exports = { stepAside, newMemory, remember, incomingStyle, landsOnIn, landsNear, dodgeTile, mustKeepMoving, isImmune, strideTile, wayOut, orbToTake, inReach, distanceTo, LAST_MOMENT_TICKS };
+module.exports = { shelterNow, stepAside, newMemory, remember, incomingStyle, landsOnIn, landsNear, dodgeTile, mustKeepMoving, isImmune, strideTile, wayOut, orbToTake, inReach, distanceTo, LAST_MOMENT_TICKS };

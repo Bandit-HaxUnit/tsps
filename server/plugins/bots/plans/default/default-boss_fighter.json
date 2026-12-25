@@ -2873,6 +2873,10 @@
                 [
                   "Ranging potion(4)",
                   50
+                ],
+                [
+                  "Coins",
+                  500000
                 ]
               ]
             }
@@ -2957,6 +2961,10 @@
                 [
                   "Diamond bolts (e)",
                   2000
+                ],
+                [
+                  "Coins",
+                  500000
                 ]
               ]
             }
@@ -3036,6 +3044,208 @@
                 [
                   "Broad bolts",
                   2000
+                ],
+                [
+                  "Coins",
+                  500000
+                ]
+              ]
+            }
+          },
+          {
+            "params": {
+              "boss": "royal-titans",
+              "skill": "expert"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "ranged": 99,
+                "agility": 80
+              },
+              "equipment": [
+                "Bow of faerdhinen (c)",
+                "Crystal helm",
+                "Necklace of anguish",
+                "Ava's assembler",
+                "Crystal body",
+                "Crystal legs",
+                "Pegasian boots",
+                "Zaryte vambraces",
+                "Archers ring (i)"
+              ],
+              "inventory": [
+                "Ranging potion(4)",
+                "Ranging potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "bank": [
+                [
+                  "Ranging potion(4)",
+                  50
+                ]
+              ]
+            }
+          },
+          {
+            "params": {
+              "boss": "royal-titans",
+              "skill": "average"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "ranged": 85
+              },
+              "equipment": [
+                "Dragon crossbow",
+                "Karil's coif",
+                "Amulet of glory(4)",
+                "Ava's accumulator",
+                "Karil's leathertop",
+                "Karil's leatherskirt",
+                "Barrows gloves",
+                "Snakeskin boots",
+                "Book of law",
+                "Archers ring",
+                [
+                  "Diamond bolts (e)",
+                  300
+                ]
+              ],
+              "inventory": [
+                "Ranging potion(4)",
+                "Ranging potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "bank": [
+                [
+                  "Ranging potion(4)",
+                  50
+                ],
+                [
+                  "Diamond bolts (e)",
+                  3000
+                ]
+              ]
+            }
+          },
+          {
+            "params": {
+              "boss": "royal-titans",
+              "skill": "learner"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "ranged": 75,
+                "slayer": 55
+              },
+              "equipment": [
+                "Rune crossbow",
+                "Snakeskin bandana",
+                "Amulet of glory(4)",
+                "Ava's accumulator",
+                "Black d'hide body",
+                "Black d'hide chaps",
+                "Black d'hide vambraces",
+                "Snakeskin boots",
+                "Rune kiteshield",
+                [
+                  "Broad bolts",
+                  300
+                ]
+              ],
+              "inventory": [
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish"
+              ],
+              "bank": [
+                [
+                  "Broad bolts",
+                  3000
                 ]
               ]
             }

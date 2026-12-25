@@ -956,6 +956,7 @@ function attach(api) {
 }
 
 module.exports = {
+  ROW_BAND_MIN, ROW_BAND_MAX,
   attach, areaSounds, telegraphMelee, startRow, clearRowTile, startMinions, teleportTitans,
   openTitan, entering, heldTicks, ticksToBlast,
   survivorEnraged, takeBlastTurn, blastSafeTile, endFight, addLoc, clearStaticLocs,

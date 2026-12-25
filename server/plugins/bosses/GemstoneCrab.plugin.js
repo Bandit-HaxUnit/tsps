@@ -511,7 +511,7 @@ function describeEncounters({ npcIds }) {
 const bossFight = {
   npc: CRAB,
   // It is never killed: it burrows when its time is up, and whoever fought it mines what it leaves.
-  remains: { npc: SHELL, option: "Mine", slots: GEM_ROLLS },
+  remains: { npcs: [SHELL], option: "Mine", slots: GEM_ROLLS },
   lairs: SPOTS.map(({ area, crab: [x, y] }) => ({ ...area, z: 0, centre: [x + 2, y - 1, 0] })),
   // Every mine's cave leads to the mine it is at, or rises at next.
   follow: { object: CAVE, option: "Crawl-through" },

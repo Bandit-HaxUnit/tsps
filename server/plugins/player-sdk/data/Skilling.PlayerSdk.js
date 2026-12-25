@@ -33,7 +33,7 @@ class QueriesDataSkilling {
 
   /**
    * What a player learns about a boss's fight from the wiki, by the boss's name; null for one TSPS has not described:
-   * `{ minions, minionWeapon?, healers?, lair?, centre?, floor?, projectiles, fallingGraphics, animations?, entrance?, exit?, arena?, calledBy?, wokenBy?, haunts?, healing?, quest?, prize?, remains?, lairs?, follow?, retrieval?, names?, forms?, finish?, orbs?, cage?, tramples? }`. `projectiles` and
+   * `{ minions, minionWeapon?, healers?, lair?, centre?, floor?, projectiles, fallingGraphics, animations?, entrance?, exit?, arena?, calledBy?, wokenBy?, haunts?, healing?, quest?, prize?, remains?, lairs?, follow?, retrieval?, walls?, shelter?, names?, forms?, finish?, orbs?, cage?, tramples? }`. `projectiles` and
    * `fallingGraphics` are by id: the `style` to protect from, `immuneFor` how long the boss then takes no damage, or the `area` (tiles around where it lands) to step out of, and `landsAfter`
    * in ticks. `pools` are the ids of objects that hurt
    * whoever stands on them. `fromAfar`: the style it uses on a player
@@ -47,12 +47,13 @@ class QueriesDataSkilling {
    * at, its spawn first; `quest` the quest of a boss that is gone once it is complete. An exit that `shows` is there only inside: the lair lies
    * over open ground. An entrance with an `item` is gone in by using that item's option on the entrance's tile, and `prize` is an
    * item to open for the reward after the kill. An entrance or exit with `confirm` asks first: the answer to click. A boss that is never
-   * killed leaves `remains` (an NPC id, the option on it, the bag slots it fills); one that moves between `lairs` has the object in
+   * killed leaves `remains` (the NPC ids, the option on them, the bag slots it fills); one that moves between `lairs` has the object in
    * each that leads after it in `follow`.
    * A fight of several bodies or phases (`names`) has `forms`, by NPC id: the `style` that hurts it, what it `uses`, whether it
    * `repeats` its last style, and which is the `last`; a form not listed takes nothing. `finish` is the item used on it at or below
    * `threshold` hitpoints. `orbs` are graphics to walk into before they arrive, `cage` the graphic on each wall of a cell with one
    * opening, and `tramples` a body that hurts whoever is under it.
+   * `walls` are NPCs that hurt whoever stands on them, `shelter` the NPC that marks the one tile a blast spares and how many ticks it `lasts`.
    * `retrieval` is the object that keeps what a death in the lair lost, and shuts the lair until it is empty.
    */
   bossFight(npc) {

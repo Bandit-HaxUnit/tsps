@@ -8,7 +8,7 @@ const { scenario: world } = require("./helpers/scenario.cjs");
 const { loadNpcDefinitions } = require("./helpers/seeded-fights.cjs");
 const Cues = require("../plugins/bots/bot-scripts/boss-fighter/Cues.BotScripts");
 const Supplies = require("../plugins/bots/bot-scripts/boss-fighter/Supplies.BotScripts");
-const { attackDue, newVisit, reasonToLeave } = require("../plugins/bots/bot-scripts/boss-fighter/Fight.BotScripts");
+const { attackDue, look, newVisit, reasonToLeave } = require("../plugins/bots/bot-scripts/boss-fighter/Fight.BotScripts");
 const { skillOf } = require("../plugins/bots/bot-scripts/boss-fighter/Skill.BotScripts");
 const { bossTable, script } = require("../plugins/bots/bot-scripts/BossFighter.script");
 const { DataServer } = require("../plugins/player-sdk/data/DataServer.PlayerSdk");
@@ -239,6 +239,17 @@ test("attacking: another target at once; the one it faces again only when no blo
   delay = 0;
   assert.deepEqual([109, 110, 111].map((tick) => due(tick)), [false, false, false]);
   assert.equal(due(112), true);
+});
+
+test("a gargoyle down to its hammer stays down while its health bar fades", () => {
+  const boss = { npc: "Dusk", minions: [], forms: { 7884: { style: "ranged", uses: "ranged" } }, finish: { threshold: 9, items: ["Rock hammer"] } };
+  const dawn = (hitpoints) => ({ index: 4, id: 7884, name: "Dawn", hitpoints, maxHitpoints: 450, options: ["Attack"] });
+  const visit = newVisit();
+  const seen = (hitpoints, tick) => look({ client: { read: { getNearbyNpcs: () => [dawn(hitpoints)] } } }, boss, visit, { index: 1 }, "private", tick).main.hitpoints;
+  assert.equal(seen(450, 1), 450, "untouched");
+  assert.equal(seen(0, 2), 0);
+  assert.equal(seen(450, 14), 0, "the bar faded: a client shows no wound");
+  assert.equal(seen(45, 15), 45, "healed, with a bar to show it");
 });
 
 test("restocking: a part-used potion comes back as a full one", () => {

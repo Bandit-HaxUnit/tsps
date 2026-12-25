@@ -1,0 +1,13 @@
+{
+  "id": "royal-titans",
+  "name": "Royal Titans",
+  "npc": "Branda the Fire Queen",
+  "restingStyle": "melee",
+  "safeHitpoints": 45,
+  "bank": {
+    "x": 2946,
+    "y": 3368,
+    "z": 0
+  },
+  "alwaysLoot": []
+}

@@ -24,6 +24,7 @@ function freshCrab({ World }) {
 const FIGHTS = {
   "the-mimic": { at: [1645, 3570] },
   "gemstone-crab": { at: [1277, 3168], maxTicks: 3000, world: freshCrab },
+  "royal-titans": { at: [2950, 9574] },
   "grotesque-guardians": { at: [3426, 3539, 2] },
   vorkath: { at: [2272, 4052] },
   "shellbane-gryphon": { at: [3176, 2476] },
@@ -59,8 +60,9 @@ for (const [id, fight] of Object.entries(FIGHTS)) {
 }
 
 /** Runs a boss's trips from its bank until the bot has gone in a second time; the food it had each time. */
-async function twoTrips(t, id, { at, minFood, maxTicks = 4000, passes = [], skill = "expert", onTrip = () => {} }) {
-  const params = { boss: id, skill, minFood };
+async function twoTrips(t, id, { at, minFood, maxTicks = 4000, passes = [], skill = "expert", onTrip = () => {}, onTick = () => {} }) {
+  // The way there, the bank and the way back are what is tested: no missed cue decides it (the fights above keep theirs).
+  const params = { boss: id, skill, minFood, mistakePercent: 0 };
   const s = await bossScenario(t, { at, seed: 3, params, boss: FIGHTS[id].boss, passes });
   const table = bossTable(s.sdk.data, id);
   const food = [];
@@ -68,6 +70,7 @@ async function twoTrips(t, id, { at, minFood, maxTicks = 4000, passes = [], skil
   const run = await s.runScript("boss_fighter", params, {
     maxTicks,
     until: (sdk) => {
+      onTick(sdk);
       const now = inLair(sdk, table);
       if (now && !inside) {
         food.push(sdk.client.read.countInventoryItems(/^(shark|swordfish)$/i));
@@ -214,6 +217,24 @@ test("a whole trip: from Canifis up the Slayer Tower to the Grotesque Guardians,
     onTrip: (sdk) => { bolts.push(sdk.client.read.getEquipment().find((item) => /bolts/.test(item.name))?.count); } });
   assert.equal(food[1], food[0], "it packed the trip it set out with again");
   assert.deepEqual(bolts, [150, 150], "with the bolts it fired replaced");
+});
+
+test("a whole trip: from Falador down the trapdoor to the Royal Titans, both beaten and one looted, home and back", async (t) => {
+  let looted = 0;
+  const food = await twoTrips(t, "royal-titans", { at: [2946, 3368], minFood: 20, maxTicks: 6000,
+    onTick: (sdk) => { looted ||= sdk.client.read.getChat({ limit: 10 }).some((line) => /do not feel worthy|eligible to take loot/.test(line.text)) ? sdk.client.read.getInventory().filter((item) => !/shark|potion|restore|vial/i.test(item.name)).length : 0; } });
+  assert.equal(food[1], food[0], "it packed the trip it set out with again");
+  assert.ok(looted > 0, "it carries what the titan it searched gave");
+});
+
+test("out of Vorkath's lair by the ice it came over, not by the like at the other end, which is nearer from the middle", async (t) => {
+  const params = { boss: "vorkath", skill: "expert", minFood: 27 };
+  const s = await bossScenario(t, { at: FIGHTS.vorkath.at, seed: 3, params });
+  s.player.moveTo(new s.core.Location(2268, 4067, 0));
+  // Walking, it was turned back before it was nearer to the right one.
+  s.player.setRunEnergy(0);
+  const run = await s.runScript("boss_fighter", params, { maxTicks: 60, until: (sdk) => sdk.client.read.getPlayer().y <= 4052 });
+  assert.equal(run.reached, true, run.why);
 });
 
 for (const regeared of [true, false]) {

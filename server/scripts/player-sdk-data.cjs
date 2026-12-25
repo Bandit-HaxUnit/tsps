@@ -15,6 +15,7 @@ const OUT = path.join(ROOT, "plugins", "player-sdk", "data");
 /** The boss plugins that describe their fight (`bossFight`, one or a list): sdk.data.server.bossFight. */
 const BOSS_FIGHTS = [
   "bosses/GrotesqueGuardians.plugin",
+  "bosses/RoyalTitans.plugin",
   "bosses/Mimic.plugin",
   "bosses/GemstoneCrab.plugin",
   "bosses/Vorkath.plugin",

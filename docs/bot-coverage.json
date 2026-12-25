@@ -391,7 +391,19 @@
       "covers": [
         "Bosses/Royal Titans"
       ],
-      "status": "todo"
+      "status": "done",
+      "plans": [
+        "server/plugins/bots/plans/solo/boss_fighter_solo.json",
+        "server/plugins/bots/plans/default/default-boss_fighter.json"
+      ],
+      "tests": [
+        "server/tests/boss-fighter-bosses.test.cjs"
+      ],
+      "live": {
+        "date": "2026-12-25",
+        "result": "From Falador's bank, one bot a skill level: the expert killed both titans 5 times over two trips (the game's own count), looted them, banked and went back in; the average bot 2 kills, home for food and back out; the learner ran out of food, restocked and went back."
+      },
+      "notes": "Expert 44/44 headless, average 6/8, learner 1/8. Ranged, one titan at a time, the blast's safe tile, loots one body. Also fixed for others: Vorkath's spawn is crumbled on the way out too, his lair is left by the right ice, Dawn's faded health bar no longer hides that she waits for the hammer. Vorkath's own item retrieval (Torfinn) is not used yet: after a death its gear stays there."
     },
     {
       "id": "sarachnis",

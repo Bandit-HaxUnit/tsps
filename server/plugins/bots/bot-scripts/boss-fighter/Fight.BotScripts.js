@@ -84,7 +84,7 @@ const beaten = (sdk, boss) => !!boss.quest && sdk.client.queries.questComplete(s
 
 /** What the script remembers of this visit; a fresh one each time it goes in. */
 function newVisit() {
-  return { memory: Cues.newMemory(), deadIndex: null, killedAt: -Infinity, leaving: null, refusal: null, heldBy: null, clicked: {}, lootTries: new Map(), healTries: 0, wounded: false, mainIndex: null, lastSeen: null, searched: new Set(), struckAt: -Infinity, emptySince: null, remains: null, down: null };
+  return { memory: Cues.newMemory(), deadIndex: null, killedAt: -Infinity, leaving: null, refusal: null, heldBy: null, clicked: {}, lootTries: new Map(), healTries: 0, wounded: false, mainIndex: null, lastSeen: null, searched: new Set(), struckAt: -Infinity, emptySince: null, remains: null, down: null, emptied: null };
 }
 
 /** Whether a quest's boss has not shown itself for long enough to be dead already, the quest not yet handed in. */
@@ -109,7 +109,15 @@ function look(sdk, boss, visit, me, mode, tick) {
   // One that cannot be attacked (yet) is scenery: Count Draynor climbing out of his coffin.
   const fightable = (npc) => npc.hitpoints <= 0 || npc.options.includes("Attack");
   const isMain = boss.forms ? (npc) => !!boss.forms[npc.id] : (npc) => npc.name === boss.npc && fightable(npc);
-  let main = npcs.find((npc) => npc.index !== visit.deadIndex && isMain(npc)) ?? null;
+  // Of two that fight side by side, the weaker one: the first to fall is the one it is on.
+  let main = npcs.filter((npc) => npc.index !== visit.deadIndex && isMain(npc)).sort((a, b) => (boss.remains?.npcs.length > 1 ? a.hitpoints - b.hitpoints : 0))[0] ?? null;
+  // Its bar fades while it waits for the item that finishes it, and a faded bar shows as full: once empty it stays empty until it shows otherwise.
+  if (main && boss.finish) {
+    const seen = `${main.index} ${main.id}`;
+    if (main.hitpoints <= 0) visit.emptied = seen;
+    else if (visit.emptied === seen && main.hitpoints >= main.maxHitpoints) main = { ...main, hitpoints: 0 };
+    else visit.emptied = null;
+  }
   // One of several forms waits at no hitpoints for the item that finishes it, and is dead once its last is gone.
   const wentDown = visit.down !== null && !npcs.some((npc) => npc.index === visit.down);
   if (boss.forms) visit.down = main && main.hitpoints <= 0 && boss.forms[main.id].last ? main.index : wentDown ? null : visit.down;
@@ -199,30 +207,38 @@ function holder(sdk, visit, main, attackers) {
   return held;
 }
 
+/** How much it carries that is not food: what a body gives adds to it, a stack it already has included. */
+const lootHeld = (sdk) => sdk.client.read.getInventory().filter((item) => !sdk.data.server.isFood(item.id)).reduce((sum, item) => sum + item.count, 0);
+
 /**
- * What a boss that is never killed leaves behind (`remains`): one that was fought counts as beaten when they appear, and
+ * What a boss leaves to be worked by hand (`remains`): one that was fought counts as beaten when they appear, and
  * they are worked until the player's share is in the bag. True while there is something to take.
  */
 function takeRemains(sdk, boss, visit, tick) {
   if (!boss.remains) return false;
-  const left = sdk.client.read.getNearbyNpcs({ radius: SIGHT }).find((npc) => npc.id === boss.remains.npc);
-  if (!left) return false;
+  const bodies = sdk.client.read.getNearbyNpcs({ radius: SIGHT }).filter((npc) => boss.remains.npcs.includes(npc.id));
+  // Of a boss of several, all of them have to be down.
+  if (bodies.length < boss.remains.npcs.length) return false;
+  const [left] = bodies.sort((a, b) => a.index - b.index);
   const slots = sdk.client.read.getInventory().length;
+  const held = lootHeld(sdk);
   if (visit.remains?.index !== left.index) {
     // Somebody else's, from before this player came.
-    visit.remains = { index: left.index, slots, taken: !visit.wounded };
+    visit.remains = { index: left.index, held, taken: !visit.wounded };
     if (visit.wounded) visit.killedAt = tick;
     visit.wounded = false;
   }
-  if (slots > visit.remains.slots) visit.remains.taken = true;
+  if (held > visit.remains.held) visit.remains.taken = true;
   if (visit.remains.taken || BAG_SLOTS - slots < boss.remains.slots) return false;
   if (clickDue(visit, "remains", tick, WAY_TICKS)) sdk.client.write.interactNpc(left.index, boss.remains.option);
   return true;
 }
 
-/** Clicks one of the lair's objects, when it is due and in view. */
-function clickObject(sdk, visit, kind, { object, option }, tick, every) {
-  const at = sdk.client.read.findNearbyLoc(object, { radius: SIGHT, option });
+/** Clicks one of the lair's objects, when it is due and in view: of several alike the one by its `tile`, or else the nearest. */
+function clickObject(sdk, visit, kind, { object, option, tile }, tick, every) {
+  const at = tile
+    ? sdk.client.read.getNearbyLocs({ radius: SIGHT }).filter((loc) => loc.name === object && loc.options.includes(option)).sort((a, b) => apart(tile, a) - apart(tile, b))[0]
+    : sdk.client.read.findNearbyLoc(object, { radius: SIGHT, option });
   if (at && clickDue(visit, kind, tick, every)) sdk.client.write.interactLoc(at.x, at.y, at.id, option);
 }
 
@@ -315,10 +331,13 @@ function clickExit(sdk, boss, visit, me, tick) {
   else clickObject(sdk, visit, "exit", boss.exit, tick);
 }
 
+/** The item in the bag that finishes this one off now, or undefined. */
+const finisherFor = (sdk, finish, target) => (finish && target && target.hitpoints <= finish.threshold
+  ? sdk.client.read.getInventory().find((held) => finish.items.includes(held.name)) : undefined);
+
 /** A boss that no blow kills (`finish`): the item it carries for it, used once the boss is down to it. True when it does. */
 function finishOff(sdk, { finish }, visit, target, tick) {
-  if (!finish || target.hitpoints > finish.threshold) return false;
-  const item = sdk.client.read.getInventory().find((held) => finish.items.includes(held.name));
+  const item = finisherFor(sdk, finish, target);
   if (item && clickDue(visit, "finish", tick)) sdk.client.write.useItemOnNpc(item.slot, target.index);
   return !!item;
 }
@@ -358,11 +377,16 @@ function turn(ctx, onMap, skill, random = Math.random) {
   const me = read.getPlayer();
   if (me.hitpoints <= 0) return;
 
+  const around = read.getNearbyNpcs({ radius: SIGHT });
   const bodies = boss.animations || boss.tramples
-    ? read.getNearbyNpcs({ radius: SIGHT }).filter((npc) => (boss.names ?? [boss.npc]).includes(npc.name) && npc.hitpoints > 0) : [];
+    ? around.filter((npc) => (boss.names ?? [boss.npc]).includes(npc.name) && npc.hitpoints > 0) : [];
   Cues.remember(visit.memory, boss, {
     tick, myIndex: me.index, projectiles: read.getProjectiles(), graphics: read.getGraphics(), me,
-    pools: boss.pools ? read.getNearbyLocs({ radius: SIGHT }).filter((loc) => boss.pools.includes(loc.id)) : [],
+    pools: [
+      ...(boss.pools ? read.getNearbyLocs({ radius: SIGHT }).filter((loc) => boss.pools.includes(loc.id)) : []),
+      ...around.filter((npc) => boss.walls?.includes(npc.id)),
+    ],
+    shelter: boss.shelter ? around.find((npc) => npc.id === boss.shelter.npc) : null,
     bodies,
   }, skill, random);
   const taking = takeRemains(sdk, boss, visit, tick);
@@ -400,8 +424,14 @@ function turn(ctx, onMap, skill, random = Math.random) {
   const step = striding
     ? Cues.strideTile(visit.memory, boss, { tick, me, corner: main, blocked })
     : Cues.dodgeTile(visit.memory, boss, { tick, me, corner: main, reach, blocked });
-  // Under a boss that tramples whoever is there: out first, whatever else is going on.
-  const over = boss.tramples && bodies.find((npc) => Cues.distanceTo(me, npc, npc.size).tiles === 0);
+  // The one tile a blast spares: there, and nowhere else until it is over.
+  const shelter = Cues.shelterNow(visit.memory, tick);
+  if (shelter && (me.x !== shelter.x || me.y !== shelter.y)) {
+    write.walk(shelter.x, shelter.y, true);
+    return;
+  }
+  // Under a boss that tramples whoever is there: out first, unless the other one only waits to be finished (stepping aside again and again never gets there).
+  const over = boss.tramples && !finisherFor(sdk, boss.finish, main) && bodies.find((npc) => Cues.distanceTo(me, npc, npc.size).tiles === 0);
   const aside = over && Cues.stepAside(visit.memory, boss, { tick, me, corner: over, size: over.size, blocked });
   if (aside) {
     write.walk(aside.x, aside.y, true);
@@ -412,7 +442,7 @@ function turn(ctx, onMap, skill, random = Math.random) {
     if (clickDue(visit, "out", tick)) write.walk(out.x, out.y, true);
     return;
   }
-  if (step) {
+  if (step && !shelter) {
     write.walk(step.x, step.y, !striding);
     return;
   }
@@ -420,6 +450,12 @@ function turn(ctx, onMap, skill, random = Math.random) {
   const orb = Cues.orbToTake(visit.memory, tick, me);
   if (orb) {
     write.walk(orb.x, orb.y, true);
+    return;
+  }
+
+  // On its way out too: a frozen player gets nowhere, and what comes for it does.
+  if (boss.minionSpell && minions.length && queries.canCast(read.self(), boss.minionSpell)) {
+    if (clickDue(visit, "spell", tick, SPELL_TICKS)) write.spellOnNpc(minions[0].index, boss.minionSpell);
     return;
   }
 
@@ -446,10 +482,6 @@ function turn(ctx, onMap, skill, random = Math.random) {
   }
   const target = holder(sdk, visit, main, attackers) ?? minions.sort((a, b) => a.distance - b.distance)[0] ?? main;
   if (looting && !minions.length) return;
-  if (boss.minionSpell && minions.length && queries.canCast(read.self(), boss.minionSpell)) {
-    if (clickDue(visit, "spell", tick, SPELL_TICKS)) write.spellOnNpc(minions[0].index, boss.minionSpell);
-    return;
-  }
   if (target === main && main && Cues.isImmune(visit.memory, tick)) {
     // A click on its own tile stops the swings.
     if (me.targetIndex === main.index) write.walk(me.x, me.y, true);
