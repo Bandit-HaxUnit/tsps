@@ -179,7 +179,7 @@
       ],
       "status": "done",
       "plans": [
-        "corporeal-beast-team"
+        "server/plugins/bots/plans/corporeal-beast-team.json"
       ],
       "tests": [
         "server/tests/boss-fighter-bosses.test.cjs"
