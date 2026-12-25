@@ -47,6 +47,9 @@ function facing(corner, size, target) {
   return { x: target.x - corner.x - middle, y: target.y - corner.y - middle };
 }
 
+/** Further than any lair's floor goes from the boss in it. */
+const HALF_FLOOR_TILES = 15;
+
 /** What a wind-up hits, by the shape the boss's facts give it, aimed at where the player stands when it starts. */
 const SHAPES = {
   /** As many tiles as it is wide on the side it faces, just before it; as many from the corner either way when it faces one. */
@@ -74,6 +77,21 @@ const SHAPES = {
   /** Its own tiles and as many more round them (`length`). */
   around({ corner, size, length }) {
     return new Set(bodyTiles({ x: corner.x - length, y: corner.y - length }, size + length * 2));
+  },
+  /** Half the floor: the side of the line through its middle that lies between where it faces and the hand (`side`) it swings from. */
+  half({ corner, size, target, side }) {
+    const aim = facing(corner, size, target);
+    const front = Math.abs(aim.x) >= Math.abs(aim.y) ? { x: aim.x >= 0 ? 1 : -1, y: 0 } : { x: 0, y: aim.y >= 0 ? 1 : -1 };
+    const hand = side === "right" ? { x: front.y, y: -front.x } : { x: -front.y, y: front.x };
+    const [sx, sy] = [front.x + hand.x, front.y + hand.y];
+    const middle = (size - 1) / 2;
+    const tiles = new Set([`${corner.x + middle},${corner.y + middle}`]);
+    for (let dx = -HALF_FLOOR_TILES; dx <= HALF_FLOOR_TILES; dx++) for (let dy = -HALF_FLOOR_TILES; dy <= HALF_FLOOR_TILES; dy++) {
+      const along = sx * dx + sy * dy;
+      // Of the line itself only the end to the left of where the half points.
+      if (along > 0 || (along === 0 && sx * dy - sy * dx > 0)) tiles.add(`${corner.x + middle + dx},${corner.y + middle + dy}`);
+    }
+    return tiles;
   },
   /** Everything it runs over: its body moved `length` tiles along the axis it mostly faces. */
   dash({ corner, size, target, length }) {
@@ -136,7 +154,7 @@ function remember(memory, boss, { tick, myIndex, projectiles, graphics, me = nul
   for (const graphic of graphics) {
     const orb = boss.orbs?.[graphic.id];
     if (orb && firstSight(`o${graphic.id}@${graphic.tick}:${graphic.x},${graphic.y}`)) {
-      memory.orbs.push({ x: graphic.x, y: graphic.y, noticedAt: noticedAt(tick, skill, random), until: graphic.tick + orb.landsAfter });
+      memory.orbs.push({ x: graphic.x, y: graphic.y, noticedAt: noticedAt(tick, skill, random), until: graphic.tick + orb.landsAfter, stays: orb.stays });
     }
     if (boss.waves?.includes(graphic.id)) {
       rollOn(memory, graphic, tick, skill, random);
@@ -160,9 +178,12 @@ function remember(memory, boss, { tick, myIndex, projectiles, graphics, me = nul
     } else if (windUp.switches) {
       memory.turns.push({ noticedAt: noticedAt(tick, skill, random) });
     } else if (windUp.style) {
-      memory.attacks.push({ style: windUp.style, begunAt: body.animationTick, landsAt: body.animationTick + windUp.landsAfter, noticedAt: noticedAt(tick, skill, random) });
+      const noticed = noticedAt(tick, skill, random);
+      for (const after of windUp.strikes ?? [windUp.landsAfter]) {
+        memory.attacks.push({ style: windUp.style, begunAt: body.animationTick, landsAt: body.animationTick + after, noticedAt: noticed, flick: windUp.flick && skill.flicks });
+      }
     } else {
-      falls(body.animationTick, windUp.landsAfter, SHAPES[windUp.shape]({ corner: body, size: body.size ?? boss.size, target: memory.stood.get(body.animationTick - 1) ?? me, length: windUp.length }));
+      falls(body.animationTick, windUp.landsAfter, SHAPES[windUp.shape]({ corner: body, size: body.size ?? boss.size, target: memory.stood.get(body.animationTick - 1) ?? me, length: windUp.length, side: windUp.side }));
     }
   }
   // A blast over the whole room: behind something that stands in its way.
@@ -197,7 +218,7 @@ function remember(memory, boss, { tick, myIndex, projectiles, graphics, me = nul
   if (memory.turns.some((turn) => turn.noticedAt <= tick)) memory.last = OTHER_STYLE[memory.last] ?? memory.last;
   memory.turns = memory.turns.filter((turn) => turn.noticedAt > tick && turn.noticedAt < Infinity);
   memory.attacks = memory.attacks.filter((attack) => attack.landsAt >= tick);
-  memory.orbs = memory.orbs.filter((orb) => orb.until >= tick && !(me && orb.x === me.x && orb.y === me.y));
+  memory.orbs = memory.orbs.filter((orb) => orb.until >= tick && (orb.stays || !(me && orb.x === me.x && orb.y === me.y)));
   memory.falling = memory.falling.filter((shower) => shower.until >= tick);
   for (const shower of memory.falling) if (shower.landsAt < tick && shower.noticedAt <= tick) for (const tile of shower.tiles) memory.pools.add(tile);
   // What steps after the player is on a tile beside its last one next.
@@ -262,9 +283,9 @@ function coverTile(boss, { me, covers, blocked, tiles }) {
 /** The tile a blast spares, from when it is noticed until the blast is over; or null. */
 const shelterNow = (memory, tick) => (memory.shelter && tick >= memory.shelter.from && tick <= memory.shelter.until ? memory.shelter : null);
 
-/** The nearest of the orbs to walk into before they reach the boss, or null. */
+/** The nearest of the orbs to walk into before they reach the boss, or the last mark to be on as something lands there (`stays`); or null. */
 const orbToTake = (memory, tick, me) => memory.orbs.filter((orb) => orb.noticedAt <= tick)
-  .sort((a, b) => Math.max(Math.abs(a.x - me.x), Math.abs(a.y - me.y)) - Math.max(Math.abs(b.x - me.x), Math.abs(b.y - me.y)))[0] ?? null;
+  .sort((a, b) => (a.stays && b.stays ? b.until - a.until : 0) || Math.max(Math.abs(a.x - me.x), Math.abs(a.y - me.y)) - Math.max(Math.abs(b.x - me.x), Math.abs(b.y - me.y)))[0] ?? null;
 
 /** Prayed instead of a protection: what `incomingStyle` answers for a boss whose shield a Smite drains. */
 const SMITE = "smite";
@@ -289,7 +310,8 @@ function incomingStyle(memory, boss, tick, afar = false) {
   if (boss.atOnce && boss.fromAfar && !afar) return boss.restingStyle;
   if (boss.atOnce) return (boss.alternates || boss.takesTurns ? OTHER_STYLE[memory.last] : memory.last) ?? boss.restingStyle;
   const coming = memory.attacks
-    .filter((attack) => attack.noticedAt <= tick && attack.landsAt >= tick)
+    // A prayer that counts for most as it goes up is clicked the tick before, and not kept on.
+    .filter((attack) => attack.noticedAt <= tick && attack.landsAt >= tick && (!attack.flick || attack.landsAt === tick + 1))
     .sort((a, b) => a.landsAt - b.landsAt || (b.hits ?? 0) - (a.hits ?? 0));
   // What lands now is past changing: a click now is for the next tick. With nothing after it, no reason to change.
   const next = coming.find((attack) => attack.landsAt > tick) ?? coming[0];

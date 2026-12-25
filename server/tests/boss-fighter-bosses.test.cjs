@@ -29,6 +29,7 @@ function freshCrab({ World }) {
 const SHARK = 385;
 
 const FIGHTS = {
+  "mad-angel": { at: [2539, 2216] },
   // One round: each of the three once, and the chest.
   "moons-of-peril": { at: [1414, 9632], kills: 3, maxTicks: 1500 },
   hueycoatl: { at: [1527, 3287], maxTicks: 2000, world: freshHueycoatl },
@@ -114,6 +115,8 @@ async function setOut(t, id, params, { at, maxTicks = 4000, passes = [], onTrip 
   const table = bossTable(s.sdk.data, id);
   const food = [];
   let inside = false;
+  // A step out of the lair and back is no new trip: each starts at a bank.
+  let banked = true;
   // The most it carried on the way: it may eat before it goes in.
   let packed = 0;
   const run = await s.runScript("boss_fighter", params, {
@@ -122,7 +125,9 @@ async function setOut(t, id, params, { at, maxTicks = 4000, passes = [], onTrip 
       onTick(sdk);
       const now = inLair(sdk, table);
       if (!now) packed = Math.max(packed, sdk.client.read.countInventoryItems(/^(shark|swordfish)$/i));
-      if (now && !inside) {
+      if (sdk.client.read.isBankOpen()) banked = true;
+      if (now && !inside && banked) {
+        banked = false;
         food.push(packed);
         packed = 0;
         // A trip on which nobody has to eat needs no bank: this one has eaten something.
@@ -248,6 +253,50 @@ test("the Hueycoatl: from Quetzacalli Gorge up into the Darkfrost, over the chai
   const food = await twoTrips(t, "hueycoatl", { at: [1519, 3229], minFood: 19, maxTicks: 6000, passes: [[1519, 3229]] });
   assert.equal(food.length, 2);
   assert.ok(Math.min(...food) >= 21, `it went in with ${food} sharks`);
+});
+
+test("the Mad Angel's cues: the half each swing covers, a mark to stay on, and Protect from Magic just as the lightning lands", async (t) => {
+  const s = await bossScenario(t, { ...FIGHTS["mad-angel"], seed: 1, params: { boss: "mad-angel", skill: "expert" } });
+  const { quarter, sweepTiles, directionTo } = require("../plugins/bosses/madangel/Fight.MadAngel");
+  const { sweep, arena, smite, blast } = require("../plugins/bosses/data/mad-angel.json");
+  const boss = { ...bossTable(s.sdk.data, "mad-angel"), size: 3 };
+  const corner = { x: 2532, y: 2215 };
+  const skill = { reactionTicks: [0, 0], mistakePercent: 0, flicks: true };
+  const seen = (memory, tick, me, animation, more = {}) => Cues.remember(memory, boss, {
+    tick, myIndex: 1, projectiles: [], graphics: [], me, bodies: [{ index: 1, ...corner, size: 3, animation, animationTick: 100 }], ...more,
+  }, skill, () => 0.5);
+  // Every way it can face, with either hand: the tiles the fight itself strikes.
+  for (const [x, y] of [[2536, 2217], [2530, 2214], [2533, 2220], [2533, 2212], [2535, 2218]]) for (const side of ["right", "left"]) {
+    const memory = Cues.newMemory();
+    seen(memory, 99, { x, y, z: 0 }, -1);
+    seen(memory, 100, { x, y, z: 0 }, sweep.anims.windup[side]);
+    const front = directionTo([corner.x + 1, corner.y + 1], { getX: () => x, getY: () => y });
+    const struck = new Set(sweepTiles(quarter(front, side), [corner.x + 1, corner.y + 1], arena.rows).map(([tx, ty]) => `${tx},${ty}`));
+    for (const [ty, minX, maxX] of arena.rows) for (let tx = minX; tx <= maxX; tx++) {
+      assert.equal(Cues.landsOnIn(memory, { x: tx, y: ty }, 100) !== null, struck.has(`${tx},${ty}`), `${front} ${side}: ${tx}, ${ty}`);
+    }
+  }
+  // Up a tick before each strike and down again in between.
+  const memory = Cues.newMemory();
+  const me = { x: 2536, y: 2217, z: 0 };
+  const magic = [];
+  for (let after = 0; after <= 13; after++) {
+    seen(memory, 100 + after, me, smite.enragedAnim);
+    if (Cues.incomingStyle(memory, boss, 100 + after) === "magic") magic.push(after + 1);
+  }
+  assert.deepEqual(magic, smite.enragedStrikeTicks.map((tick) => tick + 1));
+  // Two throws: on the mark of the last, for as long as the ball is in the air.
+  const balls = Cues.newMemory();
+  const mark = (tick, x) => ({ id: blast.shadow, tick, x, y: 2217 });
+  seen(balls, 100, me, -1, { graphics: [mark(100, 2536)] });
+  assert.equal(Cues.orbToTake(balls, 100, me).x, 2536, "it stays on the one it is on");
+  seen(balls, 106, me, -1, { graphics: [mark(100, 2536), mark(106, 2535)] });
+  assert.equal(Cues.orbToTake(balls, 106, me).x, 2535);
+});
+
+test("the Mad Angel: from Seers' Village by scroll to the cathedral, home by spell, packed again and back", async (t) => {
+  const food = await twoTrips(t, "mad-angel", { at: [2725, 3493], minFood: 19, maxTicks: 4000, passes: [[2725, 3493], [2543, 2216]] });
+  assert.equal(food[1], food[0], "it packed the trip it set out with again");
 });
 
 test("the Moons of Peril: from Cam Torum's bank through the three arenas to the Lunar Chest, all of it to the bank, and round again", async (t) => {

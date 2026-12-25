@@ -7995,6 +7995,284 @@
                 ]
               ]
             }
+          },
+          {
+            "params": {
+              "boss": "mad-angel",
+              "skill": "expert"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "attack": 99,
+                "strength": 99,
+                "magic": 80
+              },
+              "equipment": [
+                "Ghrazi rapier",
+                "Avernic defender",
+                "Neitiznot faceguard",
+                "Amulet of torture",
+                "Infernal cape",
+                "Bandos chestplate",
+                "Bandos tassets",
+                "Primordial boots",
+                "Ferocious gloves",
+                "Ultor ring"
+              ],
+              "inventory": [
+                "Super combat potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                [
+                  "Ardeaglais teleport",
+                  2
+                ],
+                [
+                  "Law rune",
+                  2
+                ],
+                [
+                  "Air rune",
+                  10
+                ],
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "varbits": {
+                "15767": 1
+              },
+              "bank": [
+                [
+                  "Super combat potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ],
+                [
+                  "Ardeaglais teleport",
+                  100
+                ],
+                [
+                  "Law rune",
+                  500
+                ],
+                [
+                  "Air rune",
+                  5000
+                ]
+              ]
+            }
+          },
+          {
+            "params": {
+              "boss": "mad-angel",
+              "skill": "average"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "attack": 90,
+                "strength": 90,
+                "magic": 80
+              },
+              "equipment": [
+                "Abyssal whip",
+                "Dragon defender",
+                "Helm of neitiznot",
+                "Amulet of fury",
+                "Fire cape",
+                "Fighter torso",
+                "Obsidian platelegs",
+                "Dragon boots",
+                "Barrows gloves",
+                "Berserker ring"
+              ],
+              "inventory": [
+                "Super combat potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                [
+                  "Ardeaglais teleport",
+                  2
+                ],
+                [
+                  "Law rune",
+                  2
+                ],
+                [
+                  "Air rune",
+                  10
+                ],
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "varbits": {
+                "15767": 1
+              },
+              "bank": [
+                [
+                  "Super combat potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ],
+                [
+                  "Ardeaglais teleport",
+                  100
+                ],
+                [
+                  "Law rune",
+                  500
+                ],
+                [
+                  "Air rune",
+                  5000
+                ]
+              ]
+            }
+          },
+          {
+            "params": {
+              "boss": "mad-angel",
+              "skill": "learner"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "attack": 80,
+                "strength": 80,
+                "magic": 80
+              },
+              "equipment": [
+                "Dragon scimitar",
+                "Rune defender",
+                "Helm of neitiznot",
+                "Amulet of glory(4)",
+                "Obsidian cape",
+                "Rune platebody",
+                "Rune platelegs",
+                "Rune boots",
+                "Rune gloves"
+              ],
+              "inventory": [
+                "Super combat potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                [
+                  "Ardeaglais teleport",
+                  2
+                ],
+                [
+                  "Law rune",
+                  2
+                ],
+                [
+                  "Air rune",
+                  10
+                ],
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish"
+              ],
+              "varbits": {
+                "15767": 1
+              },
+              "bank": [
+                [
+                  "Super combat potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ],
+                [
+                  "Ardeaglais teleport",
+                  100
+                ],
+                [
+                  "Law rune",
+                  500
+                ],
+                [
+                  "Air rune",
+                  5000
+                ]
+              ]
+            }
           }
         ]
       }

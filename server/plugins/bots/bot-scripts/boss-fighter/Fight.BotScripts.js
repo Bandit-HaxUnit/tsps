@@ -567,10 +567,12 @@ function turn(ctx, onMap, skill, random = Math.random) {
   }
 
   const orb = Cues.orbToTake(visit.memory, tick, me);
-  if (orb) {
+  if (orb && (orb.x !== me.x || orb.y !== me.y)) {
     write.walk(orb.x, orb.y, true);
     return;
   }
+  // On the mark it stays, and hits the boss only from there.
+  if (orb && !(main && Cues.inReach(me, main, boss.size, reach))) return;
 
   // On its way out too: a frozen player gets nowhere, and what comes for it does.
   if (boss.minionSpell && minions.length && queries.canCast(read.self(), boss.minionSpell)) {
