@@ -38,6 +38,7 @@ const BOSSES = Object.freeze(Object.fromEntries([
   require("./boss-fighter/data/araxxor.json"),
   require("./boss-fighter/data/cerberus.json"),
   require("./boss-fighter/data/dagannoth-kings.json"),
+  require("./boss-fighter/data/phantom-muspah.json"),
 ].map((boss) => [boss.id, boss])));
 
 const ENTER_TRIES = 8;

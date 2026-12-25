@@ -54,6 +54,8 @@ const NERVE_RATIO = 0.35;
 const SPOT_TICKS = 2;
 const UNDER_ATTACK = "I'm already under attack.";
 const BAG_SLOTS = 28;
+/** Where something that steps a tile at a time, never diagonally, can be next. */
+const STEPS = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]];
 
 function within(bounds, at) {
   return at.z === (bounds.z ?? at.z) && at.x >= bounds.minX && at.x <= bounds.maxX && at.y >= bounds.minY && at.y <= bounds.maxY;
@@ -81,6 +83,7 @@ function placed(sdk, boss) {
   };
   return {
     ...boss, lair: bounds(boss.lair), floor: bounds(boss.floor), arena: bounds(boss.arena), centre: tile(boss.centre), haunts: boss.haunts?.map(tile),
+    cover: boss.cover && { ...boss.cover, from: tile(boss.cover.from) },
     exit: boss.exit && { ...boss.exit, tile: tile(boss.exit.tile) },
   };
 }
@@ -171,7 +174,7 @@ function pray(sdk, state, { style, fighting }, own, skill) {
   const canUse = (id) => Prayers.isOn(sdk, state, id) || sdk.client.queries.canPray(me, id);
   const offensive = { melee: [P.PIETY, P.CHIVALRY, P.ULTIMATE_STRENGTH], ranged: [P.RIGOUR, P.EAGLE_EYE, P.HAWK_EYE], magic: [P.AUGURY, P.MYSTIC_MIGHT, P.MYSTIC_LORE] };
   const wanted = [
-    style && sdk.data.server.protectingPrayer(style),
+    style === Cues.SMITE ? P.SMITE : style && sdk.data.server.protectingPrayer(style),
     fighting && skill.offensivePrayer ? (offensive[own] ?? []).find(canUse) : null,
   ].filter((id) => Number.isInteger(id) && canUse(id));
   for (const id of Prayers.managed(sdk)) if (!wanted.includes(id)) Prayers.set(sdk, state, id, false);
@@ -404,23 +407,29 @@ function turn(ctx, onMap, skill, random = Math.random) {
   if (me.hitpoints <= 0) return;
 
   const around = read.getNearbyNpcs({ radius: SIGHT });
-  const bodies = boss.animations || boss.tramples
+  const bodies = boss.animations || boss.tramples || boss.cover
     ? around.filter((npc) => (boss.names ?? [boss.npc]).includes(npc.name) && npc.hitpoints > 0) : [];
+  const objects = boss.pools || boss.pursuers || boss.cover ? read.getNearbyLocs({ radius: SIGHT }) : [];
+  const blocked = (tile) => queries.tileBlocked(read.self(), tile);
   Cues.remember(visit.memory, boss, {
     tick, myIndex: me.index, projectiles: read.getProjectiles(), graphics: read.getGraphics(), me,
     pools: [
-      ...(boss.pools ? read.getNearbyLocs({ radius: SIGHT }).filter((loc) => boss.pools.includes(loc.id)) : []),
+      ...objects.filter((loc) => boss.pools?.includes(loc.id)),
+      // One that comes after the player is on the tile beside it next.
+      ...objects.filter((loc) => boss.pursuers?.includes(loc.id)).flatMap((loc) => STEPS.map(([dx, dy]) => ({ x: loc.x + dx, y: loc.y + dy }))),
       ...around.filter((npc) => boss.walls?.includes(npc.id)),
     ],
     shelter: boss.shelter ? around.find((npc) => npc.id === boss.shelter.npc) : null,
     callers: boss.row ? around.filter((npc) => boss.row.styles[npc.id]) : [],
     bursters: boss.burster ? around.filter((npc) => npc.name === boss.burster.npc && npc.hitpoints > 0) : [],
+    covers: boss.cover ? objects.filter((loc) => boss.cover.objects.includes(loc.id)) : [], blocked,
+    otherSign: !!boss.cover?.unless && around.some((npc) => npc.id === boss.cover.unless),
     bodies,
   }, skill, random);
   const taking = takeRemains(sdk, boss, visit, tick);
   const { main, minions, attackers } = look(sdk, boss, visit, me, lairOf(boss, params), tick);
   const form = main && boss.forms?.[main.id];
-  if (form) boss = { ...boss, size: main.size, restingStyle: form.uses, repeats: form.repeats };
+  if (form) boss = { ...boss, size: main.size, restingStyle: form.uses, repeats: form.repeats, smite: queries.canPray(read.self(), sdk.data.server.prayers.SMITE) ? form.smite : null };
   if (visit.killedAt === tick) {
     state.kills += 1;
     log(`Kill ${state.kills}: ${boss.squad ? visit.fighting : boss.name}`);
@@ -450,7 +459,6 @@ function turn(ctx, onMap, skill, random = Math.random) {
   const pruning = boss.minionWeapon && minions.length > 0 && !visit.leaving;
   if (pruning ? wieldFor(sdk, boss.minionWeapon) : !(boss.forms && visit.wounded && !visit.leaving) && !form && Supplies.wearAgain(sdk, state.worn)) return;
 
-  const blocked = (tile) => queries.tileBlocked(read.self(), tile);
   const striding = Cues.mustKeepMoving(visit.memory, tick);
   const step = striding
     ? Cues.strideTile(visit.memory, boss, { tick, me, corner: main, blocked })
@@ -458,7 +466,8 @@ function turn(ctx, onMap, skill, random = Math.random) {
   // The one tile a blast spares: there, and nowhere else until it is over.
   const shelter = Cues.shelterNow(visit.memory, tick);
   if (shelter && (me.x !== shelter.x || me.y !== shelter.y)) {
-    write.walk(shelter.x, shelter.y, true);
+    const next = Cues.cleanStep(visit.memory, { me, to: shelter, blocked });
+    write.walk(next.x, next.y, true);
     return;
   }
   // Under a boss that tramples whoever is there: out first, unless the other one only waits to be finished (stepping aside again and again never gets there).
@@ -525,6 +534,17 @@ function turn(ctx, onMap, skill, random = Math.random) {
     return;
   }
   if (dressing) return;
+  // The longer it stands the harder it hits: between two shots it is made to follow.
+  if (form?.kite && target === main && !shelter && queries.attackDelay(read.self()) > 1 && Cues.distanceTo(me, main, main.size).tiles < Cues.KITE_TILES) {
+    const away = Cues.kiteTile(visit.memory, boss, { tick, me, body: main, size: main.size, reach, blocked });
+    if (away) {
+      const next = Cues.cleanStep(visit.memory, { me, to: away, blocked });
+      write.walk(next.x, next.y, true);
+      return;
+    }
+  }
+  // Behind cover it shoots from where it stands or not at all.
+  if (shelter && target && !Cues.inReach(me, target, target.size ?? 1, reach)) return;
   if (target && target === main && finishOff(sdk, boss, visit, target, tick)) return;
   let spot = null;
   if (target && boss.arena && !within(boss.arena, me)) {
@@ -540,7 +560,8 @@ function turn(ctx, onMap, skill, random = Math.random) {
     walkTowards(sdk, visit, me, target, tick);
   } else if (visit.memory.pools.size && !Cues.inReach(me, target, target.size ?? 1, reach) && (spot = Cues.attackTile(visit.memory, boss, { tick, me, body: target, size: target.size ?? 1, reach, blocked }))) {
     // An attack click would walk it to whichever side is nearest, pool or not.
-    if (clickDue(visit, "spot", tick, SPOT_TICKS)) write.walk(spot.x, spot.y, true);
+    const next = Cues.cleanStep(visit.memory, { me, to: spot, blocked });
+    if (next !== spot || clickDue(visit, "spot", tick, SPOT_TICKS)) write.walk(next.x, next.y, true);
   } else if (attackDue(sdk, visit, me, target, tick) && !wouldWalkInto(visit.memory, boss, { tick, me, target, main, reach })) write.interactNpc(target.index, "Attack");
 }
 

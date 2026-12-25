@@ -33,7 +33,7 @@ class QueriesDataSkilling {
 
   /**
    * What a player learns about a boss's fight from the wiki, by the boss's name; null for one TSPS has not described:
-   * `{ minions, minionWeapon?, healers?, lair?, centre?, floor?, projectiles, fallingGraphics, animations?, entrance?, exit?, arena?, calledBy?, wokenBy?, haunts?, healing?, quest?, prize?, remains?, lairs?, follow?, retrieval?, walls?, shelter?, names?, forms?, finish?, orbs?, cage?, tramples? }`. `projectiles` and
+   * `{ minions, minionWeapon?, healers?, lair?, centre?, floor?, projectiles, fallingGraphics, animations?, entrance?, exit?, arena?, calledBy?, wokenBy?, haunts?, healing?, quest?, prize?, remains?, lairs?, follow?, retrieval?, walls?, shelter?, names?, forms?, finish?, orbs?, cage?, tramples?, pursuers?, cover? }`. `projectiles` and
    * `fallingGraphics` are by id: the `style` to protect from (`hits`: its hardest hit, for a fight in which two can land on one tick), `immuneFor` how long the boss then takes no damage, or the `area` (tiles around where it lands) to step out of, and `landsAfter`
    * in ticks. `pools` are the ids of objects that hurt
    * whoever stands on them. `fromAfar`: the style it uses on a player
@@ -55,6 +55,10 @@ class QueriesDataSkilling {
    * `threshold` hitpoints. `orbs` are graphics to walk into before they arrive, `cage` the graphic on each wall of a cell with one
    * opening, and `tramples` a body that hurts whoever is under it.
    * `walls` are NPCs that hurt whoever stands on them, `shelter` the NPC that marks the one tile a blast spares and how many ticks it `lasts`.
+   * `pursuers` are the ids of objects that step after the player, one tile at a time. `cover`: a blast over the whole room, `from` its middle, that
+   * spares whoever has one of its `objects` in between; its `animations` by id say how many ticks after each it `landsAfter`, and `unless` is the NPC
+   * whose coming says it is another attack. A form with `kite` hits harder the longer it stands, and is made to walk; one with `smite` has a shield
+   * that Smite drains, in the ticks between its attacks (one `every` so many).
    * `burster`: the helper (`npc`) that stops `near` the player and bursts `landsAfter` ticks later, `length` tiles round it.
    * `row`: helpers (`styles` by NPC id) that attack once each from west to east, the `first` so many ticks after they stand up, then `every` so many.
    * `rooms`: the lairs of a boss that has several alike, each `{ lair, floor, centre, entrance: { tile }, exit: { tile } }`; the first is the one above.

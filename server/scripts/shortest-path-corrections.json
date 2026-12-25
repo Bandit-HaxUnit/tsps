@@ -906,6 +906,22 @@
       "menu": "Walk-through Doorway",
       "id": 4577,
       "added": { "quests": "Horror from the Deep", "ticks": 1 }
+    },
+    {
+      "table": "transports",
+      "from": [2845, 10333, 0],
+      "to": [2902, 10337, 0],
+      "menu": "Enter Cave",
+      "id": 46905,
+      "added": { "quests": "Secrets of the North", "ticks": 3 }
+    },
+    {
+      "table": "transports",
+      "from": [2902, 10337, 0],
+      "to": [2845, 10333, 0],
+      "menu": "Enter Crevice",
+      "id": 46596,
+      "added": { "quests": "Secrets of the North", "ticks": 3 }
     }
   ]
 }

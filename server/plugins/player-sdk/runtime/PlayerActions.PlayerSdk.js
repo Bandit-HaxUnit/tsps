@@ -123,6 +123,10 @@ const REGROW_TICKS = 15;
 const CUT_THROUGH_TICKS = 150;
 // The transport rows of the charter ships: a fare of hundreds of coins, so walkTo takes one only when the script asks (`charters`).
 const CHARTER_SHIPS = "charter_ships";
+// A transport that takes this long is a ride; after the message box it can begin with, the player is aboard within so many ticks.
+const RIDE_TICKS = 5;
+const BOARDING_TICKS = 4;
+const RIDE_AWAY_TILES = 20;
 // A charter ship: a move this long is the voyage, the map answers a picked port at once, and the passenger is held a tick or two on landing.
 const CHARTER_SHORTEST_TRIP = 20;
 const CHARTER_ANSWER_TICKS = 5;
@@ -831,6 +835,11 @@ class PlayerActions {
       if (dialog?.kind === "options") return fail("dialogue", `${clicked.name} asks a question: answer it, then walk on`, { clicked, dialog });
       if (dialog) {
         await this.dismissBlockingUI();
+        // A ride can begin with a message box (Larry's boat home from Weiss): still on its way, aboard or about to be.
+        if (!landed() && (transport.ticks ?? 1) >= RIDE_TICKS) {
+          const away = () => chebyshev(this.sdk.client.read.getPlayer(), from) > RIDE_AWAY_TILES;
+          if (await this._waitUntil(() => landed() || away(), BOARDING_TICKS)) await this._waitUntil(landed, ride);
+        }
         if (landed()) return ok(`${clicked.option} ${clicked.name}`, { clicked });
       }
       // An opened door leaves the player in front of it: step through.

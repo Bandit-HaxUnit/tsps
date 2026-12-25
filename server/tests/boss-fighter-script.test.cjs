@@ -227,6 +227,56 @@ test("cues: a row that attacks one after another is prayed against in turn, each
   assert.deepEqual(styles, ["ranged", "ranged", "ranged", "magic", "magic", "melee", "melee", "melee"]);
 });
 
+const blasting = { ...scurrius, size: 5, floor: { minX: 0, maxX: 20, minY: 0, maxY: 20 }, cover: { objects: [7], from: { x: 10, y: 10 }, animations: { 50: { landsAfter: 5 } } } };
+const windingUp = (more) => ({ ...seen(100), me: { x: 10, y: 5, z: 0 }, bodies: [{ index: 9, x: 8, y: 8, size: 5, animation: 50, animationTick: 100 }], ...more });
+
+test("a blast over the whole room: behind what stands in its way, unless it turns out another attack", () => {
+  const covers = [{ x: 12, y: 6 }];
+  const memory = Cues.newMemory();
+  Cues.remember(memory, blasting, windingUp({ covers }), SHARP, never);
+  const behind = Cues.shelterNow(memory, 100);
+  assert.deepEqual([behind.x, behind.y], [12, 5]);
+  assert.equal(Cues.shelterNow(memory, 105) !== null, true, "until it has gone off");
+  assert.equal(Cues.shelterNow(memory, 106), null);
+  Cues.remember(memory, blasting, windingUp({ covers, otherSign: true }), SHARP, never);
+  assert.equal(Cues.shelterNow(memory, 101), null);
+  const bare = Cues.newMemory();
+  Cues.remember(bare, blasting, windingUp({ covers: [{ x: 18, y: 18 }] }), SHARP, never);
+  assert.equal(Cues.shelterNow(bare, 100), null, "none it can reach in time");
+});
+
+test("a walk goes round what hurts, two tiles at a time", () => {
+  const memory = Cues.newMemory();
+  const me = { x: 5, y: 5, z: 0 };
+  const to = { x: 5, y: 8, z: 0 };
+  assert.equal(Cues.cleanStep(memory, { me, to, blocked: () => false }), to);
+  memory.pools = new Set(["4,6", "5,6", "6,6"]);
+  const step = Cues.cleanStep(memory, { me, to, blocked: () => false });
+  assert.ok(Math.abs(step.x - 5) === 2 && step.y === 6, JSON.stringify(step));
+  assert.equal(Cues.cleanStep(memory, { me, to, blocked: () => true }), to, "no such walk");
+});
+
+test("a body that is led about: out of its reach, in the player's own, towards the middle", () => {
+  const memory = Cues.newMemory();
+  const boss = { floor: blasting.floor };
+  const body = { x: 2, y: 2 };
+  const away = Cues.kiteTile(memory, boss, { tick: 1, me: { x: 7, y: 4, z: 0 }, body, size: 5, reach: 10, blocked: () => false });
+  const { tiles } = Cues.distanceTo(away, body, 5);
+  assert.ok(tiles >= Cues.KITE_TILES && tiles <= 10 && away.x > 7);
+});
+
+test("Smite between two attacks of a shielded boss, protection before the next begins", () => {
+  const boss = { ...scurrius, restingStyle: "ranged", smite: { every: 5 }, projectiles: { 1: { style: "ranged", landsAfter: 2 } } };
+  const memory = Cues.newMemory();
+  const prayed = [];
+  for (let tick = 100; tick <= 106; tick++) {
+    const began = tick - (tick % 5);
+    Cues.remember(memory, boss, seen(tick, [{ id: 1, tick: began, target: { index: 1 } }]), SHARP, never);
+    prayed.push(Cues.incomingStyle(memory, boss, tick));
+  }
+  assert.deepEqual(prayed, ["ranged", "ranged", "smite", "smite", "ranged", "ranged", "ranged"]);
+});
+
 test("a squad: the one it is on, then whoever is on the player, then by the table's order", () => {
   const boss = { names: ["Supreme", "Prime", "Rex"] };
   const me = { index: 4 };

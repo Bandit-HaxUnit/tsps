@@ -22,6 +22,7 @@ function freshCrab({ World }) {
 
 // Where the fight starts, and the NPC id of a boss that npc-spawns.json places (a lair of its own spawns its own).
 const FIGHTS = {
+  "phantom-muspah": { at: [2909, 10317] },
   "dagannoth-kings": { at: [2900, 4449], boss: 2265, lair: [2906, 4448], squad: [2266, 2267], kills: 3 },
   "the-mimic": { at: [1645, 3570] },
   "gemstone-crab": { at: [1277, 3168], maxTicks: 3000, world: freshCrab },
@@ -348,4 +349,9 @@ test("Bryophyta: called back from her chest, kill after kill, her growthlings pr
   assert.equal(run.status, "finished", run.why);
   assert.ok(run.logs.some((line) => /Kill 3:/.test(line)));
   assert.ok(s.sdk.client.read.getEquipment().some((item) => item.name === "Abyssal whip"), "its own weapon is back in hand");
+});
+
+test("a whole trip: from Keldagrim by boat to Weiss and through its salt mine to the Phantom Muspah, home and back", async (t) => {
+  const food = await twoTrips(t, "phantom-muspah", { at: [2837, 10207], minFood: 15, maxTicks: 6000, passes: [[2837, 10207]] });
+  assert.deepEqual(food, [18, 18]);
 });

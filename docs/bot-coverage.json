@@ -420,7 +420,19 @@
       "covers": [
         "Bosses/Phantom Muspah"
       ],
-      "status": "todo"
+      "status": "done",
+      "plans": [
+        "server/plugins/bots/plans/solo/boss_fighter_solo.json",
+        "server/plugins/bots/plans/default/default-boss_fighter.json"
+      ],
+      "tests": [
+        "server/tests/boss-fighter-bosses.test.cjs"
+      ],
+      "live": {
+        "date": "2026-12-25",
+        "result": "Expert bot from Keldagrim's bank: 5 kills on the first trip without a death, out when supplies ran low, home by the Weiss boat, restocked, back in and killed it again."
+      },
+      "notes": "Seeded fights: expert 30 of 30 (20 of 20 after Smite was added), average 9 of 20, learner 0 of 20 (one missed magic attack hits up to 79). Fought at range in every form; led about in its melee form, a spike for cover from the shockwave, Smite between the shield's attacks. The travel data gained the salt mine's cave to the Ghorrock Dungeon."
     },
     {
       "id": "royal-titans",
