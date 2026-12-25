@@ -11,9 +11,11 @@ export type AreaMood = {
     tint?: readonly [saturation: number, lightness: number, amount: number];
     /** What falls there, by the name the weather plugin gives it (AreaWeather decides which are allowed). */
     weather?: string;
+    /** How far, in tiles, it wants to be seen at the least: for a place with something enormous in the middle of it. */
+    view?: number;
 };
 
-const CHANNEL = "mood";
+const CHANNEL = "mood", FURTHEST_VIEW = 90;
 let current: AreaMood | undefined;
 
 /** The mood the server asked for, or undefined where a place has none (the native black void, or whatever a plugin draws). */
@@ -21,18 +23,21 @@ export function areaMood(): AreaMood | undefined {
     return current;
 }
 
+/** The draw distance a frame starts from: the player's own, or what the place they are in asks for if that is further. Device caps come after. */
+export const withAreaView = (distance: number): number => Math.max(distance, current?.view ?? 0);
+
 export function clearAreaMood(): void {
     current = undefined;
 }
 
 /**
- * The "mood" plugin channel: { sky: 0xRRGGBB, fog: [start, end], tint?: [saturation, lightness, amount], weather?: name } while the
- * player is somewhere with a sky of its own, and { off: true } when they leave. Returns whether the message was for us.
+ * The "mood" plugin channel: { sky: 0xRRGGBB, fog: [start, end], tint?: [saturation, lightness, amount], weather?: name,
+ * view?: tiles } while the player is somewhere with a sky of its own, and { off: true } when they leave. Returns whether the message was for us.
  */
 export function handleAreaMood({ channel, data }: PluginMessagePayload): boolean {
     if (channel !== CHANNEL) return false;
     if (data.off === true) clearAreaMood();
-    const { sky, fog, tint, weather } = data as { sky?: unknown; fog?: unknown; tint?: unknown; weather?: unknown };
+    const { sky, fog, tint, weather, view } = data as { sky?: unknown; fog?: unknown; tint?: unknown; weather?: unknown; view?: unknown };
     if (!Number.isInteger(sky) || !Array.isArray(fog) || fog.length !== 2 || !fog.every((v) => Number.isFinite(v) && v >= 0)) return true;
     const rgb = sky as number;
     current = {
@@ -40,6 +45,7 @@ export function handleAreaMood({ channel, data }: PluginMessagePayload): boolean
         fog: { mode: "custom", start: fog[0], end: fog[1] },
         tint: isTint(tint) ? tint : undefined,
         weather: typeof weather === "string" ? weather : undefined,
+        view: Number.isInteger(view) && (view as number) > 0 ? Math.min(FURTHEST_VIEW, view as number) : undefined,
     };
     return true;
 }

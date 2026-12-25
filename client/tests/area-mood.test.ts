@@ -1,6 +1,6 @@
 import { strict as assert } from "node:assert";
 
-import { areaMood, clearAreaMood, easeSceneTint, handleAreaMood } from "../game/AreaMood";
+import { areaMood, clearAreaMood, easeSceneTint, handleAreaMood, withAreaView } from "../game/AreaMood";
 import { areaWeather } from "../game/plugins/realweather/AreaWeather";
 import { skyColorTarget } from "../render/render/environment";
 import { fogSettings, resolveFogRange } from "../render/RenderDistancePolicy";
@@ -52,6 +52,15 @@ for (const bad of [[1, 2], [9, 1, 1], "dark", [0, 0, 200]]) {
     assert.equal(areaMood()?.tint, undefined);
 }
 clearAreaMood();
+
+// How far it wants to be seen: never nearer than the player's own distance, never beyond what the game draws.
+assert.equal(withAreaView(25), 25);
+for (const [view, own, drawn] of [[70, 25, 70], [40, 60, 60], [500, 25, 90], ["far", 25, 25], [-5, 25, 25], [undefined, 25, 25]] as const) {
+    handleAreaMood({ channel: "mood", data: { sky: 1, fog: [1, 80], view } } as any);
+    assert.equal(withAreaView(own), drawn, `view ${view}`);
+}
+clearAreaMood();
+assert.equal(withAreaView(25), 25);
 console.log("area-mood: ok");
 
 // A place may bring its own weather, from a short list; the sky and the clock stay as they are.

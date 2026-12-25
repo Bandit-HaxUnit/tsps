@@ -50,7 +50,7 @@ def head(key, b, v, grow=2.35):
     write(os.path.join(OUT, "head", key + ".bin"), native_codec.model(g)); print("   head", len(keep), "f", [(min(p[a] for p in verts), max(p[a] for p in verts)) for a in range(3)])
 def make(c):
     t = time.time(); m = c["make"](); looks.append((c["key"], m, c["size"])); m.save(os.path.join(OUT, "model", c["key"] + ".bin")); b = c["build"]; v = m.out
-    if b.name == "gaunt": head(c["key"], b, v)
+    if b.name in ("gaunt", "ringknight", "hierarch", "azrekhan"): head(c["key"], b, v)
     write_json(os.path.join(OUT, "view", c["key"] + ".json"), dict(v=[x for p in v["vertices"] for x in p], f=[x for p in v["faces"] for x in p], c=v["colors"], flat=v["flat"], l=v["labels"]))
     if b.name not in done:
         done.add(b.name); view = {}

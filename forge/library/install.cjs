@@ -5,10 +5,10 @@
 const fs = require("node:fs"), path = require("node:path"), { createHash } = require("node:crypto");
 const root = path.resolve(__dirname, "../../server"), out = path.join(__dirname, "out"), store = path.join(root, "data/assets"), COMBAT = path.join(root, "data/definitions/npc-combat-defs.json");
 const Document = require(path.join(root, "plugins/tools/cache-editor/Document.CacheEditor.cjs")), Files = require(path.join(root, "plugins/world/CustomAnimationFiles.cjs"));
-const START = { npc: 60200, model: 1000500, animation: 50300, head: 1002000, twin: 200 }, ROOM = 400, MOVES = 16, PREFIX = "library";   // a build has room for 16 animations
+const START = { npc: 60200, model: 1000500, animation: 50300, head: 1002000, twin: 200, more: 60600 }, ROOM = 800, MOVES = 16, PREFIX = "library";   // a build has room for 16 animations; creatures from number 195 on are NPCs from `more` on, clear of the twins
 const SHOT = { magic: 109, ranged: 10 };                         // the game's own projectiles: a dark curse, an arrow
 const ORDER = ["idle", "walk", "block", "death", "swing", "stab", "slam", "cast", "shoot", "bite", "ram", "rear", "peck", "invoke", "dance", "still"];
-const WHOLE = new Set(["harvest_king", "osric", "osric_bare", "siren", "y_yule", "y_yule_night", "y_hunter", "y_lakething", "y_caller", "y_toy_doll", "m_corvane", "m_valcorin", "m_valcorin_copy", "m_valcorin_bare", "m_death", "m_dancer", "m_guard", "st_oriel", "st_newborn", "st_newborn_calm", "st_husk"]);                       // fights with a script of his own, so he gets every move he has
+const WHOLE = new Set(["harvest_king", "osric", "osric_bare", "siren", "y_yule", "y_yule_night", "y_hunter", "y_lakething", "y_caller", "y_toy_doll", "m_corvane", "m_valcorin", "m_valcorin_copy", "m_valcorin_bare", "m_death", "m_dancer", "m_guard", "st_oriel", "st_newborn", "st_newborn_calm", "st_husk", "sv_ansgar", "sv_ansgar_free", "sv_first", "sv_first_free", "sv_azrekhan", "sv_azrekhan_free", "sv_knight", "sv_knight2", "sv_roswitha"]);                       // fights with a script of his own, so he gets every move he has
 const read = (file) => JSON.parse(fs.readFileSync(file, "utf8")), digest = (hash) => hash.digest("hex").slice(0, 32);
 
 /** Fitting numbers for a combat level: all levels alike, a little more health on what is big. */
@@ -18,7 +18,7 @@ function stats(creature) {
 }
 function library() {
   const listed = read(path.join(out, "library.json")), ids = read(path.join(__dirname, "ids.json"));
-  return Object.values(listed).map((c) => ({ ...c, npc: START.npc + c.id, model: START.model + c.id, buildId: ids.builds[c.build], stats: stats(c) }));
+  return Object.values(listed).map((c) => ({ ...c, npc: c.id < 195 ? START.npc + c.id : START.more + c.id - 195, model: START.model + c.id, buildId: ids.builds[c.build], stats: stats(c) }));
 }
 const mine = (row) => row.kind === "npc" && row.id >= START.npc && row.id < START.npc + ROOM;
 function installed() { const have = new Set(Document.read(root).rows.filter(mine).map((r) => r.id)); return library().filter((c) => have.has(c.npc)).map((c) => c.key); }

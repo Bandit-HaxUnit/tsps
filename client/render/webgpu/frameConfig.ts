@@ -1,3 +1,4 @@
+import { withAreaView } from "../../game/AreaMood";
 /**
  * Backend-neutral frame configuration for the WebGPU renderer: the effective
  * render distance and the roof plane limit the WebGL renderer computes once per
@@ -61,8 +62,8 @@ export function resolveWebGPURenderDistance(renderer: WebGPURenderer): number {
     if (scenery) return clamp(scenery.drawDistance | 0, 25, 1024);
     const gpu = renderer.osrsClient.clientPlugins.gpuSettings();
     const hd = renderer.osrsClient.clientPlugins.hdSettings?.();
-    const base = clamp((hd?.drawDistance ?? gpu?.drawDistance ?? renderer.osrsClient.renderDistance) | 0, 25,
-        renderer.osrsClient.clientPlugins.hdEnabled() ? MAX_HD_DRAW_DISTANCE : 90);
+    const base = withAreaView(clamp((hd?.drawDistance ?? gpu?.drawDistance ?? renderer.osrsClient.renderDistance) | 0, 25,
+        renderer.osrsClient.clientPlugins.hdEnabled() ? MAX_HD_DRAW_DISTANCE : 90));
     const policy = getPerformancePolicy();
     if (policy.explicitDrawDistance !== null) {
         return clamp(policy.explicitDrawDistance, 25,

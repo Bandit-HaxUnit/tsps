@@ -11773,6 +11773,170 @@
         "block": 51326,
         "death": 51327
       }
+    },
+    "60624": {
+      "name": "Hierarch Ansgar",
+      "maxHit": 33,
+      "attackSpeed": 4,
+      "attackType": "crush",
+      "deathTicks": 4,
+      "anims": {
+        "attack": 51361,
+        "block": 51358,
+        "death": 51359
+      }
+    },
+    "60626": {
+      "name": "The First Hierarch",
+      "maxHit": 47,
+      "attackSpeed": 4,
+      "attackType": "magic",
+      "attackRange": 7,
+      "projectile": 109,
+      "deathTicks": 4,
+      "anims": {
+        "attack": 51361,
+        "block": 51358,
+        "death": 51359
+      }
+    },
+    "60628": {
+      "name": "Azrekhan, the First Hierarch",
+      "maxHit": 50,
+      "attackSpeed": 4,
+      "attackType": "magic",
+      "attackRange": 7,
+      "projectile": 109,
+      "deathTicks": 4,
+      "anims": {
+        "attack": 51377,
+        "block": 51374,
+        "death": 51375
+      }
+    },
+    "60630": {
+      "name": "White hart",
+      "maxHit": 6,
+      "attackSpeed": 5,
+      "attackType": "stab",
+      "deathTicks": 3,
+      "anims": {
+        "attack": 51398,
+        "block": 51390,
+        "death": 51391
+      }
+    },
+    "60631": {
+      "name": "Ring peacock",
+      "maxHit": 4,
+      "attackSpeed": 4,
+      "attackType": "stab",
+      "deathTicks": 2,
+      "anims": {
+        "attack": 51416,
+        "block": 51406,
+        "death": 51407
+      }
+    },
+    "60632": {
+      "name": "Mobbing doves",
+      "maxHit": 3,
+      "attackSpeed": 4,
+      "attackType": "stab",
+      "deathTicks": 2,
+      "anims": {
+        "attack": 51429,
+        "block": 51422,
+        "death": 51423
+      }
+    },
+    "60633": {
+      "name": "Walking marble",
+      "maxHit": 9,
+      "attackSpeed": 4,
+      "attackType": "crush",
+      "deathTicks": 3,
+      "anims": {
+        "attack": 51442,
+        "block": 51438,
+        "death": 51439
+      }
+    },
+    "60634": {
+      "name": "Ring seraph",
+      "maxHit": 9,
+      "attackSpeed": 4,
+      "attackType": "magic",
+      "attackRange": 7,
+      "projectile": 109,
+      "deathTicks": 2,
+      "anims": {
+        "attack": 51459,
+        "block": 51454,
+        "death": 51455
+      }
+    },
+    "60636": {
+      "name": "Hollowed",
+      "maxHit": 7,
+      "attackSpeed": 4,
+      "attackType": "crush",
+      "deathTicks": 3,
+      "anims": {
+        "attack": 51490,
+        "block": 51486,
+        "death": 51487
+      }
+    },
+    "60637": {
+      "name": "Reliquary hound",
+      "maxHit": 9,
+      "attackSpeed": 4,
+      "attackType": "stab",
+      "deathTicks": 3,
+      "anims": {
+        "attack": 51509,
+        "block": 51502,
+        "death": 51503
+      }
+    },
+    "60638": {
+      "name": "Censer wraith",
+      "maxHit": 10,
+      "attackSpeed": 4,
+      "attackType": "magic",
+      "attackRange": 7,
+      "projectile": 109,
+      "deathTicks": 2,
+      "anims": {
+        "attack": 51523,
+        "block": 51518,
+        "death": 51519
+      }
+    },
+    "60639": {
+      "name": "Ossuary crawler",
+      "maxHit": 8,
+      "attackSpeed": 5,
+      "attackType": "slash",
+      "deathTicks": 2,
+      "anims": {
+        "attack": 51541,
+        "block": 51534,
+        "death": 51535
+      }
+    },
+    "60640": {
+      "name": "Listener",
+      "maxHit": 11,
+      "attackSpeed": 4,
+      "attackType": "crush",
+      "deathTicks": 3,
+      "anims": {
+        "attack": 51554,
+        "block": 51550,
+        "death": 51551
+      }
     }
   },
   "refs": {

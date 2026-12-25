@@ -1,3 +1,4 @@
+import { withAreaView } from "../../game/AreaMood";
 import { updateGearVisuals } from "../../custom/items/GearVisualRuntime";
 import { getPerformancePolicy } from "../../game/performance/PerformancePolicy";
 import Denque from "denque";
@@ -472,8 +473,8 @@ export function resolveEffectiveRenderDistanceTiles(host: WebGLOsrsRendererHost,
 
         const gpu = host.osrsClient.clientPlugins.gpuSettings();
         const hd = host.osrsClient.clientPlugins.hdSettings?.();
-        const base = clamp((hd?.drawDistance ?? gpu?.drawDistance ?? host.osrsClient.renderDistance) | 0,
-            25, host.osrsClient.clientPlugins.hdEnabled() ? MAX_HD_DRAW_DISTANCE : 90);
+        const base = withAreaView(clamp((hd?.drawDistance ?? gpu?.drawDistance ?? host.osrsClient.renderDistance) | 0,
+            25, host.osrsClient.clientPlugins.hdEnabled() ? MAX_HD_DRAW_DISTANCE : 90));
         if ((host.effectiveRenderDistanceFrame | 0) === (frameId | 0)) {
             return host.effectiveRenderDistanceTiles | 0;
         }

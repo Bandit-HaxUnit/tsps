@@ -23,7 +23,7 @@ MODEL = "gemini-3.8-flash-tts"
 NARRATOR = ("Gacrux", "slow, hushed and warm, a storyteller by a fire, slightly ominous")
 """An area with a narrator of its own; the others share the one above."""
 NARRATORS = {"yulemourne": ("Alnilam", "A deep male storyteller telling an old dark tale by the fire: low chest voice, slow, hushed and warm, slightly ominous, unhurried pauses between sentences")}
-NARRATORS["mascarelle"] = NARRATORS["asterfell"] = NARRATORS["yulemourne"]
+NARRATORS["mascarelle"] = NARRATORS["asterfell"] = NARRATORS["sanctevere"] = NARRATORS["yulemourne"]
 
 """Who speaks <area>/spoken.json: directions for an invented voice (nobody's recording goes with them), and what is done to it: slower and lower, in a big hall."""
 SPEAKERS = {"yulemourne": ("a gigantic, ancient, weary old man, extremely deep gravelly bass, slow and gentle, almost kind, breath like cold wind, very quiet menace",
@@ -34,6 +34,11 @@ SPEAKERS["mascarelle"] = {
     "v": ("a charming aristocratic host at a masked ball, velvety theatrical tenor-baritone, amused and gracious, smiling, with something cold and hollow underneath", "aresample=44100,atempo=1.14,aecho=0.85:0.5:90|160:0.20|0.12,equalizer=f=3200:t=q:w=1.2:g=2,bass=g=2:f=110")}
 SPEAKERS["asterfell"] = ("a very old village midwife and elder, soft cracked androgynous voice, hushed and tender as if beside a sleeping baby, deeply tired, loving, with something immovable underneath",
     "asetrate=44100*0.95,aresample=44100,atempo=1.08,aecho=0.85:0.5:80|150:0.20|0.12,highpass=f=70,lowpass=f=7500")
+"""a: Ansgar. f: the First behind the face, nearly the same voice, only older. z: what was under it."""
+SPEAKERS["sanctevere"] = {
+    "a": ("a gentle sincere priest of sixty, warm clear baritone, earnest and compassionate, a little frightened, speaking softly in a stone chapel", "aresample=44100,atempo=1.08,aecho=0.85:0.5:90|170:0.24|0.14,highpass=f=80"),
+    "f": ("a gentle courteous very old priest, warm clear baritone, perfectly calm, amused, unhurried, kind in a way that is slightly wrong", "asetrate=44100*0.96,aresample=44100,atempo=1.10,aecho=0.85:0.5:90|170:0.24|0.14,highpass=f=70"),
+    "z": ("an ancient inhuman sorcerer, dry rasping deep whispering bass, proud, cold, aristocratic, every word tasted slowly, contempt under great weariness", "asetrate=44100*0.82,aresample=44100,atempo=1.14,aecho=0.85:0.6:60|140:0.30|0.18,bass=g=5:f=100,equalizer=f=2400:t=q:w=1.2:g=3,lowpass=f=6800")}
 def speaker(name): who = SPEAKERS[AREA_NAME]; return who[name[0]] if isinstance(who, dict) else who
 def spoken(): return {n: (t, None, speaker(n)[0]) for n, t in json.load(open(os.path.join(AREA, "spoken.json"))).items()}
 
