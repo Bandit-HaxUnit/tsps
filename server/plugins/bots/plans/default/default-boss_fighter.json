@@ -7571,6 +7571,227 @@
                 "godwars:rope-3968": true
               }
             }
+          },
+          {
+            "params": {
+              "boss": "hueycoatl",
+              "skill": "expert"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "attack": 99,
+                "strength": 99
+              },
+              "equipment": [
+                "Inquisitor's mace",
+                "Avernic defender",
+                "Inquisitor's great helm",
+                "Amulet of torture",
+                "Infernal cape",
+                "Inquisitor's hauberk",
+                "Inquisitor's plateskirt",
+                "Primordial boots",
+                "Ferocious gloves",
+                "Ultor ring"
+              ],
+              "inventory": [
+                "Super combat potion(4)",
+                "Super combat potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "bank": [
+                [
+                  "Super combat potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ]
+              ],
+              "varbits": {
+                "huey_intro": 1
+              },
+              "attributes": {
+                "hueycoatl:taala-intro": true
+              }
+            }
+          },
+          {
+            "params": {
+              "boss": "hueycoatl",
+              "skill": "average"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "attack": 90,
+                "strength": 90
+              },
+              "equipment": [
+                "Dragon mace",
+                "Dragon defender",
+                "Helm of neitiznot",
+                "Amulet of fury",
+                "Fire cape",
+                "Fighter torso",
+                "Obsidian platelegs",
+                "Dragon boots",
+                "Barrows gloves",
+                "Berserker ring"
+              ],
+              "inventory": [
+                "Super combat potion(4)",
+                "Super combat potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "bank": [
+                [
+                  "Super combat potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ]
+              ],
+              "varbits": {
+                "huey_intro": 1
+              },
+              "attributes": {
+                "hueycoatl:taala-intro": true
+              }
+            }
+          },
+          {
+            "params": {
+              "boss": "hueycoatl",
+              "skill": "learner"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "attack": 80,
+                "strength": 80
+              },
+              "equipment": [
+                "Rune mace",
+                "Rune defender",
+                "Helm of neitiznot",
+                "Amulet of glory(4)",
+                "Obsidian cape",
+                "Rune platebody",
+                "Rune platelegs",
+                "Rune boots",
+                "Rune gloves"
+              ],
+              "inventory": [
+                "Super combat potion(4)",
+                "Super combat potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish"
+              ],
+              "bank": [
+                [
+                  "Super combat potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ]
+              ],
+              "varbits": {
+                "huey_intro": 1
+              },
+              "attributes": {
+                "hueycoatl:taala-intro": true
+              }
+            }
           }
         ]
       }

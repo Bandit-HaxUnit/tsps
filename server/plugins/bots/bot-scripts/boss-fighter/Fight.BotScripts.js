@@ -60,6 +60,7 @@ const BAG_SLOTS = 28;
 const STEPS = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]];
 
 function within(bounds, at) {
+  if (bounds.except && within(bounds.except, at)) return false;
   return at.z === (bounds.z ?? at.z) && at.x >= bounds.minX && at.x <= bounds.maxX && at.y >= bounds.minY && at.y <= bounds.maxY;
 }
 /** The lair a run plays in: the one asked for where the boss has it, else the one everybody shares. */
@@ -101,7 +102,7 @@ const beaten = (sdk, boss) => !!boss.quest && sdk.client.queries.questComplete(s
 
 /** What the script remembers of this visit; a fresh one each time it goes in. */
 function newVisit() {
-  return { memory: Cues.newMemory(), course: Phases.newCourse(), deadIndex: null, killedAt: -Infinity, leaving: null, refusal: null, heldBy: null, clicked: {}, lootTries: new Map(), healTries: 0, wounded: false, mainIndex: null, fighting: null, lastSeen: null, searched: new Set(), felled: new Set(), guard: null, struckAt: -Infinity, emptySince: null, remains: null, down: null, emptied: null };
+  return { memory: Cues.newMemory(), course: Phases.newCourse(), deadIndex: null, killedAt: -Infinity, leaving: null, refusal: null, heldBy: null, clicked: {}, lootTries: new Map(), healTries: 0, wounded: false, mainIndex: null, fighting: null, lastSeen: null, searched: new Set(), felled: new Set(), guard: null, struckAt: -Infinity, emptySince: null, remains: null, down: null, fallen: null, emptied: null };
 }
 
 /** Whether a quest's boss has not shown itself for long enough to be dead already, the quest not yet handed in. */
@@ -126,6 +127,18 @@ function nextOfSquad(boss, visit, mains, me) {
   const onMe = (npc) => npc.interactingPlayer && npc.interactingIndex === me.index;
   const rank = (npc) => (npc.index === visit.mainIndex ? 0 : onMe(npc) ? 1 : 2) * boss.names.length + boss.names.indexOf(npc.name);
   return mains.sort((a, b) => rank(a) - rank(b))[0];
+}
+
+/** The boss is dead: what the visit remembers of this fight goes with it. */
+function felled(sdk, visit, tick) {
+  // Another player's kill is not this one's.
+  if (!isTaken(sdk, tick)) visit.killedAt = tick;
+  visit.remains = null;
+  visit.lootTries.clear();
+  visit.healTries = 0;
+  visit.wounded = false;
+  visit.lastSeen = null;
+  visit.searched.clear();
 }
 
 /** The boss and what is fought before it: its minions (in a shared lair only those on this player) and whatever heals it. A bar that emptied marks the body until it is gone. */
@@ -153,16 +166,13 @@ function look(sdk, boss, visit, me, mode, tick) {
   if (!oneBody) visit.down = main && main.hitpoints <= 0 && boss.forms[main.id].last ? main.index : wentDown ? null : visit.down;
   if (oneBody ? main && main.hitpoints <= 0 : wentDown) {
     visit.deadIndex = oneBody ? main.index : null;
-    // Another player's kill is not this one's.
-    if (!isTaken(sdk, tick)) visit.killedAt = tick;
-    visit.remains = null;
-    visit.lootTries.clear();
-    visit.healTries = 0;
-    visit.wounded = false;
-    visit.lastSeen = null;
-    visit.searched.clear();
+    felled(sdk, visit, tick);
     main = null;
   }
+  // One that is beaten without dying lies there in another form until it comes round.
+  const lying = boss.fallen && npcs.find((npc) => boss.fallen.includes(npc.id));
+  if (lying && visit.fallen === null && visit.wounded) felled(sdk, visit, tick);
+  visit.fallen = lying?.index ?? null;
   const minions = npcs.filter((npc) => npc.hitpoints > 0 && fightable(npc) && (boss.healers?.includes(npc.name) || (boss.minions.includes(npc.name)
     && (mode === "private" || (boss.leeches && npc.distance <= 1) || (npc.interactingPlayer && npc.interactingIndex === me.index)))));
   const attackers = npcs.filter((npc) => npc.hitpoints > 0 && npc !== body && npc.interactingPlayer && npc.interactingIndex === me.index);
@@ -527,6 +537,11 @@ function turn(ctx, onMap, skill, random = Math.random) {
   const aside = over && Cues.stepAside(visit.memory, boss, { tick, me, corner: over, size: over.size, blocked });
   if (aside) {
     write.walk(aside.x, aside.y, true);
+    return;
+  }
+  const past = Cues.overWave(visit.memory, { tick, me, blocked });
+  if (past) {
+    write.walk(past.x, past.y, true);
     return;
   }
   const out = Cues.wayOut(visit.memory, { tick, me, blocked });

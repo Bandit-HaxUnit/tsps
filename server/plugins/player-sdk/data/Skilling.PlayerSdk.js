@@ -74,6 +74,7 @@ class QueriesDataSkilling {
    * `phases`: it comes up in one of a few set `orders`, after the `opening` and before the `closing` one: each phase the `form`, where it is (`at`),
    * the south-west corners of the `clouds` it throws (`cloudTiles` wide) and the style it `turns` begin with; `rises` and `dives` are its animations.
    * `teleport`: the player's own `item` that leads to the lair (its `option`, and the `tile` it lands on), and out of it while there is no exit.
+   * `waves` are graphics that roll over the floor, each tile's delay the moment it gets there, to step over as they come; `fallen` the NPC ids a boss that is beaten without dying lies there as until it comes round.
    * An exit that is `shut` opens only once the boss is dead.
    * `burster`: the helper (`npc`) that stops `near` the player and bursts `landsAfter` ticks later, `length` tiles round it.
    * `row`: helpers (`styles` by NPC id) that attack once each from west to east, the `first` so many ticks after they stand up, then `every` so many.

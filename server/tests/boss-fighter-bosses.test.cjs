@@ -8,8 +8,12 @@ const { bossScenario, seededFights, teamFights } = require("./helpers/seeded-fig
 const { applySetup } = require("../plugins/accounts/setup/Setup.AccountSetup");
 const Plan = require("../plugins/player-sdk/plan/Plan.PlayerSdk");
 const { ANIMATION } = require("../plugins/quests/quests/IdesOfMilk.Quest");
+const Cues = require("../plugins/bots/bot-scripts/boss-fighter/Cues.BotScripts");
 const { inLair } = require("../plugins/bots/bot-scripts/boss-fighter/Fight.BotScripts");
 const { BOSSES, bossTable } = require("../plugins/bots/bot-scripts/BossFighter.script");
+
+/** The serpent whole again: its fight outlives a player, and keeps count of its own parts. */
+const freshHueycoatl = () => require("../plugins/bosses/hueycoatl/Fight.Hueycoatl").reset([...require("../plugins/bosses/hueycoatl/Shared.Hueycoatl").sessions][0]);
 
 const { _test: crab } = require("../plugins/bosses/GemstoneCrab.plugin");
 /** Each fight has a crab just risen at one of its mines, not one the last fight left half way through its time. */
@@ -22,6 +26,7 @@ function freshCrab({ World }) {
 
 // Where the fight starts, and the NPC id of a boss that npc-spawns.json places (a lair of its own spawns its own).
 const FIGHTS = {
+  hueycoatl: { at: [1527, 3287], maxTicks: 2000, world: freshHueycoatl },
   "kril-tsutsaroth": { at: [2925, 5333, 2], boss: 3129, team: 4 },
   "commander-zilyana": { at: [2909, 5265, 0], boss: 2205, team: 4 },
   "kree-arra": { at: [2839, 5294, 2], boss: 3162, team: 4 },
@@ -230,6 +235,42 @@ test("Elvarg, a quest's boss: from Draynor Village by ship and through Crandor's
   const again = await s.runScript("boss_fighter", params, { maxTicks: 300 });
   assert.equal(again.status, "finished", again.why);
   assert.equal(again.logs.some((line) => /^Kill/.test(line)), false);
+});
+
+test("the Hueycoatl: from Quetzacalli Gorge up into the Darkfrost, over the chain, and back to the camp's bank for the next one", async (t) => {
+  const food = await twoTrips(t, "hueycoatl", { at: [1519, 3229], minFood: 19, maxTicks: 6000, passes: [[1519, 3229]] });
+  assert.equal(food.length, 2);
+  assert.ok(Math.min(...food) >= 21, `it went in with ${food} sharks`);
+});
+
+test("the Hueycoatl's tail: a player sees the whole wave and when it gets to each tile", async (t) => {
+  const s = await bossScenario(t, { ...FIGHTS.hueycoatl, at: [1512, 3286], seed: 1, params: { boss: "hueycoatl", skill: "expert" } });
+  const { sessions, SHOCKWAVES } = require("../plugins/bosses/hueycoatl/Shared.Hueycoatl");
+  // The mirror keeps what comes in from the first look on.
+  s.sdk.client.read.getGraphics();
+  require("../plugins/bosses/hueycoatl/Attacks.Hueycoatl").slam([...sessions][0], "west");
+  const { waves } = s.sdk.data.server.bossFight("The Hueycoatl");
+  const seen = s.sdk.client.read.getGraphics().filter((graphic) => waves.includes(graphic.id)).map(({ x, y, delay }) => [x, y, delay]);
+  assert.deepEqual(seen, SHOCKWAVES.west.map(([x, y, delay]) => [x, y, delay]));
+});
+
+test("the Hueycoatl's tail: over a wave as it comes, and not before", () => {
+  const boss = { projectiles: {}, fallingGraphics: {}, waves: [1] };
+  const skill = { reactionTicks: [0, 0], mistakePercent: 0 };
+  // One row of tiles east of the tail, each two reached a tick after the two before them.
+  const graphics = Array.from({ length: 12 }, (_, i) => ({ id: 1, x: 10 + i, y: 5, z: 0, tick: 100, delay: 30 + i * 15 }));
+  const memory = Cues.newMemory();
+  const me = { x: 14, y: 5, z: 0 };
+  const blocked = (tile) => tile.y !== 5 || tile.x < 10;
+  const at = (tick) => {
+    Cues.remember(memory, boss, { tick, myIndex: 1, projectiles: [], graphics, me }, skill, () => 0.5);
+    return Cues.overWave(memory, { tick, me, blocked });
+  };
+  assert.equal(at(100), null, "it is still some way off");
+  assert.equal(at(101), null);
+  // Reached at 103: by then it is past the tiles before this one.
+  assert.deepEqual([at(102)?.x, at(102)?.y], [13, 5]);
+  assert.equal(at(103), null, "it is over");
 });
 
 test("Amoxliatl: from Quetzacalli Gorge down the lift into her chamber and back; without the Slayer level it gives up at once", async (t) => {

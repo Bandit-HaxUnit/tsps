@@ -138,6 +138,10 @@ function remember(memory, boss, { tick, myIndex, projectiles, graphics, me = nul
     if (orb && firstSight(`o${graphic.id}@${graphic.tick}:${graphic.x},${graphic.y}`)) {
       memory.orbs.push({ x: graphic.x, y: graphic.y, noticedAt: noticedAt(tick, skill, random), until: graphic.tick + orb.landsAfter });
     }
+    if (boss.waves?.includes(graphic.id)) {
+      rollOn(memory, graphic, tick, skill, random);
+      continue;
+    }
     const fall = boss.fallingGraphics[graphic.id];
     if (!fall || !firstSight(`g${graphic.id}@${graphic.tick}:${graphic.x},${graphic.y}`)) continue;
     falls(graphic.tick, fall.landsAfter, tilesAround(graphic, fall.area ?? 0), fall.lasts);
@@ -294,6 +298,27 @@ function incomingStyle(memory, boss, tick, afar = false) {
   memory.begun = begun;
   if (boss.smite && !(next?.landsAt > tick) && tick - begun < boss.smite.every - 1) return SMITE;
   return next?.style ?? ((boss.repeats && memory.last) || (afar && boss.fromAfar) || boss.restingStyle);
+}
+
+/** Client cycles in a tick: what a graphic's delay is told in. */
+const CYCLES_PER_TICK = 30;
+
+/** A wave rolls over the floor: every tile shows at once when it gets there, and the player sees the whole of it or misses it. */
+function rollOn(memory, graphic, tick, skill, random) {
+  if (memory.wave?.tick !== graphic.tick) memory.wave = { tick: graphic.tick, noticedAt: noticedAt(tick, skill, random), arrives: new Map() };
+  memory.wave.arrives.set(`${graphic.x},${graphic.y}`, graphic.tick + Math.floor((graphic.delay ?? 0) / CYCLES_PER_TICK));
+}
+
+/** Where to step as a wave is about to reach the player: over it, to the nearest tile it has passed or never gets to; or null. */
+function overWave(memory, { tick, me, blocked }) {
+  const { wave } = memory;
+  if (!wave || wave.noticedAt > tick || wave.arrives.get(`${me.x},${me.y}`) !== tick + 1) return null;
+  const open = [...walkable(me, blocked, MAX_STEP)].map(([key, steps]) => {
+    const [x, y] = key.split(",").map(Number);
+    return { x, y, z: me.z, steps, arrives: wave.arrives.get(key) ?? -Infinity };
+  });
+  return open.filter((tile) => tile.arrives <= tick && landsOnIn(memory, tile, tick) === null)
+    .sort((a, b) => a.steps - b.steps || (a.x !== me.x && a.y !== me.y) - (b.x !== me.x && b.y !== me.y))[0] ?? null;
 }
 
 /** The ticks until something the player noticed lands on a tile (0: it already hurts there), or null when the tile is safe. */
@@ -585,4 +610,4 @@ function stepAside(memory, boss, { tick, me, corner, size, blocked }) {
   return best?.tile ?? null;
 }
 
-module.exports = { bodyTiles, walkable, lureTile, SMITE, KITE_TILES, cleanStep, kiteTile, runTile, runInto, coverTile, attackTile, shelterNow, stepAside, newMemory, remember, incomingStyle, bystanderStyle, landsOnIn, landsNear, dodgeTile, mustKeepMoving, isImmune, strideTile, wayOut, orbToTake, inReach, distanceTo, LAST_MOMENT_TICKS };
+module.exports = { overWave, bodyTiles, walkable, lureTile, SMITE, KITE_TILES, cleanStep, kiteTile, runTile, runInto, coverTile, attackTile, shelterNow, stepAside, newMemory, remember, incomingStyle, bystanderStyle, landsOnIn, landsNear, dodgeTile, mustKeepMoving, isImmune, strideTile, wayOut, orbToTake, inReach, distanceTo, LAST_MOMENT_TICKS };
