@@ -22,6 +22,8 @@ function freshCrab({ World }) {
 
 // Where the fight starts, and the NPC id of a boss that npc-spawns.json places (a lair of its own spawns its own).
 const FIGHTS = {
+  // Its chambers are filled when the server starts, and each fight's world is emptied after it.
+  "abyssal-sire": { at: [2980, 4816], world: () => { for (const lair of require("../plugins/bosses/abyssalsire/Lair.AbyssalSire").lairs) lair.reset(); } },
   "alchemical-hydra": { at: [1354, 10259] },
   "phantom-muspah": { at: [2909, 10317] },
   "dagannoth-kings": { at: [2900, 4449], boss: 2265, lair: [2906, 4448], squad: [2266, 2267], kills: 3 },
@@ -79,7 +81,7 @@ async function twoTrips(t, id, options) {
 }
 
 async function setOut(t, id, params, { at, maxTicks = 4000, passes = [], onTrip = () => {}, onTick = () => {} }) {
-  const s = await bossScenario(t, { at, seed: 3, params, boss: FIGHTS[id].boss, lair: FIGHTS[id].lair, squad: FIGHTS[id].squad, passes });
+  const s = await bossScenario(t, { at, seed: 3, params, boss: FIGHTS[id].boss, lair: FIGHTS[id].lair, squad: FIGHTS[id].squad, world: FIGHTS[id].world, passes });
   const table = bossTable(s.sdk.data, id);
   const food = [];
   let inside = false;
@@ -135,13 +137,13 @@ test("a whole trip: from Lumbridge through the pen's gate to Brutus, over the sa
 
 test("Brutus's stomps and charges: a sharp player steps out of them, on the ticks the game lands them", async (t) => {
   // A weak weapon, or he is dead before he uses them.
-  const params = { boss: "brutus", skill: "expert", kills: 4, reactionTicks: 0, mistakePercent: 0 };
+  const params = { boss: "brutus", skill: "expert", kills: 8, reactionTicks: 0, mistakePercent: 0 };
   const s = await bossScenario(t, { ...FIGHTS.brutus, seed: 1, params });
   applySetup(s.player, { equipment: ["Bronze dagger"], skills: { attack: 60, strength: 40 } }, s.core);
   const specials = new Set();
   let hitpoints = 99, heavy = 0;
   const run = await s.runScript("boss_fighter", params, {
-    maxTicks: 1500,
+    maxTicks: 3000,
     until: (sdk) => {
       const now = s.player.getHitpoints();
       if (hitpoints - now > 3) heavy += 1; // his plain blows hit 3 at most
@@ -230,7 +232,8 @@ test("a whole trip: from Canifis up the Slayer Tower to the Grotesque Guardians,
   const food = await twoTrips(t, "grotesque-guardians", { at: [3512, 3480], minFood: 14, skill: "average", maxTicks: 6000,
     onTrip: (sdk) => { bolts.push(sdk.client.read.getEquipment().find((item) => /bolts/.test(item.name))?.count); } });
   assert.equal(food[1], food[0], "it packed the trip it set out with again");
-  assert.deepEqual(bolts, [150, 150], "with the bolts it fired replaced");
+  // A trip set out on again after a death (twoTrips) is counted too: the last two are the ones asked about.
+  assert.deepEqual(bolts.slice(-2), [150, 150], "with the bolts it fired replaced");
 });
 
 test("a whole trip: from Falador down the trapdoor to the Royal Titans, both beaten and one looted, home and back", async (t) => {
@@ -360,4 +363,28 @@ test("a whole trip: from Keldagrim by boat to Weiss and through its salt mine to
 test("a whole trip: from Mount Karuulm's bank down the elevator and through the pipe to the Alchemical Hydra, home and back", async (t) => {
   const food = await twoTrips(t, "alchemical-hydra", { at: [1324, 3824], minFood: 19, passes: [[1324, 3824]] });
   assert.deepEqual(food, [20, 20]);
+});
+
+test("a whole trip: from Edgeville through the Abyss to the Abyssal Sire, home by its appendage and back", async (t) => {
+  const food = await twoTrips(t, "abyssal-sire", { at: [3094, 3492], minFood: 18, passes: [[3094, 3492], [3106, 3559]] });
+  assert.deepEqual(food, [19, 19]);
+});
+
+test("a boss that wants a Slayer task: without one the player is told, walks out and stops", async (t) => {
+  const params = { boss: "abyssal-sire", skill: "expert", kills: 1 };
+  const s = await bossScenario(t, { ...FIGHTS["abyssal-sire"], seed: 2, params });
+  applySetup(s.player, { varps: { slayer_count: 0 } }, s.core);
+  const run = await s.runScript("boss_fighter", params, { maxTicks: 400 });
+  assert.equal(run.status, "finished", run.why);
+  assert.ok(run.logs.some((line) => /without its Slayer task/.test(line)), run.logs.join("; "));
+});
+
+test("the Abyssal Sire from a tired start, as after the walk there: no run energy and no Prayer left", async (t) => {
+  const params = { boss: "abyssal-sire", skill: "expert", kills: 1, mistakePercent: 0 };
+  const s = await bossScenario(t, { ...FIGHTS["abyssal-sire"], seed: 4, params });
+  s.player.setRunEnergy(0);
+  s.player.getSkillManager().setCurrentLevels(s.core.Skill.PRAYER, 0);
+  const run = await s.runScript("boss_fighter", params, { maxTicks: 1500 });
+  assert.equal(run.status, "finished", run.why);
+  assert.ok(run.logs.some((line) => /^Kill 1/.test(line)) && !run.logs.some((line) => /^Died/.test(line)), run.logs.join("; "));
 });

@@ -14,6 +14,7 @@ const OUT = path.join(ROOT, "plugins", "player-sdk", "data");
 
 /** The boss plugins that describe their fight (`bossFight`, one or a list): sdk.data.server.bossFight. */
 const BOSS_FIGHTS = [
+  "bosses/AbyssalSire.plugin.js",
   "bosses/AlchemicalHydra.plugin.js",
   "bosses/PhantomMuspah.plugin.js",
   "bosses/DagannothKings.plugin",
@@ -99,6 +100,7 @@ async function build() {
     ...at,
     ...(at.object && { object: typeof at.object === "string" ? at.object : core.CacheDefinitions.getObject(at.object).name }),
     ...(at.tile && { tile: tile(at.tile) }),
+    ...(at.inside && { inside: tile(at.inside) }),
   };
   // The Slayer gear a monster asks for, by its name (player-sdk-skill-methods.cjs slayerNeeds): the combat rows' `needs`.
   const slayerNeeds = require("./player-sdk-skill-methods.cjs").slayerNeeds(core);

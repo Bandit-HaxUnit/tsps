@@ -33,7 +33,7 @@ class QueriesDataSkilling {
 
   /**
    * What a player learns about a boss's fight from the wiki, by the boss's name; null for one TSPS has not described:
-   * `{ minions, minionWeapon?, healers?, lair?, centre?, floor?, projectiles, fallingGraphics, animations?, entrance?, exit?, arena?, calledBy?, wokenBy?, haunts?, healing?, quest?, prize?, remains?, lairs?, follow?, retrieval?, walls?, shelter?, names?, forms?, finish?, orbs?, cage?, tramples?, pursuers?, cover?, atOnce?, stalkers? }`. `projectiles` and
+   * `{ minions, minionWeapon?, healers?, lair?, centre?, floor?, projectiles, fallingGraphics, animations?, entrance?, exit?, arena?, calledBy?, wokenBy?, haunts?, healing?, quest?, prize?, remains?, lairs?, follow?, retrieval?, walls?, shelter?, names?, forms?, finish?, orbs?, cage?, tramples?, pursuers?, cover?, atOnce?, stalkers?, refuses?, rooms? }`. `projectiles` and
    * `fallingGraphics` are by id: the `style` to protect from (`hits`: its hardest hit, for a fight in which two can land on one tick), `immuneFor` how long the boss then takes no damage, or the `area` (tiles around where it lands) to step out of, and `landsAfter`
    * in ticks. `pools` are the ids of objects that hurt
    * whoever stands on them. `fromAfar`: the style it uses on a player
@@ -54,12 +54,14 @@ class QueriesDataSkilling {
    * each a kill of its own, `names` in the order to take them on. `finish` is the item used on it at or below
    * `threshold` hitpoints. `orbs` are graphics to walk into before they arrive, `cage` the graphic on each wall of a cell with one
    * opening, and `tramples` a body that hurts whoever is under it.
-   * `walls` are NPCs that hurt whoever stands on them, `shelter` the NPC that marks the one tile a blast spares and how many ticks it `lasts`.
+   * `refuses` is what the game says to a player it will not fight. `walls` are NPCs that hurt whoever stands on them (all of their tiles), `shelter` the NPC that marks the one tile a blast spares and how many ticks it `lasts`.
    * `pursuers` are the ids of objects that step after the player, one tile at a time. `cover`: a blast over the whole room, `from` its middle, that
    * spares whoever has one of its `objects` in between; its `animations` by id say how many ticks after each it `landsAfter`, and `unless` is the NPC
    * whose coming says it is another attack. A form with `kite` hits harder the longer it stands, and is made to walk; one with `smite` has a shield
    * that Smite drains, in the ticks between its attacks (one `every` so many). A form with `lure` is shielded until it has stood over that tile (it
    * `follows` the player to within so many) and the game has `said` it is weakened; one that `alternates` changes style with every attack.
+   * One that `rests` is not a fight until it is woken. While one with `guards` is up, those NPCs can be hurt and go first, each at a living `object`;
+   * one with `within` is fought from that near, whatever the weapon's reach; the `helpers` (NPC ids) of a form are killed as they come.
    * `atOnce`: the prayer that counts is the one up as it attacks, not as it lands; an animation that `switches` tells its next attacks are the other
    * style. A falling graphic that `lasts` stays on the floor that many ticks; `stalkers` are graphics that step after the player in any direction.
    * An exit that is `shut` opens only once the boss is dead.

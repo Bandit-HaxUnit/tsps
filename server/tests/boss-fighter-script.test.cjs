@@ -306,6 +306,23 @@ test("a graphic that steps after the player: every tile it can be on next is one
   assert.deepEqual([Cues.landsOnIn(memory, { x: 6, y: 6 }, 100), Cues.landsOnIn(memory, { x: 7, y: 5 }, 100)], [0, null]);
 });
 
+test("a blast with nothing safe within three tiles is run from as far as it takes", () => {
+  const memory = Cues.newMemory();
+  const boss = { floor: { minX: 0, maxX: 40, minY: 0, maxY: 40 }, size: 6 };
+  const body = { x: 17, y: 20 };
+  const tiles = new Set(Cues.bodyTiles({ x: 13, y: 16 }, 14));
+  memory.falling.push({ landsAt: 103, until: 103, noticedAt: 100, tiles });
+  const to = Cues.dodgeTile(memory, boss, { tick: 100, me: { x: 19, y: 19, z: 0 }, corner: body, reach: 10, blocked: () => false });
+  assert.equal(to.y, 15, "one row past the blast");
+});
+test("a spot to fight from: across the floor too, and never where an awake tentacle grows", () => {
+  const memory = Cues.newMemory();
+  memory.pools = new Set(Cues.bodyTiles({ x: 10, y: 20 }, 9));
+  const boss = { floor: { minX: 0, maxX: 40, minY: 0, maxY: 40 } };
+  const spot = Cues.attackTile(memory, boss, { tick: 100, me: { x: 14, y: 5, z: 0 }, body: { x: 12, y: 34 }, size: 6, reach: 10, blocked: () => false });
+  assert.ok(Cues.inReach(spot, { x: 12, y: 34 }, 6, 10));
+  assert.ok(!memory.pools.has(`${spot.x},${spot.y}`));
+});
 test("a lure: past the tile, away from the body, as far as the body keeps off, and on the floor", () => {
   const boss = { floor: { minX: 0, maxX: 23, minY: 0, maxY: 28 } };
   const body = { x: 8, y: 14 };

@@ -40,6 +40,7 @@ const BOSSES = Object.freeze(Object.fromEntries([
   require("./boss-fighter/data/dagannoth-kings.json"),
   require("./boss-fighter/data/phantom-muspah.json"),
   require("./boss-fighter/data/alchemical-hydra.json"),
+  require("./boss-fighter/data/abyssal-sire.json"),
 ].map((boss) => [boss.id, boss])));
 
 const ENTER_TRIES = 8;
@@ -168,7 +169,7 @@ function bossOf({ state }) {
   const { boss } = state;
   const room = boss.rooms?.[state.room % boss.rooms.length];
   if (!room) return boss;
-  return { ...boss, ...room, arena: boss.arena && { ...boss.arena, ...room.floor }, entrance: { ...boss.entrance, ...room.entrance }, exit: { ...boss.exit, ...room.exit } };
+  return { ...boss, ...room, arena: boss.arena && { ...boss.arena, ...room.floor }, entrance: { ...boss.entrance, ...room.entrance }, exit: (boss.exit || room.exit) && { ...boss.exit, ...room.exit } };
 }
 
 const bossFighter = {
@@ -241,7 +242,7 @@ const bossFighter = {
         if (!leaving || ctx.state.diedAt !== null) return undefined;
         if (killedAt > -Infinity) await takePrize(ctx, bossOf(ctx));
         if (leaving === Fight.TAKEN) ctx.state.room += 1;
-        if (leaving === "kills done" || leaving === Fight.CANNOT_HURT || !ctx.params.restock) return "stop";
+        if (leaving === "kills done" || [Fight.CANNOT_HURT, Fight.NOT_ITS_TASK].includes(leaving) || !ctx.params.restock) return "stop";
         // Its one kill made, it goes straight back in while it has the food and the thing that lets it in.
         const { sdk, params } = ctx;
         const { item } = bossOf(ctx).entrance;

@@ -36,6 +36,7 @@ const FOLLOW_TICKS = 8;
 const SLAYER_TOO_LOW = "You need a higher Slayer level to know how to wound this monster.";
 /** Why it left, when another trip would end the same way. */
 const CANNOT_HURT = "its Slayer level is too low for this boss";
+const NOT_ITS_TASK = "it takes no interest in a player without its Slayer task";
 /** A boss with several rooms (`rooms`): this one is another player's, so on to the next. */
 const TAKEN = "someone else is fighting it";
 /** A lair whose boss comes up once each time the player goes in (`oneKill`). */
@@ -99,7 +100,7 @@ const beaten = (sdk, boss) => !!boss.quest && sdk.client.queries.questComplete(s
 
 /** What the script remembers of this visit; a fresh one each time it goes in. */
 function newVisit() {
-  return { memory: Cues.newMemory(), deadIndex: null, killedAt: -Infinity, leaving: null, refusal: null, heldBy: null, clicked: {}, lootTries: new Map(), healTries: 0, wounded: false, mainIndex: null, fighting: null, lastSeen: null, searched: new Set(), struckAt: -Infinity, emptySince: null, remains: null, down: null, emptied: null };
+  return { memory: Cues.newMemory(), deadIndex: null, killedAt: -Infinity, leaving: null, refusal: null, heldBy: null, clicked: {}, lootTries: new Map(), healTries: 0, wounded: false, mainIndex: null, fighting: null, lastSeen: null, searched: new Set(), felled: new Set(), guard: null, struckAt: -Infinity, emptySince: null, remains: null, down: null, emptied: null };
 }
 
 /** Whether a quest's boss has not shown itself for long enough to be dead already, the quest not yet handed in. */
@@ -334,7 +335,9 @@ function search(sdk, boss, visit, me, tick) {
 function goToCentre(sdk, boss, visit, me, tick) {
   const { centre } = boss;
   if (!centre || Math.max(Math.abs(me.x - centre.x), Math.abs(me.y - centre.y)) <= CENTRE_TILES) return;
-  if (clickDue(visit, "centre", tick, CLICK_AGAIN_TICKS * 2)) sdk.client.write.walk(centre.x, centre.y, true);
+  const to = { x: centre.x, y: centre.y, z: me.z };
+  const next = Cues.cleanStep(visit.memory, { me, to, blocked: (tile) => sdk.client.queries.tileBlocked(sdk.client.read.self(), tile) });
+  if (next !== to || clickDue(visit, "centre", tick, CLICK_AGAIN_TICKS * 2)) sdk.client.write.walk(next.x, next.y, true);
 }
 
 /** Out of the boss's reach, whether the click that attacks it would walk back into what is still falling. */
@@ -384,11 +387,12 @@ function weakened(sdk, visit, main, { said }) {
   return (line?.serial ?? -1) !== visit.form.serial;
 }
 
-/** Whether the game said this visit that the player cannot hurt the boss. */
-function refused(sdk, visit) {
-  const said = sdk.client.read.getChat({ limit: 10 }).findLast((line) => line.text === SLAYER_TOO_LOW);
+/** Why the game said this visit that the player gets nowhere with the boss: too low a Slayer level, or no task for it (`refuses`); or null. */
+function refused(sdk, visit, { refuses }) {
+  const said = sdk.client.read.getChat({ limit: 10 }).findLast((line) => line.text === SLAYER_TOO_LOW || (!!refuses && line.text === refuses));
   visit.saidBefore ??= said?.serial ?? -1;
-  return !!said && said.serial !== visit.saidBefore;
+  if (!said || said.serial === visit.saidBefore) return null;
+  return said.text === SLAYER_TOO_LOW ? CANNOT_HURT : NOT_ITS_TASK;
 }
 
 /** Why the player should go now, or null: out of food in danger, or too little left to start (another) kill. */
@@ -424,7 +428,7 @@ function turn(ctx, onMap, skill, random = Math.random) {
       ...objects.filter((loc) => boss.pools?.includes(loc.id)),
       // One that comes after the player is on the tile beside it next.
       ...objects.filter((loc) => boss.pursuers?.includes(loc.id)).flatMap((loc) => STEPS.map(([dx, dy]) => ({ x: loc.x + dx, y: loc.y + dy }))),
-      ...around.filter((npc) => boss.walls?.includes(npc.id)),
+      ...around.filter((npc) => boss.walls?.includes(npc.id)).flatMap((npc) => Cues.bodyTiles(npc, npc.size ?? 1).map((tile) => ({ x: Number(tile.split(",")[0]), y: Number(tile.split(",")[1]) }))),
     ],
     shelter: boss.shelter ? around.find((npc) => npc.id === boss.shelter.npc) : null,
     callers: boss.row ? around.filter((npc) => boss.row.styles[npc.id]) : [],
@@ -451,16 +455,19 @@ function turn(ctx, onMap, skill, random = Math.random) {
     visit.searched.clear();
   }
   // Going, with the boss out of sight: what it sent after the player still lands.
-  const fighting = !!main || (!!visit.leaving && visit.wounded) || attackers.length > 0 || minions.length > 0 || visit.memory.attacks.length > 0;
-  const { style: own, distance: reach = 1 } = queries.attackReach(read.self());
+  const resting = !main || !!form?.rests;
+  const fighting = !resting || (!!visit.leaving && visit.wounded) || attackers.length > 0 || minions.length > 0 || visit.memory.attacks.length > 0;
+  const { style: own, distance = 1 } = queries.attackReach(read.self());
+  // Some forms punish whoever shoots from further off (`within`).
+  const reach = Math.min(distance, form?.within ?? distance);
   const afar = main ? !Cues.inReach(me, main, boss.size, 1) : !!visit.leaving;
   pray(sdk, state, { style: fighting ? Cues.incomingStyle(visit.memory, boss, tick, afar) : null, fighting }, own, skill);
 
   const eatAt = Math.min(me.maxHitpoints * 0.75, Math.max(boss.safeHitpoints, me.maxHitpoints * skill.eatAtRatio));
   const hurt = me.hitpoints <= eatAt;
   if (hurt) Supplies.eat(sdk);
-  const drank = Supplies.curePoison(sdk) || (boss.dragonfire && !visit.leaving && Supplies.antifire(sdk, state, tick)) || (fighting && Supplies.restorePrayer(sdk));
-  if (!drank && main && skill.boosts) Supplies.boost(sdk, own);
+  const drank = Supplies.curePoison(sdk) || (boss.dragonfire && !visit.leaving && Supplies.antifire(sdk, state, tick)) || (fighting && Supplies.restorePrayer(sdk)) || (!visit.leaving && Supplies.keepRunning(sdk));
+  if (!drank && !resting && skill.boosts) Supplies.boost(sdk, own);
   const dressing = !!form && !visit.leaving && Supplies.dressFor(sdk, form.style);
   if (main && !dressing && skill.picksStyle && clickDue(visit, "style", tick, STYLE_TICKS)) Supplies.pickStyle(sdk, main.id);
   const pruning = boss.minionWeapon && minions.length > 0 && !visit.leaving;
@@ -508,10 +515,10 @@ function turn(ctx, onMap, skill, random = Math.random) {
     return;
   }
 
-  const looting = !main && !visit.leaving && (taking || loot(sdk, boss, visit, me, params.lootValue, tick));
+  const looting = resting && !visit.leaving && (taking || loot(sdk, boss, visit, me, params.lootValue, tick));
   // Loot can take a while to land, and a body to lie there to be searched.
-  const awaited = !main && !visit.remains?.taken && tick - visit.killedAt < LOOT_LANDS_TICKS;
-  const why = visit.leaving ?? (refused(sdk, visit) ? CANNOT_HURT : null) ?? (boss.rooms && main && isTaken(sdk, tick) ? TAKEN : null) ?? reasonToLeave({
+  const awaited = resting && !visit.remains?.taken && tick - visit.killedAt < LOOT_LANDS_TICKS;
+  const why = visit.leaving ?? refused(sdk, visit, boss) ?? (boss.rooms && main && isTaken(sdk, tick) ? TAKEN : null) ?? reasonToLeave({
     // One that is untouched is not a fight yet; one that went out of sight wounded is looked for.
     fighting: visit.wounded && (!!main || !!boss.haunts || (!!boss.forms && !boss.squad)), looting: looting || awaited, hurt, food: Supplies.foodCount(sdk), minFood: params.minFood,
     killed: !!boss.oneKill && visit.killedAt > -Infinity,
@@ -532,8 +539,19 @@ function turn(ctx, onMap, skill, random = Math.random) {
     return;
   }
   // One that bursts comes to the player by itself: going for it is walking into the blast, away from the boss.
-  const pests = main ? minions.filter((npc) => npc.name !== boss.burster?.npc) : minions;
-  const target = holder(sdk, visit, main, attackers) ?? pests.sort((a, b) => a.distance - b.distance)[0] ?? main;
+  const pests = main ? minions.filter((npc) => npc.name !== boss.burster?.npc) : [...minions];
+  // What only this form leaves open to a blow (`guards`): seen from afar by the scenery each lives in.
+  const guards = form?.guards ? around.filter((npc) => form.guards.npcs.includes(npc.id)) : [];
+  if (form?.rests) visit.felled.clear();
+  for (const npc of guards) if (npc.hitpoints <= 0) visit.felled.add(`${npc.x},${npc.y}`);
+  // The one it is on until that falls, then the nearest.
+  const guard = guards.filter((npc) => npc.hitpoints > 0).sort((a, b) => (b.index === visit.guard) - (a.index === visit.guard) || a.distance - b.distance)[0];
+  visit.guard = guard?.index ?? null;
+  // The scenery a fallen one lived in takes a moment to go.
+  const lives = form?.guards && !guard && read.getNearbyLocs({ radius: EXIT_SIGHT }).filter((loc) => loc.id === form.guards.object && !visit.felled.has(`${loc.x},${loc.y}`)).sort((a, b) => apart(me, a) - apart(me, b))[0];
+  // Called up by some forms (`helpers`), and worth a shot before they grow or pile up.
+  if (form?.helpers && !resting) pests.push(...attackers.filter((npc) => form.helpers.includes(npc.id)));
+  const target = holder(sdk, visit, main, attackers) ?? pests.sort((a, b) => a.distance - b.distance)[0] ?? guard ?? main;
   // It stays by a body that is yet to lie there: from the middle of a large lair it may be out of sight.
   if ((looting || (awaited && boss.remains)) && !minions.length) return;
   if (target === main && main && Cues.isImmune(visit.memory, tick)) {
@@ -560,6 +578,10 @@ function turn(ctx, onMap, skill, random = Math.random) {
       return;
     }
   }
+  if (lives && target === main) {
+    walkTowards(sdk, visit, me, lives, tick);
+    return;
+  }
   // Behind cover it shoots from where it stands or not at all.
   if (shelter && target && !Cues.inReach(me, target, target.size ?? 1, reach)) return;
   if (target && target === main && finishOff(sdk, boss, visit, target, tick)) return;
@@ -575,7 +597,7 @@ function turn(ctx, onMap, skill, random = Math.random) {
     else goToCentre(sdk, boss, visit, me, tick);
   } else if (longWayTo(sdk, boss, me, target, reach)) {
     walkTowards(sdk, visit, me, target, tick);
-  } else if (visit.memory.pools.size && !Cues.inReach(me, target, target.size ?? 1, reach) && (spot = Cues.attackTile(visit.memory, boss, { tick, me, body: target, size: target.size ?? 1, reach, blocked }))) {
+  } else if ((visit.memory.pools.size || (form?.within && target === main)) && !Cues.inReach(me, target, target.size ?? 1, reach) && (spot = Cues.attackTile(visit.memory, boss, { tick, me, body: target, size: target.size ?? 1, reach, blocked }))) {
     // An attack click would walk it to whichever side is nearest, pool or not.
     const next = Cues.cleanStep(visit.memory, { me, to: spot, blocked });
     if (next !== spot || clickDue(visit, "spot", tick, SPOT_TICKS)) write.walk(next.x, next.y, true);
@@ -585,4 +607,4 @@ function turn(ctx, onMap, skill, random = Math.random) {
 /** Outside: every prayer the fight used goes off. */
 const rest = (ctx) => Prayers.allOff(ctx.sdk, ctx.state);
 
-module.exports = { TAKEN, CANNOT_HURT, KILLED, turn, lairOf, rest, inLair, beaten, newVisit, attackDue, reasonToLeave, wantsLoot, look, nextOfSquad };
+module.exports = { TAKEN, CANNOT_HURT, NOT_ITS_TASK, KILLED, turn, lairOf, rest, inLair, beaten, newVisit, attackDue, reasonToLeave, wantsLoot, look, nextOfSquad };

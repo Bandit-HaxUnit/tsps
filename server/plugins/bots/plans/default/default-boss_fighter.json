@@ -4353,6 +4353,274 @@
                 "slayer_master": 5
               }
             }
+          },
+          {
+            "params": {
+              "boss": "abyssal-sire",
+              "skill": "expert"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "ranged": 99,
+                "slayer": 99
+              },
+              "equipment": [
+                "Scorching bow",
+                "Slayer helmet (i)",
+                "Masori body (f)",
+                "Masori chaps (f)",
+                "Necklace of anguish",
+                "Ava's assembler",
+                "Pegasian boots",
+                "Zaryte vambraces",
+                "Archers ring (i)",
+                [
+                  "Dragon arrow",
+                  500
+                ]
+              ],
+              "inventory": [
+                "Ranging potion(4)",
+                "Ranging potion(4)",
+                "Superantipoison(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Stamina potion(4)",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "bank": [
+                [
+                  "Ranging potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ],
+                [
+                  "Dragon arrow",
+                  5000
+                ],
+                [
+                  "Superantipoison(4)",
+                  50
+                ],
+                [
+                  "Stamina potion(4)",
+                  50
+                ]
+              ],
+              "varps": {
+                "slayer_count": 5000,
+                "slayer_count_original": 5000,
+                "slayer_target": 42
+              },
+              "varbits": {
+                "slayer_master": 5
+              }
+            }
+          },
+          {
+            "params": {
+              "boss": "abyssal-sire",
+              "skill": "average"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "ranged": 90,
+                "slayer": 95
+              },
+              "equipment": [
+                "Scorching bow",
+                "Slayer helmet (i)",
+                "Black d'hide body",
+                "Black d'hide chaps",
+                "Amulet of fury",
+                "Ava's accumulator",
+                "Snakeskin boots",
+                "Barrows gloves",
+                "Archers ring",
+                [
+                  "Amethyst arrow",
+                  500
+                ]
+              ],
+              "inventory": [
+                "Ranging potion(4)",
+                "Ranging potion(4)",
+                "Superantipoison(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Stamina potion(4)",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "bank": [
+                [
+                  "Ranging potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ],
+                [
+                  "Amethyst arrow",
+                  5000
+                ],
+                [
+                  "Superantipoison(4)",
+                  50
+                ],
+                [
+                  "Stamina potion(4)",
+                  50
+                ]
+              ],
+              "varps": {
+                "slayer_count": 5000,
+                "slayer_count_original": 5000,
+                "slayer_target": 42
+              },
+              "varbits": {
+                "slayer_master": 5
+              }
+            }
+          },
+          {
+            "params": {
+              "boss": "abyssal-sire",
+              "skill": "learner"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "ranged": 80,
+                "slayer": 87
+              },
+              "equipment": [
+                "Magic shortbow (i)",
+                "Archer helm",
+                "Black d'hide body",
+                "Black d'hide chaps",
+                "Amulet of glory(4)",
+                "Ava's accumulator",
+                "Snakeskin boots",
+                "Black d'hide vambraces",
+                [
+                  "Rune arrow",
+                  500
+                ]
+              ],
+              "inventory": [
+                "Ranging potion(4)",
+                "Ranging potion(4)",
+                "Superantipoison(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish"
+              ],
+              "bank": [
+                [
+                  "Ranging potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ],
+                [
+                  "Rune arrow",
+                  5000
+                ],
+                [
+                  "Superantipoison(4)",
+                  50
+                ]
+              ],
+              "varps": {
+                "slayer_count": 5000,
+                "slayer_count_original": 5000,
+                "slayer_target": 42
+              },
+              "varbits": {
+                "slayer_master": 5
+              }
+            }
           }
         ]
       }

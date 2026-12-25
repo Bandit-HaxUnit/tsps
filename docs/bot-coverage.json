@@ -6,7 +6,19 @@
       "covers": [
         "Bosses/Abyssal Sire"
       ],
-      "status": "todo"
+      "status": "done",
+      "plans": [
+        "server/plugins/bots/plans/solo/boss_fighter_solo.json",
+        "server/plugins/bots/plans/default/default-boss_fighter.json"
+      ],
+      "tests": [
+        "server/tests/boss-fighter-bosses.test.cjs"
+      ],
+      "live": {
+        "date": "2026-12-25",
+        "result": "Expert bot from Edgeville through the Abyss: 2 kills on the first trip without a death, home when its food ran out, restocked, back in and a third kill. An earlier run failed (no kill on its first trip): it arrived with no run energy and could not get round the lungs in time; fixed with stamina potions and run kept on."
+      },
+      "notes": "Seeded fights: expert 20 of 20, also from a tired start; average 9 of 20; learner 0 of 20 (its bow cannot stun the Sire in time). It stuns the Sire, kills the four lungs, fights the second phase from beside it, runs from the explosion and stays off miasma and awake tentacles. Needs an abyssal demon or Sire task. Uses the north-west chamber, the next one when it is taken."
     },
     {
       "id": "alchemical-hydra",

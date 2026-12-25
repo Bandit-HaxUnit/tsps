@@ -343,6 +343,8 @@ function strideTile(memory, boss, { tick, me, corner, blocked }) {
 }
 
 const MAX_STEP = 3;
+/** With nowhere to go that near, a blast is run from this far. */
+const FAR_STEP = 6;
 /** Out of reach of the boss, a dodge can wait until this many ticks before the landing. */
 const LAST_MOMENT_TICKS = 3;
 
@@ -353,9 +355,17 @@ const LAST_MOMENT_TICKS = 3;
 function dodgeTile(memory, boss, { tick, me, corner, reach, blocked }) {
   const landsIn = landsOnIn(memory, me, tick);
   if (landsIn === null) return null;
+  const tileWithin = (step) => nearestSafe(memory, boss, { tick, me, corner, reach, blocked, step });
+  const best = tileWithin(MAX_STEP) ?? tileWithin(FAR_STEP);
+  if (!best || (corner && !best.reaches && landsIn > LAST_MOMENT_TICKS)) return null;
+  return best.tile;
+}
+
+/** The best tile within so many that nothing noticed falls on, and whether the boss is in reach from it; or null. */
+function nearestSafe(memory, boss, { tick, me, corner, reach, blocked, step }) {
   let best = null;
-  for (let dx = -MAX_STEP; dx <= MAX_STEP; dx++) {
-    for (let dy = -MAX_STEP; dy <= MAX_STEP; dy++) {
+  for (let dx = -step; dx <= step; dx++) {
+    for (let dy = -step; dy <= step; dy++) {
       const tile = { x: me.x + dx, y: me.y + dy, z: me.z };
       if (tile.x < boss.floor.minX || tile.x > boss.floor.maxX || tile.y < boss.floor.minY || tile.y > boss.floor.maxY) continue;
       if (landsOnIn(memory, tile, tick) !== null || blocked(tile)) continue;
@@ -365,28 +375,25 @@ function dodgeTile(memory, boss, { tick, me, corner, reach, blocked }) {
       if (!best || score < best.score) best = { tile, score, reaches };
     }
   }
-  if (!best || (corner && !best.reaches && landsIn > LAST_MOMENT_TICKS)) return null;
-  return best.tile;
+  return best;
 }
-
-/** How far it looks for a tile to fight from that nothing hurts on. */
-const SPOT_TILES = 8;
 
 /** The nearest open tile within reach of a body on which nothing noticed hurts, or null. */
 function attackTile(memory, boss, { tick, me, body, size, reach, blocked }) {
+  const { minX, maxX, minY, maxY } = boss.floor;
   let best = null;
-  for (let dx = -SPOT_TILES; dx <= SPOT_TILES; dx++) for (let dy = -SPOT_TILES; dy <= SPOT_TILES; dy++) {
-    const tile = { x: me.x + dx, y: me.y + dy, z: me.z };
-    if (!inReach(tile, body, size, reach) || landsOnIn(memory, tile, tick) !== null || blocked(tile)) continue;
-    if (tile.x < boss.floor.minX || tile.x > boss.floor.maxX || tile.y < boss.floor.minY || tile.y > boss.floor.maxY) continue;
-    const score = Math.max(Math.abs(dx), Math.abs(dy)) + (Math.abs(dx) + Math.abs(dy)) / 10;
-    if (!best || score < best.score) best = { tile, score };
+  for (let x = Math.max(minX, body.x - reach); x < Math.min(maxX + 1, body.x + size + reach); x++) for (let y = Math.max(minY, body.y - reach); y < Math.min(maxY + 1, body.y + size + reach); y++) {
+    const tile = { x, y, z: me.z };
+    const [dx, dy] = [Math.abs(x - me.x), Math.abs(y - me.y)];
+    const score = Math.max(dx, dy) + (dx + dy) / 10;
+    if ((best && score >= best.score) || !inReach(tile, body, size, reach) || landsOnIn(memory, tile, tick) !== null || blocked(tile)) continue;
+    best = { tile, score };
   }
   return best?.tile ?? null;
 }
 
 /** How far round a walk past what hurts it looks. */
-const DETOUR_TILES = 16;
+const DETOUR_TILES = 24;
 
 /** The next two tiles (a run's tick) of the shortest walk to a tile that stays off what hurts; the tile itself when it is that near or there is no such walk. */
 function cleanStep(memory, { me, to, blocked }) {
@@ -457,4 +464,4 @@ function stepAside(memory, boss, { tick, me, corner, size, blocked }) {
   return best?.tile ?? null;
 }
 
-module.exports = { lureTile, SMITE, KITE_TILES, cleanStep, kiteTile, coverTile, attackTile, shelterNow, stepAside, newMemory, remember, incomingStyle, landsOnIn, landsNear, dodgeTile, mustKeepMoving, isImmune, strideTile, wayOut, orbToTake, inReach, distanceTo, LAST_MOMENT_TICKS };
+module.exports = { bodyTiles, lureTile, SMITE, KITE_TILES, cleanStep, kiteTile, coverTile, attackTile, shelterNow, stepAside, newMemory, remember, incomingStyle, landsOnIn, landsNear, dodgeTile, mustKeepMoving, isImmune, strideTile, wayOut, orbToTake, inReach, distanceTo, LAST_MOMENT_TICKS };

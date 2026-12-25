@@ -13,6 +13,10 @@ const BOOSTS = Object.freeze({
   magic: { skill: "magic", potions: ["Battlemage potion", "Super magic potion", "Magic potion"] },
 });
 const RESTORES = Object.freeze(["Prayer potion", "Super restore", "Sanfew serum"]);
+const ENERGY = Object.freeze(["Stamina potion", "Super energy potion", "Energy potion"]);
+/** Run energy (percent) below which it drinks for more, and from which running is worth switching on again. */
+const TIRED_ENERGY = 20;
+const RUN_FROM_ENERGY = 5;
 /** Drinks a boost again once the level is this close to the unboosted one. */
 const BOOST_LEFT = 3;
 const CURES = Object.freeze(["Extended anti-venom+", "Anti-venom+", "Anti-venom", "Antipoison", "Superantipoison", "Antidote+", "Antidote++", "Sanfew serum"]);
@@ -54,6 +58,14 @@ function drink(sdk, potions) {
 function restorePrayer(sdk) {
   const { prayerPoints, maxPrayerPoints } = sdk.client.read.getPlayer();
   return prayerPoints <= Math.floor(maxPrayerPoints * RESTORE_AT_RATIO) && drink(sdk, RESTORES);
+}
+
+/** Has its run on while there is energy for it, and drinks for more when that is nearly gone; true when it drank. */
+function keepRunning(sdk) {
+  const { read, write } = sdk.client;
+  const energy = read.runEnergy(self(sdk));
+  if (energy >= RUN_FROM_ENERGY && !read.runToggled(self(sdk))) write.setRun(true);
+  return energy < TIRED_ENERGY && drink(sdk, ENERGY);
 }
 
 function boost(sdk, style) {
@@ -192,4 +204,4 @@ async function restock(sdk, list, ammo = []) {
   return short;
 }
 
-module.exports = { foodCount, eat, curePoison, antifire, wearAgain, dressFor, pickStyle, dropVial, restorePrayer, boost, packed, wornAmmo, ammoLow, restock, bankName };
+module.exports = { keepRunning, foodCount, eat, curePoison, antifire, wearAgain, dressFor, pickStyle, dropVial, restorePrayer, boost, packed, wornAmmo, ammoLow, restock, bankName };
