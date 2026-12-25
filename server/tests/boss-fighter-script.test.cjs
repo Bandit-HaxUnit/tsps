@@ -277,6 +277,43 @@ test("Smite between two attacks of a shielded boss, protection before the next b
   assert.deepEqual(prayed, ["ranged", "ranged", "smite", "smite", "ranged", "ranged", "ranged"]);
 });
 
+test("prayed before it attacks: what it last did, the other style once it signals, the other each time when it alternates", () => {
+  const boss = { ...scurrius, atOnce: true, restingStyle: "ranged", projectiles: { 1: { style: "magic", landsAfter: 3 } }, animations: { 70: { switches: true, landsAfter: 1 } } };
+  const memory = Cues.newMemory();
+  assert.equal(Cues.incomingStyle(memory, boss, 99), "ranged");
+  const thrown = [{ id: 1, tick: 100, target: { index: 1 } }];
+  Cues.remember(memory, boss, seen(100, thrown), SHARP, never);
+  assert.equal(Cues.incomingStyle(memory, boss, 100), "magic");
+  assert.equal(Cues.incomingStyle(memory, { ...boss, alternates: true }, 100), "ranged");
+  const sways = { index: 9, x: 0, y: 0, size: 6, animation: 70, animationTick: 102 };
+  for (const tick of [102, 103]) Cues.remember(memory, boss, { ...seen(tick, thrown), bodies: [sways] }, SHARP, never);
+  assert.equal(Cues.incomingStyle(memory, boss, 103), "ranged", "turned once, though the last one still flies");
+});
+
+test("what stays on the floor hurts from its landing until it is gone, and nobody misses it for good", () => {
+  const boss = { ...scurrius, fallingGraphics: { 5: { landsAfter: 2, lasts: 4 } } };
+  const memory = Cues.newMemory();
+  const tile = { x: 3, y: 3 };
+  const careless = { reactionTicks: [0, 0], mistakePercent: 100 };
+  const at = (tick) => { Cues.remember(memory, boss, seen(tick, [], [{ id: 5, tick: 100, ...tile }]), careless, never); return Cues.landsOnIn(memory, tile, tick); };
+  assert.deepEqual([100, 102, 103, 106, 107].map(at), [null, 0, 0, 0, null]);
+});
+
+test("a graphic that steps after the player: every tile it can be on next is one to leave", () => {
+  const memory = Cues.newMemory();
+  const boss = { ...scurrius, stalkers: { 6: { lasts: 12 } } };
+  Cues.remember(memory, boss, seen(100, [], [{ id: 6, tick: 100, x: 5, y: 5 }]), SHARP, never);
+  assert.deepEqual([Cues.landsOnIn(memory, { x: 6, y: 6 }, 100), Cues.landsOnIn(memory, { x: 7, y: 5 }, 100)], [0, null]);
+});
+
+test("a lure: past the tile, away from the body, as far as the body keeps off, and on the floor", () => {
+  const boss = { floor: { minX: 0, maxX: 23, minY: 0, maxY: 28 } };
+  const body = { x: 8, y: 14 };
+  assert.deepEqual(Cues.lureTile(boss, { lure: { x: 15, y: 12, follows: 4 }, body, size: 6 }), { x: 20, y: 7 });
+  assert.deepEqual(Cues.lureTile(boss, { lure: { x: 6, y: 21, follows: 4 }, body, size: 6 }), { x: 1, y: 26 });
+  assert.deepEqual(Cues.lureTile(boss, { lure: { x: 20, y: 21, follows: 4 }, body, size: 6 }), { x: 15, y: 26 }, "nothing past it: from the near side");
+});
+
 test("a squad: the one it is on, then whoever is on the player, then by the table's order", () => {
   const boss = { names: ["Supreme", "Prime", "Rex"] };
   const me = { index: 4 };

@@ -7,8 +7,11 @@
 const randomBetween = ([min, max], random) => min + Math.floor(random() * (max - min + 1));
 
 function newMemory() {
-  return { seen: new Map(), attacks: [], falling: [], pools: new Set(), moving: null, immune: null, last: null, cage: null, orbs: [], shelter: null, begun: null };
+  return { seen: new Map(), attacks: [], falling: [], pools: new Set(), moving: null, immune: null, last: null, cage: null, orbs: [], shelter: null, begun: null, turns: [] };
 }
+
+/** Of a boss with two styles, the one it changes to. */
+const OTHER_STYLE = { ranged: "magic", magic: "ranged" };
 
 /** One roll per cue: the tick it is noticed on, or Infinity for one the player misses. */
 function noticedAt(tick, skill, random) {
@@ -92,9 +95,14 @@ function remember(memory, boss, { tick, myIndex, projectiles, graphics, me = nul
   };
   // What falls in one tick falls together: the player sees the whole shower or misses it.
   const showers = new Map();
-  const falls = (seenTick, landsAfter, tiles) => {
-    const key = `${seenTick}+${landsAfter}`;
-    if (!showers.has(key)) showers.set(key, { landsAt: seenTick + landsAfter, noticedAt: noticedAt(tick, skill, random), tiles: new Set() });
+  const falls = (seenTick, landsAfter, tiles, lasts = 0) => {
+    const key = `${seenTick}+${landsAfter}+${lasts}`;
+    if (!showers.has(key)) {
+      const landsAt = seenTick + landsAfter;
+      const noticed = noticedAt(tick, skill, random);
+      // What stays on the floor is seen by anyone, if only once it lies there.
+      showers.set(key, { landsAt, until: landsAt + lasts, noticedAt: lasts ? Math.min(noticed, Math.max(tick, landsAt)) : noticed, tiles: new Set() });
+    }
     for (const tile of tiles) showers.get(key).tiles.add(tile);
   };
   for (const projectile of projectiles) {
@@ -119,7 +127,7 @@ function remember(memory, boss, { tick, myIndex, projectiles, graphics, me = nul
     }
     const fall = boss.fallingGraphics[graphic.id];
     if (!fall || !firstSight(`g${graphic.id}@${graphic.tick}:${graphic.x},${graphic.y}`)) continue;
-    falls(graphic.tick, fall.landsAfter, tilesAround(graphic, fall.area ?? 0));
+    falls(graphic.tick, fall.landsAfter, tilesAround(graphic, fall.area ?? 0), fall.lasts);
   }
   if (shelter && firstSight(`s${shelter.x},${shelter.y}`)) {
     // Nobody misses the only safe tile: at worst it is seen late.
@@ -132,6 +140,8 @@ function remember(memory, boss, { tick, myIndex, projectiles, graphics, me = nul
     if (windUp.keepMoving) {
       // Nobody misses a volley: at worst it is noticed late.
       memory.moving = { from: tick + randomBetween(skill.reactionTicks, random), until: body.animationTick + windUp.keepMoving };
+    } else if (windUp.switches) {
+      memory.turns.push({ noticedAt: noticedAt(tick, skill, random) });
     } else if (windUp.style) {
       memory.attacks.push({ style: windUp.style, begunAt: body.animationTick, landsAt: body.animationTick + windUp.landsAfter, noticedAt: noticedAt(tick, skill, random) });
     } else {
@@ -161,11 +171,19 @@ function remember(memory, boss, { tick, myIndex, projectiles, graphics, me = nul
     falls(tick, boss.burster.landsAfter, SHAPES.around({ corner: npc, size: npc.size ?? 1, length: boss.burster.length }));
   }
   memory.falling.push(...showers.values());
-  const latest = memory.attacks.findLast((attack) => attack.noticedAt <= tick);
-  if (latest) memory.last = latest.style;
+  for (const attack of memory.attacks) {
+    if (attack.counted || attack.noticedAt > tick) continue;
+    attack.counted = true;
+    memory.last = attack.style;
+  }
+  if (memory.turns.some((turn) => turn.noticedAt <= tick)) memory.last = OTHER_STYLE[memory.last] ?? memory.last;
+  memory.turns = memory.turns.filter((turn) => turn.noticedAt > tick && turn.noticedAt < Infinity);
   memory.attacks = memory.attacks.filter((attack) => attack.landsAt >= tick);
   memory.orbs = memory.orbs.filter((orb) => orb.until >= tick && !(me && orb.x === me.x && orb.y === me.y));
-  memory.falling = memory.falling.filter((shower) => shower.landsAt >= tick);
+  memory.falling = memory.falling.filter((shower) => shower.until >= tick);
+  for (const shower of memory.falling) if (shower.landsAt < tick && shower.noticedAt <= tick) for (const tile of shower.tiles) memory.pools.add(tile);
+  // What steps after the player is on a tile beside its last one next.
+  if (boss.stalkers) for (const graphic of graphics) if (boss.stalkers[graphic.id] && tick - graphic.tick <= 1) for (const tile of tilesAround(graphic, 1)) memory.pools.add(tile);
   for (const [key, at] of memory.seen) if (tick - at > 30) memory.seen.delete(key);
 }
 
@@ -235,6 +253,8 @@ const SMITE = "smite";
 
 /** The style to protect against now: the next noticed attack to land (of two at once the one that hits harder), else what the boss does between them (`afar`: to one out of its reach). */
 function incomingStyle(memory, boss, tick, afar = false) {
+  // The prayer that counts is the one up as it attacks: what flies is past changing, what comes next is what it last did, or the other.
+  if (boss.atOnce) return (boss.alternates ? OTHER_STYLE[memory.last] : memory.last) ?? boss.restingStyle;
   const coming = memory.attacks
     .filter((attack) => attack.noticedAt <= tick && attack.landsAt >= tick)
     .sort((a, b) => a.landsAt - b.landsAt || (b.hits ?? 0) - (a.hits ?? 0));
@@ -252,7 +272,7 @@ function landsOnIn(memory, tile, tick) {
   if (memory.pools.has(`${tile.x},${tile.y}`)) return 0;
   const landings = memory.falling
     .filter((shower) => shower.noticedAt <= tick && shower.tiles.has(`${tile.x},${tile.y}`))
-    .map((shower) => shower.landsAt - tick);
+    .map((shower) => Math.max(0, shower.landsAt - tick));
   return landings.length ? Math.min(...landings) : null;
 }
 
@@ -413,6 +433,17 @@ function kiteTile(memory, boss, { tick, me, body, size, reach, blocked }) {
   return best?.tile ?? null;
 }
 
+/** Where to stand to bring a body that `follows` to within so many tiles over a tile (`lure`): past it, away from where the body is now. */
+function lureTile(boss, { lure, body, size }) {
+  const middle = { x: body.x + (size - 1) / 2, y: body.y + (size - 1) / 2 };
+  const past = (at, from, min, max) => {
+    const away = lure.follows + 1;
+    const [near, far] = at >= from ? [at + away, at - away] : [at - away, at + away];
+    return near >= min && near <= max ? near : far;
+  };
+  return { x: past(lure.x, middle.x, boss.floor.minX, boss.floor.maxX), y: past(lure.y, middle.y, boss.floor.minY, boss.floor.maxY) };
+}
+
 /** The nearest open tile clear of a body the player is under. */
 function stepAside(memory, boss, { tick, me, corner, size, blocked }) {
   let best = null;
@@ -426,4 +457,4 @@ function stepAside(memory, boss, { tick, me, corner, size, blocked }) {
   return best?.tile ?? null;
 }
 
-module.exports = { SMITE, KITE_TILES, cleanStep, kiteTile, coverTile, attackTile, shelterNow, stepAside, newMemory, remember, incomingStyle, landsOnIn, landsNear, dodgeTile, mustKeepMoving, isImmune, strideTile, wayOut, orbToTake, inReach, distanceTo, LAST_MOMENT_TICKS };
+module.exports = { lureTile, SMITE, KITE_TILES, cleanStep, kiteTile, coverTile, attackTile, shelterNow, stepAside, newMemory, remember, incomingStyle, landsOnIn, landsNear, dodgeTile, mustKeepMoving, isImmune, strideTile, wayOut, orbToTake, inReach, distanceTo, LAST_MOMENT_TICKS };

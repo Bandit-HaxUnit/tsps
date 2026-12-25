@@ -377,6 +377,13 @@ function attackDue(sdk, visit, me, target, tick) {
   return me.targetIndex !== target.index || (tick - visit.struckAt >= IDLE_TICKS && clickDue(visit, "attack", tick, IDLE_TICKS));
 }
 
+/** Whether the game has said that the form it is in now is weakened. */
+function weakened(sdk, visit, main, { said }) {
+  const line = sdk.client.read.getChat({ limit: 30 }).findLast((entry) => entry.text === said);
+  if (visit.form?.id !== main.id) visit.form = { id: main.id, serial: line?.serial ?? -1 };
+  return (line?.serial ?? -1) !== visit.form.serial;
+}
+
 /** Whether the game said this visit that the player cannot hurt the boss. */
 function refused(sdk, visit) {
   const said = sdk.client.read.getChat({ limit: 10 }).findLast((line) => line.text === SLAYER_TOO_LOW);
@@ -429,7 +436,7 @@ function turn(ctx, onMap, skill, random = Math.random) {
   const taking = takeRemains(sdk, boss, visit, tick);
   const { main, minions, attackers } = look(sdk, boss, visit, me, lairOf(boss, params), tick);
   const form = main && boss.forms?.[main.id];
-  if (form) boss = { ...boss, size: main.size, restingStyle: form.uses, repeats: form.repeats, smite: queries.canPray(read.self(), sdk.data.server.prayers.SMITE) ? form.smite : null };
+  if (form) boss = { ...boss, size: main.size, restingStyle: form.uses, repeats: form.repeats, alternates: form.alternates, smite: queries.canPray(read.self(), sdk.data.server.prayers.SMITE) ? form.smite : null };
   if (visit.killedAt === tick) {
     state.kills += 1;
     log(`Kill ${state.kills}: ${boss.squad ? visit.fighting : boss.name}`);
@@ -513,7 +520,8 @@ function turn(ctx, onMap, skill, random = Math.random) {
     ammoLow: Supplies.ammoLow(sdk, state.ammo ?? []),
     enoughKills: (params.kills > 0 && state.kills >= params.kills) || beaten(sdk, boss) || (!!boss.quest && (state.kills > 0 || gone(visit, main, tick))),
   });
-  if (why) {
+  // A way out that is shut while the boss lives: it fights on.
+  if (why && !(boss.exit?.shut && main)) {
     if (!visit.leaving) log(`Leaving: ${why}`);
     visit.leaving = why;
     // Out with its own weapon in hand: the bank would keep one still in the bag.
@@ -534,6 +542,15 @@ function turn(ctx, onMap, skill, random = Math.random) {
     return;
   }
   if (dressing) return;
+  // It shrugs off most of a blow until it has stood where it is weakened: led there first.
+  if (form?.lure && target === main && !shelter && !weakened(sdk, visit, main, form.lure) && Cues.distanceTo(form.lure, main, main.size).tiles > 0) {
+    const to = { ...Cues.lureTile(boss, { lure: form.lure, body: main, size: main.size }), z: me.z };
+    if ((me.x !== to.x || me.y !== to.y) && Cues.landsOnIn(visit.memory, to, tick) === null) {
+      const next = Cues.cleanStep(visit.memory, { me, to, blocked });
+      if (next !== to || clickDue(visit, "lure", tick, SPOT_TICKS)) write.walk(next.x, next.y, true);
+      return;
+    }
+  }
   // The longer it stands the harder it hits: between two shots it is made to follow.
   if (form?.kite && target === main && !shelter && queries.attackDelay(read.self()) > 1 && Cues.distanceTo(me, main, main.size).tiles < Cues.KITE_TILES) {
     const away = Cues.kiteTile(visit.memory, boss, { tick, me, body: main, size: main.size, reach, blocked });

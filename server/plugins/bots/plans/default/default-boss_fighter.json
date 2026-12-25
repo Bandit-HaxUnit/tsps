@@ -4106,6 +4106,253 @@
                 ]
               ]
             }
+          },
+          {
+            "params": {
+              "boss": "alchemical-hydra",
+              "skill": "expert"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "ranged": 99,
+                "agility": 90,
+                "slayer": 99
+              },
+              "equipment": [
+                "Bow of faerdhinen (c)",
+                "Crystal helm",
+                "Crystal body",
+                "Crystal legs",
+                "Necklace of anguish",
+                "Ava's assembler",
+                "Boots of brimstone",
+                "Zaryte vambraces",
+                "Archers ring (i)"
+              ],
+              "inventory": [
+                "Ranging potion(4)",
+                "Ranging potion(4)",
+                "Anti-venom+(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "bank": [
+                [
+                  "Ranging potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ],
+                [
+                  "Anti-venom+(4)",
+                  50
+                ]
+              ],
+              "varps": {
+                "slayer_count": 5000,
+                "slayer_count_original": 5000,
+                "slayer_target": 113
+              },
+              "varbits": {
+                "slayer_master": 5
+              }
+            }
+          },
+          {
+            "params": {
+              "boss": "alchemical-hydra",
+              "skill": "average"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "ranged": 90,
+                "agility": 90,
+                "slayer": 95
+              },
+              "equipment": [
+                "Bow of faerdhinen",
+                "Slayer helmet (i)",
+                "Crystal body",
+                "Crystal legs",
+                "Amulet of fury",
+                "Ava's accumulator",
+                "Boots of stone",
+                "Barrows gloves",
+                "Archers ring"
+              ],
+              "inventory": [
+                "Ranging potion(4)",
+                "Ranging potion(4)",
+                "Superantipoison(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "bank": [
+                [
+                  "Ranging potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ],
+                [
+                  "Superantipoison(4)",
+                  50
+                ]
+              ],
+              "varps": {
+                "slayer_count": 5000,
+                "slayer_count_original": 5000,
+                "slayer_target": 113
+              },
+              "varbits": {
+                "slayer_master": 5
+              }
+            }
+          },
+          {
+            "params": {
+              "boss": "alchemical-hydra",
+              "skill": "learner"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "ranged": 85,
+                "agility": 90,
+                "slayer": 95
+              },
+              "equipment": [
+                "Rune crossbow",
+                [
+                  "Adamant bolts",
+                  400
+                ],
+                "Archer helm",
+                "Black d'hide body",
+                "Black d'hide chaps",
+                "Amulet of glory(4)",
+                "Ava's accumulator",
+                "Boots of stone",
+                "Black d'hide vambraces"
+              ],
+              "inventory": [
+                "Ranging potion(4)",
+                "Ranging potion(4)",
+                "Superantipoison(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish"
+              ],
+              "bank": [
+                [
+                  "Ranging potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ],
+                [
+                  "Adamant bolts",
+                  3000
+                ],
+                [
+                  "Superantipoison(4)",
+                  50
+                ]
+              ],
+              "varps": {
+                "slayer_count": 5000,
+                "slayer_count_original": 5000,
+                "slayer_target": 113
+              },
+              "varbits": {
+                "slayer_master": 5
+              }
+            }
           }
         ]
       }

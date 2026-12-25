@@ -13,7 +13,19 @@
       "covers": [
         "Bosses/Alchemical Hydra"
       ],
-      "status": "todo"
+      "status": "done",
+      "plans": [
+        "server/plugins/bots/plans/solo/boss_fighter_solo.json",
+        "server/plugins/bots/plans/default/default-boss_fighter.json"
+      ],
+      "tests": [
+        "server/tests/boss-fighter-bosses.test.cjs"
+      ],
+      "live": {
+        "date": "2026-12-25",
+        "result": "Expert bot from Mount Karuulm's bank: 3 kills on the first trip without a death, home when supplies ran low, restocked, back in and a fourth kill."
+      },
+      "notes": "Seeded fights: expert 30 of 30, average 29 of 30, learner 0 of 10 (its rune crossbow is too slow). It leads the Hydra over each phase's vent, prays for the next style before the attack, and stays off poison, currents and fire. A death's items at Orrvor quo Maten are not collected by the bot: he is an NPC, and the retrieval rule clicks objects; the plan restores the kit."
     },
     {
       "id": "amoxliatl",
