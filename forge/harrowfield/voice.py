@@ -23,11 +23,19 @@ MODEL = "gemini-3.8-flash-tts"
 NARRATOR = ("Gacrux", "slow, hushed and warm, a storyteller by a fire, slightly ominous")
 """An area with a narrator of its own; the others share the one above."""
 NARRATORS = {"yulemourne": ("Alnilam", "A deep male storyteller telling an old dark tale by the fire: low chest voice, slow, hushed and warm, slightly ominous, unhurried pauses between sentences")}
+NARRATORS["mascarelle"] = NARRATORS["asterfell"] = NARRATORS["yulemourne"]
 
 """Who speaks <area>/spoken.json: directions for an invented voice (nobody's recording goes with them), and what is done to it: slower and lower, in a big hall."""
 SPEAKERS = {"yulemourne": ("a gigantic, ancient, weary old man, extremely deep gravelly bass, slow and gentle, almost kind, breath like cold wind, very quiet menace",
                            "asetrate=44100*0.84,aresample=44100,atempo=1.06,aecho=0.85:0.55:70|130:0.22|0.12,lowpass=f=6500,bass=g=5:f=95")}
-def spoken(): return {n: (t, None, SPEAKERS[AREA_NAME][0]) for n, t in json.load(open(os.path.join(AREA, "spoken.json"))).items()}
+"""Two of them in one area: told apart by the first letter of the line's name."""
+SPEAKERS["mascarelle"] = {
+    "c": ("a tall thin old plague doctor speaking from inside a leather mask, dry precise reedy baritone, soft and courteous, exhausted, a little unhinged, quiet urgency", "asetrate=44100*0.94,aresample=44100,atempo=1.22,equalizer=f=700:t=q:w=1.1:g=6,equalizer=f=2600:t=q:w=1:g=-5,aecho=0.8:0.4:24|41:0.25|0.15,lowpass=f=5200"),
+    "v": ("a charming aristocratic host at a masked ball, velvety theatrical tenor-baritone, amused and gracious, smiling, with something cold and hollow underneath", "aresample=44100,atempo=1.14,aecho=0.85:0.5:90|160:0.20|0.12,equalizer=f=3200:t=q:w=1.2:g=2,bass=g=2:f=110")}
+SPEAKERS["asterfell"] = ("a very old village midwife and elder, soft cracked androgynous voice, hushed and tender as if beside a sleeping baby, deeply tired, loving, with something immovable underneath",
+    "asetrate=44100*0.95,aresample=44100,atempo=1.08,aecho=0.85:0.5:80|150:0.20|0.12,highpass=f=70,lowpass=f=7500")
+def speaker(name): who = SPEAKERS[AREA_NAME]; return who[name[0]] if isinstance(who, dict) else who
+def spoken(): return {n: (t, None, speaker(n)[0]) for n, t in json.load(open(os.path.join(AREA, "spoken.json"))).items()}
 
 def lines(area=None):
     area = area or AREA_NAME; tour = open(os.path.join(AREA, "..", area, f"Tour.{area.title()}.js")).read()
@@ -91,7 +99,7 @@ def main(args):
     if "--router" in args:                                    # all recordings first, then saved in one go
         args.remove("--router"); todo = {n: l for n, l in lines().items() if (n in args if args else n not in lengths)}; source = os.path.join(raw, AREA_NAME); os.makedirs(source, exist_ok=True)
         for old in os.listdir(source): os.remove(os.path.join(source, old))
-        with ThreadPoolExecutor(4) as pool:
+        with ThreadPoolExecutor(3) as pool:
             for n, job in [(n, pool.submit(record_router, *l, os.path.join(source, n + ".wav"))) for n, l in todo.items()]:
                 if job.exception(): print("not recorded:", n, job.exception())
     names = [] if source else args
@@ -104,6 +112,6 @@ def main(args):
             wav = os.path.join(raw, f"{name}.wav")
             if his: record_fish(text, style, wav, speed=0.9)
             else: record_fish(text, style, wav, os.path.join(AREA, "..", like[0], "voice", like[1] + ".mp3"), lines(like[0])[like[1]][0]) if like else record(text, voice, style, wav)
-        lengths[name] = keep(name, wav, SPEAKERS[AREA_NAME][1] if his else None); print(name, lengths[name], "s", flush=True)
+        lengths[name] = keep(name, wav, speaker(name)[1] if his else None); print(name, lengths[name], "s", flush=True)
         json.dump(lengths, open(index, "w"), indent=2, sort_keys=True)
 main(sys.argv[1:])

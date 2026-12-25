@@ -46,7 +46,8 @@ class Biped(Build):
         h = self.k["hip"] * 128
         fall = {"root": tm((-60, 0, 5), (0, h - 17 - 8 * w, 22)), "torso": turn(-4), "head": turn(-6, 14), "armUL": turn(10, 0, 26), "armUR": turn(8, 0, -30), "armLL": turn(-10), "armLR": turn(-6), "legUL": turn(4, 0, 6), "legUR": turn(-10, 0, -4), "legLR": turn(16), "handR": turn(0, 0, -10)}
         death = once(66, 3, (0, {}), (.22, {"torso": turn(-10, 8), "head": turn(-12), "armUL": turn(-30, 0, 14), "armUR": turn(-20, 0, -18), "root": move(0, 5, 5), "legUL": turn(-10), "legLL": turn(16), "legUR": turn(-10), "legLR": turn(20)}), (.6, {**fall, "root": tm((-56, 0, 5), (0, h - 26, 20))}), (.7, fall), (1, fall))
-        return dict(idle=loop(96, 6, breathe), walk=loop(60 * slow, hold, walk), swing=swing, stab=stab, slam=slam, cast=cast, invoke=invoke, shoot=shoot, block=block, death=death)
+        still = loop(96, 96, lambda t: {"head": turn(-3), "armUL": turn(-30, 0, 16), "armLL": turn(-40), "armUR": turn(-8, 0, -12), "armLR": turn(-14)})     # one frame: caught in the middle of a word
+        return dict(still=still, idle=loop(96, 6, breathe), walk=loop(60 * slow, hold, walk), swing=swing, stab=stab, slam=slam, cast=cast, invoke=invoke, shoot=shoot, block=block, death=death)
 
 class Quad(Build):
     """Four legs: cattle, wolves, boars, toads. front/back: leg pivots (x, y, z); neck and head pivots (y, z); tail (y, z) root and middle."""

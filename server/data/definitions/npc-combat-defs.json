@@ -11491,6 +11491,288 @@
         "block": 50974,
         "death": 50975
       }
+    },
+    "60352": {
+      "name": "Porcelain dancer",
+      "maxHit": 6,
+      "attackSpeed": 4,
+      "attackType": "slash",
+      "deathTicks": 3,
+      "anims": {
+        "attack": 51008,
+        "block": 51006,
+        "death": 51007
+      }
+    },
+    "60353": {
+      "name": "Masked guard",
+      "maxHit": 8,
+      "attackSpeed": 4,
+      "attackType": "slash",
+      "deathTicks": 3,
+      "anims": {
+        "attack": 51026,
+        "block": 51022,
+        "death": 51023
+      }
+    },
+    "60354": {
+      "name": "Plague rat swarm",
+      "maxHit": 5,
+      "attackSpeed": 4,
+      "attackType": "stab",
+      "deathTicks": 2,
+      "anims": {
+        "attack": 51045,
+        "block": 51038,
+        "death": 51039
+      }
+    },
+    "60355": {
+      "name": "Canal lurker",
+      "maxHit": 9,
+      "attackSpeed": 5,
+      "attackType": "crush",
+      "deathTicks": 3,
+      "anims": {
+        "attack": 51056,
+        "block": 51054,
+        "death": 51055
+      }
+    },
+    "60356": {
+      "name": "Living mask",
+      "maxHit": 6,
+      "attackSpeed": 4,
+      "attackType": "crush",
+      "deathTicks": 2,
+      "anims": {
+        "attack": 51077,
+        "block": 51070,
+        "death": 51071
+      }
+    },
+    "60357": {
+      "name": "Smoke wraith",
+      "maxHit": 8,
+      "attackSpeed": 4,
+      "attackType": "magic",
+      "attackRange": 7,
+      "projectile": 109,
+      "deathTicks": 2,
+      "anims": {
+        "attack": 51091,
+        "block": 51086,
+        "death": 51087
+      }
+    },
+    "60358": {
+      "name": "Stiltwalker",
+      "maxHit": 7,
+      "attackSpeed": 4,
+      "attackType": "crush",
+      "deathTicks": 3,
+      "anims": {
+        "attack": 51122,
+        "block": 51118,
+        "death": 51119
+      }
+    },
+    "60359": {
+      "name": "Doctor Corvane",
+      "maxHit": 28,
+      "attackSpeed": 4,
+      "attackType": "crush",
+      "deathTicks": 3,
+      "anims": {
+        "attack": 51137,
+        "block": 51134,
+        "death": 51135
+      }
+    },
+    "60361": {
+      "name": "Count Valcorin",
+      "maxHit": 39,
+      "attackSpeed": 4,
+      "attackType": "stab",
+      "deathTicks": 5,
+      "anims": {
+        "attack": 51153,
+        "block": 51150,
+        "death": 51151
+      }
+    },
+    "60362": {
+      "name": "Count Valcorin",
+      "maxHit": 9,
+      "attackSpeed": 4,
+      "attackType": "stab",
+      "deathTicks": 5,
+      "anims": {
+        "attack": 51153,
+        "block": 51150,
+        "death": 51151
+      }
+    },
+    "60363": {
+      "name": "Count Valcorin",
+      "maxHit": 39,
+      "attackSpeed": 4,
+      "attackType": "stab",
+      "deathTicks": 5,
+      "anims": {
+        "attack": 51153,
+        "block": 51150,
+        "death": 51151
+      }
+    },
+    "60364": {
+      "name": "Gilded lion",
+      "maxHit": 10,
+      "attackSpeed": 5,
+      "attackType": "slash",
+      "deathTicks": 3,
+      "anims": {
+        "attack": 51111,
+        "block": 51102,
+        "death": 51103
+      }
+    },
+    "60381": {
+      "name": "Elder Oriel",
+      "maxHit": 32,
+      "attackSpeed": 4,
+      "attackType": "crush",
+      "deathTicks": 4,
+      "anims": {
+        "attack": 51169,
+        "block": 51166,
+        "death": 51167
+      }
+    },
+    "60383": {
+      "name": "Glass wolf",
+      "maxHit": 8,
+      "attackSpeed": 4,
+      "attackType": "stab",
+      "deathTicks": 3,
+      "anims": {
+        "attack": 51189,
+        "block": 51182,
+        "death": 51183
+      }
+    },
+    "60384": {
+      "name": "Star ewe",
+      "maxHit": 4,
+      "attackSpeed": 4,
+      "attackType": "crush",
+      "deathTicks": 3,
+      "anims": {
+        "attack": 51206,
+        "block": 51198,
+        "death": 51199
+      }
+    },
+    "60385": {
+      "name": "Comet hare",
+      "maxHit": 3,
+      "attackSpeed": 4,
+      "attackType": "crush",
+      "deathTicks": 3,
+      "anims": {
+        "attack": 51222,
+        "block": 51214,
+        "death": 51215
+      }
+    },
+    "60386": {
+      "name": "Shardback",
+      "maxHit": 10,
+      "attackSpeed": 5,
+      "attackType": "crush",
+      "deathTicks": 3,
+      "anims": {
+        "attack": 51238,
+        "block": 51230,
+        "death": 51231
+      }
+    },
+    "60387": {
+      "name": "Lantern moth",
+      "maxHit": 6,
+      "attackSpeed": 4,
+      "attackType": "magic",
+      "attackRange": 7,
+      "projectile": 109,
+      "deathTicks": 2,
+      "anims": {
+        "attack": 51251,
+        "block": 51246,
+        "death": 51247
+      }
+    },
+    "60388": {
+      "name": "Starling flock",
+      "maxHit": 5,
+      "attackSpeed": 4,
+      "attackType": "stab",
+      "deathTicks": 2,
+      "anims": {
+        "attack": 51269,
+        "block": 51262,
+        "death": 51263
+      }
+    },
+    "60389": {
+      "name": "Starstruck pilgrim",
+      "maxHit": 7,
+      "attackSpeed": 4,
+      "attackType": "crush",
+      "deathTicks": 3,
+      "anims": {
+        "attack": 51282,
+        "block": 51278,
+        "death": 51279
+      }
+    },
+    "60390": {
+      "name": "Empty veil",
+      "maxHit": 8,
+      "attackSpeed": 4,
+      "attackType": "magic",
+      "attackRange": 7,
+      "projectile": 109,
+      "deathTicks": 2,
+      "anims": {
+        "attack": 51299,
+        "block": 51294,
+        "death": 51295
+      }
+    },
+    "60391": {
+      "name": "Chainling",
+      "maxHit": 9,
+      "attackSpeed": 5,
+      "attackType": "crush",
+      "deathTicks": 2,
+      "anims": {
+        "attack": 51317,
+        "block": 51310,
+        "death": 51311
+      }
+    },
+    "60392": {
+      "name": "The Star",
+      "maxHit": 41,
+      "attackSpeed": 6,
+      "attackType": "crush",
+      "deathTicks": 4,
+      "anims": {
+        "attack": 51330,
+        "block": 51326,
+        "death": 51327
+      }
     }
   },
   "refs": {

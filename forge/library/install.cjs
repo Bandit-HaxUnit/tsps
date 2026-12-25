@@ -7,8 +7,8 @@ const root = path.resolve(__dirname, "../../server"), out = path.join(__dirname,
 const Document = require(path.join(root, "plugins/tools/cache-editor/Document.CacheEditor.cjs")), Files = require(path.join(root, "plugins/world/CustomAnimationFiles.cjs"));
 const START = { npc: 60200, model: 1000500, animation: 50300, head: 1002000, twin: 200 }, ROOM = 400, MOVES = 16, PREFIX = "library";   // a build has room for 16 animations
 const SHOT = { magic: 109, ranged: 10 };                         // the game's own projectiles: a dark curse, an arrow
-const ORDER = ["idle", "walk", "block", "death", "swing", "stab", "slam", "cast", "shoot", "bite", "ram", "rear", "peck", "invoke"];
-const WHOLE = new Set(["harvest_king", "osric", "osric_bare", "siren", "y_yule", "y_yule_night", "y_hunter", "y_lakething", "y_caller", "y_toy_doll"]);                       // fights with a script of his own, so he gets every move he has
+const ORDER = ["idle", "walk", "block", "death", "swing", "stab", "slam", "cast", "shoot", "bite", "ram", "rear", "peck", "invoke", "dance", "still"];
+const WHOLE = new Set(["harvest_king", "osric", "osric_bare", "siren", "y_yule", "y_yule_night", "y_hunter", "y_lakething", "y_caller", "y_toy_doll", "m_corvane", "m_valcorin", "m_valcorin_copy", "m_valcorin_bare", "m_death", "m_dancer", "m_guard", "st_oriel", "st_newborn", "st_newborn_calm", "st_husk"]);                       // fights with a script of his own, so he gets every move he has
 const read = (file) => JSON.parse(fs.readFileSync(file, "utf8")), digest = (hash) => hash.digest("hex").slice(0, 32);
 
 /** Fitting numbers for a combat level: all levels alike, a little more health on what is big. */
@@ -29,7 +29,7 @@ function install(keys) {
   const assets = document.assets.filter((a) => !old.includes(a)), rows = document.rows.filter((r) => !mine(r)), combat = read(COMBAT), animations = {};
   for (const key of Object.keys(combat.npcs)) if (Number(key) >= START.npc && Number(key) < START.npc + ROOM) delete combat.npcs[key];
   const put = (kind, folder, files) => { for (const [name, bytes] of files) { const file = path.join(store, kind, folder, name); fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, bytes); } };
-  for (const c of chosen) for (const move of new Set(["idle", "walk", "block", "death", ...(c.peaceful && !fs.existsSync(path.join(out, "anim", `${PREFIX}_${c.build}_${c.attack}`)) ? [] : [c.attack]), ...(WHOLE.has(c.key) ? ORDER.filter((m) => fs.existsSync(path.join(out, "anim", `${PREFIX}_${c.build}_${m}`))) : [])])) {
+  for (const c of chosen) for (const move of new Set([c.idle ?? "idle", "walk", "block", "death", ...(c.peaceful && !fs.existsSync(path.join(out, "anim", `${PREFIX}_${c.build}_${c.attack}`)) ? [] : [c.attack]), ...(WHOLE.has(c.key) ? ORDER.filter((m) => fs.existsSync(path.join(out, "anim", `${PREFIX}_${c.build}_${m}`))) : [])])) {
     const name = `${PREFIX}_${c.build}_${move}`; if (animations[name]) continue;
     const files = Files.readFolder(path.join(out, "anim", name)), checked = Files.animationFiles(files, name, { getFrameMapData: () => undefined }), hash = createHash("sha256");
     for (const file of [...files.keys()].sort()) hash.update(`${file}\0${files.get(file).length}\0`).update(files.get(file));
@@ -42,7 +42,7 @@ function install(keys) {
     const headFile = path.join(out, "head", `${c.key}.bin`), heads = (c.peaceful || c.twin) && fs.existsSync(headFile) ? START.head + c.id : 0;
     if (heads) { const b = fs.readFileSync(headFile), h = digest(createHash("sha256").update(b)); put("model", "", new Map([[`${h}.dat`, b]])); assets.push({ kind: "model", id: heads, name: `${PREFIX}/${c.key}_head`, file: `model/${h}.dat`, hash: h, size: b.length }); }
     put("model", "", new Map([[`${hash}.dat`, bytes]])); assets.push({ kind: "model", id: c.model, name: `${PREFIX}/${c.key}`, file: `model/${hash}.dat`, hash, size: bytes.length });
-    rows.push({ kind: "npc", id: c.npc, baseId: null, fields: { name: c.name, desc: c.examine, modelIds: [c.model], size: c.size, combatLevel: c.level, actions: [...(c.options ?? [null, "Attack"]), null, null, null, null].slice(0, 5), ...(heads ? { chatheadModelIds: [heads] } : {}), idleSeqId: move("idle"), walkSeqId: move("walk"),
+    rows.push({ kind: "npc", id: c.npc, baseId: null, fields: { name: c.name, desc: c.examine, modelIds: [c.model], size: c.size, combatLevel: c.level, actions: [...(c.options ?? [null, "Attack"]), null, null, null, null].slice(0, 5), ...(heads ? { chatheadModelIds: [heads] } : {}), idleSeqId: move(c.idle ?? "idle"), walkSeqId: move("walk"),
       attackLevel: s.attackLevel, strengthLevel: s.strengthLevel, defenceLevel: s.defenceLevel, rangedLevel: s.rangedLevel, magicLevel: s.magicLevel, hitpoints: s.hitpoints, ambient: c.light[0], contrast: c.light[1], widthScale: c.scale, heightScale: c.scale,
       spawnDirection: 6, rotationSpeed: 32, isVisible: false, drawMapDot: true, isInteractable: true, isClickable: true, isClipped: true } });
     // The same body, but somebody to talk to: same look, own name, nothing to fight.

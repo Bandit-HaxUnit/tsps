@@ -16,8 +16,9 @@ const { createQuestScenes } = require("../../quests/QuestScenes");
 const LOADING = 2, FADE = 25, DARK = 1, CYCLES_PER_TICK = 30, EASING = "ease_in_out_sine", CARD_TICKS = 5;
 let shared = null, tours = [];
 
-/** command, help, name; area: its Shared unit; shots, title, credits ({ title, under }); returnTo: the attribute that remembers where they were; voice: folder. */
-function createTour({ command, help, name, area: S, shots, title, credits, returnTo, voice }) {
+/** command, help, name; area: its Shared unit; shots, title, credits ({ title, under }); returnTo: the attribute that remembers where they were; voice: folder.
+ *  Without a command it is a scene that something else starts, with `start({ player })`; after(player): once it has been seen to the end or skipped. */
+function createTour({ command, help, name, area: S, shots, title, credits, returnTo, voice, after = null }) {
   let scenes = null;
   const touring = new Map();                                  // player -> { from, at, mount, hidden }
   const isTouring = (player) => touring.has(player);
@@ -63,6 +64,7 @@ function createTour({ command, help, name, area: S, shots, title, credits, retur
     if (back) player.moveTo(new (S.core().Location)(...state.from));
     sender.sendCameraReset(); Widget.close(player, state.mount); scenes.controls(player, false); scenes.restoreTabs(player);
     scenes.later(player, back ? 2 : 0, () => scenes.fade(player, false, FADE));
+    after?.(player);
   }
   function skip(player) {
     const state = touring.get(player); if (!state || state.leaving) return Boolean(state);
@@ -92,12 +94,12 @@ function createTour({ command, help, name, area: S, shots, title, credits, retur
       shared = api.core.World; tours = []; Voice.register(api); api.registerCustomInterface(Widget.definition());
       api.onInterfaceActionButton(Widget.SKIP, ({ player }) => tours.some((tour) => tour.skip(player)));
     }
-    tours.push(self); Voice.add(voice);
+    tours.push(self); if (voice) Voice.add(voice);
     scenes = createQuestScenes(api, { recoveryAttribute: returnTo });
-    api.registerCommand(command, start, api.core.PlayerRights.NONE, help);
+    if (command) api.registerCommand(command, start, api.core.PlayerRights.NONE, help);
     api.onPlayerLogout(loggedOut);
   }
-  const self = { name, shots, register, isTouring, skip, step, stateOf: (player) => touring.get(player), get scenes() { return scenes; }, shake(player, amount) { for (const slot of [0, 1, 2]) player.getPacketSender().sendCameraShake(slot, 0, amount, 40); }, clear(player) { Widget.write(player, {}); } };
+  const self = { name, shots, register, start, isTouring, skip, step, stateOf: (player) => touring.get(player), get scenes() { return scenes; }, shake(player, amount) { for (const slot of [0, 1, 2]) player.getPacketSender().sendCameraShake(slot, 0, amount, 40); }, clear(player) { Widget.write(player, {}); } };
   return self;
 }
 module.exports = { createTour };
