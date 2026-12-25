@@ -1492,7 +1492,8 @@ test("a staircase used from either end takes the side the player stands on", () 
 
 test("Lletya's north and south tree passes cross the western wall from either side", () => {
   for (const [name, x, y, inside, outside] of [
-    ["lletya_tree_pass_west_north", 2305, 3191, [2306, 3192, 0], [2304, 3192, 0]],
+    // rsprox 2968, 2972, local 1001293, local 1001295: this half is crossed along y 3194, the other (local 1001295) along 3195.
+    ["lletya_tree_pass_west_north", 2305, 3191, [2306, 3194, 0], [2304, 3194, 0]],
     ["lletya_tree_pass_west_south", 2305, 3195, [2306, 3195, 0], [2304, 3195, 0]],
   ]) {
     const entry = data.locs.find((loc) => loc.name === name);
