@@ -36,12 +36,17 @@ const FOLLOW_TICKS = 8;
 const SLAYER_TOO_LOW = "You need a higher Slayer level to know how to wound this monster.";
 /** Why it left, when another trip would end the same way. */
 const CANNOT_HURT = "its Slayer level is too low for this boss";
+/** A boss with several rooms (`rooms`): this one is another player's, so on to the next. */
+const TAKEN = "someone else is fighting it";
 /** A lair whose boss comes up once each time the player goes in (`oneKill`). */
 const KILLED = "it is dead for this visit";
 /** A spell cast at a minion gets this long to land. */
 const SPELL_TICKS = 5;
 /** How often it looks whether its weapon's style still suits. */
 const STYLE_TICKS = 10;
+/** How long a boss counts as someone else's after the game last said so: longer than between two tries to attack it. */
+const SOMEONE_ELSES = "Someone else is fighting that.";
+const TAKEN_TICKS = 12;
 /** Out of food it still finishes a boss this near its end, while it has this much of its own hitpoints left. */
 const NEARLY_DEAD_RATIO = 0.06;
 const NERVE_RATIO = 0.35;
@@ -108,6 +113,9 @@ function clickDue(visit, kind, tick, every = CLICK_AGAIN_TICKS) {
   return true;
 }
 
+/** Whether the game just refused the player's attacks because the boss is someone else's to fight, in single-way combat. */
+const isTaken = (sdk, tick) => sdk.client.read.getChat({ limit: 10 }).some((line) => line.text === SOMEONE_ELSES && tick - line.tick <= TAKEN_TICKS);
+
 /** The boss and what is fought before it: its minions (in a shared lair only those on this player) and whatever heals it. A bar that emptied marks the body until it is gone. */
 function look(sdk, boss, visit, me, mode, tick) {
   const npcs = sdk.client.read.getNearbyNpcs({ radius: SIGHT });
@@ -130,7 +138,8 @@ function look(sdk, boss, visit, me, mode, tick) {
   if (boss.forms) visit.down = main && main.hitpoints <= 0 && boss.forms[main.id].last ? main.index : wentDown ? null : visit.down;
   if (boss.forms ? wentDown : main && main.hitpoints <= 0) {
     visit.deadIndex = boss.forms ? null : main.index;
-    visit.killedAt = tick;
+    // Another player's kill is not this one's.
+    if (!isTaken(sdk, tick)) visit.killedAt = tick;
     visit.remains = null;
     visit.lootTries.clear();
     visit.healTries = 0;
@@ -248,6 +257,7 @@ function clickObject(sdk, visit, kind, { object, option, tile }, tick, every) {
     ? sdk.client.read.getNearbyLocs({ radius: SIGHT }).filter((loc) => loc.name === object && loc.options.includes(option)).sort((a, b) => apart(tile, a) - apart(tile, b))[0]
     : sdk.client.read.findNearbyLoc(object, { radius: SIGHT, option });
   if (at && clickDue(visit, kind, tick, every)) sdk.client.write.interactLoc(at.x, at.y, at.id, option);
+  return !!at;
 }
 
 /** Wakes a boss that lies under water until its pools are disturbed: the first of the pools (`wokenBy`, by NPC id) still there. */
@@ -321,10 +331,8 @@ function wouldWalkInto(memory, boss, { tick, me, target, main, reach }) {
 
 /** The way out: the lair's exit, or for a boss in the open a walk to where the trip came in. */
 function clickExit(sdk, boss, visit, me, tick) {
-  if (boss.arena && within(boss.arena, me)) {
-    clickObject(sdk, visit, "way", boss.arena.way, tick, WAY_TICKS);
-    return;
-  }
+  // What shuts the arena off may be gone with the boss (Cerberus' fire wall).
+  if (boss.arena && within(boss.arena, me) && clickObject(sdk, visit, "way", boss.arena.way, tick, WAY_TICKS)) return;
   if (!boss.exit) {
     const { x, y } = boss.entrance.tile;
     if (clickDue(visit, "exit", tick)) sdk.client.write.walk(x, y, true);
@@ -395,6 +403,7 @@ function turn(ctx, onMap, skill, random = Math.random) {
       ...around.filter((npc) => boss.walls?.includes(npc.id)),
     ],
     shelter: boss.shelter ? around.find((npc) => npc.id === boss.shelter.npc) : null,
+    callers: boss.row ? around.filter((npc) => boss.row.styles[npc.id]) : [],
     bursters: boss.burster ? around.filter((npc) => npc.name === boss.burster.npc && npc.hitpoints > 0) : [],
     bodies,
   }, skill, random);
@@ -475,7 +484,7 @@ function turn(ctx, onMap, skill, random = Math.random) {
   const looting = !main && !visit.leaving && (taking || loot(sdk, boss, visit, me, params.lootValue, tick));
   // Loot can take a while to land, and a body to lie there to be searched.
   const awaited = !main && !visit.remains?.taken && tick - visit.killedAt < LOOT_LANDS_TICKS;
-  const why = visit.leaving ?? (refused(sdk, visit) ? CANNOT_HURT : null) ?? reasonToLeave({
+  const why = visit.leaving ?? (refused(sdk, visit) ? CANNOT_HURT : null) ?? (boss.rooms && main && isTaken(sdk, tick) ? TAKEN : null) ?? reasonToLeave({
     // One that is untouched is not a fight yet; one that went out of sight wounded is looked for.
     fighting: visit.wounded && (!!main || !!boss.haunts || !!boss.forms), looting: looting || awaited, hurt, food: Supplies.foodCount(sdk), minFood: params.minFood,
     killed: !!boss.oneKill && visit.killedAt > -Infinity,
@@ -527,4 +536,4 @@ function turn(ctx, onMap, skill, random = Math.random) {
 /** Outside: every prayer the fight used goes off. */
 const rest = (ctx) => Prayers.allOff(ctx.sdk, ctx.state);
 
-module.exports = { CANNOT_HURT, KILLED, turn, lairOf, rest, inLair, beaten, newVisit, attackDue, reasonToLeave, wantsLoot, look };
+module.exports = { TAKEN, CANNOT_HURT, KILLED, turn, lairOf, rest, inLair, beaten, newVisit, attackDue, reasonToLeave, wantsLoot, look };

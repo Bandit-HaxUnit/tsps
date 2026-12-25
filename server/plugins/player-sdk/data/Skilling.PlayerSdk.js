@@ -55,6 +55,8 @@ class QueriesDataSkilling {
    * opening, and `tramples` a body that hurts whoever is under it.
    * `walls` are NPCs that hurt whoever stands on them, `shelter` the NPC that marks the one tile a blast spares and how many ticks it `lasts`.
    * `burster`: the helper (`npc`) that stops `near` the player and bursts `landsAfter` ticks later, `length` tiles round it.
+   * `row`: helpers (`styles` by NPC id) that attack once each from west to east, the `first` so many ticks after they stand up, then `every` so many.
+   * `rooms`: the lairs of a boss that has several alike, each `{ lair, floor, centre, entrance: { tile }, exit: { tile } }`; the first is the one above.
    * `retrieval` is the object that keeps what a death in the lair lost, and shuts the lair until it is empty.
    */
   bossFight(npc) {

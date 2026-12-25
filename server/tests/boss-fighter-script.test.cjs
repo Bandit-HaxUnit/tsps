@@ -203,6 +203,19 @@ test("cues: a helper that runs up to burst: out of its blast once it is near, no
   assert.ok(Math.max(Math.abs(to.x - 7), Math.abs(to.y - 10)) > 3, "more than its blast away");
 });
 
+test("cues: a row that attacks one after another is prayed against in turn, each a tick before it attacks", () => {
+  const boss = { ...scurrius, restingStyle: "magic", row: { styles: { 1: "ranged", 2: "magic", 3: "melee" }, first: 3, every: 2 } };
+  const memory = Cues.newMemory();
+  const callers = [{ index: 8, id: 3, x: 12 }, { index: 7, id: 1, x: 10 }, { index: 9, id: 2, x: 11 }];
+  const styles = [];
+  for (let tick = 100; tick <= 107; tick++) {
+    Cues.remember(memory, boss, { ...seen(tick), callers }, SHARP, never);
+    styles.push(Cues.incomingStyle(memory, boss, tick));
+  }
+  // They attack at 103, 105 and 107; a prayer clicked after a tick is up from the next one's end.
+  assert.deepEqual(styles, ["ranged", "ranged", "ranged", "magic", "magic", "melee", "melee", "magic"]);
+});
+
 test("fighting from: the nearest tile in reach of the target that no pool lies on", () => {
   const boss = { ...scurrius, floor: { minX: 0, maxX: 20, minY: 0, maxY: 20 } };
   const memory = Cues.newMemory();
@@ -278,6 +291,18 @@ test("attacking: another target at once; the one it faces again only when no blo
   delay = 0;
   assert.deepEqual([109, 110, 111].map((tick) => due(tick)), [false, false, false]);
   assert.equal(due(112), true);
+});
+
+test("a boss someone else is fighting: its death is not the player's kill", () => {
+  const died = (chat) => {
+    const visit = newVisit();
+    const npc = { index: 5, name: "Scurrius", hitpoints: 0, maxHitpoints: 100, options: ["Attack"], x: 1, y: 1, distance: 1 };
+    look({ client: { read: { getNearbyNpcs: () => [npc], getChat: () => chat } } }, scurrius, visit, { index: 1 }, "public", 100);
+    return visit.killedAt;
+  };
+  assert.equal(died([]), 100);
+  assert.equal(died([{ text: "Someone else is fighting that.", tick: 95 }]), -Infinity);
+  assert.equal(died([{ text: "Someone else is fighting that.", tick: 40 }]), 100, "said long ago, since then it was the player's");
 });
 
 test("a gargoyle down to its hammer stays down while its health bar fades", () => {

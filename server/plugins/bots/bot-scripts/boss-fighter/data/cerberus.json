@@ -1,0 +1,13 @@
+{
+  "id": "cerberus",
+  "name": "Cerberus",
+  "npc": "Cerberus",
+  "restingStyle": "magic",
+  "safeHitpoints": 50,
+  "bank": {
+    "x": 2946,
+    "y": 3368,
+    "z": 0
+  },
+  "alwaysLoot": []
+}

@@ -82,8 +82,8 @@ const SHAPES = {
   },
 };
 
-/** Adds what the client shows now to the memory and forgets what has landed. `me` and `bodies` (the boss) are for its wind-ups, `pools` the objects that hurt whoever stands on them, `bursters` the living helpers that burst by the player. */
-function remember(memory, boss, { tick, myIndex, projectiles, graphics, me = null, bodies = [], pools = [], bursters = [], shelter = null }, skill, random = Math.random) {
+/** Adds what the client shows now to the memory and forgets what has landed. `me` and `bodies` (the boss) are for its wind-ups, `pools` the objects that hurt whoever stands on them, `bursters` the living helpers that burst by the player, `callers` the row that attacks one after another. */
+function remember(memory, boss, { tick, myIndex, projectiles, graphics, me = null, bodies = [], pools = [], bursters = [], callers = [], shelter = null }, skill, random = Math.random) {
   memory.pools = new Set(pools.map(({ x, y }) => `${x},${y}`));
   const firstSight = (key) => {
     if (memory.seen.has(key)) return false;
@@ -138,6 +138,11 @@ function remember(memory, boss, { tick, myIndex, projectiles, graphics, me = nul
       falls(body.animationTick, windUp.landsAfter, SHAPES[windUp.shape]({ corner: body, size: body.size ?? boss.size, target: me, length: windUp.length }));
     }
   }
+  // A row that attacks one after another: the prayer that counts is the one up as each attacks, so the next is up the tick before.
+  const row = callers.filter((npc) => firstSight(`r${npc.index}`)).sort((a, b) => a.x - b.x);
+  row.forEach((npc, place) => {
+    memory.attacks.push({ style: boss.row.styles[npc.id], landsAt: tick + boss.row.first + place * boss.row.every - 1, noticedAt: noticedAt(tick, skill, random) });
+  });
   // One that comes to burst by the player: out of its blast before it goes off.
   for (const npc of bursters) {
     if (!me || distanceTo(me, npc, npc.size ?? 1).tiles > boss.burster.near || !firstSight(`b${npc.index}`)) continue;

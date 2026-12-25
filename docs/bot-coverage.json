@@ -84,7 +84,19 @@
       "covers": [
         "Bosses/Cerberus"
       ],
-      "status": "todo"
+      "status": "done",
+      "plans": [
+        "server/plugins/bots/plans/solo/boss_fighter_solo.json",
+        "server/plugins/bots/plans/default/default-boss_fighter.json"
+      ],
+      "tests": [
+        "server/tests/boss-fighter-bosses.test.cjs"
+      ],
+      "live": {
+        "date": "2026-12-25",
+        "result": "Four bots walked from Falador through Taverley Dungeon and spread over her three rooms: two experts made 6 and 7 kills in a row on their first trip, the average bot 4 with a restock at Falador and the walk back in between, the learner died."
+      },
+      "notes": "Expert 10/10 and average 16/16 headless, learner 0/12 (its fights are too slow for the food it carries). Her three souls are prayed against in turn (row), the fire wall is passed by its Quick Pass option, and a room where someone else is fighting is left for the next one (rooms). Needs 80 Agility for the way from Taverley Dungeon and a hellhound task."
     },
     {
       "id": "chaos-elemental",

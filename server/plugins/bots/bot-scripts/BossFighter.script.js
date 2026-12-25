@@ -36,6 +36,7 @@ const BOSSES = Object.freeze(Object.fromEntries([
   require("./boss-fighter/data/grotesque-guardians.json"),
   require("./boss-fighter/data/royal-titans.json"),
   require("./boss-fighter/data/araxxor.json"),
+  require("./boss-fighter/data/cerberus.json"),
 ].map((boss) => [boss.id, boss])));
 
 const ENTER_TRIES = 8;
@@ -159,7 +160,13 @@ function bossTable(data, id) {
   if (boss.lairs) boss.entrance = { ...boss.entrance, inside: boss.entrance.tile };
   return { ...boss, floor: boss.floor ?? boss.lair };
 }
-const bossOf = (ctx) => ctx.state.boss;
+/** The boss in the room the player goes to now: one with several alike (`rooms`) has a lair, a way in and a way out for each. */
+function bossOf({ state }) {
+  const { boss } = state;
+  const room = boss.rooms?.[state.room % boss.rooms.length];
+  if (!room) return boss;
+  return { ...boss, ...room, arena: boss.arena && { ...boss.arena, ...room.floor }, entrance: { ...boss.entrance, ...room.entrance }, exit: { ...boss.exit, ...room.exit } };
+}
 
 const bossFighter = {
   id: "boss_fighter",
@@ -180,6 +187,8 @@ const bossFighter = {
   onStart(ctx) {
     const { sdk, state } = ctx;
     state.boss = bossTable(sdk.data, ctx.params.boss);
+    // Started inside one of several rooms, that is the one.
+    state.room = Math.max(0, state.boss.rooms?.findIndex((room) => Fight.inLair(sdk, { ...state.boss, ...room, exit: null })) ?? 0) || (state.room ?? 0);
     // The trip's list is what the player set out with. Started again part way through a trip, it keeps the fuller list.
     const food = Supplies.foodCount(sdk);
     if (!state.packed || food >= state.packedFood) {
@@ -228,12 +237,13 @@ const bossFighter = {
         if (!leaving && bossOf(ctx).exit) noteDeath(ctx);
         if (!leaving || ctx.state.diedAt !== null) return undefined;
         if (killedAt > -Infinity) await takePrize(ctx, bossOf(ctx));
+        if (leaving === Fight.TAKEN) ctx.state.room += 1;
         if (leaving === "kills done" || leaving === Fight.CANNOT_HURT || !ctx.params.restock) return "stop";
         // Its one kill made, it goes straight back in while it has the food and the thing that lets it in.
         const { sdk, params } = ctx;
         const { item } = bossOf(ctx).entrance;
         const ready = Supplies.foodCount(sdk) >= params.minFood && (!item || sdk.client.read.getInventory().some((held) => held.name === item));
-        ctx.state.needsRestock = leaving !== Fight.KILLED || !ready;
+        ctx.state.needsRestock = ![Fight.KILLED, Fight.TAKEN].includes(leaving) || !ready;
         await ctx.sdk.client.actions.waitForTicks(1);
         return undefined;
       },
