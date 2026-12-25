@@ -4885,6 +4885,280 @@
                 ]
               ]
             }
+          },
+          {
+            "params": {
+              "boss": "zulrah",
+              "skill": "expert"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "ranged": 99,
+                "magic": 99,
+                "agility": 90
+              },
+              "equipment": [
+                "Bow of faerdhinen (c)",
+                "Crystal helm",
+                "Necklace of anguish",
+                "Ava's assembler",
+                "Crystal body",
+                "Crystal legs",
+                "Pegasian boots",
+                "Barrows gloves",
+                "Archers ring (i)"
+              ],
+              "inventory": [
+                "Trident of the seas (full)",
+                "Occult necklace",
+                "Imbued saradomin cape",
+                "Ancestral robe top",
+                "Ancestral robe bottom",
+                "Ranging potion(4)",
+                "Anti-venom+(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                [
+                  "Zul-andra teleport",
+                  3
+                ],
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "attributes": {
+                "zulrah:access": 3
+              },
+              "varbits": {
+                "snakeboss_info": 3
+              },
+              "bank": [
+                [
+                  "Ranging potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ],
+                [
+                  "Anti-venom+(4)",
+                  50
+                ],
+                [
+                  "Anti-venom(4)",
+                  50
+                ],
+                [
+                  "Zul-andra teleport",
+                  100
+                ]
+              ]
+            }
+          },
+          {
+            "params": {
+              "boss": "zulrah",
+              "skill": "average"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "ranged": 85,
+                "magic": 85,
+                "agility": 85
+              },
+              "equipment": [
+                "Bow of faerdhinen (c)",
+                "Archer helm",
+                "Amulet of fury",
+                "Ava's accumulator",
+                "Black d'hide body",
+                "Black d'hide chaps",
+                "Snakeskin boots",
+                "Barrows gloves",
+                "Archers ring"
+              ],
+              "inventory": [
+                "Trident of the seas (full)",
+                "Occult necklace",
+                "Ahrim's robetop",
+                "Ahrim's robeskirt",
+                "Ranging potion(4)",
+                "Anti-venom+(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                [
+                  "Zul-andra teleport",
+                  3
+                ],
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "attributes": {
+                "zulrah:access": 3
+              },
+              "varbits": {
+                "snakeboss_info": 3
+              },
+              "bank": [
+                [
+                  "Ranging potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ],
+                [
+                  "Anti-venom+(4)",
+                  50
+                ],
+                [
+                  "Anti-venom(4)",
+                  50
+                ],
+                [
+                  "Zul-andra teleport",
+                  100
+                ]
+              ]
+            }
+          },
+          {
+            "params": {
+              "boss": "zulrah",
+              "skill": "learner"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "ranged": 75,
+                "magic": 78,
+                "agility": 80
+              },
+              "equipment": [
+                "Magic shortbow (i)",
+                [
+                  "Rune arrow",
+                  300
+                ],
+                "Archer helm",
+                "Amulet of glory(4)",
+                "Ava's accumulator",
+                "Black d'hide body",
+                "Black d'hide chaps",
+                "Snakeskin boots",
+                "Black d'hide vambraces"
+              ],
+              "inventory": [
+                "Trident of the seas (full)",
+                "Mystic robe top",
+                "Mystic robe bottom",
+                "Ranging potion(4)",
+                "Anti-venom(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                [
+                  "Zul-andra teleport",
+                  3
+                ],
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish"
+              ],
+              "attributes": {
+                "zulrah:access": 3
+              },
+              "varbits": {
+                "snakeboss_info": 3
+              },
+              "bank": [
+                [
+                  "Ranging potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ],
+                [
+                  "Anti-venom+(4)",
+                  50
+                ],
+                [
+                  "Anti-venom(4)",
+                  50
+                ],
+                [
+                  "Zul-andra teleport",
+                  100
+                ],
+                [
+                  "Rune arrow",
+                  5000
+                ]
+              ]
+            }
           }
         ]
       }

@@ -42,12 +42,18 @@ const BOSSES = Object.freeze(Object.fromEntries([
   require("./boss-fighter/data/alchemical-hydra.json"),
   require("./boss-fighter/data/abyssal-sire.json"),
   require("./boss-fighter/data/kalphite-queen.json"),
+  require("./boss-fighter/data/zulrah.json"),
 ].map((boss) => [boss.id, boss])));
 
 const ENTER_TRIES = 8;
 const PRIZE_TICKS = 3;
+/** Nearer than this it walks; a teleport takes no longer than so many ticks. */
+const TELEPORT_FROM_TILES = 60;
+const TELEPORT_TICKS = 10;
 /** A bank and a boss can be the whole Wilderness apart. */
 const TRAVEL_TICKS = 2000;
+const WALK_TRIES = 3;
+const WALK_AGAIN_TICKS = 5;
 /** How long a player who died waits for its gear to be handed back before the script ends. */
 const REGEAR_TICKS = 60;
 /** A plan that gears its bot again after a death starts the script anew within this many ticks. */
@@ -78,32 +84,44 @@ function lookAfter(ctx) {
   else if (!Supplies.curePoison(sdk) && me.hitpoints <= me.maxHitpoints * skillOf(params).eatAtRatio) Supplies.eat(sdk);
 }
 
-/** Eats itself back to health where it is safe, so that a trip starts with all of its food; whether it ate. */
+/** At the bank, eats what is left of the last trip before it is put away (the bank's own food is Supplies.restock's). */
 async function mend({ sdk }) {
-  let ate = false;
   for (let tick = 0; tick < MEND_TICKS; tick++) {
     const { hitpoints, maxHitpoints } = sdk.client.read.getPlayer();
     if (hitpoints >= maxHitpoints * MENDED_RATIO || Supplies.foodCount(sdk) === 0) break;
-    ate = Supplies.eat(sdk) || ate;
+    Supplies.eat(sdk);
     await sdk.client.actions.waitForTicks(1);
   }
-  return ate;
 }
 
 /** Walks there, looking after itself on the way. A death ends the walk: the task after it is "after a death". */
 async function walkTo(ctx, tile, tolerance, what) {
   const { actions } = ctx.sdk.client;
   let walked = null;
-  const walk = actions.walkTo(tile.x, tile.y, tolerance, { z: tile.z, timeoutTicks: TRAVEL_TICKS }).then(
-    (result) => { walked = result; },
-    (error) => { walked = { success: false, message: error.message }; },
-  );
-  while (!walked) {
-    lookAfter(ctx);
-    await actions.waitForTicks(1);
+  // Climbing out of a lair can hold the player a moment longer than the walk waits: it sets out again.
+  for (let tries = 0; tries < WALK_TRIES && !walked?.success && ctx.state.diedAt === null; tries++) {
+    if (tries) await actions.waitForTicks(WALK_AGAIN_TICKS);
+    walked = null;
+    const walk = actions.walkTo(tile.x, tile.y, tolerance, { z: tile.z, timeoutTicks: TRAVEL_TICKS }).then(
+      (result) => { walked = result; },
+      (error) => { walked = { success: false, message: error.message }; },
+    );
+    while (!walked) {
+      lookAfter(ctx);
+      await actions.waitForTicks(1);
+    }
+    await walk;
   }
-  await walk;
   if (!walked.success && ctx.state.diedAt === null) throw new Error(`Could not reach ${what}: ${walked.message}`);
+}
+
+/** From far off, uses the teleport it carries that leads to the lair (`teleport`). */
+async function teleportThere({ sdk }, { teleport }) {
+  const { read, write, actions } = sdk.client;
+  const item = teleport && read.getInventory().find((held) => held.name === teleport.item);
+  if (!item || near(read.getPlayer(), teleport.tile, TELEPORT_FROM_TILES)) return;
+  write.useItem(item.slot, teleport.option);
+  for (let waited = 0; waited < TELEPORT_TICKS && !near(read.getPlayer(), teleport.tile, TELEPORT_FROM_TILES); waited++) await actions.waitForTicks(1);
 }
 
 /** Goes in by the lair's entrance, answering its question; to a boss in the open it just walks up. */
@@ -318,9 +336,7 @@ const bossFighter = {
         await walkTo(ctx, bossOf(ctx).bank, 1, "the bank");
         if (state.diedAt !== null) return undefined;
         await mend(ctx);
-        let short = await Supplies.restock(sdk, state.packed, state.ammo);
-        // Still hurt with nothing left of the last trip: from the new one, which is then packed full again.
-        if (await mend(ctx)) short = await Supplies.restock(sdk, state.packed, state.ammo);
+        const short = await Supplies.restock(sdk, state.packed, state.ammo);
         if (short.length) log(`The bank ran short of ${short.join(", ")}`);
         if (Supplies.foodCount(sdk) < ctx.params.minFood) {
           log("Not enough food for another trip; stopping");
@@ -333,7 +349,10 @@ const bossFighter = {
     {
       name: "travel",
       when: (ctx) => !near(ctx.sdk.client.read.getPlayer(), bossOf(ctx).entrance.tile, 4),
-      run: (ctx) => walkTo(ctx, bossOf(ctx).entrance.tile, 2, `${bossOf(ctx).name}'s lair`),
+      async run(ctx) {
+        await teleportThere(ctx, bossOf(ctx));
+        await walkTo(ctx, bossOf(ctx).entrance.tile, 2, `${bossOf(ctx).name}'s lair`);
+      },
     },
     { name: "go in", run: (ctx) => enter(ctx, bossOf(ctx)) },
   ],

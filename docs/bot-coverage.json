@@ -670,7 +670,19 @@
       "covers": [
         "Bosses/Zulrah"
       ],
-      "status": "todo"
+      "status": "done",
+      "plans": [
+        "server/plugins/bots/plans/solo/boss_fighter_solo.json",
+        "server/plugins/bots/plans/default/default-boss_fighter.json"
+      ],
+      "tests": [
+        "server/tests/boss-fighter-bosses.test.cjs"
+      ],
+      "live": {
+        "date": "2026-12-25",
+        "result": "2026-12-25, worktree server, expert from the Lletya bank: 3 kills over 2 bank trips; out by scroll, home on foot through the tree gate, packed again and back by teleport"
+      },
+      "notes": "Headless expert 18/20 rested, 17/20 tired; average about 1 in 4, learner none in 20. Known weakness: minFood defaults to 4, so it can go back in for a second kill with too little food and leave again. Lletya tree gate fixed on fix/jarvald-quick-travel."
     },
     {
       "id": "deranged-archaeologist",

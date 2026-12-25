@@ -14,6 +14,7 @@ const OUT = path.join(ROOT, "plugins", "player-sdk", "data");
 
 /** The boss plugins that describe their fight (`bossFight`, one or a list): sdk.data.server.bossFight. */
 const BOSS_FIGHTS = [
+  "bosses/Zulrah.plugin.js",
   "bosses/KalphiteQueen.plugin.js",
   "bosses/AbyssalSire.plugin.js",
   "bosses/AlchemicalHydra.plugin.js",
@@ -114,6 +115,7 @@ async function build() {
     ...(fight.healers && { healers: fight.healers.map(npcName) }),
     ...(entrance && { entrance: way(entrance) }),
     exit: way(fight.exit),
+    ...(fight.teleport && { teleport: way(fight.teleport) }),
     finish: finishOf(new Map(slayerNeeds).get(npcName(npc))),
     names: fight.names?.map(npcName),
     ...(fight.burster && { burster: { ...fight.burster, npc: npcName(fight.burster.npc) } }),

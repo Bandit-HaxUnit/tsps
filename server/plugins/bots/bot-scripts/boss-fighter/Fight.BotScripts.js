@@ -4,6 +4,7 @@
 // in data/ (what each projectile and graphic means, where the way out is); the player's skill is Skill.BotScripts.
 
 const Cues = require("./Cues.BotScripts");
+const Phases = require("./Phases.BotScripts");
 const Supplies = require("./Supplies.BotScripts");
 const Gear = require("../pvp-fighter/Gear.BotScripts");
 const Prayers = require("../pvp-fighter/Prayers.BotScripts");
@@ -100,7 +101,7 @@ const beaten = (sdk, boss) => !!boss.quest && sdk.client.queries.questComplete(s
 
 /** What the script remembers of this visit; a fresh one each time it goes in. */
 function newVisit() {
-  return { memory: Cues.newMemory(), deadIndex: null, killedAt: -Infinity, leaving: null, refusal: null, heldBy: null, clicked: {}, lootTries: new Map(), healTries: 0, wounded: false, mainIndex: null, fighting: null, lastSeen: null, searched: new Set(), felled: new Set(), guard: null, struckAt: -Infinity, emptySince: null, remains: null, down: null, emptied: null };
+  return { memory: Cues.newMemory(), course: Phases.newCourse(), deadIndex: null, killedAt: -Infinity, leaving: null, refusal: null, heldBy: null, clicked: {}, lootTries: new Map(), healTries: 0, wounded: false, mainIndex: null, fighting: null, lastSeen: null, searched: new Set(), felled: new Set(), guard: null, struckAt: -Infinity, emptySince: null, remains: null, down: null, emptied: null };
 }
 
 /** Whether a quest's boss has not shown itself for long enough to be dead already, the quest not yet handed in. */
@@ -345,6 +346,9 @@ function wouldWalkInto(memory, boss, { tick, me, target, main, reach }) {
   return target === main && !Cues.inReach(me, main, boss.size, reach) && Cues.landsNear(memory, me, tick, reach + boss.size);
 }
 
+/** The tiles something covers, its south-west one given. */
+const tilesOf = (corner, size) => Cues.bodyTiles(corner, size).map((tile) => ({ x: Number(tile.split(",")[0]), y: Number(tile.split(",")[1]) }));
+
 /** The way out: the lair's exit, or for a boss in the open a walk to where the trip came in. */
 function clickExit(sdk, boss, visit, me, tick) {
   // What shuts the arena off may be gone with the boss (Cerberus' fire wall).
@@ -360,7 +364,11 @@ function clickExit(sdk, boss, visit, me, tick) {
     return;
   }
   if (boss.exit.tile && apart(me, boss.exit.tile) > STRIDE_TILES) walkTowards(sdk, visit, me, boss.exit.tile, tick);
-  else clickObject(sdk, visit, "exit", boss.exit, tick);
+  else if (!clickObject(sdk, visit, "exit", boss.exit, tick) && boss.teleport) {
+    // A lair without a way out while the boss lives: by the player's own teleport.
+    const item = sdk.client.read.getInventory().find((held) => held.name === boss.teleport.item);
+    if (item && clickDue(visit, "teleport", tick, WAY_TICKS)) sdk.client.write.useItem(item.slot, boss.teleport.option);
+  }
 }
 
 /** The item in the bag that finishes this one off now, or undefined. */
@@ -407,6 +415,16 @@ function reasonToLeave({ fighting, looting, hurt, food, minFood, enoughKills, ki
   return food < minFood ? "supplies are low" : null;
 }
 
+/** Of a boss that follows a set order: what it does now, and once it goes under what comes after that, where it will be. */
+function phasePlan(boss, visit, main) {
+  const { course } = visit;
+  if (Phases.follow(course, boss.phases, main)) visit.memory.styles = [];
+  const under = main.animation === boss.phases.dives;
+  const now = Phases.ahead(course, boss.phases, under ? 1 : 0);
+  if (!now || (under && !now.known)) return null;
+  return { now: under ? { ...now, turns: undefined } : now, later: Phases.ahead(course, boss.phases, under ? 2 : 1), corner: under ? now.known.at : { x: main.x, y: main.y } };
+}
+
 /** Plays one tick in the lair. `random` is the player's luck (tests give their own). */
 function turn(ctx, onMap, skill, random = Math.random) {
   const { sdk, state, params, log } = ctx;
@@ -425,10 +443,10 @@ function turn(ctx, onMap, skill, random = Math.random) {
   Cues.remember(visit.memory, boss, {
     tick, myIndex: me.index, projectiles: read.getProjectiles(), graphics: read.getGraphics(), me,
     pools: [
-      ...objects.filter((loc) => boss.pools?.includes(loc.id)),
+      ...objects.filter((loc) => boss.pools?.includes(loc.id)).flatMap((loc) => tilesOf(loc, boss.poolTiles ?? 1)),
       // One that comes after the player is on the tile beside it next.
       ...objects.filter((loc) => boss.pursuers?.includes(loc.id)).flatMap((loc) => STEPS.map(([dx, dy]) => ({ x: loc.x + dx, y: loc.y + dy }))),
-      ...around.filter((npc) => boss.walls?.includes(npc.id)).flatMap((npc) => Cues.bodyTiles(npc, npc.size ?? 1).map((tile) => ({ x: Number(tile.split(",")[0]), y: Number(tile.split(",")[1]) }))),
+      ...around.filter((npc) => boss.walls?.includes(npc.id)).flatMap((npc) => tilesOf(npc, npc.size ?? 1)),
     ],
     shelter: boss.shelter ? around.find((npc) => npc.id === boss.shelter.npc) : null,
     callers: boss.row ? around.filter((npc) => boss.row.styles[npc.id]) : [],
@@ -440,7 +458,13 @@ function turn(ctx, onMap, skill, random = Math.random) {
   const taking = takeRemains(sdk, boss, visit, tick);
   const { main, minions, attackers } = look(sdk, boss, visit, me, lairOf(boss, params), tick);
   const form = main && boss.forms?.[main.id];
-  if (form) boss = { ...boss, size: main.size, restingStyle: form.uses, repeats: form.repeats, alternates: form.alternates, smite: queries.canPray(read.self(), sdk.data.server.prayers.SMITE) ? form.smite : null };
+  if (form) boss = { ...boss, size: main.size, restingStyle: form.uses, repeats: form.repeats, alternates: form.alternates, takesTurns: form.takesTurns, steady: form.steady, smite: queries.canPray(read.self(), sdk.data.server.prayers.SMITE) ? form.smite : null };
+  // Come up anew, in another form or place: what it did before says nothing of what it does next.
+  const place = form && `${main.id}@${main.x},${main.y}`;
+  if (form?.takesTurns && visit.place !== place) visit.memory.styles = [];
+  if (form) visit.place = place;
+  const plan = main && boss.phases ? phasePlan(boss, visit, main) : null;
+  if (plan) boss = { ...boss, nextStyle: Phases.turnStyle(plan.now, visit.memory.styles.at(-1)) };
   if (visit.killedAt === tick) {
     state.kills += 1;
     log(`Kill ${state.kills}: ${boss.squad ? visit.fighting : boss.name}`);
@@ -498,8 +522,16 @@ function turn(ctx, onMap, skill, random = Math.random) {
   }
   // On its way out it runs on over a pool: stepping back off it is crossing it again.
   const crossing = !!visit.leaving && !striding && visit.memory.pools.has(`${me.x},${me.y}`);
-  if (step && !shelter && !crossing) {
+  if (step && !shelter && !crossing && !(plan && visit.memory.pools.has(`${me.x},${me.y}`))) {
     write.walk(step.x, step.y, !striding);
+    return;
+  }
+
+  // Where this phase leaves room, before it fills up.
+  const stand = plan && !visit.leaving && Phases.standTile(visit.course, visit.memory, { tick, me, corner: plan.corner, size: main.size, reach, blocked, phase: plan.now, later: plan.later, floor: boss.floor });
+  if (stand && (me.x !== stand.x || me.y !== stand.y) && Cues.landsOnIn(visit.memory, stand, tick) === null) {
+    const next = Cues.cleanStep(visit.memory, { me, to: stand, blocked });
+    write.walk(next.x, next.y, true);
     return;
   }
 
@@ -550,7 +582,7 @@ function turn(ctx, onMap, skill, random = Math.random) {
   // The scenery a fallen one lived in takes a moment to go.
   const lives = form?.guards && !guard && read.getNearbyLocs({ radius: EXIT_SIGHT }).filter((loc) => loc.id === form.guards.object && !visit.felled.has(`${loc.x},${loc.y}`)).sort((a, b) => apart(me, a) - apart(me, b))[0];
   // Called up by some forms (`helpers`), and worth a shot before they grow or pile up.
-  if (form?.helpers && !resting) pests.push(...attackers.filter((npc) => form.helpers.includes(npc.id)));
+  if (form?.helpers && !resting) pests.push(...attackers.filter((npc) => form.helpers.includes(npc.id) && (!stand || Cues.inReach(me, npc, npc.size ?? 1, reach))));
   const target = holder(sdk, visit, main, attackers) ?? pests.sort((a, b) => a.distance - b.distance)[0] ?? guard ?? main;
   // It stays by a body that is yet to lie there: from the middle of a large lair it may be out of sight.
   if ((looting || (awaited && boss.remains)) && !minions.length) return;
@@ -588,6 +620,9 @@ function turn(ctx, onMap, skill, random = Math.random) {
   let spot = null;
   if (target && boss.arena && !within(boss.arena, me)) {
     clickObject(sdk, visit, "way", boss.arena.way, tick, WAY_TICKS);
+  } else if (!target && read.getDialog() && !read.getDialog().options?.length) {
+    // What is said on arrival holds some bosses back until it is read.
+    write.continueDialog();
   } else if (!target) {
     healAtLair(sdk, boss, visit, me, tick);
     if (boss.wokenBy) wake(sdk, boss, visit, tick);
@@ -597,7 +632,7 @@ function turn(ctx, onMap, skill, random = Math.random) {
     else goToCentre(sdk, boss, visit, me, tick);
   } else if (longWayTo(sdk, boss, me, target, reach)) {
     walkTowards(sdk, visit, me, target, tick);
-  } else if ((visit.memory.pools.size || (form?.within && target === main)) && !Cues.inReach(me, target, target.size ?? 1, reach) && (spot = Cues.attackTile(visit.memory, boss, { tick, me, body: target, size: target.size ?? 1, reach, blocked }))) {
+  } else if ((visit.memory.pools.size || (reach > 1 && visit.memory.falling.length) || (form?.within && target === main)) && !Cues.inReach(me, target, target.size ?? 1, reach) && (spot = Cues.attackTile(visit.memory, boss, { tick, me, body: target, size: target.size ?? 1, reach, blocked }))) {
     // An attack click would walk it to whichever side is nearest, pool or not.
     const next = Cues.cleanStep(visit.memory, { me, to: spot, blocked });
     if (next !== spot || clickDue(visit, "spot", tick, SPOT_TICKS)) write.walk(next.x, next.y, true);

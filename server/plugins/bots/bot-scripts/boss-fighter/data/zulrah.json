@@ -1,0 +1,23 @@
+{
+  "id": "zulrah",
+  "name": "Zulrah",
+  "npc": "Zulrah",
+  "restingStyle": "ranged",
+  "safeHitpoints": 50,
+  "bank": {
+    "x": 2352,
+    "y": 3163,
+    "z": 0
+  },
+  "alwaysLoot": [
+    "Tanzanite fang",
+    "Magic fang",
+    "Serpentine visage",
+    "Uncut onyx",
+    "Tanzanite mutagen",
+    "Magma mutagen",
+    "Jar of swamp",
+    "Zulrah's scales",
+    "Zul-andra teleport"
+  ]
+}

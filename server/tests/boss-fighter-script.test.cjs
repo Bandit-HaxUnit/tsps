@@ -7,6 +7,7 @@ const { test } = require("node:test");
 const { scenario: world } = require("./helpers/scenario.cjs");
 const { loadNpcDefinitions } = require("./helpers/seeded-fights.cjs");
 const Cues = require("../plugins/bots/bot-scripts/boss-fighter/Cues.BotScripts");
+const Phases = require("../plugins/bots/bot-scripts/boss-fighter/Phases.BotScripts");
 const Supplies = require("../plugins/bots/bot-scripts/boss-fighter/Supplies.BotScripts");
 const { attackDue, look, newVisit, nextOfSquad, reasonToLeave } = require("../plugins/bots/bot-scripts/boss-fighter/Fight.BotScripts");
 const { skillOf } = require("../plugins/bots/bot-scripts/boss-fighter/Skill.BotScripts");
@@ -288,6 +289,62 @@ test("prayed before it attacks: what it last did, the other style once it signal
   const sways = { index: 9, x: 0, y: 0, size: 6, animation: 70, animationTick: 102 };
   for (const tick of [102, 103]) Cues.remember(memory, boss, { ...seen(tick, thrown), bodies: [sways] }, SHARP, never);
   assert.equal(Cues.incomingStyle(memory, boss, 103), "ranged", "turned once, though the last one still flies");
+});
+
+test("a boss that keeps to one style until it takes turns: its own, then the other of what it did last", () => {
+  const boss = { ...scurrius, atOnce: true, takesTurns: true, restingStyle: "ranged" };
+  const memory = Cues.newMemory();
+  const after = (...styles) => { Object.assign(memory, { styles, last: styles.at(-1) ?? null }); return Cues.incomingStyle(memory, boss, 100); };
+  assert.deepEqual([after(), after("ranged", "ranged"), after("ranged", "magic"), after("ranged", "magic", "ranged")], ["ranged", "ranged", "ranged", "magic"]);
+  memory.last = "ranged";
+  assert.equal(Cues.incomingStyle(memory, { ...boss, takesTurns: false, steady: true, restingStyle: "magic" }, 100), "magic", "a steady one, whatever it slips in");
+});
+
+test("a blow aimed where the player stood: before the step it took as the wind-up showed", () => {
+  const boss = { ...scurrius, animations: { 58: { shape: "under", length: 1, landsAfter: 6 } } };
+  const memory = Cues.newMemory();
+  const swings = { index: 9, x: 10, y: 10, size: 5, animation: 58, animationTick: 101 };
+  Cues.remember(memory, boss, { ...seen(100), me: { x: 3, y: 3, z: 0 }, bodies: [] }, SHARP, never);
+  Cues.remember(memory, boss, { ...seen(101), me: { x: 3, y: 5, z: 0 }, bodies: [swings] }, SHARP, never);
+  assert.equal(Cues.landsOnIn(memory, { x: 3, y: 5 }, 101), null, "where it stepped to is safe");
+  assert.equal(Cues.landsOnIn(memory, { x: 3, y: 3 }, 101), 6);
+});
+
+test("a wide shot covers its tiles from the south-west one it is thrown at", () => {
+  const memory = Cues.newMemory();
+  Cues.remember(memory, { ...scurrius, projectiles: { 5: { wide: 3, landsAfter: 3 } } }, seen(100, [{ id: 5, tick: 100, to: { x: 3, y: 3 } }]), SHARP, never);
+  assert.deepEqual([[3, 3], [5, 5], [2, 3], [6, 5]].map(([x, y]) => Cues.landsOnIn(memory, { x, y }, 100) !== null), [true, true, false, false]);
+});
+
+test("nothing but mild pools around: into one just before a blow lands, and never into pools that are not", () => {
+  const memory = Cues.newMemory();
+  for (let x = -4; x <= 10; x++) for (let y = -4; y <= 10; y++) if (x !== 3 || y !== 3) memory.pools.add(`${x},${y}`);
+  memory.falling.push({ landsAt: 106, until: 106, noticedAt: 100, tiles: new Set(["3,3"]) });
+  const boss = { ...scurrius, floor: { minX: -4, maxX: 10, minY: -4, maxY: 10 }, poolsMild: true };
+  const dodge = (tick, facts = boss) => Cues.dodgeTile(memory, facts, { tick, me: { x: 3, y: 3, z: 0 }, corner: null, reach: 7, blocked: () => false });
+  assert.equal(dodge(101), null, "no sooner than it must");
+  assert.ok(dodge(103));
+  assert.equal(dodge(103, { ...boss, poolsMild: false }), null);
+});
+
+test("set orders: which one the boss is on, what the phase brings, and a place to stand clear of it", () => {
+  const phase = (form, x, clouds = [], turns) => ({ form, at: { x, y: 10 }, clouds, ...(turns && { turns }) });
+  const phases = { opening: phase(1, 0), orders: [[phase(2, 0), phase(1, 20)], [phase(2, 0), phase(3, 0, [{ x: 0, y: 0 }], "magic")]], closing: phase(1, 0, [{ x: 5, y: 5 }]), rises: 73, dives: 72, cloudTiles: 3 };
+  const course = Phases.newCourse();
+  const up = (id, x, animationTick) => Phases.follow(course, phases, { id, x, y: 10, animation: 73, animationTick });
+  assert.equal(up(1, 0, 1), true);
+  assert.equal(up(1, 0, 1), false, "still the same phase");
+  up(2, 0, 10);
+  assert.equal(Phases.ahead(course, phases, 1).known, null, "either order can follow");
+  up(3, 0, 20);
+  const now = Phases.ahead(course, phases, 0);
+  assert.equal(now.turns, "magic");
+  assert.deepEqual([Phases.turnStyle(now), Phases.turnStyle(now, "magic"), Phases.turnStyle(now, "ranged")], ["magic", "ranged", "magic"]);
+  assert.equal(Phases.ahead(course, phases, 1).known, phases.closing);
+  const stand = Phases.standTile(course, Cues.newMemory(), { tick: 1, me: { x: 1, y: 1, z: 0 }, corner: { x: 0, y: 6 }, size: 1, reach: 7, blocked: () => false, phase: now, later: null, floor: { minX: 0, maxX: 9, minY: 0, maxY: 9 } });
+  assert.ok(!now.covered.has(`${stand.x},${stand.y}`));
+  up(1, 0, 30);
+  assert.equal(Phases.ahead(course, phases, 1).known, phases.orders[0][0], "round again");
 });
 
 test("what stays on the floor hurts from its landing until it is gone, and nobody misses it for good", () => {

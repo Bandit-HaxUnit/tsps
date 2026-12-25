@@ -33,7 +33,7 @@ class QueriesDataSkilling {
 
   /**
    * What a player learns about a boss's fight from the wiki, by the boss's name; null for one TSPS has not described:
-   * `{ minions, minionWeapon?, healers?, lair?, centre?, floor?, projectiles, fallingGraphics, animations?, entrance?, exit?, arena?, calledBy?, wokenBy?, haunts?, healing?, quest?, prize?, remains?, lairs?, follow?, retrieval?, walls?, shelter?, names?, forms?, finish?, orbs?, cage?, tramples?, pursuers?, cover?, atOnce?, stalkers?, refuses?, rooms? }`. `projectiles` and
+   * `{ minions, minionWeapon?, healers?, lair?, centre?, floor?, projectiles, fallingGraphics, animations?, entrance?, exit?, arena?, calledBy?, wokenBy?, haunts?, healing?, quest?, prize?, remains?, lairs?, follow?, retrieval?, walls?, shelter?, names?, forms?, finish?, orbs?, cage?, tramples?, pursuers?, cover?, atOnce?, stalkers?, refuses?, rooms?, phases?, poolTiles?, poolsMild?, teleport? }`. `projectiles` and
    * `fallingGraphics` are by id: the `style` to protect from (`hits`: its hardest hit, for a fight in which two can land on one tick), `immuneFor` how long the boss then takes no damage, or the `area` (tiles around where it lands) to step out of, and `landsAfter`
    * in ticks. `pools` are the ids of objects that hurt
    * whoever stands on them. `fromAfar`: the style it uses on a player
@@ -64,6 +64,12 @@ class QueriesDataSkilling {
    * one with `within` is fought from that near, whatever the weapon's reach; the `helpers` (NPC ids) of a form are killed as they come.
    * `atOnce`: the prayer that counts is the one up as it attacks, not as it lands; an animation that `switches` tells its next attacks are the other
    * style. A falling graphic that `lasts` stays on the floor that many ticks; `stalkers` are graphics that step after the player in any direction.
+   * A form that `takesTurns` keeps to what it `uses` until its first attack of the other style since it came up, then changes with every attack; a
+   * `steady` one is always met with the prayer for what it `uses`. A projectile that is `wide` covers so many tiles each way from the one it
+   * lands on, its south-west one, as a pool object does with `poolTiles`; `poolsMild`: a pool hurts less than what else comes down.
+   * `phases`: it comes up in one of a few set `orders`, after the `opening` and before the `closing` one: each phase the `form`, where it is (`at`),
+   * the south-west corners of the `clouds` it throws (`cloudTiles` wide) and the style it `turns` begin with; `rises` and `dives` are its animations.
+   * `teleport`: the player's own `item` that leads to the lair (its `option`, and the `tile` it lands on), and out of it while there is no exit.
    * An exit that is `shut` opens only once the boss is dead.
    * `burster`: the helper (`npc`) that stops `near` the player and bursts `landsAfter` ticks later, `length` tiles round it.
    * `row`: helpers (`styles` by NPC id) that attack once each from west to east, the `first` so many ticks after they stand up, then `every` so many.
