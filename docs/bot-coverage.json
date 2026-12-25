@@ -101,7 +101,19 @@
       "covers": [
         "Bosses/Callisto"
       ],
-      "status": "todo"
+      "status": "done",
+      "plans": [
+        "server/plugins/bots/plans/solo/boss_fighter_solo.json",
+        "server/plugins/bots/plans/default/default-boss_fighter.json"
+      ],
+      "tests": [
+        "server/tests/boss-fighter-bosses.test.cjs"
+      ],
+      "live": {
+        "date": "2026-12-25",
+        "result": "2026-12-25, worktree server, expert from Ferox Enclave: fee paid, 2 kills in one stay; stopped by hand before it needed the bank, so the way home was seen only in the headless trip test"
+      },
+      "notes": "Headless expert 20/20 rested and, before the exit fix, 10/10 tired; average 9/10; learner 0/10 rested, 1/10 tired. Ice Barrage from the ancient spellbook, and a run out of his reach on the ticks he swings. Kit carries a boss Slayer task in place of the medium Wilderness diary."
     },
     {
       "id": "cerberus",
@@ -616,14 +628,38 @@
       "covers": [
         "Bosses/Venenatis"
       ],
-      "status": "todo"
+      "status": "done",
+      "plans": [
+        "server/plugins/bots/plans/solo/boss_fighter_solo.json",
+        "server/plugins/bots/plans/default/default-boss_fighter.json"
+      ],
+      "tests": [
+        "server/tests/boss-fighter-bosses.test.cjs"
+      ],
+      "live": {
+        "date": "2026-12-25",
+        "result": "2026-12-25, worktree server, expert from Ferox Enclave: 2 kills, home through the Escape Caves, packed again and back in the lair"
+      },
+      "notes": "Headless expert 20/20 rested, 10/10 tired; average 10/10; learner 0/10. Fought hand to hand with a crush weapon: she only bites then. Same Slayer task as Callisto."
     },
     {
       "id": "vet-ion",
       "covers": [
         "Bosses/Vet'ion"
       ],
-      "status": "todo"
+      "status": "done",
+      "plans": [
+        "server/plugins/bots/plans/solo/boss_fighter_solo.json",
+        "server/plugins/bots/plans/default/default-boss_fighter.json"
+      ],
+      "tests": [
+        "server/tests/boss-fighter-bosses.test.cjs"
+      ],
+      "live": {
+        "date": "2026-12-25",
+        "result": "2026-12-25, worktree server, expert from Ferox Enclave: 2 kills over 2 trips with a restock at Ferox between, and in for a third"
+      },
+      "notes": "Headless expert 20/20 rested, 10/10 tired; average and learner 0/10: they dodge his lightning too late for their kits. Same Slayer task as Callisto."
     },
     {
       "id": "vorkath",
