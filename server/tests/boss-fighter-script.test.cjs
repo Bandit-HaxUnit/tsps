@@ -83,6 +83,7 @@ test("leaving: in danger without food at once, otherwise between kills once the 
   const calm = { fighting: false, looting: false, hurt: false, food: 10, minFood: 4, enoughKills: false };
   assert.equal(reasonToLeave(calm), null);
   assert.equal(reasonToLeave({ ...calm, fighting: true, hurt: true, food: 0 }), "out of food");
+  assert.equal(reasonToLeave({ ...calm, fighting: true, hurt: true, food: 0, nearly: true }), null, "a boss about to fall is finished first");
   assert.equal(reasonToLeave({ ...calm, fighting: true, food: 1 }), null);
   assert.equal(reasonToLeave({ ...calm, looting: true, food: 1 }), null);
   assert.equal(reasonToLeave({ ...calm, food: 1 }), "supplies are low");
@@ -187,6 +188,44 @@ test("cues: a cell with one opening is left by it, and an orb is walked into bef
   Cues.remember(memory, boss, { ...seen(111), me, graphics: [] }, SHARP, never);
   assert.equal(memory.orbs.length, 0);
   assert.equal(memory.cage, null, "the flames are out");
+});
+
+test("cues: a helper that runs up to burst: out of its blast once it is near, not before", () => {
+  const boss = { ...scurrius, size: 3, floor: { minX: 0, maxX: 20, minY: 0, maxY: 20 }, burster: { npc: "Ruptura Araxyte", near: 2, landsAfter: 3, length: 3 } };
+  const memory = Cues.newMemory();
+  const me = { x: 9, y: 10, z: 0 };
+  const corner = { x: 10, y: 9 };
+  const dodge = (tick) => Cues.dodgeTile(memory, boss, { tick, me, corner, reach: 1, blocked: () => false });
+  Cues.remember(memory, boss, { ...seen(100), me, bursters: [{ index: 3, x: 5, y: 10, size: 1 }] }, SHARP, never);
+  assert.equal(dodge(100), null, "four tiles off it is left to come");
+  Cues.remember(memory, boss, { ...seen(101), me, bursters: [{ index: 3, x: 7, y: 10, size: 1 }] }, SHARP, never);
+  const to = dodge(101);
+  assert.ok(Math.max(Math.abs(to.x - 7), Math.abs(to.y - 10)) > 3, "more than its blast away");
+});
+
+test("fighting from: the nearest tile in reach of the target that no pool lies on", () => {
+  const boss = { ...scurrius, floor: { minX: 0, maxX: 20, minY: 0, maxY: 20 } };
+  const memory = Cues.newMemory();
+  Cues.remember(memory, boss, { ...seen(100), pools: [{ x: 7, y: 10 }] }, SHARP, never);
+  const spot = Cues.attackTile(memory, boss, { tick: 100, me: { x: 4, y: 10, z: 0 }, body: { x: 8, y: 9 }, size: 3, reach: 1, blocked: () => false });
+  assert.deepEqual([spot.x, Math.abs(spot.y - 10)], [7, 1]);
+});
+
+test("the attack style: the one the boss defends worst against, and of two alike the strength one", () => {
+  const style = (slot, attack, stance) => ({ slot, attack, stance });
+  const halberd = [style(0, "stab", "controlled"), style(1, "slash", "aggressive"), style(3, "stab", "defensive")];
+  const picked = (slot, styles, defence, bonuses) => {
+    const clicks = [];
+    const did = Supplies.pickStyle({
+      client: { queries: { getCombatStyle: () => ({ slot, styles }) }, read: { getEquipment: () => [{ id: 1 }] }, write: { setCombatStyle: (to) => clicks.push(to) } },
+      data: { db: { monsters: () => [{ bonuses: { defence } }], item: () => ({ bonuses }) } },
+    }, 13668);
+    return did ? clicks : did;
+  };
+  assert.deepEqual(picked(0, halberd, { stab: 80, slash: 20, crush: 0 }, [80, 80, 0]), [1]);
+  assert.equal(picked(1, halberd, { stab: 80, slash: 20, crush: 0 }, [80, 80, 0]), false, "chosen already");
+  assert.deepEqual(picked(0, [style(0, "crush", "accurate"), style(1, "crush", "aggressive")], { stab: 0, slash: 0, crush: 15 }, [0, 0, 90]), [1]);
+  assert.equal(picked(0, [style(0, "ranged", "accurate"), style(1, "ranged", "aggressive")], { stab: 0, slash: 0, crush: 0 }, [0, 0, 0]), false, "not a melee weapon");
 });
 
 test("cues: a volley after its wind-up: never standing still, never into a pool, and noticed late at worst", () => {

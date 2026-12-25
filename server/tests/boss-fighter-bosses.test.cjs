@@ -24,6 +24,7 @@ function freshCrab({ World }) {
 const FIGHTS = {
   "the-mimic": { at: [1645, 3570] },
   "gemstone-crab": { at: [1277, 3168], maxTicks: 3000, world: freshCrab },
+  araxxor: { at: [3658, 9815] },
   "royal-titans": { at: [2950, 9574] },
   "grotesque-guardians": { at: [3426, 3539, 2] },
   vorkath: { at: [2272, 4052] },
@@ -225,6 +226,14 @@ test("a whole trip: from Falador down the trapdoor to the Royal Titans, both bea
     onTick: (sdk) => { looted ||= sdk.client.read.getChat({ limit: 10 }).some((line) => /do not feel worthy|eligible to take loot/.test(line.text)) ? sdk.client.read.getInventory().filter((item) => !/shark|potion|restore|vial/i.test(item.name)).length : 0; } });
   assert.equal(food[1], food[0], "it packed the trip it set out with again");
   assert.ok(looted > 0, "it carries what the titan it searched gave");
+});
+
+test("a whole trip: from Canifis through the spider cave to Araxxor, killed and harvested, home and back", async (t) => {
+  let harvested = false;
+  const food = await twoTrips(t, "araxxor", { at: [3511, 3479], minFood: 14, maxTicks: 6000,
+    onTick: (sdk) => { harvested ||= sdk.client.read.getInventory().some((item) => !/shark|potion|anti-venom|vial/i.test(item.name)); } });
+  assert.equal(food[1], food[0], "it packed the trip it set out with again");
+  assert.ok(harvested, "it carries what it harvested");
 });
 
 test("out of Vorkath's lair by the ice it came over, not by the like at the other end, which is nearer from the middle", async (t) => {

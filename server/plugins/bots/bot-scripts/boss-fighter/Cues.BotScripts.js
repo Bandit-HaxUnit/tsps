@@ -61,6 +61,10 @@ const SHAPES = {
     }
     return tiles;
   },
+  /** Where the player stood as it began, and as many tiles round it (`length`). */
+  under({ target, length }) {
+    return new Set(bodyTiles({ x: target.x - length, y: target.y - length }, 1 + length * 2));
+  },
   /** Its own tiles and as many more round them (`length`). */
   around({ corner, size, length }) {
     return new Set(bodyTiles({ x: corner.x - length, y: corner.y - length }, size + length * 2));
@@ -78,8 +82,8 @@ const SHAPES = {
   },
 };
 
-/** Adds what the client shows now to the memory and forgets what has landed. `me` and `bodies` (the boss) are for its wind-ups, `pools` the objects that hurt whoever stands on them. */
-function remember(memory, boss, { tick, myIndex, projectiles, graphics, me = null, bodies = [], pools = [], shelter = null }, skill, random = Math.random) {
+/** Adds what the client shows now to the memory and forgets what has landed. `me` and `bodies` (the boss) are for its wind-ups, `pools` the objects that hurt whoever stands on them, `bursters` the living helpers that burst by the player. */
+function remember(memory, boss, { tick, myIndex, projectiles, graphics, me = null, bodies = [], pools = [], bursters = [], shelter = null }, skill, random = Math.random) {
   memory.pools = new Set(pools.map(({ x, y }) => `${x},${y}`));
   const firstSight = (key) => {
     if (memory.seen.has(key)) return false;
@@ -133,6 +137,11 @@ function remember(memory, boss, { tick, myIndex, projectiles, graphics, me = nul
     } else {
       falls(body.animationTick, windUp.landsAfter, SHAPES[windUp.shape]({ corner: body, size: body.size ?? boss.size, target: me, length: windUp.length }));
     }
+  }
+  // One that comes to burst by the player: out of its blast before it goes off.
+  for (const npc of bursters) {
+    if (!me || distanceTo(me, npc, npc.size ?? 1).tiles > boss.burster.near || !firstSight(`b${npc.index}`)) continue;
+    falls(tick, boss.burster.landsAfter, SHAPES.around({ corner: npc, size: npc.size ?? 1, length: boss.burster.length }));
   }
   memory.falling.push(...showers.values());
   const latest = memory.attacks.findLast((attack) => attack.noticedAt <= tick);
@@ -285,6 +294,22 @@ function dodgeTile(memory, boss, { tick, me, corner, reach, blocked }) {
   return best.tile;
 }
 
+/** How far it looks for a tile to fight from that nothing hurts on. */
+const SPOT_TILES = 8;
+
+/** The nearest open tile within reach of a body on which nothing noticed hurts, or null. */
+function attackTile(memory, boss, { tick, me, body, size, reach, blocked }) {
+  let best = null;
+  for (let dx = -SPOT_TILES; dx <= SPOT_TILES; dx++) for (let dy = -SPOT_TILES; dy <= SPOT_TILES; dy++) {
+    const tile = { x: me.x + dx, y: me.y + dy, z: me.z };
+    if (!inReach(tile, body, size, reach) || landsOnIn(memory, tile, tick) !== null || blocked(tile)) continue;
+    if (tile.x < boss.floor.minX || tile.x > boss.floor.maxX || tile.y < boss.floor.minY || tile.y > boss.floor.maxY) continue;
+    const score = Math.max(Math.abs(dx), Math.abs(dy)) + (Math.abs(dx) + Math.abs(dy)) / 10;
+    if (!best || score < best.score) best = { tile, score };
+  }
+  return best?.tile ?? null;
+}
+
 /** The nearest open tile clear of a body the player is under. */
 function stepAside(memory, boss, { tick, me, corner, size, blocked }) {
   let best = null;
@@ -298,4 +323,4 @@ function stepAside(memory, boss, { tick, me, corner, size, blocked }) {
   return best?.tile ?? null;
 }
 
-module.exports = { shelterNow, stepAside, newMemory, remember, incomingStyle, landsOnIn, landsNear, dodgeTile, mustKeepMoving, isImmune, strideTile, wayOut, orbToTake, inReach, distanceTo, LAST_MOMENT_TICKS };
+module.exports = { attackTile, shelterNow, stepAside, newMemory, remember, incomingStyle, landsOnIn, landsNear, dodgeTile, mustKeepMoving, isImmune, strideTile, wayOut, orbToTake, inReach, distanceTo, LAST_MOMENT_TICKS };

@@ -571,7 +571,7 @@
   },
   "queries_getCombatStyle": {
     "signature": "sdk.client.queries.getCombatStyle()",
-    "description": "The selected attack style: its combat-tab button (slot) and fight type name.",
+    "description": "The selected attack style: its combat-tab button (slot) and fight type name; `styles` are all the weapon has, each `{ slot, name, attack, stance }`: what it attacks with (stab, slash, crush, ranged, magic) and how (accurate, aggressive, defensive, controlled), as hovering its button tells.",
     "section": "queries"
   },
   "queries_getGroup": {

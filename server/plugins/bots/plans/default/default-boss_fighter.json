@@ -3249,6 +3249,228 @@
                 ]
               ]
             }
+          },
+          {
+            "params": {
+              "boss": "araxxor",
+              "skill": "expert"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "slayer": 95
+              },
+              "varps": {
+                "slayer_count": 5000,
+                "slayer_count_original": 5000,
+                "slayer_target": 124
+              },
+              "varbits": {
+                "slayer_master": 5
+              },
+              "equipment": [
+                "Noxious halberd",
+                "Slayer helmet (i)",
+                "Amulet of rancour",
+                "Infernal cape",
+                "Torva platebody",
+                "Torva platelegs",
+                "Avernic treads (max)",
+                "Ferocious gloves",
+                "Ultor ring",
+                "Rada's blessing 4"
+              ],
+              "inventory": [
+                "Anti-venom+(4)",
+                "Super combat potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "bank": [
+                [
+                  "Anti-venom+(4)",
+                  100
+                ]
+              ]
+            }
+          },
+          {
+            "params": {
+              "boss": "araxxor",
+              "skill": "average"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "attack": 90,
+                "strength": 90,
+                "defence": 90,
+                "hitpoints": 92,
+                "prayer": 77,
+                "slayer": 95
+              },
+              "varps": {
+                "slayer_count": 5000,
+                "slayer_count_original": 5000,
+                "slayer_target": 124
+              },
+              "varbits": {
+                "slayer_master": 5
+              },
+              "equipment": [
+                "Noxious halberd",
+                "Slayer helmet (i)",
+                "Amulet of torture",
+                "Fire cape",
+                "Bandos chestplate",
+                "Bandos tassets",
+                "Primordial boots",
+                "Ferocious gloves",
+                "Berserker ring (i)",
+                "Rada's blessing 4"
+              ],
+              "inventory": [
+                "Anti-venom+(4)",
+                "Super combat potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "bank": [
+                [
+                  "Anti-venom+(4)",
+                  100
+                ]
+              ]
+            }
+          },
+          {
+            "params": {
+              "boss": "araxxor",
+              "skill": "learner"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "attack": 82,
+                "strength": 82,
+                "defence": 80,
+                "hitpoints": 85,
+                "prayer": 70,
+                "slayer": 95
+              },
+              "varps": {
+                "slayer_count": 5000,
+                "slayer_count_original": 5000,
+                "slayer_target": 124
+              },
+              "varbits": {
+                "slayer_master": 5
+              },
+              "equipment": [
+                "Abyssal bludgeon",
+                "Slayer helmet (i)",
+                "Amulet of torture",
+                "Fire cape",
+                "Bandos chestplate",
+                "Bandos tassets",
+                "Dragon boots",
+                "Barrows gloves",
+                "Berserker ring (i)"
+              ],
+              "inventory": [
+                "Anti-venom+(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish"
+              ],
+              "bank": [
+                [
+                  "Anti-venom+(4)",
+                  100
+                ]
+              ]
+            }
           }
         ]
       }

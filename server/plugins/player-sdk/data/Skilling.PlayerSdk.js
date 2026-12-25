@@ -38,7 +38,7 @@ class QueriesDataSkilling {
    * in ticks. `pools` are the ids of objects that hurt
    * whoever stands on them. `fromAfar`: the style it uses on a player
    * out of its melee reach. `oneKill`: it comes up once each time the player goes in. `animations` are the boss's wind-ups by id: a `style`, or the `shape` of what it hits (`front`: the tiles
-   * before it, `dash`: `length` tiles it runs over), or `keepMoving` for as many ticks (a volley at wherever the player stands), and `landsAfter`. `minionSpell` is the
+   * before it, `dash`: `length` tiles it runs over, `under`: where the player stood and `length` tiles round it), or `keepMoving` for as many ticks (a volley at wherever the player stands), and `landsAfter`. `minionSpell` is the
    * spell that kills its minions. `entrance` and `exit` are the objects and options to click. `centre` is where to wait for a boss that is out
    * of sight. `arena` is the part of the lair the boss
    * is fought in, with the object that is the way in and out of it; `calledBy` the object that brings the boss back after a kill;
@@ -54,6 +54,7 @@ class QueriesDataSkilling {
    * `threshold` hitpoints. `orbs` are graphics to walk into before they arrive, `cage` the graphic on each wall of a cell with one
    * opening, and `tramples` a body that hurts whoever is under it.
    * `walls` are NPCs that hurt whoever stands on them, `shelter` the NPC that marks the one tile a blast spares and how many ticks it `lasts`.
+   * `burster`: the helper (`npc`) that stops `near` the player and bursts `landsAfter` ticks later, `length` tiles round it.
    * `retrieval` is the object that keeps what a death in the lair lost, and shuts the lair until it is empty.
    */
   bossFight(npc) {

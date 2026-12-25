@@ -101,6 +101,24 @@ function dressFor(sdk, style) {
   return Gear.equipStyleGear(sdk, style) || drawn;
 }
 
+/** Which stance to take of two that attack alike: strength first, then accuracy. */
+const STANCES = Object.freeze(["aggressive", "accurate", "controlled", "defensive"]);
+const ATTACK_TYPES = Object.freeze(["stab", "slash", "crush"]);
+
+/** Sets a melee weapon to the style the boss (by name or id) defends worst against, by its wiki page and the player's own bonuses; true when it clicked. */
+function pickStyle(sdk, npc) {
+  const { slot, styles } = sdk.client.queries.getCombatStyle();
+  const melee = styles.filter((style) => ATTACK_TYPES.includes(style.attack));
+  const defence = sdk.data.db.monsters({ npc })[0]?.bonuses?.defence;
+  if (!defence || melee.length < styles.length || melee.length < 2) return false;
+  const worn = sdk.client.read.getEquipment().map((item) => sdk.data.db.item(item.id)?.bonuses ?? []);
+  const hits = ({ attack }) => (worn.reduce((sum, bonuses) => sum + (bonuses[ATTACK_TYPES.indexOf(attack)] ?? 0), 0) + 64) / (defence[attack] + 64);
+  const [best] = melee.sort((a, b) => hits(b) - hits(a) || STANCES.indexOf(a.stance) - STANCES.indexOf(b.stance));
+  if (best.slot === slot) return false;
+  sdk.client.write.setCombatStyle(best.slot);
+  return true;
+}
+
 /** Drops an empty vial it is left with; true when it clicked. */
 function dropVial(sdk) {
   const vial = sdk.client.read.getInventory().find((item) => item.name === "Vial");
@@ -171,4 +189,4 @@ async function restock(sdk, list, ammo = []) {
   return short;
 }
 
-module.exports = { foodCount, eat, curePoison, antifire, wearAgain, dressFor, dropVial, restorePrayer, boost, packed, wornAmmo, ammoLow, restock, bankName };
+module.exports = { foodCount, eat, curePoison, antifire, wearAgain, dressFor, pickStyle, dropVial, restorePrayer, boost, packed, wornAmmo, ammoLow, restock, bankName };

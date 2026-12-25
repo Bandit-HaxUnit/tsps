@@ -3,6 +3,22 @@
   "corrections": [
     {
       "table": "transports",
+      "from": [3657, 3407, 0],
+      "to": [3679, 9797, 0],
+      "menu": "Enter Cave",
+      "id": 42594,
+      "added": { "ticks": 5 }
+    },
+    {
+      "table": "transports",
+      "from": [3679, 9797, 0],
+      "to": [3658, 3407, 0],
+      "menu": "Exit Cave",
+      "id": 42595,
+      "added": { "ticks": 4 }
+    },
+    {
+      "table": "transports",
       "from": [1642, 3222, 0],
       "to": [1631, 9632, 0],
       "menu": "Use Lift Platform",

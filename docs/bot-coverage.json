@@ -39,7 +39,19 @@
       "covers": [
         "Bosses/Araxxor"
       ],
-      "status": "todo"
+      "status": "done",
+      "plans": [
+        "server/plugins/bots/plans/solo/boss_fighter_solo.json",
+        "server/plugins/bots/plans/default/default-boss_fighter.json"
+      ],
+      "tests": [
+        "server/tests/boss-fighter-bosses.test.cjs"
+      ],
+      "live": {
+        "date": "2026-12-25",
+        "result": "From Canifis by the spider cave on the worktree server, five bots: all four expert bots and the average one killed Araxxor on their first trip, banked and came back; two experts had a second kill within 20 minutes and one died on a later kill. Loot of harvested corpses was in their banks. (Afterwards the bot was made to wait by a corpse that is yet to appear, tested headless.)"
+      },
+      "notes": "Headless: expert 39 of 40, average 26 of 30, learner 0 of 30 (a 92 Slayer boss). Needs an araxyte or spider task, which the kits set. The live run found the client scene to be a tick behind on a running server, fixed in player-sdk."
     },
     {
       "id": "bryophyta",

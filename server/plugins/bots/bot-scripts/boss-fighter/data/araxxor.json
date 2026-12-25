@@ -1,0 +1,13 @@
+{
+  "id": "araxxor",
+  "name": "Araxxor",
+  "npc": "Araxxor",
+  "restingStyle": "melee",
+  "safeHitpoints": 55,
+  "bank": {
+    "x": 3511,
+    "y": 3479,
+    "z": 0
+  },
+  "alwaysLoot": []
+}

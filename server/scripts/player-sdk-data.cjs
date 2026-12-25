@@ -16,6 +16,7 @@ const OUT = path.join(ROOT, "plugins", "player-sdk", "data");
 const BOSS_FIGHTS = [
   "bosses/GrotesqueGuardians.plugin",
   "bosses/RoyalTitans.plugin",
+  "bosses/Araxxor.plugin",
   "bosses/Mimic.plugin",
   "bosses/GemstoneCrab.plugin",
   "bosses/Vorkath.plugin",
@@ -106,6 +107,7 @@ async function build() {
     exit: way(fight.exit),
     finish: finishOf(new Map(slayerNeeds).get(npcName(npc))),
     names: fight.names?.map(npcName),
+    ...(fight.burster && { burster: { ...fight.burster, npc: npcName(fight.burster.npc) } }),
     calledBy: way(fight.calledBy),
     follow: way(fight.follow),
     retrieval: way(fight.retrieval),
