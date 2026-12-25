@@ -42,6 +42,8 @@ const NOT_ITS_TASK = "it takes no interest in a player without its Slayer task";
 const TAKEN = "someone else is fighting it";
 /** A lair whose boss comes up once each time the player goes in (`oneKill`). */
 const KILLED = "it is dead for this visit";
+/** Why it leaves once it has the kills it was asked for. */
+const DONE = "kills done";
 /** A spell cast at a minion gets this long to land. */
 const SPELL_TICKS = 5;
 /** How often it looks whether its weapon's style still suits. */
@@ -428,7 +430,7 @@ function refused(sdk, visit, { refuses }) {
 function reasonToLeave({ fighting, looting, hurt, food, minFood, enoughKills, killed = false, full = false, ammoLow = false, nearly = false }) {
   if (hurt && food === 0 && !nearly) return "out of food";
   if (looting) return null;
-  if (enoughKills) return "kills done";
+  if (enoughKills) return DONE;
   if (killed) return KILLED;
   if (fighting) return null;
   if (full) return "the bag is full";
@@ -679,4 +681,4 @@ function turn(ctx, onMap, skill, random = Math.random) {
 /** Outside: every prayer the fight used goes off. */
 const rest = (ctx) => Prayers.allOff(ctx.sdk, ctx.state);
 
-module.exports = { TAKEN, CANNOT_HURT, NOT_ITS_TASK, KILLED, turn, lairOf, rest, inLair, beaten, newVisit, attackDue, reasonToLeave, wantsLoot, look, nextOfSquad };
+module.exports = { DONE, pray, clickDue, clickExit, TAKEN, CANNOT_HURT, NOT_ITS_TASK, KILLED, turn, lairOf, rest, inLair, beaten, newVisit, attackDue, reasonToLeave, wantsLoot, look, nextOfSquad };

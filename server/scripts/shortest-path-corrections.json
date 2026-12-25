@@ -1756,6 +1756,46 @@
       "id": 3748,
       "expectedItems": "CLIMBING_BOOTS=1",
       "items": "WORN_CLIMBING_BOOTS=1"
+    },
+    {
+      "table": "transports",
+      "from": [1509, 9675, 0],
+      "to": [1461, 9632, 0],
+      "menu": "Pass-through Entrance",
+      "id": 51375,
+      "added": { "varbits": "9819>27", "ticks": 4 }
+    },
+    {
+      "table": "transports",
+      "from": [1510, 9675, 0],
+      "to": [1461, 9632, 0],
+      "menu": "Pass-through Entrance",
+      "id": 51375,
+      "added": { "varbits": "9819>27", "ticks": 4 }
+    },
+    {
+      "table": "transports",
+      "from": [1461, 9631, 0],
+      "to": [1510, 9675, 0],
+      "menu": "Pass-through Entrance",
+      "id": 51377,
+      "added": { "varbits": "9819>27", "ticks": 4 }
+    },
+    {
+      "table": "transports",
+      "from": [1461, 9632, 0],
+      "to": [1510, 9675, 0],
+      "menu": "Pass-through Entrance",
+      "id": 51377,
+      "added": { "varbits": "9819>27", "ticks": 4 }
+    },
+    {
+      "table": "transports",
+      "from": [1461, 9633, 0],
+      "to": [1510, 9675, 0],
+      "menu": "Pass-through Entrance",
+      "id": 51377,
+      "added": { "varbits": "9819>27", "ticks": 4 }
     }
   ]
 }

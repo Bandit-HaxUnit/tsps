@@ -10,6 +10,7 @@ const Plan = require("../plugins/player-sdk/plan/Plan.PlayerSdk");
 const { ANIMATION } = require("../plugins/quests/quests/IdesOfMilk.Quest");
 const Cues = require("../plugins/bots/bot-scripts/boss-fighter/Cues.BotScripts");
 const { inLair } = require("../plugins/bots/bot-scripts/boss-fighter/Fight.BotScripts");
+const { shielded } = require("../plugins/bots/bot-scripts/boss-fighter/Moons.BotScripts");
 const { BOSSES, bossTable } = require("../plugins/bots/bot-scripts/BossFighter.script");
 
 /** The serpent whole again: its fight outlives a player, and keeps count of its own parts. */
@@ -25,7 +26,11 @@ function freshCrab({ World }) {
 }
 
 // Where the fight starts, and the NPC id of a boss that npc-spawns.json places (a lair of its own spawns its own).
+const SHARK = 385;
+
 const FIGHTS = {
+  // One round: each of the three once, and the chest.
+  "moons-of-peril": { at: [1414, 9632], kills: 3, maxTicks: 1500 },
   hueycoatl: { at: [1527, 3287], maxTicks: 2000, world: freshHueycoatl },
   "kril-tsutsaroth": { at: [2925, 5333, 2], boss: 3129, team: 4 },
   "commander-zilyana": { at: [2909, 5265, 0], boss: 2205, team: 4 },
@@ -120,6 +125,8 @@ async function setOut(t, id, params, { at, maxTicks = 4000, passes = [], onTrip 
       if (now && !inside) {
         food.push(packed);
         packed = 0;
+        // A trip on which nobody has to eat needs no bank: this one has eaten something.
+        if (food.length === 1) s.player.getInventory().deleteNumber(SHARK, 1);
         onTrip(sdk);
       }
       inside = now;
@@ -241,6 +248,34 @@ test("the Hueycoatl: from Quetzacalli Gorge up into the Darkfrost, over the chai
   const food = await twoTrips(t, "hueycoatl", { at: [1519, 3229], minFood: 19, maxTicks: 6000, passes: [[1519, 3229]] });
   assert.equal(food.length, 2);
   assert.ok(Math.min(...food) >= 21, `it went in with ${food} sharks`);
+});
+
+test("the Moons of Peril: from Cam Torum's bank through the three arenas to the Lunar Chest, all of it to the bank, and round again", async (t) => {
+  const params = { boss: "moons-of-peril", skill: "expert", kills: 6, mistakePercent: 0 };
+  const s = await bossScenario(t, { at: [1453, 9567, 1], seed: 3, params });
+  const bank = () => s.player.getBank(0).getValidItems().reduce((sum, item) => sum + item.getAmount(), 0);
+  let inTheBank = null;
+  const run = await s.runScript("boss_fighter", params, {
+    maxTicks: 3500,
+    until: () => {
+      inTheBank ??= bank();
+      return false;
+    },
+  });
+  assert.equal(run.status, "finished", run.why);
+  const lines = run.logs.map(String).filter((line) => /^Kill|chest|^Died/.test(line)).map((line) => line.replace(/^Kill \d+: /, ""));
+  const round = ["the Blood Moon", "the Blue Moon", "the Eclipse Moon", "Opened the chest"];
+  assert.deepEqual(lines, [...round, ...round]);
+  assert.ok(bank() > inTheBank, "what was in the chest is in the bank");
+});
+
+test("the Moons' shield: a player is spared where the line from the Moon crosses it", () => {
+  const moon = { corner: { x: 0, y: 0 }, size: 5, shield: { size: 2 } };
+  const shield = { x: 5, y: -2 };
+  assert.equal(shielded(moon, shield, { x: 7, y: -3 }), true, "behind it");
+  assert.equal(shielded(moon, shield, { x: 7, y: 2 }), false, "beside it");
+  assert.equal(shielded(moon, shield, { x: -4, y: 7 }), false, "across the Moon from it");
+  assert.equal(shielded(moon, shield, { x: 2, y: -3 }), false, "straight below the Moon");
 });
 
 test("the Hueycoatl's tail: a player sees the whole wave and when it gets to each tile", async (t) => {

@@ -7792,6 +7792,209 @@
                 "hueycoatl:taala-intro": true
               }
             }
+          },
+          {
+            "params": {
+              "boss": "moons-of-peril",
+              "skill": "expert"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "attack": 99,
+                "strength": 99
+              },
+              "equipment": [
+                "Zamorakian hasta",
+                "Avernic defender",
+                "Neitiznot faceguard",
+                "Amulet of torture",
+                "Infernal cape",
+                "Bandos chestplate",
+                "Bandos tassets",
+                "Primordial boots",
+                "Ferocious gloves",
+                "Ultor ring"
+              ],
+              "inventory": [
+                "Super combat potion(4)",
+                "Super combat potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "bank": [
+                [
+                  "Super combat potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ]
+              ]
+            }
+          },
+          {
+            "params": {
+              "boss": "moons-of-peril",
+              "skill": "average"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "attack": 90,
+                "strength": 90
+              },
+              "equipment": [
+                "Dragon scimitar",
+                "Dragon defender",
+                "Helm of neitiznot",
+                "Amulet of fury",
+                "Fire cape",
+                "Fighter torso",
+                "Obsidian platelegs",
+                "Dragon boots",
+                "Barrows gloves",
+                "Berserker ring"
+              ],
+              "inventory": [
+                "Super combat potion(4)",
+                "Super combat potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "bank": [
+                [
+                  "Super combat potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ]
+              ]
+            }
+          },
+          {
+            "params": {
+              "boss": "moons-of-peril",
+              "skill": "learner"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "attack": 80,
+                "strength": 80
+              },
+              "equipment": [
+                "Dragon scimitar",
+                "Rune defender",
+                "Helm of neitiznot",
+                "Amulet of glory(4)",
+                "Obsidian cape",
+                "Rune platebody",
+                "Rune platelegs",
+                "Rune boots",
+                "Rune gloves"
+              ],
+              "inventory": [
+                "Super combat potion(4)",
+                "Super combat potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish"
+              ],
+              "bank": [
+                [
+                  "Super combat potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ]
+              ]
+            }
           }
         ]
       }

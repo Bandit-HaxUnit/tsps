@@ -79,6 +79,13 @@ class QueriesDataSkilling {
    * `burster`: the helper (`npc`) that stops `near` the player and bursts `landsAfter` ticks later, `length` tiles round it.
    * `row`: helpers (`styles` by NPC id) that attack once each from west to east, the `first` so many ticks after they stand up, then `every` so many.
    * `rooms`: the lairs of a boss that has several alike, each `{ lair, floor, centre, entrance: { tile }, exit: { tile } }`; the first is the one above.
+   * With `beaten` (a varbit) each room is a boss of its own (`npc`) that stays down, for this player, until the `prize` is taken: one round is all of them.
+   * `prize` is an item to open, or an `object` at `tile` whose `option` opens it and whose `takeAll` component sends all of it to the bank.
+   * `glyphs`: the lit ground (`npc`, `size` tiles wide) to fight a boss from, which moves round it over `places`; anywhere else burns.
+   * `moon`: what a Moon of Peril (`corner`, `size`) does besides: `jaguars` (`marks` lights the player's own, `strikes` the tiles they hit), `ice` (the
+   * `blocks`, `focus` which one holds the weapon, `frozen` while one does), `storms` and the `braziers` they put `out`, `clones` to turn to before
+   * they strike `strikesAfter` ticks up, and the `shield` to stand behind, outside its `ring`.
+   * `lair.except` are bounds inside a lair that are not part of it.
    * `retrieval` is the object that keeps what a death in the lair lost, and shuts the lair until it is empty.
    */
   bossFight(npc) {

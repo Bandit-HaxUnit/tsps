@@ -6,6 +6,7 @@
 // and the bank it draws on are the account's own: a new bot's come from its plan.
 
 const Fight = require("./boss-fighter/Fight.BotScripts");
+const Moons = require("./boss-fighter/Moons.BotScripts");
 const Supplies = require("./boss-fighter/Supplies.BotScripts");
 const Belongings = require("./boss-fighter/Belongings.BotScripts");
 const { LEVEL_IDS, skillOf } = require("./boss-fighter/Skill.BotScripts");
@@ -52,10 +53,13 @@ const BOSSES = Object.freeze(Object.fromEntries([
   require("./boss-fighter/data/commander-zilyana.json"),
   require("./boss-fighter/data/kril-tsutsaroth.json"),
   require("./boss-fighter/data/hueycoatl.json"),
+  require("./boss-fighter/data/moons-of-peril.json"),
 ].map((boss) => [boss.id, boss])));
 
 const ENTER_TRIES = 8;
 const PRIZE_TICKS = 3;
+/** From the click on a reward chest to its lid being up. */
+const CHEST_TICKS = 5;
 /** Nearer than this it walks; a teleport takes no longer than so many ticks. */
 const TELEPORT_FROM_TILES = 60;
 const TELEPORT_TICKS = 10;
@@ -217,13 +221,33 @@ async function gather(ctx) {
   }
 }
 
+/** Of rooms that each stay empty for this player once their boss is down (`beaten`), the first that is still to do; -1 with none. */
+const roomToDo = ({ sdk, state }) => state.boss.rooms.findIndex((room) => !sdk.client.read.getVarbit(room.beaten));
+const takesEachOnce = ({ state }) => !!state.boss.rooms?.[0].beaten;
+const allBeaten = (ctx) => takesEachOnce(ctx) && roomToDo(ctx) < 0;
+
+/** Walks to the chest the reward is in, opens it and sends all of it to the bank. */
+async function openChest(ctx, { prize, name }) {
+  const { read, write, actions } = ctx.sdk.client;
+  await walkTo(ctx, prize.tile, 1, `the chest of ${name}`);
+  if (ctx.state.diedAt !== null) return;
+  const chest = read.findNearbyLoc(prize.object, { option: prize.option });
+  if (!chest) throw new Error(`No ${prize.object} at ${prize.tile.x}, ${prize.tile.y}`);
+  write.interactLoc(chest.x, chest.y, chest.id, prize.option);
+  await actions.waitForTicks(CHEST_TICKS);
+  write.clickComponent(prize.takeAll);
+  await actions.waitForTicks(PRIZE_TICKS);
+  await actions.closeInterface();
+  ctx.log("Opened the chest");
+}
+
 /** Opens what a beaten boss's reward is in (`prize`): the item that let the player in, once it is out again. */
 async function takePrize({ sdk }, { prize }) {
   const held = prize && sdk.client.read.getInventory().find((item) => item.name === prize.item);
   if (!held) return;
   sdk.client.write.useItem(held.slot, prize.option);
   await sdk.client.actions.waitForTicks(PRIZE_TICKS);
-  await sdk.client.actions.closeInterface?.();
+  await sdk.client.actions.closeInterface();
 }
 
 /**
@@ -270,6 +294,7 @@ const bossFighter = {
     state.boss = bossTable(sdk.data, ctx.params.boss);
     // Started inside one of several rooms, that is the one.
     state.room = Math.max(0, state.boss.rooms?.findIndex((room) => Fight.inLair(sdk, { ...state.boss, ...room, exit: null })) ?? 0) || (state.room ?? 0);
+    if (takesEachOnce(ctx) && !Fight.inLair(sdk, bossOf(ctx))) state.room = Math.max(0, roomToDo(ctx));
     // The trip's list is what the player set out with. Started again part way through a trip, it keeps the fuller list.
     const food = Supplies.foodCount(sdk);
     if (!state.packed || food >= state.packedFood) {
@@ -303,7 +328,9 @@ const bossFighter = {
       async run(ctx) {
         ctx.state.visit ??= Fight.newVisit();
         if (ctx.sdk.client.read.getPlayer().hitpoints <= 0) noteDeath(ctx);
-        Fight.turn(ctx, bossOf(ctx), skillOf(ctx.params));
+        const boss = bossOf(ctx);
+        if (boss.moon) Moons.turn(ctx, boss, skillOf(ctx.params), Fight);
+        else Fight.turn(ctx, boss, skillOf(ctx.params));
         await ctx.sdk.client.actions.waitForTicks(1);
       },
     },
@@ -319,7 +346,9 @@ const bossFighter = {
         if (!leaving || ctx.state.diedAt !== null) return undefined;
         if (killedAt > -Infinity) await takePrize(ctx, bossOf(ctx));
         if (leaving === Fight.TAKEN) ctx.state.room += 1;
-        if (leaving === "kills done" || [Fight.CANNOT_HURT, Fight.NOT_ITS_TASK].includes(leaving) || !ctx.params.restock) return "stop";
+        if (leaving === Fight.KILLED && takesEachOnce(ctx)) ctx.state.room = Math.max(0, roomToDo(ctx));
+        if (leaving === Fight.DONE && allBeaten(ctx)) await openChest(ctx, bossOf(ctx));
+        if (leaving === Fight.DONE || [Fight.CANNOT_HURT, Fight.NOT_ITS_TASK].includes(leaving) || !ctx.params.restock) return "stop";
         // Its one kill made, it goes straight back in while it has the food and the thing that lets it in.
         const { sdk, params } = ctx;
         const { item, key = item } = bossOf(ctx).entrance;
@@ -384,6 +413,14 @@ const bossFighter = {
         log("Got its gear back");
         state.needsRestock = true;
         return undefined;
+      },
+    },
+    {
+      name: "open the chest",
+      when: allBeaten,
+      async run(ctx) {
+        await openChest(ctx, bossOf(ctx));
+        ctx.state.room = 0;
       },
     },
     {

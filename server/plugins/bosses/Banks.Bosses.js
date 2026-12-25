@@ -4,6 +4,7 @@
 module.exports = Object.freeze({
   CANIFIS: [3511, 3479, 0],
   CASTLE_WARS: [2442, 3083, 0],
+  CAM_TORUM: [1453, 9567, 1],
   DARKFROST: [1526, 3292, 0],
   DRAYNOR_VILLAGE: [3093, 3243, 0],
   EDGEVILLE: [3094, 3492, 0],

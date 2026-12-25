@@ -14,6 +14,7 @@ const OUT = path.join(ROOT, "plugins", "player-sdk", "data");
 
 /** The boss plugins that describe their fight (`bossFight`, one or a list): sdk.data.server.bossFight. */
 const BOSS_FIGHTS = [
+  "bosses/moonsofperil/Facts.MoonsOfPeril",
   "bosses/hueycoatl/Facts.Hueycoatl",
   "bosses/godwars/Facts.GodWars",
   "bosses/corporealbeast/Facts.CorporealBeast",
@@ -124,6 +125,7 @@ async function build() {
     finish: finishOf(new Map(slayerNeeds).get(npcName(npc))),
     names: fight.names?.map(npcName),
     ...(fight.burster && { burster: { ...fight.burster, npc: npcName(fight.burster.npc) } }),
+    ...(fight.prize && { prize: way(fight.prize) }),
     calledBy: way(fight.calledBy),
     follow: way(fight.follow),
     retrieval: way(fight.retrieval),

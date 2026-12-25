@@ -462,7 +462,19 @@
       "covers": [
         "Bosses/Moons of Peril"
       ],
-      "status": "todo"
+      "status": "done",
+      "plans": [
+        "server/plugins/bots/plans/solo/boss_fighter_solo.json",
+        "server/plugins/bots/plans/default/default-boss_fighter.json"
+      ],
+      "tests": [
+        "server/tests/boss-fighter-bosses.test.cjs"
+      ],
+      "live": {
+        "date": "2026-12-25",
+        "result": "Worktree server: a bot from Edgeville travelled to Cam Torum on its own, beat the Blood, Blue and Eclipse Moons, opened the Lunar Chest and was on its second round (4 kills, no deaths)."
+      },
+      "notes": "Its own turn (Moons.BotScripts.js) beside the shared fight. Expert 10 of 10 full rounds of three Moons and the chest, average 5 of 5; 24 kills and 8 chests in 6,000 ticks headless. A learner in rune survives its trips but does not kill the Blood Moon, which heals from its hits (0 of 5)."
     },
     {
       "id": "nex",
