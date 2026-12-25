@@ -22,6 +22,9 @@ function freshCrab({ World }) {
 
 // Where the fight starts, and the NPC id of a boss that npc-spawns.json places (a lair of its own spawns its own).
 const FIGHTS = {
+  "vet-ion": { at: [3222, 3785], boss: 6611 },
+  venenatis: { at: [3320, 3797], boss: 6610 },
+  callisto: { at: [3292, 3847], boss: 6609 },
   zulrah: { at: [2213, 3056] },
   "kalphite-queen": { at: [3508, 9493], boss: 963 },
   // Its chambers are filled when the server starts, and each fight's world is emptied after it.
@@ -106,6 +109,13 @@ async function setOut(t, id, params, { at, maxTicks = 4000, passes = [], onTrip 
 test("a whole trip: from Edgeville to the King Black Dragon, home poisoned, packed again and back", async (t) => {
   assert.equal((await twoTrips(t, "king-black-dragon", { at: [3094, 3492], minFood: 17 }))[1], 18, "it packed the trip it set out with again");
 });
+
+for (const [id, name, minFood] of [["callisto", "Callisto", 19], ["venenatis", "Venenatis", 19], ["vet-ion", "Vet'ion", 19]]) {
+  test(`a whole trip: from Ferox Enclave to ${name}'s lair, the fee paid, home through the Escape Caves and back`, async (t) => {
+    const food = await twoTrips(t, id, { at: [3130, 3631], minFood, maxTicks: 6000, passes: [[3130, 3631]] });
+    assert.equal(food[1], food[0], "it packed the trip it set out with again");
+  });
+}
 
 test("a whole trip: from Lletya to Zulrah's boat, home by teleport or its scroll, packed again and back", async (t) => {
   const food = await twoTrips(t, "zulrah", { at: [2352, 3163], minFood: 17, maxTicks: 6000, passes: [[2352, 3163], [2196, 3056]] });

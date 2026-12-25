@@ -271,6 +271,8 @@ function incomingStyle(memory, boss, tick, afar = false) {
   // One that keeps to a style until it takes turns: known by the first of the other style since it came up.
   if (boss.nextStyle) return boss.nextStyle;
   if (boss.steady || (boss.takesTurns && !memory.styles.includes(OTHER_STYLE[boss.restingStyle]))) return boss.restingStyle;
+  // Hand to hand it does not use what it does from afar.
+  if (boss.atOnce && boss.fromAfar && !afar) return boss.restingStyle;
   if (boss.atOnce) return (boss.alternates || boss.takesTurns ? OTHER_STYLE[memory.last] : memory.last) ?? boss.restingStyle;
   const coming = memory.attacks
     .filter((attack) => attack.noticedAt <= tick && attack.landsAt >= tick)
@@ -483,6 +485,72 @@ function kiteTile(memory, boss, { tick, me, body, size, reach, blocked }) {
   return best?.tile ?? null;
 }
 
+/** The most ticks of running looked ahead: the floor is small, and it turns before then. */
+const RUN_TICKS = 5;
+/** Standing still for a shot takes so many ticks more. */
+const SHOT_TICKS = 2;
+/** Farther off than this as it swings is no safer. */
+const SWING_ROOM = 4;
+
+/** One tile of a run over open floor: the straight part comes first, then the diagonal. */
+function stride(at, to) {
+  const dx = to.x - at.x;
+  const dy = to.y - at.y;
+  if (Math.abs(dx) >= Math.abs(dy)) at.x += Math.sign(dx);
+  if (Math.abs(dy) >= Math.abs(dx)) at.y += Math.sign(dy);
+}
+
+/** On which ticks a body swings, by its last animation and how long each keeps it (`swings`): then, and once more as long after; any tick when it is overdue. */
+function swingsOn(body, swings, tick) {
+  const every = swings?.[body.animation];
+  const due = body.animationTick + every;
+  if (!every || due < tick) return () => true;
+  return (at) => at === due || at === due + every;
+}
+
+/** Whether a body that comes a step closer each tick gets to strike the player, who runs to a tile for so many ticks and stands there for a shot. It strikes at where the player stood the tick before. */
+function runInto(tile, { tick, me, body, size, ticks, swings }) {
+  const strikes = swingsOn(body, swings, tick);
+  const at = { x: me.x, y: me.y };
+  const chaser = { x: body.x, y: body.y };
+  // How far off it is as it swings, and how often the way leads through it (which it steps aside from, one way or the other).
+  let room = SWING_ROOM;
+  let under = 0;
+  for (let t = 1; t <= ticks + SHOT_TICKS; t++) {
+    if (distanceTo(at, chaser, size).tiles > 1) {
+      chaser.x += Math.sign(at.x - Math.max(chaser.x, Math.min(at.x, chaser.x + size - 1)));
+      chaser.y += Math.sign(at.y - Math.max(chaser.y, Math.min(at.y, chaser.y + size - 1)));
+    }
+    if (strikes(tick + t)) room = Math.min(room, distanceTo(at, chaser, size).tiles);
+    for (let step = 0; step < 2; step++) stride(at, tile);
+    if (distanceTo(at, chaser, size).tiles === 0) under += 1;
+  }
+  return { struck: room <= 1, room, under, left: distanceTo(at, chaser, size).tiles };
+}
+
+/**
+ * Where to run from a body that comes after the player and strikes what it reaches (`kite`: how far ahead to stay): a tile where it does
+ * not get to strike on the way or during the shot after it, that leaves the most room, and rather over the middle of the floor
+ * than into a corner; or null.
+ */
+function runTile(memory, boss, { tick, me, body, size, reach, blocked, ticks, kite, swings }) {
+  const { minX, maxX, minY, maxY } = boss.floor;
+  const middle = { x: (minX + maxX) / 2, y: (minY + maxY) / 2 };
+  const steps = RUN_TICKS * 2;
+  let best = null;
+  for (let dx = -steps; dx <= steps; dx++) for (let dy = -steps; dy <= steps; dy++) {
+    const tile = { x: me.x + dx, y: me.y + dy, z: me.z };
+    if (tile.x < minX || tile.x > maxX || tile.y < minY || tile.y > maxY || landsOnIn(memory, tile, tick) !== null || blocked(tile)) continue;
+    const time = Math.ceil(Math.max(Math.abs(dx), Math.abs(dy)) / 2);
+    const { struck, room, under, left } = runInto(tile, { tick, me, body, size, ticks: Math.max(ticks, time), swings });
+    if (left > reach) continue;
+    const off = Math.max(Math.abs(tile.x - middle.x), Math.abs(tile.y - middle.y));
+    const score = Math.min(left, kite) * 2 - (struck ? 50 : 0) + room * 3 - under * 4 - off / 2 - time / 5 - Math.max(0, time - ticks) * 2;
+    if (!best || score > best.score) best = { tile, score };
+  }
+  return best && (best.tile.x !== me.x || best.tile.y !== me.y) ? best.tile : null;
+}
+
 /** Where to stand to bring a body that `follows` to within so many tiles over a tile (`lure`): past it, away from where the body is now. */
 function lureTile(boss, { lure, body, size }) {
   const middle = { x: body.x + (size - 1) / 2, y: body.y + (size - 1) / 2 };
@@ -507,4 +575,4 @@ function stepAside(memory, boss, { tick, me, corner, size, blocked }) {
   return best?.tile ?? null;
 }
 
-module.exports = { bodyTiles, walkable, lureTile, SMITE, KITE_TILES, cleanStep, kiteTile, coverTile, attackTile, shelterNow, stepAside, newMemory, remember, incomingStyle, landsOnIn, landsNear, dodgeTile, mustKeepMoving, isImmune, strideTile, wayOut, orbToTake, inReach, distanceTo, LAST_MOMENT_TICKS };
+module.exports = { bodyTiles, walkable, lureTile, SMITE, KITE_TILES, cleanStep, kiteTile, runTile, runInto, coverTile, attackTile, shelterNow, stepAside, newMemory, remember, incomingStyle, landsOnIn, landsNear, dodgeTile, mustKeepMoving, isImmune, strideTile, wayOut, orbToTake, inReach, distanceTo, LAST_MOMENT_TICKS };

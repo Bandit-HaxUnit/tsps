@@ -57,7 +57,8 @@ class QueriesDataSkilling {
    * `refuses` is what the game says to a player it will not fight. `walls` are NPCs that hurt whoever stands on them (all of their tiles), `shelter` the NPC that marks the one tile a blast spares and how many ticks it `lasts`.
    * `pursuers` are the ids of objects that step after the player, one tile at a time. `cover`: a blast over the whole room, `from` its middle, that
    * spares whoever has one of its `objects` in between; its `animations` by id say how many ticks after each it `landsAfter`, and `unless` is the NPC
-   * whose coming says it is another attack. A form with `kite` hits harder the longer it stands, and is made to walk; one with `smite` has a shield
+   * whose coming says it is another attack. A form with `kite` hits harder the longer it stands, and is made to walk (a number: it comes after the
+   * player and strikes what it reaches, so many tiles ahead is far enough, `swings` the ticks each of its animations keeps it, and `frozenBy` the spells that hold it still, the strongest first); one with `smite` has a shield
    * that Smite drains, in the ticks between its attacks (one `every` so many). A form with `lure` is shielded until it has stood over that tile (it
    * `follows` the player to within so many) and the game has `said` it is weakened; one that `alternates` changes style with every attack.
    * One that `rests` is not a fight until it is woken. While one with `guards` is up, those NPCs can be hurt and go first, each at a living `object`;

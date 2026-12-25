@@ -611,3 +611,16 @@ test("a powered staff fights from range: the client works out magic at its seven
   assert.equal(run.status, "finished", run.why);
   assert.deepEqual(reach(), { style: "magic", distance: 9 });
 });
+
+test("a body that comes after the player: it runs on so that none of its swings reaches it, at the tick each comes", () => {
+  const { runTile, runInto, newMemory } = require("../plugins/bots/bot-scripts/boss-fighter/Cues.BotScripts");
+  const boss = { floor: { minX: 0, maxX: 20, minY: 0, maxY: 20 } };
+  // It swings again five ticks after its last: on tick 105.
+  const chase = { tick: 102, body: { x: 8, y: 8, animation: 1, animationTick: 100 }, size: 5, swings: { 1: 5 }, blocked: () => false };
+  const beside = { x: 7, y: 10, z: 0 };
+  assert.equal(runInto(beside, { ...chase, me: beside, ticks: 0 }).struck, false, "two ticks for a shot end before it swings");
+  assert.equal(runInto(beside, { ...chase, me: beside, ticks: 2 }).struck, true, "any longer does not");
+  const to = runTile(newMemory(), boss, { ...chase, me: beside, reach: 10, ticks: 4, kite: 8 });
+  assert.equal(runInto(to, { ...chase, me: beside, ticks: 4 }).struck, false, "it is out of its reach by then");
+  assert.equal(runInto(beside, { ...chase, tick: 110, me: beside, ticks: 0 }).struck, true, "one overdue may swing on any tick");
+});

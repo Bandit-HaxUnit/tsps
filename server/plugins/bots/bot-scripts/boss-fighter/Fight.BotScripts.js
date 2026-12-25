@@ -290,6 +290,17 @@ function wieldFor(sdk, kind) {
   return !!item && Gear.equip(sdk, item.id);
 }
 
+/** Where to walk to from a body that comes after the player (`form.kite`: true steps out of its reach, a number of tiles runs that far ahead of it), or null to stand and shoot. */
+function kiteTo(sdk, boss, visit, chase, form) {
+  const delay = sdk.client.queries.attackDelay(sdk.client.read.self());
+  const { tiles } = Cues.distanceTo(chase.me, chase.body, chase.size);
+  if (form.kite === true) return delay > 1 && tiles < Cues.KITE_TILES ? Cues.kiteTile(visit.memory, boss, chase) : null;
+  const run = { ...chase, ticks: Math.max(1, delay - 1), kite: form.kite, swings: form.swings };
+  // A shot is worth standing still for unless it comes to blows.
+  if (delay <= 1 && !Cues.runInto(chase.me, { ...run, ticks: 0 }).struck) return null;
+  return tiles < form.kite ? Cues.runTile(visit.memory, boss, run) : null;
+}
+
 const apart = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
 
 /** Walks on towards a tile, which may be farther off than the client shows: a click on the way there. */
@@ -493,7 +504,7 @@ function turn(ctx, onMap, skill, random = Math.random) {
   const drank = Supplies.curePoison(sdk) || (boss.dragonfire && !visit.leaving && Supplies.antifire(sdk, state, tick)) || (fighting && Supplies.restorePrayer(sdk)) || (!visit.leaving && Supplies.keepRunning(sdk));
   if (!drank && !resting && skill.boosts) Supplies.boost(sdk, own);
   const dressing = !!form && !visit.leaving && Supplies.dressFor(sdk, form.style);
-  if (main && !dressing && skill.picksStyle && clickDue(visit, "style", tick, STYLE_TICKS)) Supplies.pickStyle(sdk, main.id);
+  if (main && !dressing && own === "melee" && skill.picksStyle && clickDue(visit, "style", tick, STYLE_TICKS)) Supplies.pickStyle(sdk, main.id);
   const pruning = boss.minionWeapon && minions.length > 0 && !visit.leaving;
   if (pruning ? wieldFor(sdk, boss.minionWeapon) : !(boss.forms && visit.wounded && !visit.leaving) && !form && Supplies.wearAgain(sdk, state.worn)) return;
 
@@ -556,7 +567,7 @@ function turn(ctx, onMap, skill, random = Math.random) {
     killed: !!boss.oneKill && visit.killedAt > -Infinity,
     full: !!boss.remains && BAG_SLOTS - read.getInventory().length < boss.remains.slots,
     nearly: !!main && visit.wounded && main.hitpoints > 0 && main.hitpoints <= main.maxHitpoints * NEARLY_DEAD_RATIO && me.hitpoints > me.maxHitpoints * NERVE_RATIO,
-    ammoLow: Supplies.ammoLow(sdk, state.ammo ?? []),
+    ammoLow: Supplies.ammoLow(sdk, state.ammo ?? []) || Supplies.runesOut(sdk),
     enoughKills: (params.kills > 0 && state.kills >= params.kills) || beaten(sdk, boss) || (!!boss.quest && (state.kills > 0 || gone(visit, main, tick))),
   });
   // A way out that is shut while the boss lives: it fights on.
@@ -602,8 +613,8 @@ function turn(ctx, onMap, skill, random = Math.random) {
     }
   }
   // The longer it stands the harder it hits: between two shots it is made to follow.
-  if (form?.kite && target === main && !shelter && queries.attackDelay(read.self()) > 1 && Cues.distanceTo(me, main, main.size).tiles < Cues.KITE_TILES) {
-    const away = Cues.kiteTile(visit.memory, boss, { tick, me, body: main, size: main.size, reach, blocked });
+  if (form?.kite && target === main && !shelter) {
+    const away = kiteTo(sdk, boss, visit, { tick, me, body: main, size: main.size, reach, blocked }, form);
     if (away) {
       const next = Cues.cleanStep(visit.memory, { me, to: away, blocked });
       write.walk(next.x, next.y, true);

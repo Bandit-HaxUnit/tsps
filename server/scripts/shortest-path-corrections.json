@@ -1566,6 +1566,38 @@
       "menu": "Climb-down Staircase",
       "id": 10018,
       "added": { "ticks": 1 }
+    },
+    {
+      "table": "transports",
+      "from": [3358, 10246, 0],
+      "to": [3283, 3773, 0],
+      "menu": "Exit Cave",
+      "id": 47147,
+      "added": { "ticks": 2 }
+    },
+    {
+      "table": "transports",
+      "from": [3337, 10286, 0],
+      "to": [3261, 3831, 0],
+      "menu": "Exit Cave",
+      "id": 47148,
+      "added": { "ticks": 2 }
+    },
+    {
+      "table": "transports",
+      "from": [3381, 10286, 0],
+      "to": [3321, 3829, 0],
+      "menu": "Exit Cave",
+      "id": 47148,
+      "added": { "ticks": 2 }
+    },
+    {
+      "table": "transports",
+      "from": [3360, 10273, 0],
+      "to": [3285, 3806, 0],
+      "menu": "Climb-up Exit",
+      "id": 47149,
+      "added": { "ticks": 2 }
     }
   ]
 }

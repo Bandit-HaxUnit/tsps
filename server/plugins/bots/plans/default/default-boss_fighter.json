@@ -5159,6 +5159,825 @@
                 ]
               ]
             }
+          },
+          {
+            "params": {
+              "boss": "callisto",
+              "skill": "expert"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "magic": 99,
+                "slayer": 80
+              },
+              "spellbook": "ancient",
+              "equipment": [
+                "Kodai wand",
+                "Elidinis' ward (f)",
+                "Slayer helmet (i)",
+                "Occult necklace",
+                "Imbued saradomin cape",
+                "Ancestral robe top",
+                "Ancestral robe bottom",
+                "Eternal boots",
+                "Tormented bracelet",
+                "Magus ring"
+              ],
+              "inventory": [
+                [
+                  "Death rune",
+                  1000
+                ],
+                [
+                  "Blood rune",
+                  500
+                ],
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Stamina potion(4)",
+                "Stamina potion(4)",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "bank": [
+                [
+                  "Coins",
+                  10000000
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ],
+                [
+                  "Stamina potion(4)",
+                  50
+                ],
+                [
+                  "Death rune",
+                  20000
+                ],
+                [
+                  "Blood rune",
+                  20000
+                ]
+              ],
+              "varps": {
+                "slayer_count": 5000,
+                "slayer_count_original": 5000,
+                "slayer_target": 98
+              },
+              "varbits": {
+                "slayer_master": 7,
+                "slayer_target_bossid": 9
+              }
+            }
+          },
+          {
+            "params": {
+              "boss": "callisto",
+              "skill": "average"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "magic": 88,
+                "slayer": 80
+              },
+              "spellbook": "ancient",
+              "equipment": [
+                "Ancient staff",
+                "Slayer helmet (i)",
+                "Occult necklace",
+                "Saradomin cape",
+                "Ahrim's robetop",
+                "Ahrim's robeskirt",
+                "Infinity boots",
+                "Barrows gloves",
+                "Seers ring (i)"
+              ],
+              "inventory": [
+                [
+                  "Death rune",
+                  1000
+                ],
+                [
+                  "Blood rune",
+                  500
+                ],
+                [
+                  "Water rune",
+                  1500
+                ],
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Stamina potion(4)",
+                "Stamina potion(4)",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "bank": [
+                [
+                  "Coins",
+                  10000000
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ],
+                [
+                  "Stamina potion(4)",
+                  50
+                ],
+                [
+                  "Death rune",
+                  20000
+                ],
+                [
+                  "Blood rune",
+                  20000
+                ],
+                [
+                  "Water rune",
+                  20000
+                ]
+              ],
+              "varps": {
+                "slayer_count": 5000,
+                "slayer_count_original": 5000,
+                "slayer_target": 98
+              },
+              "varbits": {
+                "slayer_master": 7,
+                "slayer_target_bossid": 9
+              }
+            }
+          },
+          {
+            "params": {
+              "boss": "callisto",
+              "skill": "learner"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "magic": 78,
+                "slayer": 80
+              },
+              "spellbook": "ancient",
+              "equipment": [
+                "Ancient staff",
+                "Mystic hat",
+                "Amulet of glory(4)",
+                "Saradomin cape",
+                "Mystic robe top",
+                "Mystic robe bottom",
+                "Mystic boots",
+                "Mystic gloves",
+                "Seers ring"
+              ],
+              "inventory": [
+                [
+                  "Death rune",
+                  1000
+                ],
+                [
+                  "Blood rune",
+                  500
+                ],
+                [
+                  "Water rune",
+                  1500
+                ],
+                [
+                  "Chaos rune",
+                  1000
+                ],
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Stamina potion(4)",
+                "Stamina potion(4)",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish"
+              ],
+              "bank": [
+                [
+                  "Coins",
+                  10000000
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ],
+                [
+                  "Stamina potion(4)",
+                  50
+                ],
+                [
+                  "Death rune",
+                  20000
+                ],
+                [
+                  "Blood rune",
+                  20000
+                ],
+                [
+                  "Water rune",
+                  20000
+                ],
+                [
+                  "Chaos rune",
+                  20000
+                ]
+              ],
+              "varps": {
+                "slayer_count": 5000,
+                "slayer_count_original": 5000,
+                "slayer_target": 98
+              },
+              "varbits": {
+                "slayer_master": 7,
+                "slayer_target_bossid": 9
+              }
+            }
+          },
+          {
+            "params": {
+              "boss": "venenatis",
+              "skill": "expert"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "attack": 99,
+                "strength": 99,
+                "slayer": 80
+              },
+              "equipment": [
+                "Inquisitor's mace",
+                "Avernic defender",
+                "Slayer helmet (i)",
+                "Amulet of torture",
+                "Infernal cape",
+                "Inquisitor's hauberk",
+                "Inquisitor's plateskirt",
+                "Primordial boots",
+                "Barrows gloves",
+                "Berserker ring (i)"
+              ],
+              "inventory": [
+                "Super combat potion(4)",
+                "Super combat potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Stamina potion(4)",
+                "Stamina potion(4)",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "bank": [
+                [
+                  "Coins",
+                  10000000
+                ],
+                [
+                  "Super combat potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ],
+                [
+                  "Stamina potion(4)",
+                  50
+                ]
+              ],
+              "varps": {
+                "slayer_count": 5000,
+                "slayer_count_original": 5000,
+                "slayer_target": 98
+              },
+              "varbits": {
+                "slayer_master": 7,
+                "slayer_target_bossid": 10
+              }
+            }
+          },
+          {
+            "params": {
+              "boss": "venenatis",
+              "skill": "average"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "attack": 85,
+                "strength": 85,
+                "slayer": 80
+              },
+              "equipment": [
+                "Abyssal bludgeon",
+                "Slayer helmet (i)",
+                "Amulet of fury",
+                "Fire cape",
+                "Bandos chestplate",
+                "Bandos tassets",
+                "Dragon boots",
+                "Barrows gloves",
+                "Berserker ring"
+              ],
+              "inventory": [
+                "Super combat potion(4)",
+                "Super combat potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Stamina potion(4)",
+                "Stamina potion(4)",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "bank": [
+                [
+                  "Coins",
+                  10000000
+                ],
+                [
+                  "Super combat potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ],
+                [
+                  "Stamina potion(4)",
+                  50
+                ]
+              ],
+              "varps": {
+                "slayer_count": 5000,
+                "slayer_count_original": 5000,
+                "slayer_target": 98
+              },
+              "varbits": {
+                "slayer_master": 7,
+                "slayer_target_bossid": 10
+              }
+            }
+          },
+          {
+            "params": {
+              "boss": "venenatis",
+              "skill": "learner"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "attack": 75,
+                "strength": 75,
+                "slayer": 80
+              },
+              "equipment": [
+                "Dragon mace",
+                "Dragon defender",
+                "Helm of neitiznot",
+                "Amulet of glory(4)",
+                "Fire cape",
+                "Rune platebody",
+                "Rune platelegs",
+                "Rune boots",
+                "Rune gloves"
+              ],
+              "inventory": [
+                "Super combat potion(4)",
+                "Super combat potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Stamina potion(4)",
+                "Stamina potion(4)",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish"
+              ],
+              "bank": [
+                [
+                  "Coins",
+                  10000000
+                ],
+                [
+                  "Super combat potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ],
+                [
+                  "Stamina potion(4)",
+                  50
+                ]
+              ],
+              "varps": {
+                "slayer_count": 5000,
+                "slayer_count_original": 5000,
+                "slayer_target": 98
+              },
+              "varbits": {
+                "slayer_master": 7,
+                "slayer_target_bossid": 10
+              }
+            }
+          },
+          {
+            "params": {
+              "boss": "vet-ion",
+              "skill": "expert"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "attack": 99,
+                "strength": 99,
+                "slayer": 80
+              },
+              "equipment": [
+                "Inquisitor's mace",
+                "Avernic defender",
+                "Slayer helmet (i)",
+                "Amulet of torture",
+                "Infernal cape",
+                "Inquisitor's hauberk",
+                "Inquisitor's plateskirt",
+                "Primordial boots",
+                "Barrows gloves",
+                "Berserker ring (i)"
+              ],
+              "inventory": [
+                "Super combat potion(4)",
+                "Super combat potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Stamina potion(4)",
+                "Stamina potion(4)",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "bank": [
+                [
+                  "Coins",
+                  10000000
+                ],
+                [
+                  "Super combat potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ],
+                [
+                  "Stamina potion(4)",
+                  50
+                ]
+              ],
+              "varps": {
+                "slayer_count": 5000,
+                "slayer_count_original": 5000,
+                "slayer_target": 98
+              },
+              "varbits": {
+                "slayer_master": 7,
+                "slayer_target_bossid": 11
+              }
+            }
+          },
+          {
+            "params": {
+              "boss": "vet-ion",
+              "skill": "average"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "attack": 85,
+                "strength": 85,
+                "slayer": 80
+              },
+              "equipment": [
+                "Abyssal bludgeon",
+                "Slayer helmet (i)",
+                "Amulet of fury",
+                "Fire cape",
+                "Bandos chestplate",
+                "Bandos tassets",
+                "Dragon boots",
+                "Barrows gloves",
+                "Berserker ring"
+              ],
+              "inventory": [
+                "Super combat potion(4)",
+                "Super combat potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Stamina potion(4)",
+                "Stamina potion(4)",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "bank": [
+                [
+                  "Coins",
+                  10000000
+                ],
+                [
+                  "Super combat potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ],
+                [
+                  "Stamina potion(4)",
+                  50
+                ]
+              ],
+              "varps": {
+                "slayer_count": 5000,
+                "slayer_count_original": 5000,
+                "slayer_target": 98
+              },
+              "varbits": {
+                "slayer_master": 7,
+                "slayer_target_bossid": 11
+              }
+            }
+          },
+          {
+            "params": {
+              "boss": "vet-ion",
+              "skill": "learner"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "attack": 75,
+                "strength": 75,
+                "slayer": 80
+              },
+              "equipment": [
+                "Dragon mace",
+                "Dragon defender",
+                "Helm of neitiznot",
+                "Amulet of glory(4)",
+                "Fire cape",
+                "Rune platebody",
+                "Rune platelegs",
+                "Rune boots",
+                "Rune gloves"
+              ],
+              "inventory": [
+                "Super combat potion(4)",
+                "Super combat potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Stamina potion(4)",
+                "Stamina potion(4)",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish"
+              ],
+              "bank": [
+                [
+                  "Coins",
+                  10000000
+                ],
+                [
+                  "Super combat potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ],
+                [
+                  "Stamina potion(4)",
+                  50
+                ]
+              ],
+              "varps": {
+                "slayer_count": 5000,
+                "slayer_count_original": 5000,
+                "slayer_target": 98
+              },
+              "varbits": {
+                "slayer_master": 7,
+                "slayer_target_bossid": 11
+              }
+            }
           }
         ]
       }

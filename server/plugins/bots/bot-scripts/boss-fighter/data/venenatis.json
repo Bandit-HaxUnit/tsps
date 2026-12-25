@@ -1,0 +1,22 @@
+{
+  "id": "venenatis",
+  "name": "Venenatis",
+  "npc": "Venenatis",
+  "restingStyle": "melee",
+  "safeHitpoints": 60,
+  "bank": {
+    "x": 3130,
+    "y": 3631,
+    "z": 0
+  },
+  "alwaysLoot": [
+    "Fangs of venenatis",
+    "Venenatis spiderling",
+    "Voidwaker gem",
+    "Dragon pickaxe",
+    "Dragon 2h sword",
+    "Ring of the gods",
+    "Treasonous ring",
+    "Tyrannical ring"
+  ]
+}

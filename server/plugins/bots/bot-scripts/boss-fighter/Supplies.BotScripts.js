@@ -163,6 +163,20 @@ function ammoLow(sdk, ammo) {
   return ammo.some(({ name, amount }) => (left.get(name) ?? 0) < amount * AMMO_LEFT_RATIO);
 }
 
+/** Autocasts the strongest of these spells the player can cast from the staff it wields. */
+async function readySpell(sdk, spells) {
+  const { queries, read, actions } = sdk.client;
+  if (!queries.staffEquipped(self(sdk))) return;
+  const spell = spells.find((name) => queries.canCast(self(sdk), name));
+  if (spell && read.autocastSpell(self(sdk)) !== spell) await actions.setAutocast(spell);
+}
+
+/** Whether the runes for the spell it autocasts have run out. */
+function runesOut(sdk) {
+  const spell = sdk.client.read.autocastSpell(self(sdk));
+  return !!spell && !sdk.client.queries.canCast(self(sdk), spell);
+}
+
 /** Takes what was fired of its ammunition out of the open bank and puts it on, while the bag is empty; the bank is open again after. Returns the names that ran short. */
 async function refillAmmo(sdk, ammo) {
   const { actions, read } = sdk.client;
@@ -228,4 +242,4 @@ async function restock(sdk, list, ammo = []) {
   return short;
 }
 
-module.exports = { keepRunning, foodCount, eat, curePoison, antifire, wearAgain, dressFor, pickStyle, dropVial, restorePrayer, boost, packed, wornAmmo, ammoLow, restock, bankName };
+module.exports = { readySpell, runesOut, keepRunning, foodCount, eat, curePoison, antifire, wearAgain, dressFor, pickStyle, dropVial, restorePrayer, boost, packed, wornAmmo, ammoLow, restock, bankName };

@@ -43,6 +43,9 @@ const BOSSES = Object.freeze(Object.fromEntries([
   require("./boss-fighter/data/abyssal-sire.json"),
   require("./boss-fighter/data/kalphite-queen.json"),
   require("./boss-fighter/data/zulrah.json"),
+  require("./boss-fighter/data/callisto.json"),
+  require("./boss-fighter/data/venenatis.json"),
+  require("./boss-fighter/data/vet-ion.json"),
 ].map((boss) => [boss.id, boss])));
 
 const ENTER_TRIES = 8;
@@ -96,13 +99,15 @@ async function mend({ sdk }) {
 
 /** Walks there, looking after itself on the way. A death ends the walk: the task after it is "after a death". */
 async function walkTo(ctx, tile, tolerance, what) {
-  const { actions } = ctx.sdk.client;
+  const { actions, queries, write } = ctx.sdk.client;
   let walked = null;
+  // walkTo leaves it to its caller to say yes to a warning on the way into the Wilderness (Ferox Enclave's barrier): it is where this one is going.
+  const stopOnQuestion = queries.wildernessLevelAt(tile.x, tile.y) > 0;
   // Climbing out of a lair can hold the player a moment longer than the walk waits: it sets out again.
   for (let tries = 0; tries < WALK_TRIES && !walked?.success && ctx.state.diedAt === null; tries++) {
     if (tries) await actions.waitForTicks(WALK_AGAIN_TICKS);
     walked = null;
-    const walk = actions.walkTo(tile.x, tile.y, tolerance, { z: tile.z, timeoutTicks: TRAVEL_TICKS }).then(
+    const walk = actions.walkTo(tile.x, tile.y, tolerance, { z: tile.z, timeoutTicks: TRAVEL_TICKS, stopOnQuestion }).then(
       (result) => { walked = result; },
       (error) => { walked = { success: false, message: error.message }; },
     );
@@ -111,6 +116,8 @@ async function walkTo(ctx, tile, tolerance, what) {
       await actions.waitForTicks(1);
     }
     await walk;
+    const yes = walked.reason === "dialogue" ? walked.dialog?.options?.findIndex((option) => option.startsWith("Yes")) ?? -1 : -1;
+    if (yes >= 0) write.clickDialog(yes);
   }
   if (!walked.success && ctx.state.diedAt === null) throw new Error(`Could not reach ${what}: ${walked.message}`);
 }
@@ -134,6 +141,7 @@ async function enter(ctx, boss) {
     return undefined;
   }
   const option = entrance.options[Fight.lairOf(boss, params)];
+  await Supplies.readySpell(sdk, Object.values(boss.forms ?? {}).flatMap((form) => form.frozenBy ?? []));
   if (entrance.item) await walkTo(ctx, entrance.tile, 0, `the way in to ${boss.name}`);
   for (let attempt = 0; attempt < ENTER_TRIES; attempt++) {
     // An entrance used with an item is used where the player stands: a spade on a mole hill.
