@@ -1,6 +1,7 @@
 "use strict";
 
 /** The fight's facts as a player can learn them, exported to sdk.data.server.bossFight (scripts/player-sdk-data.cjs). */
+const Banks = require("../Banks.Bosses");
 const data = require("../data/abyssal-sire.json");
 
 /** From the Sire's sleeping tile, the same in every chamber: before its alcove, inside the way in, and the corridor outside. */
@@ -30,6 +31,8 @@ function bossFight() {
   return {
     ...first,
     npc: npcs.awake,
+    restingStyle: "ranged",
+    bank: Banks.EDGEVILLE,
     names: [npcs.awake],
     forms: {
       [npcs.sleeping]: { ...form, rests: true },

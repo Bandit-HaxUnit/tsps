@@ -1,6 +1,7 @@
 "use strict";
 
 /** The fight's facts as a player can learn them, exported to sdk.data.server.bossFight (scripts/player-sdk-data.cjs). */
+const Banks = require("../Banks.Bosses");
 const Common = require("./Common.AlchemicalHydra");
 
 function bossFight() {
@@ -13,6 +14,8 @@ function bossFight() {
   const form = { style: "ranged", uses: "ranged" };
   return {
     npc: npcs.serpentine,
+    restingStyle: "ranged",
+    bank: Banks.KARUULM,
     names: [npcs.serpentine],
     // Shielded in each of its first three until its own vent erupts under it; at the last its style changes with every attack.
     forms: {

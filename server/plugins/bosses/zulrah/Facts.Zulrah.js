@@ -1,6 +1,7 @@
 "use strict";
 
 /** The fight's facts as a player can learn them, exported to sdk.data.server.bossFight (scripts/player-sdk-data.cjs). */
+const Banks = require("../Banks.Bosses");
 const { ANIM, FORM_ID, PROJECTILE, TAIL } = require("./Fight.Zulrah");
 const { CLOSING, OPENING, ROTATIONS } = require("./Rotations.Zulrah");
 const { NPC, OBJECT, PIER, PLAYER_START, POSITION, SCROLL, SHRINE, ZUL_ANDRA } = require("./Shared.Zulrah");
@@ -23,6 +24,8 @@ function bossFight() {
   const tile = ({ x, y, z }) => [x, y, z];
   return {
     npc: NPC.GREEN,
+    restingStyle: "ranged",
+    bank: Banks.LLETYA,
     names: [NPC.GREEN],
     // Each form is another NPC. It can die in any of them. The green one keeps to Ranged until, in some phases, it takes turns with Magic;
     // the blue one mixes in Ranged by chance.

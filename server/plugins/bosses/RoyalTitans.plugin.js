@@ -7,6 +7,7 @@
  * kill with contribution-scaled drops. Combat Achievements are decided by the fight
  * (CombatAchievements.RoyalTitans.js). Full behaviour in docs/royal-titans.md.
  */
+const Banks = require("./Banks.Bosses");
 const Shared = require("./royaltitans/Shared.RoyalTitans");
 const Area = require("./royaltitans/Area.RoyalTitans");
 const Combat = require("./royaltitans/Combat.RoyalTitans");
@@ -26,6 +27,8 @@ const arenaSize = Shared.ARENA_CHUNKS * 8;
 /** The fight's facts as a player can learn them, exported to sdk.data.server.bossFight (scripts/player-sdk-data.cjs). */
 const bossFight = {
   npc: Shared.BRANDA_ID,
+  restingStyle: "melee",
+  bank: Banks.FALADOR_WEST,
   names: [Shared.BRANDA_ID, Shared.ELDRIC_ID],
   // Each on its own side of the lane, seldom in reach of a blade; ranged attacks are six times as accurate from afar.
   forms: { [Shared.BRANDA_ID]: { style: "ranged", uses: "melee" }, [Shared.ELDRIC_ID]: { style: "ranged", uses: "melee" } },

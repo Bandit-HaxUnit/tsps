@@ -2,13 +2,7 @@
   "id": "vet-ion",
   "name": "Vet'ion",
   "npc": "Vet'ion",
-  "restingStyle": "melee",
   "safeHitpoints": 60,
-  "bank": {
-    "x": 3130,
-    "y": 3631,
-    "z": 0
-  },
   "alwaysLoot": [
     "Skull of vet'ion",
     "Vet'ion jr.",

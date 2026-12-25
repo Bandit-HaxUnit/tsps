@@ -18,6 +18,7 @@
  * killing blow: the kill count, fight duration and personal best.
  */
 
+const Banks = require("./Banks.Bosses");
 const Shared = require("./mimic/Shared.Mimic");
 const Lair = require("./mimic/Lair.Mimic");
 const Challenge = require("./mimic/Challenge.Mimic");
@@ -35,6 +36,8 @@ function bossFight(core) {
   const lands = Fight.CANDY_LANDS_AFTER;
   return {
     npc: ids.BOSS,
+    restingStyle: "melee",
+    bank: Banks.HOSIDIUS_KITCHEN,
     lair: Shared.ARENA,
     // Its helpers are left alone: they drop nothing and come back with the next volley.
     projectiles: { [Shared.CANDY.PINK.projectile]: { area: 0, landsAfter: lands } },

@@ -6,6 +6,7 @@
  * araxxor table when the corpse is harvested or destroyed. Her Combat Achievements are decided
  * by the fight (CombatAchievements.Araxxor.js).
  */
+const Banks = require("./Banks.Bosses");
 const Shared = require("./araxxor/Shared.Araxxor");
 const Area = require("./araxxor/Area.Araxxor");
 const Combat = require("./araxxor/Combat.Araxxor");
@@ -26,6 +27,8 @@ const lair = { minX, maxX, minY, maxY, z: 0 };
 /** The fight's facts as a player can learn them, exported to sdk.data.server.bossFight (scripts/player-sdk-data.cjs). */
 const bossFight = {
   npc: Shared.BOSS_ID,
+  restingStyle: "melee",
+  bank: Banks.CANIFIS,
   // A Ruptura runs up, stops and bursts; the blast is a tick behind.
   burster: { npc: Shared.MINION_ID.ruptura, near: Minions.RUPTURA_REACH, landsAfter: Minions.RUPTURA_PRIME_TICKS + 1, length: Shared.RUPTURA_PLAYER_DAMAGE.length - 1 },
   minions: Object.values(Shared.MINION_ID),

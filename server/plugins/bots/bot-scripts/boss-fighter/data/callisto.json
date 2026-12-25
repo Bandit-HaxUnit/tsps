@@ -2,13 +2,7 @@
   "id": "callisto",
   "name": "Callisto",
   "npc": "Callisto",
-  "restingStyle": "ranged",
   "safeHitpoints": 60,
-  "bank": {
-    "x": 3130,
-    "y": 3631,
-    "z": 0
-  },
   "alwaysLoot": [
     "Claws of callisto",
     "Callisto cub",

@@ -1,6 +1,7 @@
 "use strict";
 
 /** The fight's facts as a player can learn them, exported to sdk.data.server.bossFight (scripts/player-sdk-data.cjs). */
+const Banks = require("../Banks.Bosses");
 const data = require("../data/phantom-muspah.json");
 
 const { attacks, boss, clouds, forms, lair, locs, npcs, shockwave, spikes } = data;
@@ -11,6 +12,8 @@ const floor = { minX: boss.centre[0] - RADIUS.x, maxX: boss.centre[0] + RADIUS.x
 
 const bossFight = {
   npc: npcs.ranged,
+  restingStyle: "ranged",
+  bank: Banks.KELDAGRIM,
   names: [npcs.ranged],
   // It is weak to ranged in every form (Wiki); while it teleports round the room it takes nothing.
   forms: {

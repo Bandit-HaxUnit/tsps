@@ -2,12 +2,6 @@
   "id": "the-mimic",
   "name": "The Mimic",
   "npc": "The Mimic",
-  "restingStyle": "melee",
   "safeHitpoints": 45,
-  "bank": {
-    "x": 1676,
-    "y": 3616,
-    "z": 0
-  },
   "alwaysLoot": []
 }

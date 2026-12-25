@@ -1,6 +1,7 @@
 "use strict";
 
 /** The fight's facts as a player can learn them, exported to sdk.data.server.bossFight (scripts/player-sdk-data.cjs). */
+const Banks = require("../Banks.Bosses");
 const Common = require("./Common.DagannothKings");
 
 const { SUPREME_ID, PRIME_ID, REX_ID, PROJECTILE, MAX_HIT, OUTSIDE_TILE, PUBLIC_LAIR, PUBLIC_SPAWN } = Common;
@@ -8,6 +9,8 @@ const LADDER = "Kings' ladder";
 
 const bossFight = {
   npc: SUPREME_ID,
+  restingStyle: "ranged",
+  bank: Banks.NEITIZNOT,
   // Three bosses in one room, each a kill of its own; in this order while there is a choice.
   squad: true,
   names: [SUPREME_ID, PRIME_ID, REX_ID],

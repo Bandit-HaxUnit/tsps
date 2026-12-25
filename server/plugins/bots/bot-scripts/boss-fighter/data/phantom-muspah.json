@@ -2,13 +2,7 @@
   "id": "phantom-muspah",
   "name": "Phantom Muspah",
   "npc": "Phantom Muspah",
-  "restingStyle": "ranged",
   "safeHitpoints": 60,
-  "bank": {
-    "x": 2837,
-    "y": 10207,
-    "z": 0
-  },
   "alwaysLoot": [
     "Ancient essence",
     "Frozen cache",

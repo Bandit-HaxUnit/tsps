@@ -2,12 +2,6 @@
   "id": "dagannoth-kings",
   "name": "the Dagannoth Kings",
   "npc": "Dagannoth Supreme",
-  "restingStyle": "ranged",
   "safeHitpoints": 55,
-  "bank": {
-    "x": 2337,
-    "y": 3807,
-    "z": 0
-  },
   "alwaysLoot": []
 }

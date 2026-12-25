@@ -2,13 +2,7 @@
   "id": "alchemical-hydra",
   "name": "Alchemical Hydra",
   "npc": "Alchemical Hydra",
-  "restingStyle": "ranged",
   "safeHitpoints": 50,
-  "bank": {
-    "x": 1324,
-    "y": 3824,
-    "z": 0
-  },
   "alwaysLoot": [
     "Hydra leather",
     "Hydra's claw",

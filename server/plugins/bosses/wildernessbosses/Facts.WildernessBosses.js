@@ -1,6 +1,7 @@
 "use strict";
 
 /** The three lairs' fights as a player can learn them, exported to sdk.data.server.bossFight (scripts/player-sdk-data.cjs). */
+const Banks = require("../Banks.Bosses");
 const Common = require("./Common.WildernessBosses");
 const { TRAP_LOC } = require("./Traps.WildernessBosses");
 const { FACTS: BEAR } = require("./Bears.WildernessBosses");
@@ -30,6 +31,8 @@ function lairFacts(key, enter, centre) {
 const bossFight = () => [
   {
     npc: 6609,
+    restingStyle: "ranged",
+    bank: Banks.FEROX_ENCLAVE,
     ...lairFacts("callisto", "Enter", [3358, 10327]),
     fromAfar: "ranged",
     // Hand to hand it hits through a prayer: it is kept walking.
@@ -42,6 +45,8 @@ const bossFight = () => [
   },
   {
     npc: 6610,
+    restingStyle: "melee",
+    bank: Banks.FEROX_ENCLAVE,
     ...lairFacts("venenatis", "Enter", [3423, 10204]),
     // Next to a player it bites; from afar it is so many spits, then as many webs. Its hits are rolled with the prayer that is up as it attacks.
     atOnce: true,
@@ -56,6 +61,8 @@ const bossFight = () => [
   },
   {
     npc: 6611,
+    restingStyle: "melee",
+    bank: Banks.FEROX_ENCLAVE,
     ...lairFacts("vetion", "Jump-Down", [3295, 10204]),
     names: [6611],
     // Half dead in each form he calls hounds, and takes nothing while they live.

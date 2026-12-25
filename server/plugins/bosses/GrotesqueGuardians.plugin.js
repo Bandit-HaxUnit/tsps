@@ -4,6 +4,7 @@
  * exit, the four-phase fight with Dusk and Dawn, the kill, and the Leagues VI Echo encounter. Each
  * lives in ./grotesqueguardians/. Their finishing blow is the Slayer finishers' (data/slayer-finishers.json).
  */
+const Banks = require("./Banks.Bosses");
 const Common = require("./grotesqueguardians/Common.GrotesqueGuardians");
 const Roof = require("./grotesqueguardians/Roof.GrotesqueGuardians");
 const Retrieval = require("./grotesqueguardians/Retrieval.GrotesqueGuardians");
@@ -22,6 +23,8 @@ function bossFight() {
   const [left, right, bottom, top] = roof.bounds;
   return {
     npc: npcs.duskPhase1,
+    restingStyle: "melee",
+    bank: Banks.CANIFIS,
     names: [npcs.duskPhase1, npcs.dawnPhase1],
     // What can be hurt in each phase, what hurts it and what it does; the other of the two takes nothing meanwhile.
     forms: {

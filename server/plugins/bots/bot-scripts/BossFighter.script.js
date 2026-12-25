@@ -180,16 +180,17 @@ async function takePrize({ sdk }, { prize }) {
 
 /**
  * A boss as the script plays it: what `sdk.data` knows about it (its size and fire, its attacks, its lair), and over that the
- * script's own table: where it fights a boss that has no lair, where it banks, when it eats, what it always picks up.
+ * script's own table: when it eats, what it always picks up and which minions it leaves alone (`leaves`).
  */
 function bossTable(data, id) {
   const table = BOSSES[id];
   const monster = data.db.monsters({ npc: table.npc })[0];
   if (!monster) throw new Error(`sdk.data.db.monsters does not know ${table.npc}`);
-  const fight = data.server.bossFight(table.npc) ?? { minions: [], projectiles: {}, fallingGraphics: {} };
+  const fight = data.server.bossFight(table.npc);
+  if (!fight) throw new Error(`sdk.data.server.bossFight does not know ${table.npc}`);
   const boss = { ...fight, ...table, size: monster.size, dragonfire: monster.attackTypes.includes("dragonfire") };
   if (boss.lairs) boss.entrance = { ...boss.entrance, inside: boss.entrance.tile };
-  return { ...boss, floor: boss.floor ?? boss.lair };
+  return { ...boss, floor: boss.floor ?? boss.lair, minions: boss.minions.filter((name) => !table.leaves?.includes(name)) };
 }
 /** The boss in the room the player goes to now: one with several alike (`rooms`) has a lair, a way in and a way out for each. */
 function bossOf({ state }) {

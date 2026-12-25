@@ -1,4 +1,5 @@
 /** Cerberus' fight as a player can learn it, exported to sdk.data.server.bossFight (scripts/player-sdk-data.cjs). */
+const Banks = require("../Banks.Bosses");
 const data = require("../data/cerberus.json");
 
 /** Her size, and how far before her a player waits for her. */
@@ -26,6 +27,8 @@ function bossFight({ CacheDefinitions: cache }) {
   return {
     ...first,
     npc: cache.getNpcId(npcs.attacking),
+    restingStyle: "magic",
+    bank: Banks.FALADOR_WEST,
     projectiles: {
       [cache.getSpotanimId(spotanims.magic)]: { style: "magic" },
       [cache.getSpotanimId(spotanims.ranged)]: { style: "ranged" },

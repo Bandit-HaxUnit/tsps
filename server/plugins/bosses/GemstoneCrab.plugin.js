@@ -13,6 +13,7 @@
  * capture (docs/gemstone-crab.md); the rest of the design follows OpenRune-Server's
  * gemstone-crab module (https://github.com/OpenRune/OpenRune-Server, ISC).
  */
+const Banks = require("./Banks.Bosses");
 const { Location } = require("../../src/main/typescript/elvarg/game/model/Location");
 const { Animation } = require("../../src/main/typescript/elvarg/game/model/Animation");
 const { Graphic } = require("../../src/main/typescript/elvarg/game/model/Graphic");
@@ -636,6 +637,8 @@ function describeEncounters({ npcIds }) {
 /** The fight's facts as a player can learn them, exported to sdk.data.server.bossFight (scripts/player-sdk-data.cjs). */
 const bossFight = {
   npc: CRAB,
+  restingStyle: "melee",
+  bank: Banks.TAL_TEKLAN,
   // It is never killed: it burrows when its time is up, and whoever fought it mines what it leaves.
   remains: { npcs: [SHELL], option: "Mine", slots: GEM_ROLLS },
   lairs: SPOTS.map(({ area, crab: [x, y] }) => ({ ...area, z: 0, centre: [x + 2, y - 1, 0] })),

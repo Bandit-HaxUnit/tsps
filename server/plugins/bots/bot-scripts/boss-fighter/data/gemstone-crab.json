@@ -2,12 +2,6 @@
   "id": "gemstone-crab",
   "name": "Gemstone Crab",
   "npc": "Gemstone Crab",
-  "restingStyle": "melee",
   "safeHitpoints": 30,
-  "bank": {
-    "x": 1244,
-    "y": 3120,
-    "z": 0
-  },
   "alwaysLoot": []
 }
