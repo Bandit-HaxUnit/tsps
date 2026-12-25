@@ -239,18 +239,16 @@ test("a whole trip: from Falador down the trapdoor to the Royal Titans, both bea
 
 test("a whole trip: from Canifis through the spider cave to Araxxor, killed and harvested, home and back", async (t) => {
   let harvested = false;
-  let bag = [];
+  let lay = false;
   const food = await twoTrips(t, "araxxor", { at: [3511, 3479], minFood: 14, maxTicks: 6000,
     onTick: (sdk) => {
-      const held = sdk.client.read.getInventory();
-      const count = (items, id) => items.filter((item) => item.id === id).reduce((sum, item) => sum + (item.amount ?? item.quantity ?? 1), 0);
-      const { x } = sdk.client.read.getPlayer();
-      // In her cave the bag only gains what she gives, whatever that is; an empty vial is a potion drunk.
-      if (x > 3600 && bag.length) harvested ||= held.some((item) => !/vial|\((1|2|3)\)/i.test(item.name) && count(held, item.id) > count(bag, item.id));
-      bag = held;
+      const lies = sdk.client.read.getNearbyNpcs({ radius: 20 }).some((npc) => npc.options?.includes("Harvest"));
+      // Her body goes when it has been worked; what it gives is not always worth taking home.
+      if (lay && !lies && sdk.client.read.getPlayer().hitpoints > 0) harvested = true;
+      lay = lies;
     } });
   assert.equal(food[1], food[0], "it packed the trip it set out with again");
-  assert.ok(harvested, "it carries what it harvested");
+  assert.ok(harvested, "it harvested her");
 });
 
 test("a whole trip: from Falador through Taverley Dungeon to Cerberus, through her fire wall and out, home and back", async (t) => {

@@ -154,7 +154,8 @@ function readTable(text, type, skipped) {
     const row = [from, to, action.menu, action.id];
     for (const [column, field] of Object.entries(FIELDS)) {
       const text = value(column);
-      row.push(!text ? null : field === "ticks" ? Number(text) : text);
+      // A charter's port comes with the key that picks it ("1: Brimhaven"); the port alone is what the map shows.
+      row.push(!text ? null : field === "ticks" ? Number(text) : type === "charter_ships" && field === "info" ? text.replace(/^\w: /, "") : text);
     }
     while (row[row.length - 1] === null) row.pop();
     rows.push(row);
