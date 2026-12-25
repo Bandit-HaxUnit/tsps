@@ -353,3 +353,20 @@ test('world plugin settings override legacy flags and combat requires visibility
   refresh();
   assert.equal(CrossFloor.combatEnabled(), false, 'old flags also respect the visibility dependency');
 });
+
+test('a zone lets its own floors see and shoot each other both ways, and nothing outside it', t => {
+  const previous = CrossFloor.policy;
+  CrossFloor.policy = undefined;
+  const remove = CrossFloor.registerZone({ minX: 1600, minY: 6080, maxX: 1791, maxY: 6271 });
+  t.after(() => { CrossFloor.policy = previous; remove(); });
+  const up = new Location(1650, 6100, 1), down = new Location(1654, 6100, 0), away = new Location(3200, 3200, 1), under = new Location(3200, 3200, 0);
+  assert.equal(CrossFloor.visible(up, down, 15), true);
+  assert.equal(CrossFloor.visible(down, up, 15), true, 'those above are seen from below too');
+  assert.equal(CrossFloor.canCross(down, up), true);
+  assert.equal(CrossFloor.enabled(down), true);
+  assert.equal(CrossFloor.enabled(away), false);
+  assert.equal(CrossFloor.visible(away, under, 15), false, 'the rest of the world keeps the world setting');
+  assert.equal(CrossFloor.canCross(away, under), false);
+  remove();
+  assert.equal(CrossFloor.visible(up, down, 15), false);
+});

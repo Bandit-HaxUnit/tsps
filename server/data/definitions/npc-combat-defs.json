@@ -11937,6 +11937,148 @@
         "block": 51550,
         "death": 51551
       }
+    },
+    "60642": {
+      "name": "Silverbough blade",
+      "maxHit": 9,
+      "attackSpeed": 4,
+      "attackType": "slash",
+      "deathTicks": 3,
+      "anims": {
+        "attack": 51568,
+        "block": 51566,
+        "death": 51567
+      }
+    },
+    "60643": {
+      "name": "Silverbough bow",
+      "maxHit": 9,
+      "attackSpeed": 4,
+      "attackType": "ranged",
+      "attackRange": 7,
+      "projectile": 10,
+      "deathTicks": 3,
+      "anims": {
+        "attack": 51572,
+        "block": 51566,
+        "death": 51567
+      }
+    },
+    "60644": {
+      "name": "Leafdancer",
+      "maxHit": 12,
+      "attackSpeed": 4,
+      "attackType": "slash",
+      "deathTicks": 3,
+      "anims": {
+        "attack": 51570,
+        "block": 51566,
+        "death": 51567
+      }
+    },
+    "60645": {
+      "name": "Duskbloom moonmage",
+      "maxHit": 9,
+      "attackSpeed": 4,
+      "attackType": "magic",
+      "attackRange": 7,
+      "projectile": 109,
+      "deathTicks": 3,
+      "anims": {
+        "attack": 51571,
+        "block": 51566,
+        "death": 51567
+      }
+    },
+    "60646": {
+      "name": "Duskbloom nightbow",
+      "maxHit": 9,
+      "attackSpeed": 4,
+      "attackType": "ranged",
+      "attackRange": 7,
+      "projectile": 10,
+      "deathTicks": 3,
+      "anims": {
+        "attack": 51572,
+        "block": 51566,
+        "death": 51567
+      }
+    },
+    "60647": {
+      "name": "Duskbloom siegeweaver",
+      "maxHit": 12,
+      "attackSpeed": 4,
+      "attackType": "magic",
+      "attackRange": 7,
+      "projectile": 109,
+      "deathTicks": 3,
+      "anims": {
+        "attack": 51577,
+        "block": 51566,
+        "death": 51567
+      }
+    },
+    "60656": {
+      "name": "Ithrenn, First Blade",
+      "maxHit": 40,
+      "attackSpeed": 4,
+      "attackType": "slash",
+      "deathTicks": 3,
+      "anims": {
+        "attack": 51584,
+        "block": 51582,
+        "death": 51583
+      }
+    },
+    "60658": {
+      "name": "Maevara, Moonspeaker",
+      "maxHit": 40,
+      "attackSpeed": 4,
+      "attackType": "magic",
+      "attackRange": 7,
+      "projectile": 109,
+      "deathTicks": 3,
+      "anims": {
+        "attack": 51587,
+        "block": 51582,
+        "death": 51583
+      }
+    },
+    "60660": {
+      "name": "Grave moth",
+      "maxHit": 6,
+      "attackSpeed": 4,
+      "attackType": "stab",
+      "deathTicks": 3,
+      "anims": {
+        "attack": 51605,
+        "block": 51598,
+        "death": 51599
+      }
+    },
+    "60661": {
+      "name": "Briar lynx",
+      "maxHit": 8,
+      "attackSpeed": 4,
+      "attackType": "slash",
+      "deathTicks": 3,
+      "anims": {
+        "attack": 51623,
+        "block": 51614,
+        "death": 51615
+      }
+    },
+    "60662": {
+      "name": "Rootwalker",
+      "maxHit": 11,
+      "attackSpeed": 5,
+      "attackType": "crush",
+      "deathTicks": 3,
+      "anims": {
+        "attack": 51634,
+        "block": 51630,
+        "death": 51631
+      }
     }
   },
   "refs": {

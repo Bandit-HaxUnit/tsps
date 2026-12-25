@@ -9,9 +9,9 @@ function noise(x, y, size, s = 1) { const a = x / size, b = y / size, i = Math.f
 const outside = (x, y, x0, y0, x1, y1) => Math.hypot(Math.max(x0 - x, 0, x - x1), Math.max(y0 - y, 0, y - y1));
 
 /** N tiles a side at BASE. land(x, y) is the height of a corner. PIECES: out/pieces.json by name. KITS: which walls a kind of house has. */
-function createMap({ N, BASE, PIECES, KITS = {}, seed = 77, land }) {
+function createMap({ N, BASE, PIECES, KITS = {}, seed = 77, land, floors = false }) {
   const height = new Float32Array((N + 1) * (N + 1)), at = (x, y) => y * (N + 1) + x, i = (x, y) => y * N + x, inside = (x, y) => x >= 0 && y >= 0 && x < N && y < N;
-  const overlay = new Uint16Array(N * N), shape = new Uint8Array(N * N), under = new Uint8Array(N * N), flags = new Uint8Array(N * N), over1 = new Uint16Array(N * N), flags1 = new Uint8Array(N * N), used = new Uint8Array(N * N);
+  const overlay = new Uint16Array(N * N), shape = new Uint8Array(N * N), under = new Uint8Array(N * N), flags = new Uint8Array(N * N), over1 = new Uint16Array(N * N), flags1 = new Uint8Array(N * N), floor1 = new Uint8Array(N * N), used = new Uint8Array(N * N);
   const problems = [], walls = new Set(), locs = [], top = new Map(), rng = random(seed);                    // used: 1 something stands there, 2 kept clear of planting
   for (let y = 0; y <= N; y++) for (let x = 0; x <= N; x++) height[at(x, y)] = land(x, y);
   const eachCorner = (test) => { for (let y = 0; y <= N; y++) for (let x = 0; x <= N; x++) test(x, y, at(x, y)); };
@@ -51,6 +51,8 @@ function createMap({ N, BASE, PIECES, KITS = {}, seed = 77, land }) {
     for (let x = x0; x <= x1 + 1; x++) for (let y = y0; y <= y1 + 1; y++) top.set(`${x},${y}`, h(x, y));
     for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) { flags1[i(x, y)] |= 2; over1[i(x, y)] = id; used[i(x, y)] |= 1; }
   }
+  /** One tile of a real second floor (needs `floors`): walked on at plane 1, with the ground under it still walked on too. h(x, y) is the height of a corner. */
+  function floorTile(x, y, h, id = 58) { for (const [a, b] of [[x, y], [x + 1, y], [x, y + 1], [x + 1, y + 1]]) top.set(`${a},${b}`, h(a, b)); floor1[i(x, y)] = 1; over1[i(x, y)] = id; }
   const scatter = (tries, [x0, y0, x1, y1], names, gap, test = () => true) => { for (let k = 0; k < tries; k++) { const x = Math.floor(x0 + rng() * (x1 - x0)), y = Math.floor(y0 + rng() * (y1 - y0)), name = names[Math.floor(rng() * names.length)], [w, d] = size(name, 0); if (test(x, y) && free(x - gap, y - gap, w + gap * 2, d + gap * 2)) maybe(name, x, y, k & 3); } };
   /** Cuts the corners of the grounds named, so that roads do not run in steps. */
   function soften(ids) {
@@ -62,11 +64,15 @@ function createMap({ N, BASE, PIECES, KITS = {}, seed = 77, land }) {
     for (let z = 0; z < 4; z++) for (let lx = 0; lx < 64; lx++) for (let ly = 0; ly < 64; ly++) {
       const x = rx * 64 + lx, y = ry * 64 + ly, k = i(x, y), key = `${x},${y}`;
       if (z === 0) { if (overlay[k]) { u16(2 + shape[k]); u16(overlay[k] + 1); } if (flags[k]) u16(49 + flags[k]); if (under[k]) u16(81 + under[k] + 1); u16(1); out.push(low(x, y)); }
+      else if (z === 1 && floors) {                           // everywhere there is no floor is closed, so nobody can walk off one
+        const closed = flags1[k] | (floor1[k] ? 0 : 1); if (over1[k]) { u16(2); u16(over1[k] + 1); } if (closed) u16(49 + closed);
+        if (top.has(key)) { u16(1); out.push(clamp(Math.round(top.get(key)) - low(x, y), 2, 255)); } else u16(0);
+      }
       else if (z === 1 && top.has(key)) { if (flags1[k]) { u16(2); u16(over1[k] + 1); u16(49 + flags1[k]); } u16(1); out.push(clamp(Math.round(top.get(key)) - low(x, y), 2, 255)); }
       else u16(0);
     }
     return Buffer.from(out);
   }
-  return { N, BASE, PIECES, locs, overlay, shape, under, flags, flags1, used, walls, top, problems, rng, i, inside, height: (x, y) => height[at(x, y)], raise: (x, y, h) => { height[at(x, y)] = h; }, level, ramp, paint, road, size, free, put, wall, maybe, house, fence, deck, scatter, soften, terrain };
+  return { N, BASE, PIECES, locs, overlay, shape, under, flags, flags1, floor1, floorTile, used, walls, top, problems, rng, i, inside, height: (x, y) => height[at(x, y)], raise: (x, y, h) => { height[at(x, y)] = h; }, level, ramp, paint, road, size, free, put, wall, maybe, house, fence, deck, scatter, soften, terrain };
 }
 module.exports = { createMap, clamp, mix, ease, random, dot, noise, outside };

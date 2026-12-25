@@ -841,7 +841,7 @@ export class World {
         const radius = Math.max(0, Math.ceil(viewDistance / 8));
         const budget = World.MAX_LOCAL_PLAYERS + World.MAX_NEW_LOCAL_PLAYERS_PER_CYCLE;
         const found: Player[] = [];
-        const planes = CrossFloor.includesOtherPlanes(origin.getZ()) ? [origin.getZ(), ...[0, 1, 2, 3].filter(z => z !== origin.getZ())] : [origin.getZ()];
+        const planes = CrossFloor.includesOtherPlanes(origin.getZ(), origin) ? [origin.getZ(), ...[0, 1, 2, 3].filter(z => z !== origin.getZ())] : [origin.getZ()];
         for (const z of planes) {
             found.push(...World.collectFromBuckets(World.playerUpdateBuckets,
                 new Location(origin.getX(), origin.getY(), z), radius, budget - found.length,
@@ -881,7 +881,7 @@ export class World {
         const origin = BoatManager.rootLocation(player);
         const originPlane = origin.getZ();
         const nearby = World.collectFromBuckets(World.npcUpdateBuckets, origin, radius);
-        if (CrossFloor.includesOtherPlanes(originPlane)) {
+        if (CrossFloor.includesOtherPlanes(originPlane, origin)) {
             for (let plane = 0; plane < 4; plane++) {
                 if (plane === originPlane) continue;
                 const location = new Location(origin.getX(), origin.getY(), plane);
@@ -1080,7 +1080,7 @@ export class World {
             World.processCycle,
             Date.now(),
             (player) => (BoatManager.getBoatAboard(player) ? BoatManager.rootLocation(player) : undefined),
-            CrossFloor.enabled()
+            (at) => CrossFloor.enabled(at)
         );
         PluginManager.emitActiveRegionsUpdated(snapshot);
     }

@@ -17039,6 +17039,1008 @@
     },
     {
       "kind": "loc",
+      "id": 64594,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008112
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64595,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008113
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64596,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008114
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64597,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008115
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 2,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64598,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008116
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64599,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008117
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64600,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008118
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64601,
+      "baseId": null,
+      "fields": {
+        "name": "Weapon rack",
+        "desc": "Every blade is clean. They would like it to stay that way, and say so.",
+        "models": [
+          [
+            1008119
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 2,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64602,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008120
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 46,
+        "contrast": 14,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64603,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008121
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 2,
+        "sizeY": 2,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": true,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64604,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008122
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64605,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008123
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 4,
+        "sizeY": 4,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": true,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64606,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008124
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64607,
+      "baseId": null,
+      "fields": {
+        "name": "Training post",
+        "desc": "It wears a heretic's hat. Somebody has drawn a face on it, and somebody else has rubbed it out.",
+        "models": [
+          [
+            1008125
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64608,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008126
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 2,
+        "sizeY": 4,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64609,
+      "baseId": null,
+      "fields": {
+        "name": "Iron rocks",
+        "desc": "Red as rust, and older than the star.",
+        "models": [
+          [
+            1008127
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          "Mine",
+          "Prospect",
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64610,
+      "baseId": null,
+      "fields": {
+        "name": "Coal rocks",
+        "desc": "Good, plain, black coal.",
+        "models": [
+          [
+            1008128
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          "Mine",
+          "Prospect",
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64611,
+      "baseId": null,
+      "fields": {
+        "name": "Mithril rocks",
+        "desc": "It was here before anything fell.",
+        "models": [
+          [
+            1008129
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          "Mine",
+          "Prospect",
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64612,
+      "baseId": null,
+      "fields": {
+        "name": "Rocks",
+        "desc": "There's nothing left in it for now.",
+        "models": [
+          [
+            1008130
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64613,
+      "baseId": null,
+      "fields": {
+        "name": "Waystone",
+        "desc": "Leaves point one way, moons the other. Somebody has scratched a small arrow between them.",
+        "models": [
+          [
+            1008131
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          "Read",
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64614,
+      "baseId": null,
+      "fields": {
+        "name": "The White Citadel",
+        "desc": "Nobody remembers who built it. It has been taken four thousand times. It has never once been held for a year.",
+        "models": [
+          [
+            1008132
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 13,
+        "sizeY": 13,
+        "ambient": 26,
+        "contrast": 18,
+        "clipType": 2,
+        "blocksProjectile": true,
+        "isInteractive": 1,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64615,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008133
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 19,
+        "sizeY": 19,
+        "ambient": 30,
+        "contrast": 14,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64616,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008134
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 19,
+        "sizeY": 19,
+        "ambient": 30,
+        "contrast": 14,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64617,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008135
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 17,
+        "sizeY": 17,
+        "ambient": 30,
+        "contrast": 14,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64618,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008136
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 17,
+        "sizeY": 17,
+        "ambient": 30,
+        "contrast": 14,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64619,
+      "baseId": null,
+      "fields": {
+        "name": "Citadel door",
+        "desc": "It has been broken down so often that they stopped hanging a door in it. There is a stair.",
+        "models": [
+          [
+            1008137
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 3,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          "Climb",
+          "Look-at",
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64620,
+      "baseId": null,
+      "fields": {
+        "name": "Stair",
+        "desc": "Down, past everybody who has ever stood here.",
+        "models": [
+          [
+            1008138
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 3,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          "Climb-down",
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64621,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008139
+          ]
+        ],
+        "types": [
+          0
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64622,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008140
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 9,
+        "sizeY": 6,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64623,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008141
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 5,
+        "sizeY": 6,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64624,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008142
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 9,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64625,
+      "baseId": null,
+      "fields": {
+        "name": "Broken pillar",
+        "desc": "Cut through by one stroke, or by four thousand.",
+        "models": [
+          [
+            1008143
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": true,
+        "isInteractive": 1,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 64626,
+      "baseId": null,
+      "fields": {
+        "name": "Empty grave",
+        "desc": "Somebody dug this with a sword, in a hurry, in the snow. Somebody else opened it, on their knees, with their hands.",
+        "models": [
+          [
+            1008144
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 2,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          "Look-into",
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
       "id": 64690,
       "baseId": null,
       "fields": {
@@ -27303,6 +28305,3414 @@
         "ambient": 22,
         "contrast": 22,
         "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65138,
+      "baseId": null,
+      "fields": {
+        "name": "Great silverbough",
+        "desc": "It was old when the first arrow went into it. The bark has closed over the arrow.",
+        "models": [
+          [
+            1008000
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 3,
+        "sizeY": 3,
+        "ambient": 30,
+        "contrast": 16,
+        "clipType": 2,
+        "blocksProjectile": true,
+        "isInteractive": 1,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65139,
+      "baseId": null,
+      "fields": {
+        "name": "Great duskbloom",
+        "desc": "The leaves are warm. In the dark you could read by it.",
+        "models": [
+          [
+            1008001
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 3,
+        "sizeY": 3,
+        "ambient": 30,
+        "contrast": 16,
+        "clipType": 2,
+        "blocksProjectile": true,
+        "isInteractive": 1,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65140,
+      "baseId": null,
+      "fields": {
+        "name": "Great pale tree",
+        "desc": "Neither side has ever cut one. It may be the only thing they never had to agree about.",
+        "models": [
+          [
+            1008002
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 3,
+        "sizeY": 3,
+        "ambient": 30,
+        "contrast": 16,
+        "clipType": 2,
+        "blocksProjectile": true,
+        "isInteractive": 1,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65141,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008003
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 9,
+        "sizeY": 9,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65142,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008004
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 9,
+        "sizeY": 9,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65143,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008005
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 9,
+        "sizeY": 9,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65144,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008006
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 9,
+        "sizeY": 9,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65145,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008007
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 11,
+        "sizeY": 11,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65146,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008008
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 11,
+        "sizeY": 11,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65147,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008009
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 11,
+        "sizeY": 11,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65148,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008010
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 11,
+        "sizeY": 11,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65149,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008011
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 9,
+        "sizeY": 9,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65150,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008012
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 9,
+        "sizeY": 9,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65151,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008013
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 9,
+        "sizeY": 9,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65152,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008014
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 9,
+        "sizeY": 9,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65153,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008015
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 11,
+        "sizeY": 11,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65154,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008016
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 11,
+        "sizeY": 11,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65155,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008017
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 11,
+        "sizeY": 11,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65156,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008018
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 11,
+        "sizeY": 11,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65157,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008019
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 9,
+        "sizeY": 9,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65158,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008020
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 9,
+        "sizeY": 9,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65159,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008021
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 9,
+        "sizeY": 9,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65160,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008022
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 9,
+        "sizeY": 9,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65161,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008023
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 11,
+        "sizeY": 11,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65162,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008024
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 11,
+        "sizeY": 11,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65163,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008025
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 11,
+        "sizeY": 11,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65164,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008026
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 11,
+        "sizeY": 11,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65165,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008027
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 3,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65166,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008028
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 3,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65167,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008029
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 3,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65168,
+      "baseId": null,
+      "fields": {
+        "name": "Rope ladder",
+        "desc": "Silver rope. It doesn't creak, which is the point of it.",
+        "models": [
+          [
+            1008030
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          "Climb-up",
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65169,
+      "baseId": null,
+      "fields": {
+        "name": "Rope ladder",
+        "desc": "It goes down between the roots.",
+        "models": [
+          [
+            1008031
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          "Climb-down",
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65170,
+      "baseId": null,
+      "fields": {
+        "name": "Silverbough",
+        "desc": "Its leaves give a little light, and no shadow to speak of.",
+        "models": [
+          [
+            1008032
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 28,
+        "contrast": 16,
+        "clipType": 2,
+        "blocksProjectile": true,
+        "isInteractive": 1,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65171,
+      "baseId": null,
+      "fields": {
+        "name": "Silverbough",
+        "desc": "It has been here longer than the war. Only just.",
+        "models": [
+          [
+            1008033
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 2,
+        "sizeY": 2,
+        "ambient": 28,
+        "contrast": 16,
+        "clipType": 2,
+        "blocksProjectile": true,
+        "isInteractive": 1,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65172,
+      "baseId": null,
+      "fields": {
+        "name": "Silverbough sapling",
+        "desc": "Two hundred years old. A baby.",
+        "models": [
+          [
+            1008034
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 28,
+        "contrast": 16,
+        "clipType": 2,
+        "blocksProjectile": true,
+        "isInteractive": 1,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65173,
+      "baseId": null,
+      "fields": {
+        "name": "Duskbloom tree",
+        "desc": "Its leaves give a little light, and no shadow to speak of.",
+        "models": [
+          [
+            1008035
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 28,
+        "contrast": 16,
+        "clipType": 2,
+        "blocksProjectile": true,
+        "isInteractive": 1,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65174,
+      "baseId": null,
+      "fields": {
+        "name": "Duskbloom tree",
+        "desc": "It has been here longer than the war. Only just.",
+        "models": [
+          [
+            1008036
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 2,
+        "sizeY": 2,
+        "ambient": 28,
+        "contrast": 16,
+        "clipType": 2,
+        "blocksProjectile": true,
+        "isInteractive": 1,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65175,
+      "baseId": null,
+      "fields": {
+        "name": "Duskbloom tree sapling",
+        "desc": "Two hundred years old. A baby.",
+        "models": [
+          [
+            1008037
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 28,
+        "contrast": 16,
+        "clipType": 2,
+        "blocksProjectile": true,
+        "isInteractive": 1,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65176,
+      "baseId": null,
+      "fields": {
+        "name": "Pale tree",
+        "desc": "Its leaves give a little light, and no shadow to speak of.",
+        "models": [
+          [
+            1008038
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 28,
+        "contrast": 16,
+        "clipType": 2,
+        "blocksProjectile": true,
+        "isInteractive": 1,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65177,
+      "baseId": null,
+      "fields": {
+        "name": "Pale tree",
+        "desc": "It has been here longer than the war. Only just.",
+        "models": [
+          [
+            1008039
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 2,
+        "sizeY": 2,
+        "ambient": 28,
+        "contrast": 16,
+        "clipType": 2,
+        "blocksProjectile": true,
+        "isInteractive": 1,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65178,
+      "baseId": null,
+      "fields": {
+        "name": "Pale tree sapling",
+        "desc": "Two hundred years old. A baby.",
+        "models": [
+          [
+            1008040
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 28,
+        "contrast": 16,
+        "clipType": 2,
+        "blocksProjectile": true,
+        "isInteractive": 1,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65179,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008041
+          ]
+        ],
+        "types": [
+          0
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": true,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65180,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008042
+          ]
+        ],
+        "types": [
+          0
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": true,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65181,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008043
+          ]
+        ],
+        "types": [
+          0
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": true,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65182,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008044
+          ]
+        ],
+        "types": [
+          0
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65183,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008045
+          ]
+        ],
+        "types": [
+          0
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": true,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65184,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008046
+          ]
+        ],
+        "types": [
+          0
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": true,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65185,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008047
+          ]
+        ],
+        "types": [
+          0
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": true,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65186,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008048
+          ]
+        ],
+        "types": [
+          0
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65187,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008049
+          ]
+        ],
+        "types": [
+          0
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": true,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65188,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008050
+          ]
+        ],
+        "types": [
+          0
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": true,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65189,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008051
+          ]
+        ],
+        "types": [
+          0
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": true,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65190,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008052
+          ]
+        ],
+        "types": [
+          0
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65191,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008053
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 7,
+        "sizeY": 7,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65192,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008054
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 7,
+        "sizeY": 7,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65193,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008055
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 8,
+        "sizeY": 8,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65194,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008056
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 8,
+        "sizeY": 8,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65195,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008057
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 8,
+        "sizeY": 11,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65196,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008058
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 8,
+        "sizeY": 11,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65197,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008059
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 7,
+        "sizeY": 6,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65198,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008060
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 6,
+        "sizeY": 7,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65199,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008061
+          ]
+        ],
+        "types": [
+          0
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": true,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65200,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008062
+          ]
+        ],
+        "types": [
+          0
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": true,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65201,
+      "baseId": null,
+      "fields": {
+        "name": "The Leaf Gate",
+        "desc": "Two boughs, trained together over six hundred years. Somebody carved a name on each. Somebody cut both out.",
+        "models": [
+          [
+            1008063
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 5,
+        "sizeY": 2,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          "Look-at",
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65202,
+      "baseId": null,
+      "fields": {
+        "name": "The Moon Gate",
+        "desc": "White stone, polished by hand every new moon. It isn't locked. It has never needed to be.",
+        "models": [
+          [
+            1008064
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 5,
+        "sizeY": 2,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          "Look-at",
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65203,
+      "baseId": null,
+      "fields": {
+        "name": "Silverbough banner",
+        "desc": "A silver leaf on green. The stitching is new. The cloth is four hundred years old.",
+        "models": [
+          [
+            1008065
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65204,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008066
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65205,
+      "baseId": null,
+      "fields": {
+        "name": "Duskbloom banner",
+        "desc": "A moon and a flower on violet. It has been mended with somebody's hair.",
+        "models": [
+          [
+            1008067
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65206,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008068
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65207,
+      "baseId": null,
+      "fields": {
+        "name": "Moonthrower",
+        "desc": "It throws light, and what the light is wrapped round. They built it with one bolt loose, so that it always misses the trees.",
+        "models": [
+          [
+            1008069
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 3,
+        "sizeY": 4,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          "Look-at",
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65208,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008070
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 3,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65209,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008071
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 30,
+        "contrast": 12,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65210,
+      "baseId": null,
+      "fields": {
+        "name": "Old leaves",
+        "desc": "Under the leaves the ground is brown, and it isn't mud. Nothing else grows here. The trees lean away a little.",
+        "models": [
+          [
+            1008072
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 2,
+        "sizeY": 2,
+        "ambient": 26,
+        "contrast": 14,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          "Look-under",
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65211,
+      "baseId": null,
+      "fields": {
+        "name": "Sword cairn",
+        "desc": "Swords of both kinds, points down, so many that they hold each other up. Nobody takes one. Nobody has cleaned one either.",
+        "models": [
+          [
+            1008073
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          "Look-at",
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65212,
+      "baseId": null,
+      "fields": {
+        "name": "Fallen Silverbough",
+        "desc": "They look asleep. Somebody has already closed their eyes.",
+        "models": [
+          [
+            1008074
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 2,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          "Carry",
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65213,
+      "baseId": null,
+      "fields": {
+        "name": "Fallen Duskbloom",
+        "desc": "They look asleep. Somebody has already closed their eyes.",
+        "models": [
+          [
+            1008075
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 2,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          "Carry",
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65214,
+      "baseId": null,
+      "fields": {
+        "name": "Silverbough bier",
+        "desc": "A bed of leaves for one. It is made again every morning, by whoever is awake.",
+        "models": [
+          [
+            1008076
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 2,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          "Lay-down",
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65215,
+      "baseId": null,
+      "fields": {
+        "name": "Duskbloom bier",
+        "desc": "A bed of leaves for one. It is made again every morning, by whoever is awake.",
+        "models": [
+          [
+            1008077
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 2,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          "Lay-down",
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65216,
+      "baseId": null,
+      "fields": {
+        "name": "Seren, weeping",
+        "desc": "Older than the war. Nobody carved her, they say on both sides, and each side says that the other says so too.",
+        "models": [
+          [
+            1008078
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 3,
+        "sizeY": 3,
+        "ambient": 34,
+        "contrast": 12,
+        "clipType": 2,
+        "blocksProjectile": true,
+        "isInteractive": 1,
+        "actions": [
+          "Look-at",
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65217,
+      "baseId": null,
+      "fields": {
+        "name": "The Horn of the Quiet",
+        "desc": "It is as long as two people lying down. It takes one breath from each side to sound it.",
+        "models": [
+          [
+            1008079
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 3,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          "Look-at",
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65218,
+      "baseId": null,
+      "fields": {
+        "name": "Two-name stone",
+        "desc": "Two names, side by side. A thousand years of fingers have worn them down to the same shape.",
+        "models": [
+          [
+            1008080
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 2,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          "Read",
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65219,
+      "baseId": null,
+      "fields": {
+        "name": "Carved stump",
+        "desc": "Tallies. Lines of five, all the way round, and all the way down into the roots.",
+        "models": [
+          [
+            1008081
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          "Read",
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65220,
+      "baseId": null,
+      "fields": {
+        "name": "Hollow root",
+        "desc": "Somebody has kept this dry for a very long time.",
+        "models": [
+          [
+            1008082
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          "Reach-in",
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65221,
+      "baseId": null,
+      "fields": {
+        "name": "Archery target",
+        "desc": "All the holes are in the middle. There is only one hole.",
+        "models": [
+          [
+            1008083
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65222,
+      "baseId": null,
+      "fields": {
+        "name": "Snare",
+        "desc": "A loop of silver thread under the leaves. You nearly didn't see it.",
+        "models": [
+          [
+            1008084
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 40,
+        "contrast": 10,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          "Disarm",
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65223,
+      "baseId": null,
+      "fields": {
+        "name": "Spring stakes",
+        "desc": "Sharpened boughs, bent back and tied. One end of the string is under your foot.",
+        "models": [
+          [
+            1008085
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          "Disarm",
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65224,
+      "baseId": null,
+      "fields": {
+        "name": "Moonwell",
+        "desc": "The moon is in it, even at noon.",
+        "models": [
+          [
+            1008086
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 3,
+        "sizeY": 3,
+        "ambient": 40,
+        "contrast": 10,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          "Drink-from",
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65225,
+      "baseId": null,
+      "fields": {
+        "name": "War horn",
+        "desc": "For the ordinary kind of morning.",
+        "models": [
+          [
+            1008087
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65226,
+      "baseId": null,
+      "fields": {
+        "name": "Old arch",
+        "desc": "It is older than either side. Both have carved their sign into it. Both signs are on top of something else.",
+        "models": [
+          [
+            1008088
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 4,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          "Study",
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65227,
+      "baseId": null,
+      "fields": {
+        "name": "Leafsilver",
+        "desc": "It grows where a Silverbough fell, they say. It grows everywhere.",
+        "models": [
+          [
+            1008089
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 44,
+        "contrast": 10,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          "Pick",
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65228,
+      "baseId": null,
+      "fields": {
+        "name": "Duskbloom",
+        "desc": "It opens for the moon, and for anybody who sits still.",
+        "models": [
+          [
+            1008090
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 44,
+        "contrast": 10,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          "Pick",
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65229,
+      "baseId": null,
+      "fields": {
+        "name": "Quietcup",
+        "desc": "White, with a little rain in it. Both sides wear one for the truce.",
+        "models": [
+          [
+            1008091
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 44,
+        "contrast": 10,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          "Pick",
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65230,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008092
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 30,
+        "contrast": 12,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65231,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008093
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 3,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65232,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008094
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 2,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65233,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008095
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65234,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008096
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 2,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65235,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008097
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65236,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008098
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65237,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008099
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 3,
+        "sizeY": 2,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 0,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65238,
+      "baseId": null,
+      "fields": {
+        "name": "Chest",
+        "desc": "Arrowheads, a comb, and a child's shoe that is older than most kingdoms.",
+        "models": [
+          [
+            1008100
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65239,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008101
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 44,
+        "contrast": 16,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65240,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008102
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 2,
+        "sizeY": 1,
+        "ambient": 34,
+        "contrast": 18,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 0,
+        "actions": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65241,
+      "baseId": null,
+      "fields": {
+        "name": "Bookcase",
+        "desc": "The history of the war. It stops every few pages, and starts again in another hand.",
+        "models": [
+          [
+            1008103
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": true,
+        "isInteractive": 1,
+        "actions": [
+          "Search",
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65242,
+      "baseId": null,
+      "fields": {
+        "name": "Bank booth",
+        "desc": "Neither side will rob it. Neither side trusts the other to believe that.",
+        "models": [
+          [
+            1008104
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          "Bank",
+          "Collect",
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65243,
+      "baseId": null,
+      "fields": {
+        "name": "Range",
+        "desc": "Soup of leaves. It is better than it sounds.",
+        "models": [
+          [
+            1008105
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 2,
+        "sizeY": 1,
+        "ambient": 34,
+        "contrast": 18,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          "Cook",
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65244,
+      "baseId": null,
+      "fields": {
+        "name": "Furnace",
+        "desc": "It burns without smoke. Smoke tells people where you live.",
+        "models": [
+          [
+            1008106
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 2,
+        "sizeY": 2,
+        "ambient": 34,
+        "contrast": 18,
+        "clipType": 2,
+        "blocksProjectile": true,
+        "isInteractive": 1,
+        "actions": [
+          "Smelt",
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65245,
+      "baseId": null,
+      "fields": {
+        "name": "Anvil",
+        "desc": "The hammer is wrapped in cloth.",
+        "models": [
+          [
+            1008107
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          "Smith",
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65246,
+      "baseId": null,
+      "fields": {
+        "name": "Loom",
+        "desc": "Half a cloak, in a green that you lose when you look away.",
+        "models": [
+          [
+            1008108
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 2,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          "Look-at",
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65247,
+      "baseId": null,
+      "fields": {
+        "name": "Desk",
+        "desc": "Everything on it is in straight lines.",
+        "models": [
+          [
+            1008109
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 2,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          "Read",
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65248,
+      "baseId": null,
+      "fields": {
+        "name": "Bed",
+        "desc": "Clean linen.",
+        "models": [
+          [
+            1008110
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 1,
+        "sizeY": 2,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
+        "blocksProjectile": false,
+        "isInteractive": 1,
+        "actions": [
+          "Look-at",
+          null,
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    {
+      "kind": "loc",
+      "id": 65249,
+      "baseId": null,
+      "fields": {
+        "name": "null",
+        "models": [
+          [
+            1008111
+          ]
+        ],
+        "types": [
+          10
+        ],
+        "sizeX": 2,
+        "sizeY": 1,
+        "ambient": 22,
+        "contrast": 22,
+        "clipType": 2,
         "blocksProjectile": false,
         "isInteractive": 0,
         "actions": [
@@ -42483,6 +46893,1217 @@
         "isClickable": true,
         "isClipped": true
       }
+    },
+    {
+      "kind": "npc",
+      "id": 60641,
+      "baseId": null,
+      "fields": {
+        "name": "Pell Marrow",
+        "desc": "A pedlar from Harrowfield way. Both sides shoot at them, but only on weekdays.",
+        "modelIds": [
+          1000736
+        ],
+        "size": 1,
+        "combatLevel": 0,
+        "actions": [
+          "Talk-to",
+          null,
+          "Trade",
+          null,
+          null
+        ],
+        "chatheadModelIds": [
+          1002236
+        ],
+        "idleSeqId": 50444,
+        "walkSeqId": 50445,
+        "attackLevel": 1,
+        "strengthLevel": 1,
+        "defenceLevel": 1,
+        "rangedLevel": 1,
+        "magicLevel": 1,
+        "hitpoints": 3,
+        "ambient": 20,
+        "contrast": 24,
+        "widthScale": 128,
+        "heightScale": 128,
+        "spawnDirection": 6,
+        "rotationSpeed": 32,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60642,
+      "baseId": null,
+      "fields": {
+        "name": "Silverbough blade",
+        "desc": "They fence the way other people breathe. They are looking at your feet.",
+        "modelIds": [
+          1000737
+        ],
+        "size": 1,
+        "combatLevel": 96,
+        "actions": [
+          null,
+          "Attack",
+          null,
+          null,
+          null
+        ],
+        "idleSeqId": 51564,
+        "walkSeqId": 51565,
+        "attackLevel": 83,
+        "strengthLevel": 83,
+        "defenceLevel": 71,
+        "rangedLevel": 1,
+        "magicLevel": 1,
+        "hitpoints": 85,
+        "ambient": 22,
+        "contrast": 24,
+        "widthScale": 138,
+        "heightScale": 138,
+        "spawnDirection": 6,
+        "rotationSpeed": 32,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60643,
+      "baseId": null,
+      "fields": {
+        "name": "Silverbough bow",
+        "desc": "You see the bow first, then a green cloak, and then, if they like you, a face.",
+        "modelIds": [
+          1000738
+        ],
+        "size": 1,
+        "combatLevel": 92,
+        "actions": [
+          null,
+          "Attack",
+          null,
+          null,
+          null
+        ],
+        "idleSeqId": 51564,
+        "walkSeqId": 51565,
+        "attackLevel": 80,
+        "strengthLevel": 80,
+        "defenceLevel": 68,
+        "rangedLevel": 80,
+        "magicLevel": 1,
+        "hitpoints": 82,
+        "ambient": 22,
+        "contrast": 24,
+        "widthScale": 138,
+        "heightScale": 138,
+        "spawnDirection": 6,
+        "rotationSpeed": 32,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60644,
+      "baseId": null,
+      "fields": {
+        "name": "Leafdancer",
+        "desc": "Two blades, no shield and no helmet. Nobody has ever been near enough to ask whether that's wise.",
+        "modelIds": [
+          1000739
+        ],
+        "size": 1,
+        "combatLevel": 128,
+        "actions": [
+          null,
+          "Attack",
+          null,
+          null,
+          null
+        ],
+        "idleSeqId": 51564,
+        "walkSeqId": 51565,
+        "attackLevel": 111,
+        "strengthLevel": 111,
+        "defenceLevel": 94,
+        "rangedLevel": 1,
+        "magicLevel": 1,
+        "hitpoints": 113,
+        "ambient": 22,
+        "contrast": 24,
+        "widthScale": 144,
+        "heightScale": 144,
+        "spawnDirection": 6,
+        "rotationSpeed": 32,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60645,
+      "baseId": null,
+      "fields": {
+        "name": "Duskbloom moonmage",
+        "desc": "They have drawn a circle round your shadow already.",
+        "modelIds": [
+          1000740
+        ],
+        "size": 1,
+        "combatLevel": 96,
+        "actions": [
+          null,
+          "Attack",
+          null,
+          null,
+          null
+        ],
+        "idleSeqId": 51564,
+        "walkSeqId": 51565,
+        "attackLevel": 83,
+        "strengthLevel": 83,
+        "defenceLevel": 71,
+        "rangedLevel": 1,
+        "magicLevel": 83,
+        "hitpoints": 85,
+        "ambient": 22,
+        "contrast": 24,
+        "widthScale": 138,
+        "heightScale": 138,
+        "spawnDirection": 6,
+        "rotationSpeed": 32,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60646,
+      "baseId": null,
+      "fields": {
+        "name": "Duskbloom nightbow",
+        "desc": "A white hood among white trees. You were looking straight at them.",
+        "modelIds": [
+          1000741
+        ],
+        "size": 1,
+        "combatLevel": 92,
+        "actions": [
+          null,
+          "Attack",
+          null,
+          null,
+          null
+        ],
+        "idleSeqId": 51564,
+        "walkSeqId": 51565,
+        "attackLevel": 80,
+        "strengthLevel": 80,
+        "defenceLevel": 68,
+        "rangedLevel": 80,
+        "magicLevel": 1,
+        "hitpoints": 82,
+        "ambient": 22,
+        "contrast": 24,
+        "widthScale": 138,
+        "heightScale": 138,
+        "spawnDirection": 6,
+        "rotationSpeed": 32,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60647,
+      "baseId": null,
+      "fields": {
+        "name": "Duskbloom siegeweaver",
+        "desc": "There is a hill in the south with a hole through it. That was a warning.",
+        "modelIds": [
+          1000742
+        ],
+        "size": 1,
+        "combatLevel": 128,
+        "actions": [
+          null,
+          "Attack",
+          null,
+          null,
+          null
+        ],
+        "idleSeqId": 51564,
+        "walkSeqId": 51565,
+        "attackLevel": 111,
+        "strengthLevel": 111,
+        "defenceLevel": 94,
+        "rangedLevel": 1,
+        "magicLevel": 111,
+        "hitpoints": 113,
+        "ambient": 22,
+        "contrast": 24,
+        "widthScale": 146,
+        "heightScale": 146,
+        "spawnDirection": 6,
+        "rotationSpeed": 32,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60648,
+      "baseId": null,
+      "fields": {
+        "name": "Captain Orrivane",
+        "desc": "Captain of the Leaf Gate. He has been on duty for two hundred and eleven years, and it shows only in the jokes.",
+        "modelIds": [
+          1000743
+        ],
+        "size": 1,
+        "combatLevel": 0,
+        "actions": [
+          "Talk-to",
+          null,
+          null,
+          null,
+          null
+        ],
+        "chatheadModelIds": [
+          1002243
+        ],
+        "idleSeqId": 51564,
+        "walkSeqId": 51565,
+        "attackLevel": 1,
+        "strengthLevel": 1,
+        "defenceLevel": 1,
+        "rangedLevel": 1,
+        "magicLevel": 1,
+        "hitpoints": 3,
+        "ambient": 22,
+        "contrast": 24,
+        "widthScale": 138,
+        "heightScale": 138,
+        "spawnDirection": 6,
+        "rotationSpeed": 32,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60649,
+      "baseId": null,
+      "fields": {
+        "name": "Tessaly Reed",
+        "desc": "Quartermaster. She knows where every arrow is. She'd like four of them back from you.",
+        "modelIds": [
+          1000744
+        ],
+        "size": 1,
+        "combatLevel": 0,
+        "actions": [
+          "Talk-to",
+          null,
+          "Trade",
+          null,
+          null
+        ],
+        "chatheadModelIds": [
+          1002244
+        ],
+        "idleSeqId": 51564,
+        "walkSeqId": 51565,
+        "attackLevel": 1,
+        "strengthLevel": 1,
+        "defenceLevel": 1,
+        "rangedLevel": 1,
+        "magicLevel": 1,
+        "hitpoints": 3,
+        "ambient": 22,
+        "contrast": 24,
+        "widthScale": 138,
+        "heightScale": 138,
+        "spawnDirection": 6,
+        "rotationSpeed": 32,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60650,
+      "baseId": null,
+      "fields": {
+        "name": "Old Halewin",
+        "desc": "Nine hundred and forty. He carves a line for every day he didn't lose anybody. The stump isn't full.",
+        "modelIds": [
+          1000745
+        ],
+        "size": 1,
+        "combatLevel": 0,
+        "actions": [
+          "Talk-to",
+          null,
+          null,
+          null,
+          null
+        ],
+        "chatheadModelIds": [
+          1002245
+        ],
+        "idleSeqId": 51564,
+        "walkSeqId": 51565,
+        "attackLevel": 1,
+        "strengthLevel": 1,
+        "defenceLevel": 1,
+        "rangedLevel": 1,
+        "magicLevel": 1,
+        "hitpoints": 3,
+        "ambient": 22,
+        "contrast": 24,
+        "widthScale": 138,
+        "heightScale": 138,
+        "spawnDirection": 6,
+        "rotationSpeed": 32,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60651,
+      "baseId": null,
+      "fields": {
+        "name": "Vespine",
+        "desc": "Warden of the Moon Gate. Her smile is small, white and completely accurate.",
+        "modelIds": [
+          1000746
+        ],
+        "size": 1,
+        "combatLevel": 0,
+        "actions": [
+          "Talk-to",
+          null,
+          null,
+          null,
+          null
+        ],
+        "chatheadModelIds": [
+          1002246
+        ],
+        "idleSeqId": 51564,
+        "walkSeqId": 51565,
+        "attackLevel": 1,
+        "strengthLevel": 1,
+        "defenceLevel": 1,
+        "rangedLevel": 1,
+        "magicLevel": 1,
+        "hitpoints": 3,
+        "ambient": 22,
+        "contrast": 24,
+        "widthScale": 138,
+        "heightScale": 138,
+        "spawnDirection": 6,
+        "rotationSpeed": 32,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60652,
+      "baseId": null,
+      "fields": {
+        "name": "Quillon Ash",
+        "desc": "They sell what the siege doesn't need. The siege needs very little that isn't on fire.",
+        "modelIds": [
+          1000747
+        ],
+        "size": 1,
+        "combatLevel": 0,
+        "actions": [
+          "Talk-to",
+          null,
+          "Trade",
+          null,
+          null
+        ],
+        "chatheadModelIds": [
+          1002247
+        ],
+        "idleSeqId": 51564,
+        "walkSeqId": 51565,
+        "attackLevel": 1,
+        "strengthLevel": 1,
+        "defenceLevel": 1,
+        "rangedLevel": 1,
+        "magicLevel": 1,
+        "hitpoints": 3,
+        "ambient": 22,
+        "contrast": 24,
+        "widthScale": 138,
+        "heightScale": 138,
+        "spawnDirection": 6,
+        "rotationSpeed": 32,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60653,
+      "baseId": null,
+      "fields": {
+        "name": "Loremistress Ennoveth",
+        "desc": "She has read the history of the war to the end eleven times. It keeps getting longer.",
+        "modelIds": [
+          1000748
+        ],
+        "size": 1,
+        "combatLevel": 0,
+        "actions": [
+          "Talk-to",
+          null,
+          null,
+          null,
+          null
+        ],
+        "chatheadModelIds": [
+          1002248
+        ],
+        "idleSeqId": 51564,
+        "walkSeqId": 51565,
+        "attackLevel": 1,
+        "strengthLevel": 1,
+        "defenceLevel": 1,
+        "rangedLevel": 1,
+        "magicLevel": 1,
+        "hitpoints": 3,
+        "ambient": 22,
+        "contrast": 24,
+        "widthScale": 138,
+        "heightScale": 138,
+        "spawnDirection": 6,
+        "rotationSpeed": 32,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60654,
+      "baseId": null,
+      "fields": {
+        "name": "Aspen",
+        "desc": "They keep the horn and the field. Half of them is from each side, and neither half may carry a weapon.",
+        "modelIds": [
+          1000749
+        ],
+        "size": 1,
+        "combatLevel": 0,
+        "actions": [
+          "Talk-to",
+          null,
+          null,
+          null,
+          null
+        ],
+        "chatheadModelIds": [
+          1002249
+        ],
+        "idleSeqId": 51564,
+        "walkSeqId": 51565,
+        "attackLevel": 1,
+        "strengthLevel": 1,
+        "defenceLevel": 1,
+        "rangedLevel": 1,
+        "magicLevel": 1,
+        "hitpoints": 3,
+        "ambient": 22,
+        "contrast": 24,
+        "widthScale": 138,
+        "heightScale": 138,
+        "spawnDirection": 6,
+        "rotationSpeed": 32,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60655,
+      "baseId": null,
+      "fields": {
+        "name": "Sael",
+        "desc": "They look like somebody who has just been called in from the garden.",
+        "modelIds": [
+          1000750
+        ],
+        "size": 1,
+        "combatLevel": 0,
+        "actions": [
+          "Talk-to",
+          null,
+          null,
+          null,
+          null
+        ],
+        "chatheadModelIds": [
+          1002250
+        ],
+        "idleSeqId": 51564,
+        "walkSeqId": 51565,
+        "attackLevel": 1,
+        "strengthLevel": 1,
+        "defenceLevel": 1,
+        "rangedLevel": 1,
+        "magicLevel": 1,
+        "hitpoints": 3,
+        "ambient": 60,
+        "contrast": 8,
+        "widthScale": 138,
+        "heightScale": 138,
+        "spawnDirection": 6,
+        "rotationSpeed": 32,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60656,
+      "baseId": null,
+      "fields": {
+        "name": "Ithrenn, First Blade",
+        "desc": "They lead the Silverbough. They wear one white glove, and have for a thousand years.",
+        "modelIds": [
+          1000751
+        ],
+        "size": 1,
+        "combatLevel": 344,
+        "actions": [
+          "Talk-to",
+          "Attack",
+          null,
+          null,
+          null
+        ],
+        "idleSeqId": 51580,
+        "walkSeqId": 51581,
+        "attackLevel": 299,
+        "strengthLevel": 299,
+        "defenceLevel": 254,
+        "rangedLevel": 1,
+        "magicLevel": 1,
+        "hitpoints": 488,
+        "ambient": 24,
+        "contrast": 24,
+        "widthScale": 166,
+        "heightScale": 166,
+        "spawnDirection": 6,
+        "rotationSpeed": 32,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60657,
+      "baseId": null,
+      "fields": {
+        "name": "Ithrenn",
+        "desc": "They lead the Silverbough. The white glove is very old, and very clean.",
+        "modelIds": [
+          1000752
+        ],
+        "size": 1,
+        "combatLevel": 0,
+        "actions": [
+          "Talk-to",
+          null,
+          null,
+          null,
+          null
+        ],
+        "chatheadModelIds": [
+          1002252
+        ],
+        "idleSeqId": 51580,
+        "walkSeqId": 51581,
+        "attackLevel": 1,
+        "strengthLevel": 1,
+        "defenceLevel": 1,
+        "rangedLevel": 1,
+        "magicLevel": 1,
+        "hitpoints": 3,
+        "ambient": 24,
+        "contrast": 24,
+        "widthScale": 158,
+        "heightScale": 158,
+        "spawnDirection": 6,
+        "rotationSpeed": 32,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60658,
+      "baseId": null,
+      "fields": {
+        "name": "Maevara, Moonspeaker",
+        "desc": "She leads the Duskbloom. One white glove, a thousand years old. The other hand is always cold.",
+        "modelIds": [
+          1000753
+        ],
+        "size": 1,
+        "combatLevel": 344,
+        "actions": [
+          "Talk-to",
+          "Attack",
+          null,
+          null,
+          null
+        ],
+        "idleSeqId": 51580,
+        "walkSeqId": 51581,
+        "attackLevel": 299,
+        "strengthLevel": 299,
+        "defenceLevel": 254,
+        "rangedLevel": 1,
+        "magicLevel": 299,
+        "hitpoints": 488,
+        "ambient": 24,
+        "contrast": 24,
+        "widthScale": 166,
+        "heightScale": 166,
+        "spawnDirection": 6,
+        "rotationSpeed": 32,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60659,
+      "baseId": null,
+      "fields": {
+        "name": "Maevara",
+        "desc": "She leads the Duskbloom. She is holding very still.",
+        "modelIds": [
+          1000754
+        ],
+        "size": 1,
+        "combatLevel": 0,
+        "actions": [
+          "Talk-to",
+          null,
+          null,
+          null,
+          null
+        ],
+        "chatheadModelIds": [
+          1002254
+        ],
+        "idleSeqId": 51580,
+        "walkSeqId": 51581,
+        "attackLevel": 1,
+        "strengthLevel": 1,
+        "defenceLevel": 1,
+        "rangedLevel": 1,
+        "magicLevel": 1,
+        "hitpoints": 3,
+        "ambient": 24,
+        "contrast": 24,
+        "widthScale": 158,
+        "heightScale": 158,
+        "spawnDirection": 6,
+        "rotationSpeed": 32,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60660,
+      "baseId": null,
+      "fields": {
+        "name": "Grave moth",
+        "desc": "It has a face on each wing. They are different faces.",
+        "modelIds": [
+          1000755
+        ],
+        "size": 1,
+        "combatLevel": 62,
+        "actions": [
+          null,
+          "Attack",
+          null,
+          null,
+          null
+        ],
+        "idleSeqId": 51596,
+        "walkSeqId": 51597,
+        "attackLevel": 54,
+        "strengthLevel": 54,
+        "defenceLevel": 46,
+        "rangedLevel": 1,
+        "magicLevel": 1,
+        "hitpoints": 55,
+        "ambient": 34,
+        "contrast": 16,
+        "widthScale": 150,
+        "heightScale": 150,
+        "spawnDirection": 6,
+        "rotationSpeed": 32,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60661,
+      "baseId": null,
+      "fields": {
+        "name": "Briar lynx",
+        "desc": "It grew its coat from what it slept in. It has been watching you from the last bush, which was also it.",
+        "modelIds": [
+          1000756
+        ],
+        "size": 1,
+        "combatLevel": 84,
+        "actions": [
+          null,
+          "Attack",
+          null,
+          null,
+          null
+        ],
+        "idleSeqId": 51612,
+        "walkSeqId": 51613,
+        "attackLevel": 73,
+        "strengthLevel": 73,
+        "defenceLevel": 62,
+        "rangedLevel": 1,
+        "magicLevel": 1,
+        "hitpoints": 74,
+        "ambient": 22,
+        "contrast": 24,
+        "widthScale": 164,
+        "heightScale": 164,
+        "spawnDirection": 6,
+        "rotationSpeed": 32,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60662,
+      "baseId": null,
+      "fields": {
+        "name": "Rootwalker",
+        "desc": "Somebody buried a great many people under one tree, and the tree took it to heart.",
+        "modelIds": [
+          1000757
+        ],
+        "size": 2,
+        "combatLevel": 118,
+        "actions": [
+          null,
+          "Attack",
+          null,
+          null,
+          null
+        ],
+        "idleSeqId": 51628,
+        "walkSeqId": 51629,
+        "attackLevel": 103,
+        "strengthLevel": 103,
+        "defenceLevel": 88,
+        "rangedLevel": 1,
+        "magicLevel": 1,
+        "hitpoints": 117,
+        "ambient": 18,
+        "contrast": 28,
+        "widthScale": 170,
+        "heightScale": 170,
+        "spawnDirection": 6,
+        "rotationSpeed": 32,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60663,
+      "baseId": null,
+      "fields": {
+        "name": "Truce",
+        "desc": "One silver antler, one violet. It won't choose, and it follows you because you didn't either.",
+        "modelIds": [
+          1000758
+        ],
+        "size": 1,
+        "combatLevel": 0,
+        "actions": [
+          "Talk-to",
+          null,
+          "Pick-up",
+          null,
+          null
+        ],
+        "idleSeqId": 51644,
+        "walkSeqId": 51645,
+        "attackLevel": 1,
+        "strengthLevel": 1,
+        "defenceLevel": 1,
+        "rangedLevel": 1,
+        "magicLevel": 1,
+        "hitpoints": 3,
+        "ambient": 32,
+        "contrast": 18,
+        "widthScale": 118,
+        "heightScale": 118,
+        "spawnDirection": 6,
+        "rotationSpeed": 32,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60664,
+      "baseId": null,
+      "fields": {
+        "name": "Silverbough fighter",
+        "desc": "Resting. The sword is within reach. So is the bow, and so are you.",
+        "modelIds": [
+          1000759
+        ],
+        "size": 1,
+        "combatLevel": 0,
+        "actions": [
+          "Talk-to",
+          null,
+          null,
+          null,
+          null
+        ],
+        "chatheadModelIds": [
+          1002259
+        ],
+        "idleSeqId": 51564,
+        "walkSeqId": 51565,
+        "attackLevel": 1,
+        "strengthLevel": 1,
+        "defenceLevel": 1,
+        "rangedLevel": 1,
+        "magicLevel": 1,
+        "hitpoints": 3,
+        "ambient": 22,
+        "contrast": 24,
+        "widthScale": 138,
+        "heightScale": 138,
+        "spawnDirection": 6,
+        "rotationSpeed": 32,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60665,
+      "baseId": null,
+      "fields": {
+        "name": "Silverbough fighter",
+        "desc": "Counting arrows. They count you as well.",
+        "modelIds": [
+          1000760
+        ],
+        "size": 1,
+        "combatLevel": 0,
+        "actions": [
+          "Talk-to",
+          null,
+          null,
+          null,
+          null
+        ],
+        "chatheadModelIds": [
+          1002260
+        ],
+        "idleSeqId": 51564,
+        "walkSeqId": 51565,
+        "attackLevel": 1,
+        "strengthLevel": 1,
+        "defenceLevel": 1,
+        "rangedLevel": 1,
+        "magicLevel": 1,
+        "hitpoints": 3,
+        "ambient": 22,
+        "contrast": 24,
+        "widthScale": 138,
+        "heightScale": 138,
+        "spawnDirection": 6,
+        "rotationSpeed": 32,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60666,
+      "baseId": null,
+      "fields": {
+        "name": "Duskbloom fighter",
+        "desc": "Resting, with their eyes open.",
+        "modelIds": [
+          1000761
+        ],
+        "size": 1,
+        "combatLevel": 0,
+        "actions": [
+          "Talk-to",
+          null,
+          null,
+          null,
+          null
+        ],
+        "chatheadModelIds": [
+          1002261
+        ],
+        "idleSeqId": 51564,
+        "walkSeqId": 51565,
+        "attackLevel": 1,
+        "strengthLevel": 1,
+        "defenceLevel": 1,
+        "rangedLevel": 1,
+        "magicLevel": 1,
+        "hitpoints": 3,
+        "ambient": 22,
+        "contrast": 24,
+        "widthScale": 138,
+        "heightScale": 138,
+        "spawnDirection": 6,
+        "rotationSpeed": 32,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60667,
+      "baseId": null,
+      "fields": {
+        "name": "Duskbloom fighter",
+        "desc": "They are mending a hood. There is a hole in it, front and back.",
+        "modelIds": [
+          1000762
+        ],
+        "size": 1,
+        "combatLevel": 0,
+        "actions": [
+          "Talk-to",
+          null,
+          null,
+          null,
+          null
+        ],
+        "chatheadModelIds": [
+          1002262
+        ],
+        "idleSeqId": 51564,
+        "walkSeqId": 51565,
+        "attackLevel": 1,
+        "strengthLevel": 1,
+        "defenceLevel": 1,
+        "rangedLevel": 1,
+        "magicLevel": 1,
+        "hitpoints": 3,
+        "ambient": 22,
+        "contrast": 24,
+        "widthScale": 138,
+        "heightScale": 138,
+        "spawnDirection": 6,
+        "rotationSpeed": 32,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60668,
+      "baseId": null,
+      "fields": {
+        "name": "Mender of Mournmere",
+        "desc": "They mend both sides, in the same room, with the same thread. They have killed, too. They don't bring it to work.",
+        "modelIds": [
+          1000763
+        ],
+        "size": 1,
+        "combatLevel": 0,
+        "actions": [
+          "Talk-to",
+          null,
+          null,
+          null,
+          null
+        ],
+        "chatheadModelIds": [
+          1002263
+        ],
+        "idleSeqId": 51564,
+        "walkSeqId": 51565,
+        "attackLevel": 1,
+        "strengthLevel": 1,
+        "defenceLevel": 1,
+        "rangedLevel": 1,
+        "magicLevel": 1,
+        "hitpoints": 3,
+        "ambient": 22,
+        "contrast": 24,
+        "widthScale": 138,
+        "heightScale": 138,
+        "spawnDirection": 6,
+        "rotationSpeed": 32,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 60669,
+      "baseId": null,
+      "fields": {
+        "name": "Keeper of the Linden",
+        "desc": "They sell bread to whoever is hungry, and arrows to whoever isn't.",
+        "modelIds": [
+          1000764
+        ],
+        "size": 1,
+        "combatLevel": 0,
+        "actions": [
+          "Talk-to",
+          null,
+          "Trade",
+          null,
+          null
+        ],
+        "chatheadModelIds": [
+          1002264
+        ],
+        "idleSeqId": 51564,
+        "walkSeqId": 51565,
+        "attackLevel": 1,
+        "strengthLevel": 1,
+        "defenceLevel": 1,
+        "rangedLevel": 1,
+        "magicLevel": 1,
+        "hitpoints": 3,
+        "ambient": 22,
+        "contrast": 24,
+        "widthScale": 138,
+        "heightScale": 138,
+        "spawnDirection": 6,
+        "rotationSpeed": 32,
+        "isVisible": false,
+        "drawMapDot": true,
+        "isInteractable": true,
+        "isClickable": true,
+        "isClipped": true
+      }
     }
   ],
   "assets": [
@@ -50160,6 +55781,294 @@
     },
     {
       "kind": "animation",
+      "id": 51564,
+      "name": "library_elf_idle",
+      "file": "animation/8ac5e264a3641bdfd089065601fb850a",
+      "hash": "8ac5e264a3641bdfd089065601fb850a",
+      "size": 1891,
+      "frames": 16,
+      "framemaps": [
+        30579
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51565,
+      "name": "library_elf_walk",
+      "file": "animation/50eca184707ef755373090c72e6459bc",
+      "hash": "50eca184707ef755373090c72e6459bc",
+      "size": 2100,
+      "frames": 15,
+      "framemaps": [
+        30579
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51566,
+      "name": "library_elf_block",
+      "file": "animation/f58de6c2a1aa77c3682dab64f62dea25",
+      "hash": "f58de6c2a1aa77c3682dab64f62dea25",
+      "size": 1142,
+      "frames": 8,
+      "framemaps": [
+        30579
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51567,
+      "name": "library_elf_death",
+      "file": "animation/fc466fc4ab33b92d26ed9c91c8d51f9d",
+      "hash": "fc466fc4ab33b92d26ed9c91c8d51f9d",
+      "size": 2882,
+      "frames": 22,
+      "framemaps": [
+        30579
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51568,
+      "name": "library_elf_swing",
+      "file": "animation/a9441a7b14626ca73a85b7fb123e0777",
+      "hash": "a9441a7b14626ca73a85b7fb123e0777",
+      "size": 1882,
+      "frames": 14,
+      "framemaps": [
+        30579
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51569,
+      "name": "library_elf_stab",
+      "file": "animation/3e05429fae836d3fc3abac02eed8c2f5",
+      "hash": "3e05429fae836d3fc3abac02eed8c2f5",
+      "size": 1714,
+      "frames": 13,
+      "framemaps": [
+        30579
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51570,
+      "name": "library_elf_slam",
+      "file": "animation/4d578ec5c63b82b50b898b16ce484c97",
+      "hash": "4d578ec5c63b82b50b898b16ce484c97",
+      "size": 2230,
+      "frames": 18,
+      "framemaps": [
+        30579
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51571,
+      "name": "library_elf_cast",
+      "file": "animation/dcccee37a280a5b0d6eb84afac86742e",
+      "hash": "dcccee37a280a5b0d6eb84afac86742e",
+      "size": 2112,
+      "frames": 16,
+      "framemaps": [
+        30579
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51572,
+      "name": "library_elf_shoot",
+      "file": "animation/cbd3f94e20a8de6b61fa507a765ffe5e",
+      "hash": "cbd3f94e20a8de6b61fa507a765ffe5e",
+      "size": 2012,
+      "frames": 16,
+      "framemaps": [
+        30579
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51577,
+      "name": "library_elf_invoke",
+      "file": "animation/22488c5f7aa0390ec59d22362057ba94",
+      "hash": "22488c5f7aa0390ec59d22362057ba94",
+      "size": 2700,
+      "frames": 22,
+      "framemaps": [
+        30579
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51578,
+      "name": "library_elf_dance",
+      "file": "animation/57c96999b5a03b978c220e4b0d0bef28",
+      "hash": "57c96999b5a03b978c220e4b0d0bef28",
+      "size": 10759,
+      "frames": 84,
+      "framemaps": [
+        30579
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51579,
+      "name": "library_elf_still",
+      "file": "animation/cae552890051fae2982c33fd0472d8c6",
+      "hash": "cae552890051fae2982c33fd0472d8c6",
+      "size": 363,
+      "frames": 1,
+      "framemaps": [
+        30579
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51580,
+      "name": "library_elflord_idle",
+      "file": "animation/512ef7a7d164f2a1bdac554ddf656683",
+      "hash": "512ef7a7d164f2a1bdac554ddf656683",
+      "size": 1891,
+      "frames": 16,
+      "framemaps": [
+        30580
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51581,
+      "name": "library_elflord_walk",
+      "file": "animation/7a3cc1fd60c3ba40e7c305ca836a8d79",
+      "hash": "7a3cc1fd60c3ba40e7c305ca836a8d79",
+      "size": 2348,
+      "frames": 17,
+      "framemaps": [
+        30580
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51582,
+      "name": "library_elflord_block",
+      "file": "animation/d3ea9d1f3dae7a36078dfd0ebbdc800b",
+      "hash": "d3ea9d1f3dae7a36078dfd0ebbdc800b",
+      "size": 1142,
+      "frames": 8,
+      "framemaps": [
+        30580
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51583,
+      "name": "library_elflord_death",
+      "file": "animation/cb98f13815985b380df8b8d08181266f",
+      "hash": "cb98f13815985b380df8b8d08181266f",
+      "size": 2882,
+      "frames": 22,
+      "framemaps": [
+        30580
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51584,
+      "name": "library_elflord_swing",
+      "file": "animation/9b3662e5e92bea726f25b87cc7c1a27a",
+      "hash": "9b3662e5e92bea726f25b87cc7c1a27a",
+      "size": 1882,
+      "frames": 14,
+      "framemaps": [
+        30580
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51585,
+      "name": "library_elflord_stab",
+      "file": "animation/bf9e20bf7960bba318ce75014310457b",
+      "hash": "bf9e20bf7960bba318ce75014310457b",
+      "size": 1714,
+      "frames": 13,
+      "framemaps": [
+        30580
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51586,
+      "name": "library_elflord_slam",
+      "file": "animation/3c3c94a9240b840fdcd9da69f12233a7",
+      "hash": "3c3c94a9240b840fdcd9da69f12233a7",
+      "size": 2230,
+      "frames": 18,
+      "framemaps": [
+        30580
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51587,
+      "name": "library_elflord_cast",
+      "file": "animation/a276907cc477d82e1235f3f3e41af095",
+      "hash": "a276907cc477d82e1235f3f3e41af095",
+      "size": 2112,
+      "frames": 16,
+      "framemaps": [
+        30580
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51588,
+      "name": "library_elflord_shoot",
+      "file": "animation/e43ffb78cebecac20ef5bb0178d41970",
+      "hash": "e43ffb78cebecac20ef5bb0178d41970",
+      "size": 2012,
+      "frames": 16,
+      "framemaps": [
+        30580
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51593,
+      "name": "library_elflord_invoke",
+      "file": "animation/cef8fb8ac0929bae127e21eeffccd8d5",
+      "hash": "cef8fb8ac0929bae127e21eeffccd8d5",
+      "size": 2700,
+      "frames": 22,
+      "framemaps": [
+        30580
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51594,
+      "name": "library_elflord_dance",
+      "file": "animation/4141ab9495e10fdbc7c16595399ffad6",
+      "hash": "4141ab9495e10fdbc7c16595399ffad6",
+      "size": 10759,
+      "frames": 84,
+      "framemaps": [
+        30580
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51595,
+      "name": "library_elflord_still",
+      "file": "animation/f460fa757585469282be0ac1de3984c5",
+      "hash": "f460fa757585469282be0ac1de3984c5",
+      "size": 363,
+      "frames": 1,
+      "framemaps": [
+        30580
+      ]
+    },
+    {
+      "kind": "animation",
       "id": 50764,
       "name": "library_crab_idle",
       "file": "animation/266c8f98f46af2c12548962278704890",
@@ -53652,6 +59561,246 @@
     },
     {
       "kind": "animation",
+      "id": 51596,
+      "name": "library_gravemoth_idle",
+      "file": "animation/0e83733b07bc54599a6fbd54c095485c",
+      "hash": "0e83733b07bc54599a6fbd54c095485c",
+      "size": 2339,
+      "frames": 32,
+      "framemaps": [
+        30581
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51597,
+      "name": "library_gravemoth_walk",
+      "file": "animation/2b2da3475bb071e72d8a87948c77b151",
+      "hash": "2b2da3475bb071e72d8a87948c77b151",
+      "size": 1501,
+      "frames": 20,
+      "framemaps": [
+        30581
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51598,
+      "name": "library_gravemoth_block",
+      "file": "animation/d815982ab3a62dc0647a959c52f36d3a",
+      "hash": "d815982ab3a62dc0647a959c52f36d3a",
+      "size": 502,
+      "frames": 7,
+      "framemaps": [
+        30581
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51599,
+      "name": "library_gravemoth_death",
+      "file": "animation/aacb6644fbfd59c31f711f817d4e730d",
+      "hash": "aacb6644fbfd59c31f711f817d4e730d",
+      "size": 1514,
+      "frames": 22,
+      "framemaps": [
+        30581
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51605,
+      "name": "library_gravemoth_bite",
+      "file": "animation/9728aec4be14bc8224977838c4363009",
+      "hash": "9728aec4be14bc8224977838c4363009",
+      "size": 1000,
+      "frames": 14,
+      "framemaps": [
+        30581
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51612,
+      "name": "library_briarlynx_idle",
+      "file": "animation/ae10ee19b659fe559d84570578b5b068",
+      "hash": "ae10ee19b659fe559d84570578b5b068",
+      "size": 2481,
+      "frames": 18,
+      "framemaps": [
+        30582
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51613,
+      "name": "library_briarlynx_walk",
+      "file": "animation/9dee6a2ab3f441d7b10d63ffc4adef3f",
+      "hash": "9dee6a2ab3f441d7b10d63ffc4adef3f",
+      "size": 2534,
+      "frames": 14,
+      "framemaps": [
+        30582
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51614,
+      "name": "library_briarlynx_block",
+      "file": "animation/95b833354700db8726e97826b29d06ad",
+      "hash": "95b833354700db8726e97826b29d06ad",
+      "size": 1372,
+      "frames": 8,
+      "framemaps": [
+        30582
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51615,
+      "name": "library_briarlynx_death",
+      "file": "animation/2df83b3c577de12b8aaf054de649955b",
+      "hash": "2df83b3c577de12b8aaf054de649955b",
+      "size": 3113,
+      "frames": 21,
+      "framemaps": [
+        30582
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51623,
+      "name": "library_briarlynx_rear",
+      "file": "animation/b3dcd9159bf20103f3cc81d09592b422",
+      "hash": "b3dcd9159bf20103f3cc81d09592b422",
+      "size": 2351,
+      "frames": 17,
+      "framemaps": [
+        30582
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51628,
+      "name": "library_rootwalker_idle",
+      "file": "animation/b2d86cbfe1b5b050b4ecf4abf6ebcbcb",
+      "hash": "b2d86cbfe1b5b050b4ecf4abf6ebcbcb",
+      "size": 1971,
+      "frames": 16,
+      "framemaps": [
+        30583
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51629,
+      "name": "library_rootwalker_walk",
+      "file": "animation/6ea93b4828c2af842ea5abb1410c9b90",
+      "hash": "6ea93b4828c2af842ea5abb1410c9b90",
+      "size": 2851,
+      "frames": 20,
+      "framemaps": [
+        30583
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51630,
+      "name": "library_rootwalker_block",
+      "file": "animation/d6f99ea079b6d43d48cbb0f30ceb7941",
+      "hash": "d6f99ea079b6d43d48cbb0f30ceb7941",
+      "size": 1191,
+      "frames": 8,
+      "framemaps": [
+        30583
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51631,
+      "name": "library_rootwalker_death",
+      "file": "animation/85f4eb256bf26708fdd466f1743de2be",
+      "hash": "85f4eb256bf26708fdd466f1743de2be",
+      "size": 3034,
+      "frames": 22,
+      "framemaps": [
+        30583
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51634,
+      "name": "library_rootwalker_slam",
+      "file": "animation/d539dca33658732920426bc6508d4443",
+      "hash": "d539dca33658732920426bc6508d4443",
+      "size": 3528,
+      "frames": 28,
+      "framemaps": [
+        30583
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51644,
+      "name": "library_trucefawn_idle",
+      "file": "animation/885805965a98ae42f56226b118598928",
+      "hash": "885805965a98ae42f56226b118598928",
+      "size": 2337,
+      "frames": 18,
+      "framemaps": [
+        30584
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51645,
+      "name": "library_trucefawn_walk",
+      "file": "animation/4fb003db00ffcd146ab324435e2f53e6",
+      "hash": "4fb003db00ffcd146ab324435e2f53e6",
+      "size": 2352,
+      "frames": 14,
+      "framemaps": [
+        30584
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51646,
+      "name": "library_trucefawn_block",
+      "file": "animation/3205957005b601d365cd00142a2e8832",
+      "hash": "3205957005b601d365cd00142a2e8832",
+      "size": 1302,
+      "frames": 8,
+      "framemaps": [
+        30584
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51647,
+      "name": "library_trucefawn_death",
+      "file": "animation/c5f9eceb6e941ef3facd1126c5ef736c",
+      "hash": "c5f9eceb6e941ef3facd1126c5ef736c",
+      "size": 2960,
+      "frames": 21,
+      "framemaps": [
+        30584
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 51654,
+      "name": "library_trucefawn_ram",
+      "file": "animation/123d73b24a0ca4cbac9317da63fa7e3d",
+      "hash": "123d73b24a0ca4cbac9317da63fa7e3d",
+      "size": 1944,
+      "frames": 14,
+      "framemaps": [
+        30584
+      ]
+    },
+    {
+      "kind": "animation",
       "id": 50476,
       "name": "library_robber_idle",
       "file": "animation/844a3a2dcf7e9c72b40568cb90347443",
@@ -56288,6 +62437,342 @@
     },
     {
       "kind": "model",
+      "id": 1000737,
+      "name": "library/fw_blade",
+      "file": "model/39dcfcaa2e2fc1e7a14eb1bcd38e8efb.dat",
+      "hash": "39dcfcaa2e2fc1e7a14eb1bcd38e8efb",
+      "size": 28736
+    },
+    {
+      "kind": "model",
+      "id": 1000738,
+      "name": "library/fw_bow",
+      "file": "model/098c5cf6f2302f1067442bf6e84360ea.dat",
+      "hash": "098c5cf6f2302f1067442bf6e84360ea",
+      "size": 29702
+    },
+    {
+      "kind": "model",
+      "id": 1000739,
+      "name": "library/fw_dancer",
+      "file": "model/6781176435767297a5c25ac230bd8801.dat",
+      "hash": "6781176435767297a5c25ac230bd8801",
+      "size": 30182
+    },
+    {
+      "kind": "model",
+      "id": 1000740,
+      "name": "library/fw_mage",
+      "file": "model/b74e4daaf47f0085304f88994d27aef4.dat",
+      "hash": "b74e4daaf47f0085304f88994d27aef4",
+      "size": 28706
+    },
+    {
+      "kind": "model",
+      "id": 1000741,
+      "name": "library/fw_night",
+      "file": "model/9f5e71051f06a8bcdef90ee80c4ab185.dat",
+      "hash": "9f5e71051f06a8bcdef90ee80c4ab185",
+      "size": 29695
+    },
+    {
+      "kind": "model",
+      "id": 1000742,
+      "name": "library/fw_weaver",
+      "file": "model/70e9d3dbe995b7a6d746eb0d7143f5fb.dat",
+      "hash": "70e9d3dbe995b7a6d746eb0d7143f5fb",
+      "size": 32424
+    },
+    {
+      "kind": "model",
+      "id": 1002243,
+      "name": "library/fw_orrivane_head",
+      "file": "model/149656f00dc434ec97eb0f74d6d9e76a.dat",
+      "hash": "149656f00dc434ec97eb0f74d6d9e76a",
+      "size": 7489
+    },
+    {
+      "kind": "model",
+      "id": 1000743,
+      "name": "library/fw_orrivane",
+      "file": "model/1017fce12533c3ad205b3fd6c6037b17.dat",
+      "hash": "1017fce12533c3ad205b3fd6c6037b17",
+      "size": 31252
+    },
+    {
+      "kind": "model",
+      "id": 1002244,
+      "name": "library/fw_tessaly_head",
+      "file": "model/1961ae40ce88b058f83873adafd98498.dat",
+      "hash": "1961ae40ce88b058f83873adafd98498",
+      "size": 6957
+    },
+    {
+      "kind": "model",
+      "id": 1000744,
+      "name": "library/fw_tessaly",
+      "file": "model/528c537ffe9e4e7399533537555d4e2d.dat",
+      "hash": "528c537ffe9e4e7399533537555d4e2d",
+      "size": 23721
+    },
+    {
+      "kind": "model",
+      "id": 1002245,
+      "name": "library/fw_halewin_head",
+      "file": "model/099c478f080718c833ad24e6954a289c.dat",
+      "hash": "099c478f080718c833ad24e6954a289c",
+      "size": 6686
+    },
+    {
+      "kind": "model",
+      "id": 1000745,
+      "name": "library/fw_halewin",
+      "file": "model/0fd964f3ee0aaecae9840d2218b4132a.dat",
+      "hash": "0fd964f3ee0aaecae9840d2218b4132a",
+      "size": 29531
+    },
+    {
+      "kind": "model",
+      "id": 1002246,
+      "name": "library/fw_vespine_head",
+      "file": "model/e22208c511888475965d51e055714c71.dat",
+      "hash": "e22208c511888475965d51e055714c71",
+      "size": 7562
+    },
+    {
+      "kind": "model",
+      "id": 1000746,
+      "name": "library/fw_vespine",
+      "file": "model/500941013c38008cec50111f13ff1cb8.dat",
+      "hash": "500941013c38008cec50111f13ff1cb8",
+      "size": 29601
+    },
+    {
+      "kind": "model",
+      "id": 1002247,
+      "name": "library/fw_quillon_head",
+      "file": "model/ebbddf57ea7d590f74c7a95cf28e3020.dat",
+      "hash": "ebbddf57ea7d590f74c7a95cf28e3020",
+      "size": 7010
+    },
+    {
+      "kind": "model",
+      "id": 1000747,
+      "name": "library/fw_quillon",
+      "file": "model/73cb221b13d56ff8f1783446ae9f6e43.dat",
+      "hash": "73cb221b13d56ff8f1783446ae9f6e43",
+      "size": 30202
+    },
+    {
+      "kind": "model",
+      "id": 1002248,
+      "name": "library/fw_ennoveth_head",
+      "file": "model/df4c99782cb92abd4cb24ad2d44143a3.dat",
+      "hash": "df4c99782cb92abd4cb24ad2d44143a3",
+      "size": 7559
+    },
+    {
+      "kind": "model",
+      "id": 1000748,
+      "name": "library/fw_ennoveth",
+      "file": "model/76b277ee4b3f5716aac15516a0f7d130.dat",
+      "hash": "76b277ee4b3f5716aac15516a0f7d130",
+      "size": 29965
+    },
+    {
+      "kind": "model",
+      "id": 1002249,
+      "name": "library/fw_aspen_head",
+      "file": "model/1349cb4f8ba57e1d86157e21823bbe95.dat",
+      "hash": "1349cb4f8ba57e1d86157e21823bbe95",
+      "size": 6607
+    },
+    {
+      "kind": "model",
+      "id": 1000749,
+      "name": "library/fw_aspen",
+      "file": "model/799337fed5d3a61399fd1f3f8f3d5750.dat",
+      "hash": "799337fed5d3a61399fd1f3f8f3d5750",
+      "size": 30328
+    },
+    {
+      "kind": "model",
+      "id": 1002250,
+      "name": "library/fw_sael_head",
+      "file": "model/e75d49de44c1f4c8b27fec8066f3f3dc.dat",
+      "hash": "e75d49de44c1f4c8b27fec8066f3f3dc",
+      "size": 7220
+    },
+    {
+      "kind": "model",
+      "id": 1000750,
+      "name": "library/fw_sael",
+      "file": "model/b4b7028ca4f0b5caf4552d7ca146e8b5.dat",
+      "hash": "b4b7028ca4f0b5caf4552d7ca146e8b5",
+      "size": 27001
+    },
+    {
+      "kind": "model",
+      "id": 1002236,
+      "name": "library/fw_pell_head",
+      "file": "model/b4b23c9122cee6eb438fbbe96e1714f5.dat",
+      "hash": "b4b23c9122cee6eb438fbbe96e1714f5",
+      "size": 8397
+    },
+    {
+      "kind": "model",
+      "id": 1000736,
+      "name": "library/fw_pell",
+      "file": "model/24c157b20ff1eb68b8d17a4e512e69cc.dat",
+      "hash": "24c157b20ff1eb68b8d17a4e512e69cc",
+      "size": 26737
+    },
+    {
+      "kind": "model",
+      "id": 1000751,
+      "name": "library/fw_ithrenn",
+      "file": "model/9bdedbbea3619fea4809437f73780681.dat",
+      "hash": "9bdedbbea3619fea4809437f73780681",
+      "size": 34144
+    },
+    {
+      "kind": "model",
+      "id": 1002252,
+      "name": "library/fw_ithrenn_free_head",
+      "file": "model/6c4ad83d15d3094c80270140ec8d5450.dat",
+      "hash": "6c4ad83d15d3094c80270140ec8d5450",
+      "size": 7991
+    },
+    {
+      "kind": "model",
+      "id": 1000752,
+      "name": "library/fw_ithrenn_free",
+      "file": "model/9bdedbbea3619fea4809437f73780681.dat",
+      "hash": "9bdedbbea3619fea4809437f73780681",
+      "size": 34144
+    },
+    {
+      "kind": "model",
+      "id": 1000753,
+      "name": "library/fw_maevara",
+      "file": "model/847e23bd56c849719fdbe1cfd9d9377d.dat",
+      "hash": "847e23bd56c849719fdbe1cfd9d9377d",
+      "size": 35352
+    },
+    {
+      "kind": "model",
+      "id": 1002254,
+      "name": "library/fw_maevara_free_head",
+      "file": "model/dbcf0b946e638410c69397b35bc65c72.dat",
+      "hash": "dbcf0b946e638410c69397b35bc65c72",
+      "size": 9658
+    },
+    {
+      "kind": "model",
+      "id": 1000754,
+      "name": "library/fw_maevara_free",
+      "file": "model/847e23bd56c849719fdbe1cfd9d9377d.dat",
+      "hash": "847e23bd56c849719fdbe1cfd9d9377d",
+      "size": 35352
+    },
+    {
+      "kind": "model",
+      "id": 1002259,
+      "name": "library/fw_restsilver_head",
+      "file": "model/fc98ae0e98a6037d186dc0d8809a1c62.dat",
+      "hash": "fc98ae0e98a6037d186dc0d8809a1c62",
+      "size": 7626
+    },
+    {
+      "kind": "model",
+      "id": 1000759,
+      "name": "library/fw_restsilver",
+      "file": "model/39dcfcaa2e2fc1e7a14eb1bcd38e8efb.dat",
+      "hash": "39dcfcaa2e2fc1e7a14eb1bcd38e8efb",
+      "size": 28736
+    },
+    {
+      "kind": "model",
+      "id": 1002260,
+      "name": "library/fw_restbow_head",
+      "file": "model/6cd764b61449c31fcc15f28098d25aa2.dat",
+      "hash": "6cd764b61449c31fcc15f28098d25aa2",
+      "size": 9698
+    },
+    {
+      "kind": "model",
+      "id": 1000760,
+      "name": "library/fw_restbow",
+      "file": "model/098c5cf6f2302f1067442bf6e84360ea.dat",
+      "hash": "098c5cf6f2302f1067442bf6e84360ea",
+      "size": 29702
+    },
+    {
+      "kind": "model",
+      "id": 1002261,
+      "name": "library/fw_restdusk_head",
+      "file": "model/0de94ed1036a9e4652446b0e67ab9581.dat",
+      "hash": "0de94ed1036a9e4652446b0e67ab9581",
+      "size": 7469
+    },
+    {
+      "kind": "model",
+      "id": 1000761,
+      "name": "library/fw_restdusk",
+      "file": "model/b74e4daaf47f0085304f88994d27aef4.dat",
+      "hash": "b74e4daaf47f0085304f88994d27aef4",
+      "size": 28706
+    },
+    {
+      "kind": "model",
+      "id": 1002262,
+      "name": "library/fw_restnight_head",
+      "file": "model/ee38afe0370098f953e6ea9c8d06dca5.dat",
+      "hash": "ee38afe0370098f953e6ea9c8d06dca5",
+      "size": 9698
+    },
+    {
+      "kind": "model",
+      "id": 1000762,
+      "name": "library/fw_restnight",
+      "file": "model/9f5e71051f06a8bcdef90ee80c4ab185.dat",
+      "hash": "9f5e71051f06a8bcdef90ee80c4ab185",
+      "size": 29695
+    },
+    {
+      "kind": "model",
+      "id": 1002263,
+      "name": "library/fw_mender_head",
+      "file": "model/86fe57ffe1675e72d7c1ce61bb935eee.dat",
+      "hash": "86fe57ffe1675e72d7c1ce61bb935eee",
+      "size": 7010
+    },
+    {
+      "kind": "model",
+      "id": 1000763,
+      "name": "library/fw_mender",
+      "file": "model/0c598e601600ba252639b6a355b5b735.dat",
+      "hash": "0c598e601600ba252639b6a355b5b735",
+      "size": 25605
+    },
+    {
+      "kind": "model",
+      "id": 1002264,
+      "name": "library/fw_keeper_head",
+      "file": "model/e6d2ac43e8c99013ff56e75c9ccca47b.dat",
+      "hash": "e6d2ac43e8c99013ff56e75c9ccca47b",
+      "size": 6514
+    },
+    {
+      "kind": "model",
+      "id": 1000764,
+      "name": "library/fw_keeper",
+      "file": "model/f7147a7ae9bdda097e6aa525aa483085.dat",
+      "hash": "f7147a7ae9bdda097e6aa525aa483085",
+      "size": 22964
+    },
+    {
+      "kind": "model",
       "id": 1000565,
       "name": "library/wreck_crab",
       "file": "model/26495f418f2784bf47f192429c2d7189.dat",
@@ -56813,6 +63298,38 @@
       "file": "model/2d0c1401cb4155f6bf3e6f86bd484138.dat",
       "hash": "2d0c1401cb4155f6bf3e6f86bd484138",
       "size": 19573
+    },
+    {
+      "kind": "model",
+      "id": 1000755,
+      "name": "library/fw_moth",
+      "file": "model/05756a430f9eaefd27a8d88ee886f421.dat",
+      "hash": "05756a430f9eaefd27a8d88ee886f421",
+      "size": 10015
+    },
+    {
+      "kind": "model",
+      "id": 1000756,
+      "name": "library/fw_lynx",
+      "file": "model/1c84bd6c9f2d51d84656d8436171e62d.dat",
+      "hash": "1c84bd6c9f2d51d84656d8436171e62d",
+      "size": 14048
+    },
+    {
+      "kind": "model",
+      "id": 1000757,
+      "name": "library/fw_root",
+      "file": "model/cb686c161aaff2d9f759fdde6a4feb94.dat",
+      "hash": "cb686c161aaff2d9f759fdde6a4feb94",
+      "size": 16069
+    },
+    {
+      "kind": "model",
+      "id": 1000758,
+      "name": "library/fw_fawn",
+      "file": "model/39840166318396a9e3bdaca73f930dd4.dat",
+      "hash": "39840166318396a9e3bdaca73f930dd4",
+      "size": 9839
     },
     {
       "kind": "model",
@@ -62673,6 +69190,1604 @@
       "size": 5,
       "model": 1007917,
       "animation": 57000
+    },
+    {
+      "kind": "animation",
+      "id": 58000,
+      "name": "faelwyn_fx_burst",
+      "file": "animation/b11f4bc456b4891f9472d8af6070834c",
+      "hash": "b11f4bc456b4891f9472d8af6070834c",
+      "size": 523,
+      "frames": 15,
+      "framemaps": [
+        30717
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 58001,
+      "name": "faelwyn_fx_drift",
+      "file": "animation/31de1cad97ea4ce40c18a6f1ebbbce21",
+      "hash": "31de1cad97ea4ce40c18a6f1ebbbce21",
+      "size": 266,
+      "frames": 10,
+      "framemaps": [
+        30717
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 58002,
+      "name": "faelwyn_fx_fall",
+      "file": "animation/9ebfebe3dc8f918483092249d7332357",
+      "hash": "9ebfebe3dc8f918483092249d7332357",
+      "size": 390,
+      "frames": 15,
+      "framemaps": [
+        30717
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 58003,
+      "name": "faelwyn_fx_linger",
+      "file": "animation/46f049c7e9c8ecb7fb875ce3dfad09fc",
+      "hash": "46f049c7e9c8ecb7fb875ce3dfad09fc",
+      "size": 697,
+      "frames": 30,
+      "framemaps": [
+        30717
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 58004,
+      "name": "faelwyn_fx_mark",
+      "file": "animation/3fdcc22a0d1b8a3013f2a1c831034f84",
+      "hash": "3fdcc22a0d1b8a3013f2a1c831034f84",
+      "size": 502,
+      "frames": 18,
+      "framemaps": [
+        30717
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 58005,
+      "name": "faelwyn_fx_rise",
+      "file": "animation/30d223f525c58708d11eab93092ec5d5",
+      "hash": "30d223f525c58708d11eab93092ec5d5",
+      "size": 517,
+      "frames": 15,
+      "framemaps": [
+        30717
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 58006,
+      "name": "faelwyn_fx_shock",
+      "file": "animation/ee1121a12dae15993e77e19813415931",
+      "hash": "ee1121a12dae15993e77e19813415931",
+      "size": 458,
+      "frames": 15,
+      "framemaps": [
+        30717
+      ]
+    },
+    {
+      "kind": "animation",
+      "id": 58007,
+      "name": "faelwyn_fx_spin",
+      "file": "animation/7afbe497baab0e167efdc192f69153fc",
+      "hash": "7afbe497baab0e167efdc192f69153fc",
+      "size": 275,
+      "frames": 10,
+      "framemaps": [
+        30717
+      ]
+    },
+    {
+      "kind": "model",
+      "id": 1008000,
+      "name": "faelwyn/great_silver",
+      "file": "model/e3d4d825a7f506bf40bb6943b79d3b11.dat",
+      "hash": "e3d4d825a7f506bf40bb6943b79d3b11",
+      "size": 40065
+    },
+    {
+      "kind": "model",
+      "id": 1008001,
+      "name": "faelwyn/great_dusk",
+      "file": "model/8636d80f090775525785443abcdac519.dat",
+      "hash": "8636d80f090775525785443abcdac519",
+      "size": 39995
+    },
+    {
+      "kind": "model",
+      "id": 1008002,
+      "name": "faelwyn/great_pale",
+      "file": "model/d36a25b7fccbf86532528a3f0cab5f38.dat",
+      "hash": "d36a25b7fccbf86532528a3f0cab5f38",
+      "size": 40026
+    },
+    {
+      "kind": "model",
+      "id": 1008003,
+      "name": "faelwyn/plat4_silver",
+      "file": "model/38ad17a0e2549536ac545a37b87198fa.dat",
+      "hash": "38ad17a0e2549536ac545a37b87198fa",
+      "size": 25953
+    },
+    {
+      "kind": "model",
+      "id": 1008004,
+      "name": "faelwyn/rail4_silver0",
+      "file": "model/2f565f2018891792dd0d1e9848e506ed.dat",
+      "hash": "2f565f2018891792dd0d1e9848e506ed",
+      "size": 4234
+    },
+    {
+      "kind": "model",
+      "id": 1008005,
+      "name": "faelwyn/rail4_silver1",
+      "file": "model/13703018d3a3f670024b0f2a1d26d4ca.dat",
+      "hash": "13703018d3a3f670024b0f2a1d26d4ca",
+      "size": 2217
+    },
+    {
+      "kind": "model",
+      "id": 1008006,
+      "name": "faelwyn/rail4_silver2",
+      "file": "model/8f665381182220222cc9f6683eaea413.dat",
+      "hash": "8f665381182220222cc9f6683eaea413",
+      "size": 2214
+    },
+    {
+      "kind": "model",
+      "id": 1008007,
+      "name": "faelwyn/plat5_silver",
+      "file": "model/db3f9b6e9541de45d71be95e98c7d36d.dat",
+      "hash": "db3f9b6e9541de45d71be95e98c7d36d",
+      "size": 30285
+    },
+    {
+      "kind": "model",
+      "id": 1008008,
+      "name": "faelwyn/rail5_silver0",
+      "file": "model/cf86870687120612150f568c5529bd06.dat",
+      "hash": "cf86870687120612150f568c5529bd06",
+      "size": 4230
+    },
+    {
+      "kind": "model",
+      "id": 1008009,
+      "name": "faelwyn/rail5_silver1",
+      "file": "model/4fc1f0881df48d589b3e93d869558cdf.dat",
+      "hash": "4fc1f0881df48d589b3e93d869558cdf",
+      "size": 2222
+    },
+    {
+      "kind": "model",
+      "id": 1008010,
+      "name": "faelwyn/rail5_silver2",
+      "file": "model/67de4ea847fe58d48f6bd851a801eabf.dat",
+      "hash": "67de4ea847fe58d48f6bd851a801eabf",
+      "size": 2216
+    },
+    {
+      "kind": "model",
+      "id": 1008011,
+      "name": "faelwyn/plat4_dusk",
+      "file": "model/3f1c262f787d6737c7499565fe8b52f5.dat",
+      "hash": "3f1c262f787d6737c7499565fe8b52f5",
+      "size": 25953
+    },
+    {
+      "kind": "model",
+      "id": 1008012,
+      "name": "faelwyn/rail4_dusk0",
+      "file": "model/c9c0a6797150c368a23295e49aed52a3.dat",
+      "hash": "c9c0a6797150c368a23295e49aed52a3",
+      "size": 4234
+    },
+    {
+      "kind": "model",
+      "id": 1008013,
+      "name": "faelwyn/rail4_dusk1",
+      "file": "model/8a79b247d349d43ebf519b049adbeae9.dat",
+      "hash": "8a79b247d349d43ebf519b049adbeae9",
+      "size": 2217
+    },
+    {
+      "kind": "model",
+      "id": 1008014,
+      "name": "faelwyn/rail4_dusk2",
+      "file": "model/ed20fbf3e9f8578d58210e1417c782d4.dat",
+      "hash": "ed20fbf3e9f8578d58210e1417c782d4",
+      "size": 2214
+    },
+    {
+      "kind": "model",
+      "id": 1008015,
+      "name": "faelwyn/plat5_dusk",
+      "file": "model/80aca4efbb70d24483b1fec192621838.dat",
+      "hash": "80aca4efbb70d24483b1fec192621838",
+      "size": 30285
+    },
+    {
+      "kind": "model",
+      "id": 1008016,
+      "name": "faelwyn/rail5_dusk0",
+      "file": "model/f7632d514f7902ca2704afa2dd083f1b.dat",
+      "hash": "f7632d514f7902ca2704afa2dd083f1b",
+      "size": 4230
+    },
+    {
+      "kind": "model",
+      "id": 1008017,
+      "name": "faelwyn/rail5_dusk1",
+      "file": "model/a66164d84a283737ae723cfbb4c26288.dat",
+      "hash": "a66164d84a283737ae723cfbb4c26288",
+      "size": 2222
+    },
+    {
+      "kind": "model",
+      "id": 1008018,
+      "name": "faelwyn/rail5_dusk2",
+      "file": "model/5f0faef688d647f3fe015522f7b98a95.dat",
+      "hash": "5f0faef688d647f3fe015522f7b98a95",
+      "size": 2216
+    },
+    {
+      "kind": "model",
+      "id": 1008019,
+      "name": "faelwyn/plat4_pale",
+      "file": "model/ac740c4e48df33d7ba8e0b2e251618d2.dat",
+      "hash": "ac740c4e48df33d7ba8e0b2e251618d2",
+      "size": 25953
+    },
+    {
+      "kind": "model",
+      "id": 1008020,
+      "name": "faelwyn/rail4_pale0",
+      "file": "model/f0ec150707bff045929ee67502eb0b90.dat",
+      "hash": "f0ec150707bff045929ee67502eb0b90",
+      "size": 4234
+    },
+    {
+      "kind": "model",
+      "id": 1008021,
+      "name": "faelwyn/rail4_pale1",
+      "file": "model/2e99b1926d324171c432b8e56f7871d0.dat",
+      "hash": "2e99b1926d324171c432b8e56f7871d0",
+      "size": 2217
+    },
+    {
+      "kind": "model",
+      "id": 1008022,
+      "name": "faelwyn/rail4_pale2",
+      "file": "model/d24d10553309f950326b36cc951cd17f.dat",
+      "hash": "d24d10553309f950326b36cc951cd17f",
+      "size": 2214
+    },
+    {
+      "kind": "model",
+      "id": 1008023,
+      "name": "faelwyn/plat5_pale",
+      "file": "model/a849075633ecae8cf4adcf3d3c17c65b.dat",
+      "hash": "a849075633ecae8cf4adcf3d3c17c65b",
+      "size": 30285
+    },
+    {
+      "kind": "model",
+      "id": 1008024,
+      "name": "faelwyn/rail5_pale0",
+      "file": "model/665576141a25a9289d15e5aa30b0b2d0.dat",
+      "hash": "665576141a25a9289d15e5aa30b0b2d0",
+      "size": 4230
+    },
+    {
+      "kind": "model",
+      "id": 1008025,
+      "name": "faelwyn/rail5_pale1",
+      "file": "model/34e6c0db51d4059aa5c9f6c0ea9d1d14.dat",
+      "hash": "34e6c0db51d4059aa5c9f6c0ea9d1d14",
+      "size": 2222
+    },
+    {
+      "kind": "model",
+      "id": 1008026,
+      "name": "faelwyn/rail5_pale2",
+      "file": "model/5a6cfe914fd637acc4fb141faff654df.dat",
+      "hash": "5a6cfe914fd637acc4fb141faff654df",
+      "size": 2216
+    },
+    {
+      "kind": "model",
+      "id": 1008027,
+      "name": "faelwyn/bridge1",
+      "file": "model/580ba45d887b9517ade6ae67fba31ce3.dat",
+      "hash": "580ba45d887b9517ade6ae67fba31ce3",
+      "size": 2056
+    },
+    {
+      "kind": "model",
+      "id": 1008028,
+      "name": "faelwyn/bridge2",
+      "file": "model/dd1906224f58ab76a60e876ebad7f806.dat",
+      "hash": "dd1906224f58ab76a60e876ebad7f806",
+      "size": 2056
+    },
+    {
+      "kind": "model",
+      "id": 1008029,
+      "name": "faelwyn/bridge3",
+      "file": "model/83c617d5c8046da87c9247f4176c14b0.dat",
+      "hash": "83c617d5c8046da87c9247f4176c14b0",
+      "size": 3498
+    },
+    {
+      "kind": "model",
+      "id": 1008030,
+      "name": "faelwyn/ladder",
+      "file": "model/54cfb8f2169fc6f0377fbafd53c281ca.dat",
+      "hash": "54cfb8f2169fc6f0377fbafd53c281ca",
+      "size": 3235
+    },
+    {
+      "kind": "model",
+      "id": 1008031,
+      "name": "faelwyn/hatch",
+      "file": "model/cbcfb9d17eee84d36f8ca52268497ead.dat",
+      "hash": "cbcfb9d17eee84d36f8ca52268497ead",
+      "size": 1247
+    },
+    {
+      "kind": "model",
+      "id": 1008032,
+      "name": "faelwyn/tree_silver",
+      "file": "model/f2fd7c9eb3a3c50b417980379ccefc7f.dat",
+      "hash": "f2fd7c9eb3a3c50b417980379ccefc7f",
+      "size": 8896
+    },
+    {
+      "kind": "model",
+      "id": 1008033,
+      "name": "faelwyn/tall_silver",
+      "file": "model/cee574860273f0ba2d6c7794ffefb2d0.dat",
+      "hash": "cee574860273f0ba2d6c7794ffefb2d0",
+      "size": 10400
+    },
+    {
+      "kind": "model",
+      "id": 1008034,
+      "name": "faelwyn/sapling_silver",
+      "file": "model/b617d6b273b994dd43f1d428521129e9.dat",
+      "hash": "b617d6b273b994dd43f1d428521129e9",
+      "size": 6689
+    },
+    {
+      "kind": "model",
+      "id": 1008035,
+      "name": "faelwyn/tree_dusk",
+      "file": "model/6d86ed957d6e3d585ae2ff4e57740b81.dat",
+      "hash": "6d86ed957d6e3d585ae2ff4e57740b81",
+      "size": 8885
+    },
+    {
+      "kind": "model",
+      "id": 1008036,
+      "name": "faelwyn/tall_dusk",
+      "file": "model/563c24039b4f78be5b0bef0a655f385c.dat",
+      "hash": "563c24039b4f78be5b0bef0a655f385c",
+      "size": 10370
+    },
+    {
+      "kind": "model",
+      "id": 1008037,
+      "name": "faelwyn/sapling_dusk",
+      "file": "model/377be58f6e175efc0adb9a1b4e01c4fb.dat",
+      "hash": "377be58f6e175efc0adb9a1b4e01c4fb",
+      "size": 6687
+    },
+    {
+      "kind": "model",
+      "id": 1008038,
+      "name": "faelwyn/tree_pale",
+      "file": "model/65a65f691cd56a8505b2bb0a99474ddf.dat",
+      "hash": "65a65f691cd56a8505b2bb0a99474ddf",
+      "size": 8862
+    },
+    {
+      "kind": "model",
+      "id": 1008039,
+      "name": "faelwyn/tall_pale",
+      "file": "model/37618f94851fdf7821b81794afd20e42.dat",
+      "hash": "37618f94851fdf7821b81794afd20e42",
+      "size": 10393
+    },
+    {
+      "kind": "model",
+      "id": 1008040,
+      "name": "faelwyn/sapling_pale",
+      "file": "model/6e4050d933f1304e1117d5ad77001669.dat",
+      "hash": "6e4050d933f1304e1117d5ad77001669",
+      "size": 6716
+    },
+    {
+      "kind": "model",
+      "id": 1008041,
+      "name": "faelwyn/silver_plain",
+      "file": "model/e68eddffb8fdcecaf90a73dcaa1b24c4.dat",
+      "hash": "e68eddffb8fdcecaf90a73dcaa1b24c4",
+      "size": 1783
+    },
+    {
+      "kind": "model",
+      "id": 1008042,
+      "name": "faelwyn/silver_pier",
+      "file": "model/190c16b492473aeba83ed0cad4e187e8.dat",
+      "hash": "190c16b492473aeba83ed0cad4e187e8",
+      "size": 2249
+    },
+    {
+      "kind": "model",
+      "id": 1008043,
+      "name": "faelwyn/silver_window",
+      "file": "model/4c3ca6fc2d6761173777ef9245a5b3b0.dat",
+      "hash": "4c3ca6fc2d6761173777ef9245a5b3b0",
+      "size": 2724
+    },
+    {
+      "kind": "model",
+      "id": 1008044,
+      "name": "faelwyn/silver_door",
+      "file": "model/0e5a42a1127e21daa6906f6a7bfa695d.dat",
+      "hash": "0e5a42a1127e21daa6906f6a7bfa695d",
+      "size": 1897
+    },
+    {
+      "kind": "model",
+      "id": 1008045,
+      "name": "faelwyn/dusk_plain",
+      "file": "model/62af118b8ab5557edb4201307006c751.dat",
+      "hash": "62af118b8ab5557edb4201307006c751",
+      "size": 1783
+    },
+    {
+      "kind": "model",
+      "id": 1008046,
+      "name": "faelwyn/dusk_pier",
+      "file": "model/3222cfdb9a6ea9dc8b53cb83cd4d8480.dat",
+      "hash": "3222cfdb9a6ea9dc8b53cb83cd4d8480",
+      "size": 4441
+    },
+    {
+      "kind": "model",
+      "id": 1008047,
+      "name": "faelwyn/dusk_window",
+      "file": "model/372633259d96443c38eb88c96c150103.dat",
+      "hash": "372633259d96443c38eb88c96c150103",
+      "size": 2724
+    },
+    {
+      "kind": "model",
+      "id": 1008048,
+      "name": "faelwyn/dusk_door",
+      "file": "model/3838dbc045dcaa886a100c7db2c565ab.dat",
+      "hash": "3838dbc045dcaa886a100c7db2c565ab",
+      "size": 1897
+    },
+    {
+      "kind": "model",
+      "id": 1008049,
+      "name": "faelwyn/pale_plain",
+      "file": "model/2fcdc539c9e8758a9aca6c77dd7f4784.dat",
+      "hash": "2fcdc539c9e8758a9aca6c77dd7f4784",
+      "size": 1783
+    },
+    {
+      "kind": "model",
+      "id": 1008050,
+      "name": "faelwyn/pale_pier",
+      "file": "model/011d9825f365e3b1312962c6fd0edcb5.dat",
+      "hash": "011d9825f365e3b1312962c6fd0edcb5",
+      "size": 1693
+    },
+    {
+      "kind": "model",
+      "id": 1008051,
+      "name": "faelwyn/pale_window",
+      "file": "model/bd845e66961f6deb5c0e7d8b356a5d0e.dat",
+      "hash": "bd845e66961f6deb5c0e7d8b356a5d0e",
+      "size": 2724
+    },
+    {
+      "kind": "model",
+      "id": 1008052,
+      "name": "faelwyn/pale_door",
+      "file": "model/8fa3a8d0d152eb244f1d1392f3b1749a.dat",
+      "hash": "8fa3a8d0d152eb244f1d1392f3b1749a",
+      "size": 1897
+    },
+    {
+      "kind": "model",
+      "id": 1008053,
+      "name": "faelwyn/silver_top_a",
+      "file": "model/54ea9373f7ee2b77fecb3d9fd6f98350.dat",
+      "hash": "54ea9373f7ee2b77fecb3d9fd6f98350",
+      "size": 21073
+    },
+    {
+      "kind": "model",
+      "id": 1008054,
+      "name": "faelwyn/dusk_top_a",
+      "file": "model/16ba975714635819ace010d2edb5eb86.dat",
+      "hash": "16ba975714635819ace010d2edb5eb86",
+      "size": 17623
+    },
+    {
+      "kind": "model",
+      "id": 1008055,
+      "name": "faelwyn/silver_top_b",
+      "file": "model/9070f8ec868191dca07e2a0a83440af5.dat",
+      "hash": "9070f8ec868191dca07e2a0a83440af5",
+      "size": 22786
+    },
+    {
+      "kind": "model",
+      "id": 1008056,
+      "name": "faelwyn/dusk_top_b",
+      "file": "model/8ff072517752645cb609543cfd07fd54.dat",
+      "hash": "8ff072517752645cb609543cfd07fd54",
+      "size": 19108
+    },
+    {
+      "kind": "model",
+      "id": 1008057,
+      "name": "faelwyn/silver_top_c",
+      "file": "model/aec9c072bc143ed75ae8ba95595afdd6.dat",
+      "hash": "aec9c072bc143ed75ae8ba95595afdd6",
+      "size": 27745
+    },
+    {
+      "kind": "model",
+      "id": 1008058,
+      "name": "faelwyn/dusk_top_c",
+      "file": "model/c02cc212bfdb1713e31e33ba6e42ae57.dat",
+      "hash": "c02cc212bfdb1713e31e33ba6e42ae57",
+      "size": 20321
+    },
+    {
+      "kind": "model",
+      "id": 1008059,
+      "name": "faelwyn/pale_top_a",
+      "file": "model/757a050acd29c94c3d256057531857b3.dat",
+      "hash": "757a050acd29c94c3d256057531857b3",
+      "size": 21089
+    },
+    {
+      "kind": "model",
+      "id": 1008060,
+      "name": "faelwyn/pale_top_b",
+      "file": "model/47870c613a02e853bed1ff909ab112eb.dat",
+      "hash": "47870c613a02e853bed1ff909ab112eb",
+      "size": 21079
+    },
+    {
+      "kind": "model",
+      "id": 1008061,
+      "name": "faelwyn/silver_fence",
+      "file": "model/558ae6dcb6a022ccd3e63babbf5a66f7.dat",
+      "hash": "558ae6dcb6a022ccd3e63babbf5a66f7",
+      "size": 3011
+    },
+    {
+      "kind": "model",
+      "id": 1008062,
+      "name": "faelwyn/dusk_fence",
+      "file": "model/2e269c59bec2caa6453195f0ee96bf28.dat",
+      "hash": "2e269c59bec2caa6453195f0ee96bf28",
+      "size": 1465
+    },
+    {
+      "kind": "model",
+      "id": 1008063,
+      "name": "faelwyn/silver_gate",
+      "file": "model/b728467b55fbe23bbd49775db37ae57b.dat",
+      "hash": "b728467b55fbe23bbd49775db37ae57b",
+      "size": 4747
+    },
+    {
+      "kind": "model",
+      "id": 1008064,
+      "name": "faelwyn/dusk_gate",
+      "file": "model/b2cc6a114fcb0d299bd911fec3ceb12d.dat",
+      "hash": "b2cc6a114fcb0d299bd911fec3ceb12d",
+      "size": 6925
+    },
+    {
+      "kind": "model",
+      "id": 1008065,
+      "name": "faelwyn/banner_silver",
+      "file": "model/eaafdc9b8d3c62c31c7407459f387fdd.dat",
+      "hash": "eaafdc9b8d3c62c31c7407459f387fdd",
+      "size": 2111
+    },
+    {
+      "kind": "model",
+      "id": 1008066,
+      "name": "faelwyn/torn_silver",
+      "file": "model/e29a29aa45f776970a70c2d8ed2a6025.dat",
+      "hash": "e29a29aa45f776970a70c2d8ed2a6025",
+      "size": 2111
+    },
+    {
+      "kind": "model",
+      "id": 1008067,
+      "name": "faelwyn/banner_dusk",
+      "file": "model/5a6d7b67fd06a1e6d0daa3a111ecef3d.dat",
+      "hash": "5a6d7b67fd06a1e6d0daa3a111ecef3d",
+      "size": 5382
+    },
+    {
+      "kind": "model",
+      "id": 1008068,
+      "name": "faelwyn/torn_dusk",
+      "file": "model/8ac1620e094ea904d5ee1c2290473c23.dat",
+      "hash": "8ac1620e094ea904d5ee1c2290473c23",
+      "size": 5355
+    },
+    {
+      "kind": "model",
+      "id": 1008069,
+      "name": "faelwyn/trebuchet",
+      "file": "model/08458ba7918d54371320c7ad523f3175.dat",
+      "hash": "08458ba7918d54371320c7ad523f3175",
+      "size": 4977
+    },
+    {
+      "kind": "model",
+      "id": 1008070,
+      "name": "faelwyn/barricade",
+      "file": "model/24a834f1840670f03d27294acea03c18.dat",
+      "hash": "24a834f1840670f03d27294acea03c18",
+      "size": 1947
+    },
+    {
+      "kind": "model",
+      "id": 1008071,
+      "name": "faelwyn/arrows",
+      "file": "model/c606d6fb3417a280e0b2ead74238d282.dat",
+      "hash": "c606d6fb3417a280e0b2ead74238d282",
+      "size": 1011
+    },
+    {
+      "kind": "model",
+      "id": 1008072,
+      "name": "faelwyn/oldblood",
+      "file": "model/f8416544814129a39fbcca125b5cf7d4.dat",
+      "hash": "f8416544814129a39fbcca125b5cf7d4",
+      "size": 1532
+    },
+    {
+      "kind": "model",
+      "id": 1008073,
+      "name": "faelwyn/cairn",
+      "file": "model/bfd5591c8c1d38952238affe7fd4673d.dat",
+      "hash": "bfd5591c8c1d38952238affe7fd4673d",
+      "size": 3280
+    },
+    {
+      "kind": "model",
+      "id": 1008074,
+      "name": "faelwyn/fallen_silver",
+      "file": "model/7ab3a420bd9fa7dd1e831f0fec3ba724.dat",
+      "hash": "7ab3a420bd9fa7dd1e831f0fec3ba724",
+      "size": 1992
+    },
+    {
+      "kind": "model",
+      "id": 1008075,
+      "name": "faelwyn/fallen_dusk",
+      "file": "model/e6d74a915000ab9bec02eef75ca7c2f8.dat",
+      "hash": "e6d74a915000ab9bec02eef75ca7c2f8",
+      "size": 3017
+    },
+    {
+      "kind": "model",
+      "id": 1008076,
+      "name": "faelwyn/bier_silver",
+      "file": "model/abc1b57628298d95003848272fc56613.dat",
+      "hash": "abc1b57628298d95003848272fc56613",
+      "size": 4142
+    },
+    {
+      "kind": "model",
+      "id": 1008077,
+      "name": "faelwyn/bier_dusk",
+      "file": "model/76ca4553924c5793628b9c9331770b6d.dat",
+      "hash": "76ca4553924c5793628b9c9331770b6d",
+      "size": 5237
+    },
+    {
+      "kind": "model",
+      "id": 1008078,
+      "name": "faelwyn/seren",
+      "file": "model/3aa37e3a7bdc2b00beb07f1128e3862c.dat",
+      "hash": "3aa37e3a7bdc2b00beb07f1128e3862c",
+      "size": 9134
+    },
+    {
+      "kind": "model",
+      "id": 1008079,
+      "name": "faelwyn/greathorn",
+      "file": "model/a6cca5888cc1ffed57ad1f75b349f302.dat",
+      "hash": "a6cca5888cc1ffed57ad1f75b349f302",
+      "size": 2800
+    },
+    {
+      "kind": "model",
+      "id": 1008080,
+      "name": "faelwyn/oathstone",
+      "file": "model/653b3fa683536a8673ee35130b985d2e.dat",
+      "hash": "653b3fa683536a8673ee35130b985d2e",
+      "size": 2831
+    },
+    {
+      "kind": "model",
+      "id": 1008081,
+      "name": "faelwyn/carvedtree",
+      "file": "model/8be2febdc469ff5f4812f0c2ef34ef43.dat",
+      "hash": "8be2febdc469ff5f4812f0c2ef34ef43",
+      "size": 7670
+    },
+    {
+      "kind": "model",
+      "id": 1008082,
+      "name": "faelwyn/letterbox",
+      "file": "model/b4fd6224a92d29085e5f63eb5f441c7c.dat",
+      "hash": "b4fd6224a92d29085e5f63eb5f441c7c",
+      "size": 1035
+    },
+    {
+      "kind": "model",
+      "id": 1008083,
+      "name": "faelwyn/target",
+      "file": "model/0487cd3e2b274ef1e2055e414eec54fa.dat",
+      "hash": "0487cd3e2b274ef1e2055e414eec54fa",
+      "size": 2339
+    },
+    {
+      "kind": "model",
+      "id": 1008084,
+      "name": "faelwyn/snare",
+      "file": "model/e22205255b719976443b3c0e2c5b4c0c.dat",
+      "hash": "e22205255b719976443b3c0e2c5b4c0c",
+      "size": 1395
+    },
+    {
+      "kind": "model",
+      "id": 1008085,
+      "name": "faelwyn/spikes",
+      "file": "model/6f21e30ca48f3fc9ce98e3c2de79fc29.dat",
+      "hash": "6f21e30ca48f3fc9ce98e3c2de79fc29",
+      "size": 1188
+    },
+    {
+      "kind": "model",
+      "id": 1008086,
+      "name": "faelwyn/moonwell",
+      "file": "model/01b81a2110e8415fc65326d4238f8052.dat",
+      "hash": "01b81a2110e8415fc65326d4238f8052",
+      "size": 6373
+    },
+    {
+      "kind": "model",
+      "id": 1008087,
+      "name": "faelwyn/roofhorn",
+      "file": "model/f84d8cf189316cc3c83dfff46a477430.dat",
+      "hash": "f84d8cf189316cc3c83dfff46a477430",
+      "size": 693
+    },
+    {
+      "kind": "model",
+      "id": 1008088,
+      "name": "faelwyn/ruinarch",
+      "file": "model/c4af0064f3ed95251f896dd17ef2f4cc.dat",
+      "hash": "c4af0064f3ed95251f896dd17ef2f4cc",
+      "size": 3951
+    },
+    {
+      "kind": "model",
+      "id": 1008089,
+      "name": "faelwyn/flower_silver",
+      "file": "model/f6c7cbbd9b564719132fb7838a30377b.dat",
+      "hash": "f6c7cbbd9b564719132fb7838a30377b",
+      "size": 2531
+    },
+    {
+      "kind": "model",
+      "id": 1008090,
+      "name": "faelwyn/flower_dusk",
+      "file": "model/8875fe7ffb8fbbc74fbfe91aa535aaa9.dat",
+      "hash": "8875fe7ffb8fbbc74fbfe91aa535aaa9",
+      "size": 2531
+    },
+    {
+      "kind": "model",
+      "id": 1008091,
+      "name": "faelwyn/flower_pale",
+      "file": "model/e07c1805f0bf561c6e3d8599bd46b491.dat",
+      "hash": "e07c1805f0bf561c6e3d8599bd46b491",
+      "size": 2531
+    },
+    {
+      "kind": "model",
+      "id": 1008092,
+      "name": "faelwyn/fern",
+      "file": "model/9ded7ba31233f9a8842a171e1ffcd66a.dat",
+      "hash": "9ded7ba31233f9a8842a171e1ffcd66a",
+      "size": 2191
+    },
+    {
+      "kind": "model",
+      "id": 1008093,
+      "name": "faelwyn/rootarch",
+      "file": "model/b2c063c42ed7e9d23865b48aea1992b5.dat",
+      "hash": "b2c063c42ed7e9d23865b48aea1992b5",
+      "size": 1451
+    },
+    {
+      "kind": "model",
+      "id": 1008094,
+      "name": "faelwyn/table",
+      "file": "model/f76337d796ff7535be649d598020d209.dat",
+      "hash": "f76337d796ff7535be649d598020d209",
+      "size": 1536
+    },
+    {
+      "kind": "model",
+      "id": 1008095,
+      "name": "faelwyn/chair",
+      "file": "model/ec4d7a88447cfb7975fc6c1e237d2dae.dat",
+      "hash": "ec4d7a88447cfb7975fc6c1e237d2dae",
+      "size": 897
+    },
+    {
+      "kind": "model",
+      "id": 1008096,
+      "name": "faelwyn/bed",
+      "file": "model/0556746c175f717b52278b7b1f0648f7.dat",
+      "hash": "0556746c175f717b52278b7b1f0648f7",
+      "size": 2777
+    },
+    {
+      "kind": "model",
+      "id": 1008097,
+      "name": "faelwyn/shelves",
+      "file": "model/7657e8525817a9a8e9793e723548d368.dat",
+      "hash": "7657e8525817a9a8e9793e723548d368",
+      "size": 7870
+    },
+    {
+      "kind": "model",
+      "id": 1008098,
+      "name": "faelwyn/counter",
+      "file": "model/23d5417c2d9c17d3277350fa704dd5c0.dat",
+      "hash": "23d5417c2d9c17d3277350fa704dd5c0",
+      "size": 245
+    },
+    {
+      "kind": "model",
+      "id": 1008099,
+      "name": "faelwyn/rug",
+      "file": "model/95be1cbff5ea9039ad094bab4dceb136.dat",
+      "hash": "95be1cbff5ea9039ad094bab4dceb136",
+      "size": 1857
+    },
+    {
+      "kind": "model",
+      "id": 1008100,
+      "name": "faelwyn/chest",
+      "file": "model/f2e911ad176a660b6eb5d6b3bf36a252.dat",
+      "hash": "f2e911ad176a660b6eb5d6b3bf36a252",
+      "size": 568
+    },
+    {
+      "kind": "model",
+      "id": 1008101,
+      "name": "faelwyn/candelabrum",
+      "file": "model/907d4c50b929582f2cf730fcaad58d6d.dat",
+      "hash": "907d4c50b929582f2cf730fcaad58d6d",
+      "size": 2941
+    },
+    {
+      "kind": "model",
+      "id": 1008102,
+      "name": "faelwyn/fireplace",
+      "file": "model/365abf971b650c1d105cb2b90b4be8cb.dat",
+      "hash": "365abf971b650c1d105cb2b90b4be8cb",
+      "size": 2983
+    },
+    {
+      "kind": "model",
+      "id": 1008103,
+      "name": "faelwyn/books",
+      "file": "model/122cef1f8c9e123e956f07a80863c76d.dat",
+      "hash": "122cef1f8c9e123e956f07a80863c76d",
+      "size": 3778
+    },
+    {
+      "kind": "model",
+      "id": 1008104,
+      "name": "faelwyn/booth",
+      "file": "model/628e1563db0b8e76dc9bc9eb8b76dcec.dat",
+      "hash": "628e1563db0b8e76dc9bc9eb8b76dcec",
+      "size": 2311
+    },
+    {
+      "kind": "model",
+      "id": 1008105,
+      "name": "faelwyn/range",
+      "file": "model/55e66b69ef749c842da8af9913f60de7.dat",
+      "hash": "55e66b69ef749c842da8af9913f60de7",
+      "size": 2367
+    },
+    {
+      "kind": "model",
+      "id": 1008106,
+      "name": "faelwyn/furnace",
+      "file": "model/a9580e675f129b249cdbf6afc62a07ba.dat",
+      "hash": "a9580e675f129b249cdbf6afc62a07ba",
+      "size": 893
+    },
+    {
+      "kind": "model",
+      "id": 1008107,
+      "name": "faelwyn/anvil",
+      "file": "model/83568428c53568487d30800cc4622e4f.dat",
+      "hash": "83568428c53568487d30800cc4622e4f",
+      "size": 543
+    },
+    {
+      "kind": "model",
+      "id": 1008108,
+      "name": "faelwyn/loom",
+      "file": "model/b251766628481db51547c42195d7915e.dat",
+      "hash": "b251766628481db51547c42195d7915e",
+      "size": 2027
+    },
+    {
+      "kind": "model",
+      "id": 1008109,
+      "name": "faelwyn/desk",
+      "file": "model/23066bb55d08c29128044c711fbb8a9b.dat",
+      "hash": "23066bb55d08c29128044c711fbb8a9b",
+      "size": 1405
+    },
+    {
+      "kind": "model",
+      "id": 1008110,
+      "name": "faelwyn/sickbed",
+      "file": "model/6e1bde82d7e24db700201a8f09f9d3ce.dat",
+      "hash": "6e1bde82d7e24db700201a8f09f9d3ce",
+      "size": 4030
+    },
+    {
+      "kind": "model",
+      "id": 1008111,
+      "name": "faelwyn/bench",
+      "file": "model/a5c79f32cc60059cf97b57c55a21d418.dat",
+      "hash": "a5c79f32cc60059cf97b57c55a21d418",
+      "size": 450
+    },
+    {
+      "kind": "model",
+      "id": 1008112,
+      "name": "faelwyn/crates",
+      "file": "model/28bad456ead20992b0dd78d85266e45b.dat",
+      "hash": "28bad456ead20992b0dd78d85266e45b",
+      "size": 686
+    },
+    {
+      "kind": "model",
+      "id": 1008113,
+      "name": "faelwyn/barrel",
+      "file": "model/bcfbf512b392f85bab2e6bd58d999176.dat",
+      "hash": "bcfbf512b392f85bab2e6bd58d999176",
+      "size": 3375
+    },
+    {
+      "kind": "model",
+      "id": 1008114,
+      "name": "faelwyn/sacks",
+      "file": "model/8864e4b54e6deca86382cb1a92d0535b.dat",
+      "hash": "8864e4b54e6deca86382cb1a92d0535b",
+      "size": 1254
+    },
+    {
+      "kind": "model",
+      "id": 1008115,
+      "name": "faelwyn/woodpile",
+      "file": "model/8fe5f26089af887200bbc8d88a9e433d.dat",
+      "hash": "8fe5f26089af887200bbc8d88a9e433d",
+      "size": 6151
+    },
+    {
+      "kind": "model",
+      "id": 1008116,
+      "name": "faelwyn/tuft",
+      "file": "model/59ed99f55206e3780567095fcd0f1ca7.dat",
+      "hash": "59ed99f55206e3780567095fcd0f1ca7",
+      "size": 721
+    },
+    {
+      "kind": "model",
+      "id": 1008117,
+      "name": "faelwyn/reeds",
+      "file": "model/18d2b40582b597530923942ee3bf0864.dat",
+      "hash": "18d2b40582b597530923942ee3bf0864",
+      "size": 1649
+    },
+    {
+      "kind": "model",
+      "id": 1008118,
+      "name": "faelwyn/mushrooms",
+      "file": "model/aa6324d364bdce80fc1b1c4925e0fa1b.dat",
+      "hash": "aa6324d364bdce80fc1b1c4925e0fa1b",
+      "size": 1181
+    },
+    {
+      "kind": "model",
+      "id": 1008119,
+      "name": "faelwyn/weaponrack",
+      "file": "model/cd19a88a918c00dcf6b855a7a665db11.dat",
+      "hash": "cd19a88a918c00dcf6b855a7a665db11",
+      "size": 1378
+    },
+    {
+      "kind": "model",
+      "id": 1008120,
+      "name": "faelwyn/campfire",
+      "file": "model/60abcf41e676e2906a26c354aaebbac7.dat",
+      "hash": "60abcf41e676e2906a26c354aaebbac7",
+      "size": 2202
+    },
+    {
+      "kind": "model",
+      "id": 1008121,
+      "name": "faelwyn/boulder",
+      "file": "model/545dc70426a0d906cffb36c2506ffe9f.dat",
+      "hash": "545dc70426a0d906cffb36c2506ffe9f",
+      "size": 783
+    },
+    {
+      "kind": "model",
+      "id": 1008122,
+      "name": "faelwyn/stone_small",
+      "file": "model/c15ac75510ba3d0d656f7167ca650fe6.dat",
+      "hash": "c15ac75510ba3d0d656f7167ca650fe6",
+      "size": 395
+    },
+    {
+      "kind": "model",
+      "id": 1008123,
+      "name": "faelwyn/crag",
+      "file": "model/75ac66a863d6cf477225364ede38253e.dat",
+      "hash": "75ac66a863d6cf477225364ede38253e",
+      "size": 2006
+    },
+    {
+      "kind": "model",
+      "id": 1008124,
+      "name": "faelwyn/lilies",
+      "file": "model/3a24e9bd2559b77b8821531dd0a70d4c.dat",
+      "hash": "3a24e9bd2559b77b8821531dd0a70d4c",
+      "size": 2991
+    },
+    {
+      "kind": "model",
+      "id": 1008125,
+      "name": "faelwyn/dummy",
+      "file": "model/4564b1556be2ad53c0bf74259d810108.dat",
+      "hash": "4564b1556be2ad53c0bf74259d810108",
+      "size": 1131
+    },
+    {
+      "kind": "model",
+      "id": 1008126,
+      "name": "faelwyn/jetty",
+      "file": "model/400124f869ec6796260f6abc71acb8e5.dat",
+      "hash": "400124f869ec6796260f6abc71acb8e5",
+      "size": 2280
+    },
+    {
+      "kind": "model",
+      "id": 1008127,
+      "name": "faelwyn/ore_iron",
+      "file": "model/acf2bf9ec85fdfb4299e307304556661.dat",
+      "hash": "acf2bf9ec85fdfb4299e307304556661",
+      "size": 1182
+    },
+    {
+      "kind": "model",
+      "id": 1008128,
+      "name": "faelwyn/ore_coal",
+      "file": "model/fd26aeac74a52cc64a77f0beebcc5594.dat",
+      "hash": "fd26aeac74a52cc64a77f0beebcc5594",
+      "size": 1182
+    },
+    {
+      "kind": "model",
+      "id": 1008129,
+      "name": "faelwyn/ore_mithril",
+      "file": "model/65bd99b9762d0d62f11e4411bd5d03a2.dat",
+      "hash": "65bd99b9762d0d62f11e4411bd5d03a2",
+      "size": 1182
+    },
+    {
+      "kind": "model",
+      "id": 1008130,
+      "name": "faelwyn/ore_empty",
+      "file": "model/7e403864c5742a5d1ac7e7bfee394794.dat",
+      "hash": "7e403864c5742a5d1ac7e7bfee394794",
+      "size": 376
+    },
+    {
+      "kind": "model",
+      "id": 1008131,
+      "name": "faelwyn/signpost",
+      "file": "model/c103c6ad51f5835806fa1c2687fde14c.dat",
+      "hash": "c103c6ad51f5835806fa1c2687fde14c",
+      "size": 1698
+    },
+    {
+      "kind": "model",
+      "id": 1008132,
+      "name": "faelwyn/cit_tower",
+      "file": "model/6fd88290ee0d2c54b7d551cce9b0cf4f.dat",
+      "hash": "6fd88290ee0d2c54b7d551cce9b0cf4f",
+      "size": 20125
+    },
+    {
+      "kind": "model",
+      "id": 1008133,
+      "name": "faelwyn/cit_deck",
+      "file": "model/7b1e0c3730c5f056ca9449af6ae2686c.dat",
+      "hash": "7b1e0c3730c5f056ca9449af6ae2686c",
+      "size": 15857
+    },
+    {
+      "kind": "model",
+      "id": 1008134,
+      "name": "faelwyn/cit_crown",
+      "file": "model/f50695d52281a43293dd30a3c1d289bd.dat",
+      "hash": "f50695d52281a43293dd30a3c1d289bd",
+      "size": 32344
+    },
+    {
+      "kind": "model",
+      "id": 1008135,
+      "name": "faelwyn/cit_flag_silver",
+      "file": "model/3bf1c0d3c9f7596bc2b55b9b7c124aa4.dat",
+      "hash": "3bf1c0d3c9f7596bc2b55b9b7c124aa4",
+      "size": 4419
+    },
+    {
+      "kind": "model",
+      "id": 1008136,
+      "name": "faelwyn/cit_flag_dusk",
+      "file": "model/5e0d3ed8656535998e1ab84bd2233da0.dat",
+      "hash": "5e0d3ed8656535998e1ab84bd2233da0",
+      "size": 8779
+    },
+    {
+      "kind": "model",
+      "id": 1008137,
+      "name": "faelwyn/cit_door",
+      "file": "model/336119b0a761e16d87ad06e04e07fe4c.dat",
+      "hash": "336119b0a761e16d87ad06e04e07fe4c",
+      "size": 4143
+    },
+    {
+      "kind": "model",
+      "id": 1008138,
+      "name": "faelwyn/cit_stairdown",
+      "file": "model/7af1a8ed8017ec4e9a8e6497e63895af.dat",
+      "hash": "7af1a8ed8017ec4e9a8e6497e63895af",
+      "size": 2502
+    },
+    {
+      "kind": "model",
+      "id": 1008139,
+      "name": "faelwyn/cit_rail",
+      "file": "model/4f6091f9237d8f400e9e7b24f65ae812.dat",
+      "hash": "4f6091f9237d8f400e9e7b24f65ae812",
+      "size": 1105
+    },
+    {
+      "kind": "model",
+      "id": 1008140,
+      "name": "faelwyn/cit_stairs",
+      "file": "model/528907d104b5fe2d1241d7edc70cc5d0.dat",
+      "hash": "528907d104b5fe2d1241d7edc70cc5d0",
+      "size": 4642
+    },
+    {
+      "kind": "model",
+      "id": 1008141,
+      "name": "faelwyn/cit_stairs_side",
+      "file": "model/d2e4360c9e51351a7f9976dcbaf37219.dat",
+      "hash": "d2e4360c9e51351a7f9976dcbaf37219",
+      "size": 4639
+    },
+    {
+      "kind": "model",
+      "id": 1008142,
+      "name": "faelwyn/cit_arch",
+      "file": "model/6484da0e1650694bbee28f0799102e06.dat",
+      "hash": "6484da0e1650694bbee28f0799102e06",
+      "size": 4207
+    },
+    {
+      "kind": "model",
+      "id": 1008143,
+      "name": "faelwyn/cit_pillar",
+      "file": "model/4b586bebb3fbb7fa805d5217cf21dfab.dat",
+      "hash": "4b586bebb3fbb7fa805d5217cf21dfab",
+      "size": 1053
+    },
+    {
+      "kind": "model",
+      "id": 1008144,
+      "name": "faelwyn/emptygrave",
+      "file": "model/fd6802ed58782ca2b934c6cde2700c5c.dat",
+      "hash": "fd6802ed58782ca2b934c6cde2700c5c",
+      "size": 3743
+    },
+    {
+      "kind": "model",
+      "id": 1008900,
+      "name": "faelwyn/fx_mark",
+      "file": "model/92aec6e88e5b76be5f5e98db40a80ea5.dat",
+      "hash": "92aec6e88e5b76be5f5e98db40a80ea5",
+      "size": 2246
+    },
+    {
+      "kind": "graphic",
+      "id": 58000,
+      "name": "faelwyn_mark",
+      "file": "graphic/1cbbef4d692b674e82944e5e880cf8a2",
+      "hash": "1cbbef4d692b674e82944e5e880cf8a2",
+      "size": 5,
+      "model": 1008900,
+      "animation": 58004
+    },
+    {
+      "kind": "model",
+      "id": 1008901,
+      "name": "faelwyn/fx_safe",
+      "file": "model/363b5c1380fd13ab81c4998c58edb92d.dat",
+      "hash": "363b5c1380fd13ab81c4998c58edb92d",
+      "size": 2313
+    },
+    {
+      "kind": "graphic",
+      "id": 58001,
+      "name": "faelwyn_safe",
+      "file": "graphic/71383a3bf3bb3c90e08969646d6d7239",
+      "hash": "71383a3bf3bb3c90e08969646d6d7239",
+      "size": 5,
+      "model": 1008901,
+      "animation": 58004
+    },
+    {
+      "kind": "model",
+      "id": 1008902,
+      "name": "faelwyn/fx_slash",
+      "file": "model/1aee457440801bb94ea4d5694ccf7d75.dat",
+      "hash": "1aee457440801bb94ea4d5694ccf7d75",
+      "size": 811
+    },
+    {
+      "kind": "graphic",
+      "id": 58002,
+      "name": "faelwyn_slash",
+      "file": "graphic/3513ed912476c5e68d3d1c9ef1d5c1a1",
+      "hash": "3513ed912476c5e68d3d1c9ef1d5c1a1",
+      "size": 5,
+      "model": 1008902,
+      "animation": 58000
+    },
+    {
+      "kind": "model",
+      "id": 1008903,
+      "name": "faelwyn/fx_leaves",
+      "file": "model/2a947887fd39940c4146f7b08438f0c9.dat",
+      "hash": "2a947887fd39940c4146f7b08438f0c9",
+      "size": 1108
+    },
+    {
+      "kind": "graphic",
+      "id": 58003,
+      "name": "faelwyn_leaves",
+      "file": "graphic/05402eb4dac313bcfd332f289e95ca1e",
+      "hash": "05402eb4dac313bcfd332f289e95ca1e",
+      "size": 5,
+      "model": 1008903,
+      "animation": 58000
+    },
+    {
+      "kind": "model",
+      "id": 1008904,
+      "name": "faelwyn/fx_arrows",
+      "file": "model/d0aba1a2f01e0d4ead34d65fc9ad6b53.dat",
+      "hash": "d0aba1a2f01e0d4ead34d65fc9ad6b53",
+      "size": 1565
+    },
+    {
+      "kind": "graphic",
+      "id": 58004,
+      "name": "faelwyn_arrows",
+      "file": "graphic/c809fa993c109e0735d0461668f12991",
+      "hash": "c809fa993c109e0735d0461668f12991",
+      "size": 5,
+      "model": 1008904,
+      "animation": 58002
+    },
+    {
+      "kind": "model",
+      "id": 1008905,
+      "name": "faelwyn/fx_moonbeam",
+      "file": "model/1a08ffbc2291a52996f159077ea40898.dat",
+      "hash": "1a08ffbc2291a52996f159077ea40898",
+      "size": 1703
+    },
+    {
+      "kind": "graphic",
+      "id": 58005,
+      "name": "faelwyn_moonbeam",
+      "file": "graphic/895d5005d60a86ae9d23c28ab9f52a16",
+      "hash": "895d5005d60a86ae9d23c28ab9f52a16",
+      "size": 5,
+      "model": 1008905,
+      "animation": 58000
+    },
+    {
+      "kind": "model",
+      "id": 1008906,
+      "name": "faelwyn/fx_thorns",
+      "file": "model/bdcc9333c732d33ddbc7a6075d01a3e6.dat",
+      "hash": "bdcc9333c732d33ddbc7a6075d01a3e6",
+      "size": 1368
+    },
+    {
+      "kind": "graphic",
+      "id": 58006,
+      "name": "faelwyn_thorns",
+      "file": "graphic/37088cd42d2b1dc14523379b868d88c2",
+      "hash": "37088cd42d2b1dc14523379b868d88c2",
+      "size": 5,
+      "model": 1008906,
+      "animation": 58000
+    },
+    {
+      "kind": "model",
+      "id": 1008907,
+      "name": "faelwyn/fx_web",
+      "file": "model/5fdbf7b2fec8869918a329e10eef3b58.dat",
+      "hash": "5fdbf7b2fec8869918a329e10eef3b58",
+      "size": 2302
+    },
+    {
+      "kind": "graphic",
+      "id": 58007,
+      "name": "faelwyn_web",
+      "file": "graphic/8282d4c935818cc3791763e2839ef8ac",
+      "hash": "8282d4c935818cc3791763e2839ef8ac",
+      "size": 5,
+      "model": 1008907,
+      "animation": 58003
+    },
+    {
+      "kind": "model",
+      "id": 1008908,
+      "name": "faelwyn/fx_glint",
+      "file": "model/7e780263888bad4c9f83a20ff728f752.dat",
+      "hash": "7e780263888bad4c9f83a20ff728f752",
+      "size": 394
+    },
+    {
+      "kind": "graphic",
+      "id": 58008,
+      "name": "faelwyn_glint",
+      "file": "graphic/4675e32027fa2d0e77647d914aa5437b",
+      "hash": "4675e32027fa2d0e77647d914aa5437b",
+      "size": 5,
+      "model": 1008908,
+      "animation": 58005
+    },
+    {
+      "kind": "model",
+      "id": 1008909,
+      "name": "faelwyn/fx_aim",
+      "file": "model/95d89c031522f12ba41ec007b252f6f0.dat",
+      "hash": "95d89c031522f12ba41ec007b252f6f0",
+      "size": 1524
+    },
+    {
+      "kind": "graphic",
+      "id": 58009,
+      "name": "faelwyn_aim",
+      "file": "graphic/b81092fd57eec2c11767dafc419900db",
+      "hash": "b81092fd57eec2c11767dafc419900db",
+      "size": 5,
+      "model": 1008909,
+      "animation": 58003
+    },
+    {
+      "kind": "model",
+      "id": 1008910,
+      "name": "faelwyn/fx_horn",
+      "file": "model/cf4170d9c1e6bb7c9e5f54a732e9cd17.dat",
+      "hash": "cf4170d9c1e6bb7c9e5f54a732e9cd17",
+      "size": 7144
+    },
+    {
+      "kind": "graphic",
+      "id": 58010,
+      "name": "faelwyn_horn",
+      "file": "graphic/7eda5bb9a8a09fb2f7154485f6e32060",
+      "hash": "7eda5bb9a8a09fb2f7154485f6e32060",
+      "size": 5,
+      "model": 1008910,
+      "animation": 58006
+    },
+    {
+      "kind": "model",
+      "id": 1008911,
+      "name": "faelwyn/fx_petals",
+      "file": "model/d0388aaea3a58763c9b5a27fa83f054f.dat",
+      "hash": "d0388aaea3a58763c9b5a27fa83f054f",
+      "size": 2899
+    },
+    {
+      "kind": "graphic",
+      "id": 58011,
+      "name": "faelwyn_petals",
+      "file": "graphic/e93ba5f419f4448559f12bafe83d3c3b",
+      "hash": "e93ba5f419f4448559f12bafe83d3c3b",
+      "size": 5,
+      "model": 1008911,
+      "animation": 58005
+    },
+    {
+      "kind": "model",
+      "id": 1008912,
+      "name": "faelwyn/fx_mend",
+      "file": "model/100ba0e0f51da3ce349e05ac8b0ce952.dat",
+      "hash": "100ba0e0f51da3ce349e05ac8b0ce952",
+      "size": 2760
+    },
+    {
+      "kind": "graphic",
+      "id": 58012,
+      "name": "faelwyn_mend",
+      "file": "graphic/f76f823fcfdb7bcd8e5fa48ec536639e",
+      "hash": "f76f823fcfdb7bcd8e5fa48ec536639e",
+      "size": 5,
+      "model": 1008912,
+      "animation": 58005
+    },
+    {
+      "kind": "model",
+      "id": 1008913,
+      "name": "faelwyn/fx_moonbolt",
+      "file": "model/fee0509c05062bce75bd8fa89c1cfce8.dat",
+      "hash": "fee0509c05062bce75bd8fa89c1cfce8",
+      "size": 1704
+    },
+    {
+      "kind": "graphic",
+      "id": 58013,
+      "name": "faelwyn_moonbolt",
+      "file": "graphic/dfa591e0261fe8a9d188a9c92b58da31",
+      "hash": "dfa591e0261fe8a9d188a9c92b58da31",
+      "size": 5,
+      "model": 1008913,
+      "animation": 58007
+    },
+    {
+      "kind": "model",
+      "id": 1008914,
+      "name": "faelwyn/fx_leafbolt",
+      "file": "model/545c6b10d580a5a5f0b143a1c87a4c89.dat",
+      "hash": "545c6b10d580a5a5f0b143a1c87a4c89",
+      "size": 229
+    },
+    {
+      "kind": "graphic",
+      "id": 58014,
+      "name": "faelwyn_leafbolt",
+      "file": "graphic/022454a56c18419ddb0a5c2fae1fab15",
+      "hash": "022454a56c18419ddb0a5c2fae1fab15",
+      "size": 5,
+      "model": 1008914,
+      "animation": 58007
+    },
+    {
+      "kind": "model",
+      "id": 1008915,
+      "name": "faelwyn/fx_shaft",
+      "file": "model/e46cdb0108ed00a65e16bd660994ecc9.dat",
+      "hash": "e46cdb0108ed00a65e16bd660994ecc9",
+      "size": 323
+    },
+    {
+      "kind": "graphic",
+      "id": 58015,
+      "name": "faelwyn_shaft",
+      "file": "graphic/31009f1bff328a54f053c52784608eae",
+      "hash": "31009f1bff328a54f053c52784608eae",
+      "size": 5,
+      "model": 1008915,
+      "animation": 58001
+    },
+    {
+      "kind": "model",
+      "id": 1008916,
+      "name": "faelwyn/fx_moon",
+      "file": "model/976401a3269bed5f6a3c6eeb2cbbb810.dat",
+      "hash": "976401a3269bed5f6a3c6eeb2cbbb810",
+      "size": 1915
+    },
+    {
+      "kind": "graphic",
+      "id": 58016,
+      "name": "faelwyn_moon",
+      "file": "graphic/d7444296f1003fcb4fc51744f5724ce0",
+      "hash": "d7444296f1003fcb4fc51744f5724ce0",
+      "size": 5,
+      "model": 1008916,
+      "animation": 58003
+    },
+    {
+      "kind": "model",
+      "id": 1008917,
+      "name": "faelwyn/fx_blood",
+      "file": "model/1d9d9ddb6c76f98c4f1d841a5f5a5f06.dat",
+      "hash": "1d9d9ddb6c76f98c4f1d841a5f5a5f06",
+      "size": 426
+    },
+    {
+      "kind": "graphic",
+      "id": 58017,
+      "name": "faelwyn_blood",
+      "file": "graphic/a034555955fd16882b6adc4082fc52a8",
+      "hash": "a034555955fd16882b6adc4082fc52a8",
+      "size": 5,
+      "model": 1008917,
+      "animation": 58000
+    },
+    {
+      "kind": "model",
+      "id": 1008918,
+      "name": "faelwyn/fx_rain",
+      "file": "model/4880b6e72178c23c0f2cacbe8ec00a7c.dat",
+      "hash": "4880b6e72178c23c0f2cacbe8ec00a7c",
+      "size": 2919
+    },
+    {
+      "kind": "graphic",
+      "id": 58018,
+      "name": "faelwyn_rain",
+      "file": "graphic/bed368aae83aa179945ca7e773d8c86f",
+      "hash": "bed368aae83aa179945ca7e773d8c86f",
+      "size": 5,
+      "model": 1008918,
+      "animation": 58005
     }
   ]
 }

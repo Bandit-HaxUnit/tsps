@@ -129,6 +129,7 @@ import {
     parseInteractionTarget,
 } from "../../game/movement/NpcClientTick";
 import type { TileMarkersPluginConfig } from "../../game/plugins/tilemarkers/types";
+import { onHiddenFloor } from "../../game/roof/HiddenFloor";
 import { computeRoofPlaneLimit } from "../../game/roof/RoofVisibility";
 import { sampleBridgeHeightForWorldTile } from "../../game/scene/BridgeHeightSampler";
 import {
@@ -358,6 +359,7 @@ export function shouldRenderNpcOwnershipFromMap(host: WebGLOsrsRendererHost, map
 
 export function shouldRenderNpcFromMap(host: WebGLOsrsRendererHost, map: WebGLMapSquare, ecsId: number): boolean {
         if (host.osrsClient.clientPlugins?.hideActor?.("npc", ecsId)) return false;
+        if (onHiddenFloor(host.osrsClient.npcEcs, ecsId, () => host.getRoofPlaneLimit())) return false;
 
         if (!host.shouldRenderNpcOwnershipFromMap(map, ecsId)) {
             return false;

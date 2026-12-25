@@ -1,3 +1,4 @@
+import { onHiddenFloor } from "../../../game/roof/HiddenFloor";
 import { sceneTileHeight } from "../../../game/scene/SceneGeometry";
 import { getClientCycle } from "../../../network/ServerConnection";
 import { hintArrow } from "../../../game/HintArrow";
@@ -333,7 +334,8 @@ export class OverlayHost {
         return isMapWithinRenderDistance(this.typedHost, map as unknown as WebGLMapSquare, x, y, distance, pad);
     }
     shouldRenderNpcFromMap(map: WebGPUMapSquare, ecsId: number) {
-        return shouldRenderServerNpc(this.osrsClient, map, ecsId);
+        return shouldRenderServerNpc(this.osrsClient, map, ecsId) &&
+            !onHiddenFloor(this.osrsClient.npcEcs, ecsId, () => this.getRoofPlaneLimit());
     }
 
     private get typedHost(): WebGLOsrsRendererHost {

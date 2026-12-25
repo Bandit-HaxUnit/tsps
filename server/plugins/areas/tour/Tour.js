@@ -48,7 +48,10 @@ function createTour({ command, help, name, area: S, shots, title, credits, retur
     const shot = shots[index]; if (!shot) { roll(player, state); return; }
     const ticks = lasts(shot);
     if (state.at && !stands(player, state.at)) { finish(player, state, false); return; }   // something took them away: leave them there
-    state.at = shot.stand; shot.before?.(player, state, self); player.moveTo(S.at(...shot.stand)); film(player, shot, ticks); shot.play?.(player, state, self, waits(shot));
+    state.at = shot.stand; shot.before?.(player, state, self); player.moveTo(S.at(...shot.stand));
+    // heights are counted from the floor the client stands on, and it only climbs to an upper one at the end of this tick
+    if (shot.stand[2]) step(player, state, 1, () => film(player, shot, ticks - 1)); else film(player, shot, ticks);
+    shot.play?.(player, state, self, waits(shot));
     step(player, state, LOADING, () => { Widget.write(player, { caption: shot.caption }); Voice.play(player, shot.name); scenes.fade(player, false, FADE); });
     step(player, state, LOADING + ticks, () => { Widget.write(player, {}); scenes.fade(player, true, FADE); });
     step(player, state, LOADING + ticks + DARK, () => shoot(player, state, index + 1));

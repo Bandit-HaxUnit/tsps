@@ -775,7 +775,7 @@ export class PlayerSession {
         tick, npcLocal, npcViews, this.npcSyncState,
         boatAboard ? current : undefined,
         PlayerSession.deckBase,
-        CrossFloor.enabled(),
+        CrossFloor.enabled(player.getLocation()),
       )
     );
 
@@ -907,7 +907,7 @@ export class PlayerSession {
         stream.appearanceSent = true;
         this.sendClientPacket(encodePlayerSync(player.getIndex(), this.sceneBaseX, this.sceneBaseY, tick, sent, stream.playerSync!));
       }
-      this.sendClientPacket(encodeNpcSync(tick, npcLocal, npcViewsFor(stream.viewer), stream.npcSync, deckLocal, PlayerSession.deckBase, CrossFloor.enabled()));
+      this.sendClientPacket(encodeNpcSync(tick, npcLocal, npcViewsFor(stream.viewer), stream.npcSync, deckLocal, PlayerSession.deckBase, CrossFloor.enabled(player.getLocation())));
       // The locs changed in the scene it was just sent, as a client logging in is sent them.
       if (login) ObjectManager.onRegionChange(player, this.sceneBaseX, this.sceneBaseY);
     } finally {

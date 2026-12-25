@@ -23,7 +23,7 @@ MODEL = "gemini-3.8-flash-tts"
 NARRATOR = ("Gacrux", "slow, hushed and warm, a storyteller by a fire, slightly ominous")
 """An area with a narrator of its own; the others share the one above."""
 NARRATORS = {"yulemourne": ("Alnilam", "A deep male storyteller telling an old dark tale by the fire: low chest voice, slow, hushed and warm, slightly ominous, unhurried pauses between sentences")}
-NARRATORS["mascarelle"] = NARRATORS["asterfell"] = NARRATORS["sanctevere"] = NARRATORS["yulemourne"]
+NARRATORS["mascarelle"] = NARRATORS["asterfell"] = NARRATORS["sanctevere"] = NARRATORS["faelwyn"] = NARRATORS["yulemourne"]
 
 """Who speaks <area>/spoken.json: directions for an invented voice (nobody's recording goes with them), and what is done to it: slower and lower, in a big hall."""
 SPEAKERS = {"yulemourne": ("a gigantic, ancient, weary old man, extremely deep gravelly bass, slow and gentle, almost kind, breath like cold wind, very quiet menace",
@@ -39,7 +39,13 @@ SPEAKERS["sanctevere"] = {
     "a": ("a gentle sincere priest of sixty, warm clear baritone, earnest and compassionate, a little frightened, speaking softly in a stone chapel", "aresample=44100,atempo=1.08,aecho=0.85:0.5:90|170:0.24|0.14,highpass=f=80"),
     "f": ("a gentle courteous very old priest, warm clear baritone, perfectly calm, amused, unhurried, kind in a way that is slightly wrong", "asetrate=44100*0.96,aresample=44100,atempo=1.10,aecho=0.85:0.5:90|170:0.24|0.14,highpass=f=70"),
     "z": ("an ancient inhuman sorcerer, dry rasping deep whispering bass, proud, cold, aristocratic, every word tasted slowly, contempt under great weariness", "asetrate=44100*0.82,aresample=44100,atempo=1.14,aecho=0.85:0.6:60|140:0.30|0.18,bass=g=5:f=100,equalizer=f=2400:t=q:w=1.2:g=3,lowpass=f=6800")}
-def speaker(name): who = SPEAKERS[AREA_NAME]; return who[name[0]] if isinstance(who, dict) else who
+"""i: Ithrenn, First Blade. m: Maevara, Moonspeaker. Old friends of the same age, told apart at once."""
+SPEAKERS["faelwyn"] = {
+    "i": ("an ageless elven swordsmaster of no certain gender, low clear androgynous voice, dry and weary, a wry smile in it, short breath after long fighting, old grief kept well down", "asetrate=44100*0.97,aresample=44100,atempo=1.10,aecho=0.85:0.5:60|120:0.16|0.09,highpass=f=80,equalizer=f=2600:t=q:w=1.2:g=2"),
+    "m": ("an ageless elven sorceress, cool silvery contralto, precise and proud, softly mocking, every word placed like glass, with heartbreak right under the surface", "aresample=44100,atempo=1.10,aecho=0.85:0.55:90|180:0.24|0.15,highpass=f=110,equalizer=f=4200:t=q:w=1.2:g=2")}
+def speaker(name):
+    if AREA_NAME == "faelwyn": return SPEAKERS["faelwyn"]["m" if "mae" in name else "i"]
+    who = SPEAKERS[AREA_NAME]; return who[name[0]] if isinstance(who, dict) else who
 def spoken(): return {n: (t, None, speaker(n)[0]) for n, t in json.load(open(os.path.join(AREA, "spoken.json"))).items()}
 
 def lines(area=None):

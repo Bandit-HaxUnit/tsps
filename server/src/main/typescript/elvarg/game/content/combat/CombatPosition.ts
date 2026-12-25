@@ -37,7 +37,7 @@ export class CombatPosition {
     /** Chebyshev distance between their tiles, as `Location.getDistance` measures it. */
     static distance(a: Mobile, b: Mobile): number {
         const first = CombatPosition.location(a, b), second = CombatPosition.location(b, a);
-        return CrossFloor.combatEnabled() ? CrossFloor.distance(first, second) : first.getDistance(second);
+        return CrossFloor.combatEnabled() || CrossFloor.canCross(first, second) ? CrossFloor.distance(first, second) : first.getDistance(second);
     }
 
     /** Projectile flight distance includes the vertical gap between floors. */
