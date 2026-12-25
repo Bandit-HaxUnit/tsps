@@ -5,7 +5,7 @@
     "commit": "a30478fa08a4ef13da5efa1c7544a598093539e8",
     "corrections": {
       "file": "scripts/shortest-path-corrections.json",
-      "sha256": "0f2452c8d5eb14c8dabfe49812a13125f5ea8df78fe5abd46bc195901a46af04"
+      "sha256": "ecb22d448ccd34748e2a109ec0bb9832cc420404bd8faab594e75361e8d8e1fc"
     }
   },
   "license": "BSD 2-Clause License\n\nCopyright (c) <YEAR>, <COPYRIGHT HOLDER>\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are met:\n\n1. Redistributions of source code must retain the above copyright notice, this\n   list of conditions and the following disclaimer.\n\n2. Redistributions in binary form must reproduce the above copyright notice,\n   this list of conditions and the following disclaimer in the documentation\n   and/or other materials provided with the distribution.\n\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS \"AS IS\"\nAND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE\nIMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE\nDISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE\nFOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL\nDAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR\nSERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER\nCAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,\nOR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\nOF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.",
@@ -7845,7 +7845,9 @@
       [[1644,3571,0],[1643,3572,1],"Climb-up Staircase",24250,null,null,null,null,null,1],
       [[1643,3572,1],[1644,3571,0],"Climb-down Staircase",24252,null,null,null,null,null,1],
       [[1646,3571,0],[1647,3572,1],"Climb-up Staircase",24251,null,null,null,null,null,1],
-      [[1647,3572,1],[1646,3571,0],"Climb-down Staircase",24254,null,null,null,null,null,1]
+      [[1647,3572,1],[1646,3571,0],"Climb-down Staircase",24254,null,null,null,null,null,1],
+      [[2509,3636,0],[2509,3635,0],"Walk-through Doorway",4577,null,null,"Horror from the Deep",null,null,1],
+      [[2509,3635,0],[2509,3636,0],"Walk-through Doorway",4577,null,null,"Horror from the Deep",null,null,1]
     ],
     "agility_shortcuts": [
       [[2220,3155,0],[2220,3152,0],"Step-over Tripwire",3921,"1 Agility",null,null,null,null,8],

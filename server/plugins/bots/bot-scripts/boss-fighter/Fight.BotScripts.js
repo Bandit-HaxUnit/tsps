@@ -96,7 +96,7 @@ const beaten = (sdk, boss) => !!boss.quest && sdk.client.queries.questComplete(s
 
 /** What the script remembers of this visit; a fresh one each time it goes in. */
 function newVisit() {
-  return { memory: Cues.newMemory(), deadIndex: null, killedAt: -Infinity, leaving: null, refusal: null, heldBy: null, clicked: {}, lootTries: new Map(), healTries: 0, wounded: false, mainIndex: null, lastSeen: null, searched: new Set(), struckAt: -Infinity, emptySince: null, remains: null, down: null, emptied: null };
+  return { memory: Cues.newMemory(), deadIndex: null, killedAt: -Infinity, leaving: null, refusal: null, heldBy: null, clicked: {}, lootTries: new Map(), healTries: 0, wounded: false, mainIndex: null, fighting: null, lastSeen: null, searched: new Set(), struckAt: -Infinity, emptySince: null, remains: null, down: null, emptied: null };
 }
 
 /** Whether a quest's boss has not shown itself for long enough to be dead already, the quest not yet handed in. */
@@ -116,16 +116,26 @@ function clickDue(visit, kind, tick, every = CLICK_AGAIN_TICKS) {
 /** Whether the game just refused the player's attacks because the boss is someone else's to fight, in single-way combat. */
 const isTaken = (sdk, tick) => sdk.client.read.getChat({ limit: 10 }).some((line) => line.text === SOMEONE_ELSES && tick - line.tick <= TAKEN_TICKS);
 
+/** Which of several bosses in one lair to fight: the one it is on, else one that is on the player, else the first in their order. */
+function nextOfSquad(boss, visit, mains, me) {
+  const onMe = (npc) => npc.interactingPlayer && npc.interactingIndex === me.index;
+  const rank = (npc) => (npc.index === visit.mainIndex ? 0 : onMe(npc) ? 1 : 2) * boss.names.length + boss.names.indexOf(npc.name);
+  return mains.sort((a, b) => rank(a) - rank(b))[0];
+}
+
 /** The boss and what is fought before it: its minions (in a shared lair only those on this player) and whatever heals it. A bar that emptied marks the body until it is gone. */
 function look(sdk, boss, visit, me, mode, tick) {
   const npcs = sdk.client.read.getNearbyNpcs({ radius: SIGHT });
-  const body = npcs.find((npc) => !boss.forms && npc.name === boss.npc && npc.index === visit.deadIndex);
+  // One body at a time: a boss of several forms is dead with its last, but each of a squad is a boss.
+  const oneBody = !boss.forms || boss.squad;
+  const body = npcs.find((npc) => oneBody && (boss.squad ? !!boss.forms[npc.id] : npc.name === boss.npc) && npc.index === visit.deadIndex);
   if (!body) visit.deadIndex = null;
   // One that cannot be attacked (yet) is scenery: Count Draynor climbing out of his coffin.
   const fightable = (npc) => npc.hitpoints <= 0 || npc.options.includes("Attack");
   const isMain = boss.forms ? (npc) => !!boss.forms[npc.id] : (npc) => npc.name === boss.npc && fightable(npc);
   // Of two that fight side by side, the weaker one: the first to fall is the one it is on.
-  let main = npcs.filter((npc) => npc.index !== visit.deadIndex && isMain(npc)).sort((a, b) => (boss.remains?.npcs.length > 1 ? a.hitpoints - b.hitpoints : 0))[0] ?? null;
+  const mains = npcs.filter((npc) => npc.index !== visit.deadIndex && isMain(npc)).sort((a, b) => (boss.remains?.npcs.length > 1 ? a.hitpoints - b.hitpoints : 0));
+  let main = (boss.squad ? nextOfSquad(boss, visit, mains, me) : mains[0]) ?? null;
   // Its bar fades while it waits for the item that finishes it, and a faded bar shows as full: once empty it stays empty until it shows otherwise.
   if (main && boss.finish) {
     const seen = `${main.index} ${main.id}`;
@@ -135,9 +145,9 @@ function look(sdk, boss, visit, me, mode, tick) {
   }
   // One of several forms waits at no hitpoints for the item that finishes it, and is dead once its last is gone.
   const wentDown = visit.down !== null && !npcs.some((npc) => npc.index === visit.down);
-  if (boss.forms) visit.down = main && main.hitpoints <= 0 && boss.forms[main.id].last ? main.index : wentDown ? null : visit.down;
-  if (boss.forms ? wentDown : main && main.hitpoints <= 0) {
-    visit.deadIndex = boss.forms ? null : main.index;
+  if (!oneBody) visit.down = main && main.hitpoints <= 0 && boss.forms[main.id].last ? main.index : wentDown ? null : visit.down;
+  if (oneBody ? main && main.hitpoints <= 0 : wentDown) {
+    visit.deadIndex = oneBody ? main.index : null;
     // Another player's kill is not this one's.
     if (!isTaken(sdk, tick)) visit.killedAt = tick;
     visit.remains = null;
@@ -413,12 +423,13 @@ function turn(ctx, onMap, skill, random = Math.random) {
   if (form) boss = { ...boss, size: main.size, restingStyle: form.uses, repeats: form.repeats };
   if (visit.killedAt === tick) {
     state.kills += 1;
-    log(`Kill ${state.kills}: ${boss.name}`);
+    log(`Kill ${state.kills}: ${boss.squad ? visit.fighting : boss.name}`);
   }
   if (main) {
     // A health bar that has faded shows as full: one seen wounded stays wounded.
-    visit.wounded = main.hitpoints < main.maxHitpoints || (visit.wounded && (!!boss.forms || visit.mainIndex === main.index));
+    visit.wounded = main.hitpoints < main.maxHitpoints || (visit.wounded && ((!!boss.forms && !boss.squad) || visit.mainIndex === main.index));
     visit.mainIndex = main.index;
+    visit.fighting = main.name;
     visit.seenAt = tick;
     visit.lastSeen = { x: main.x, y: main.y };
     visit.searched.clear();
@@ -486,7 +497,7 @@ function turn(ctx, onMap, skill, random = Math.random) {
   const awaited = !main && !visit.remains?.taken && tick - visit.killedAt < LOOT_LANDS_TICKS;
   const why = visit.leaving ?? (refused(sdk, visit) ? CANNOT_HURT : null) ?? (boss.rooms && main && isTaken(sdk, tick) ? TAKEN : null) ?? reasonToLeave({
     // One that is untouched is not a fight yet; one that went out of sight wounded is looked for.
-    fighting: visit.wounded && (!!main || !!boss.haunts || !!boss.forms), looting: looting || awaited, hurt, food: Supplies.foodCount(sdk), minFood: params.minFood,
+    fighting: visit.wounded && (!!main || !!boss.haunts || (!!boss.forms && !boss.squad)), looting: looting || awaited, hurt, food: Supplies.foodCount(sdk), minFood: params.minFood,
     killed: !!boss.oneKill && visit.killedAt > -Infinity,
     full: !!boss.remains && BAG_SLOTS - read.getInventory().length < boss.remains.slots,
     nearly: !!main && visit.wounded && main.hitpoints > 0 && main.hitpoints <= main.maxHitpoints * NEARLY_DEAD_RATIO && me.hitpoints > me.maxHitpoints * NERVE_RATIO,
@@ -536,4 +547,4 @@ function turn(ctx, onMap, skill, random = Math.random) {
 /** Outside: every prayer the fight used goes off. */
 const rest = (ctx) => Prayers.allOff(ctx.sdk, ctx.state);
 
-module.exports = { TAKEN, CANNOT_HURT, KILLED, turn, lairOf, rest, inLair, beaten, newVisit, attackDue, reasonToLeave, wantsLoot, look };
+module.exports = { TAKEN, CANNOT_HURT, KILLED, turn, lairOf, rest, inLair, beaten, newVisit, attackDue, reasonToLeave, wantsLoot, look, nextOfSquad };

@@ -92,10 +92,14 @@ function wearAgain(sdk, names) {
   return Gear.equip(sdk, item.id);
 }
 
+/** The powered staff in the bag it can wield (a trident), which casts by itself, without runes. */
+const poweredStaff = (sdk) => sdk.client.read.getInventory()
+  .find((held) => sdk.data.db.item(held.id)?.weaponInterface === "POWERED_STAFF" && sdk.client.queries.canWear(self(sdk), held.id)) ?? null;
+
 /** Takes in hand the weapon it carries for a style and puts on what goes with it; true while there is something to put on. */
 function dressFor(sdk, style) {
   const armed = sdk.client.queries.attackReach(self(sdk)).style === style;
-  const weapon = armed ? null : Gear.otherWeapon(sdk, null, [style]);
+  const weapon = armed ? null : Gear.otherWeapon(sdk, null, [style]) ?? (style === "magic" ? poweredStaff(sdk) : null);
   const drawn = !!weapon && Gear.equip(sdk, weapon.id);
   if (!armed && !weapon) return false;
   return Gear.equipStyleGear(sdk, style) || drawn;
@@ -164,12 +168,11 @@ async function refillAmmo(sdk, ammo) {
   return short;
 }
 
-/** The bank's name for a packed item: itself, or the full potion when that dose is not there. */
+/** The bank's name for a packed item: itself, the full potion when that dose is not there, or what a full one is called once used (a trident's charges). */
 function bankName(sdk, name) {
   const inBank = (wanted) => sdk.client.read.getBankItems().some((item) => item.name === wanted);
   if (inBank(name)) return name;
-  const full = name.replace(/\(\d\)$/, FULL_DOSE);
-  return full !== name && inBank(full) ? full : null;
+  return [name.replace(/\(\d\)$/, FULL_DOSE), name.replace(/ \(full\)$/, "")].find((other) => other !== name && inBank(other)) ?? null;
 }
 
 /** At a bank: puts everything away and takes the trip's list out again. With `ammo`, what it fired of that is worn again. Returns the names that ran short. */

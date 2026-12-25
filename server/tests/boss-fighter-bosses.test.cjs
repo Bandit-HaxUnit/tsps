@@ -22,6 +22,7 @@ function freshCrab({ World }) {
 
 // Where the fight starts, and the NPC id of a boss that npc-spawns.json places (a lair of its own spawns its own).
 const FIGHTS = {
+  "dagannoth-kings": { at: [2900, 4449], boss: 2265, lair: [2906, 4448], squad: [2266, 2267], kills: 3 },
   "the-mimic": { at: [1645, 3570] },
   "gemstone-crab": { at: [1277, 3168], maxTicks: 3000, world: freshCrab },
   cerberus: { at: [1310, 1238], passes: [[1238, 1250]] },
@@ -56,7 +57,8 @@ test("every boss of the script has its fight here", () => {
 
 for (const [id, fight] of Object.entries(FIGHTS)) {
   test(`${id}: the expert kit wins at least 8 of 10 seeded fights`, async (t) => {
-    const { won, lines } = await seededFights(t, { ...fight, params: { boss: id } });
+    const { kills = 1, ...setup } = fight;
+    const { won, lines } = await seededFights(t, { ...setup, params: { boss: id, kills } });
     assert.ok(won >= 8, `won ${won} of 10\n${lines.join("\n")}`);
   });
 }
@@ -75,7 +77,7 @@ async function twoTrips(t, id, options) {
 }
 
 async function setOut(t, id, params, { at, maxTicks = 4000, passes = [], onTrip = () => {}, onTick = () => {} }) {
-  const s = await bossScenario(t, { at, seed: 3, params, boss: FIGHTS[id].boss, passes });
+  const s = await bossScenario(t, { at, seed: 3, params, boss: FIGHTS[id].boss, lair: FIGHTS[id].lair, squad: FIGHTS[id].squad, passes });
   const table = bossTable(s.sdk.data, id);
   const food = [];
   let inside = false;
@@ -252,6 +254,16 @@ test("a whole trip: from Canifis through the spider cave to Araxxor, killed and 
   if (!harvested) food = await trip();
   assert.equal(food[1], food[0], "it packed the trip it set out with again");
   assert.ok(harvested, "it harvested her");
+});
+
+test("a whole trip: from Neitiznot by boat to Waterbirth and down its dungeon to the Dagannoth Kings, up again, home and back", async (t) => {
+  const ferries = [[2311, 3781], [2620, 3684], [2543, 3760], [2644, 3710], [2421, 3781]];
+  const staffs = [];
+  // Food enough to get past Rex, for whom it casts: its trident is no longer a full one when it packs again.
+  const food = await twoTrips(t, "dagannoth-kings", { at: [2337, 3807], minFood: 12, maxTicks: 9000, passes: ferries,
+    onTrip: (sdk) => { staffs.push(sdk.client.read.getInventory().filter((item) => /^Trident/.test(item.name)).length); } });
+  assert.deepEqual(staffs.slice(-2), [1, 1]);
+  assert.equal(food[1], food[0], "it packed the trip it set out with again");
 });
 
 test("a whole trip: from Falador through Taverley Dungeon to Cerberus, through her fire wall and out, home and back", async (t) => {

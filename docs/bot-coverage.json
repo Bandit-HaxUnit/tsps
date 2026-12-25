@@ -186,7 +186,19 @@
       "covers": [
         "Bosses/Dagannoth Kings"
       ],
-      "status": "todo"
+      "status": "done",
+      "plans": [
+        "server/plugins/bots/plans/solo/boss_fighter_solo.json",
+        "server/plugins/bots/plans/default/default-boss_fighter.json"
+      ],
+      "tests": [
+        "server/tests/boss-fighter-bosses.test.cjs"
+      ],
+      "live": {
+        "date": "2026-12-25",
+        "result": "Two bots from the Neitiznot bank by boat and through the Waterbirth dungeon: the expert killed ten kings on its first trip, went home for supplies and came back for more; the average one killed four, went home and set out again (it died twice)."
+      },
+      "notes": "All three kings in one trip (squad, in the order Supreme, Prime, Rex), each in its weapon. Expert 20/20 (three kings), average 18/20, learner 0/20. The way needs two content fixes of branch fix/jarvald-quick-travel, which this branch carries: Jarvald's quick option and the walk out of the rock under the Lighthouse. Kits have sailed with Jarvald before (varbit dag_island_quick_travel)."
     },
     {
       "id": "doom-of-mokhaiotl",

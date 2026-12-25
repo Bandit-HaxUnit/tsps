@@ -3681,6 +3681,221 @@
                 "Swordfish"
               ]
             }
+          },
+          {
+            "params": {
+              "boss": "dagannoth-kings",
+              "skill": "expert"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "ranged": 99,
+                "magic": 99,
+                "agility": 90
+              },
+              "equipment": [
+                "Ghrazi rapier",
+                "Avernic defender",
+                "Serpentine helm",
+                "Amulet of torture",
+                "Infernal cape",
+                "Bandos chestplate",
+                "Bandos tassets",
+                "Primordial boots",
+                "Barrows gloves",
+                "Berserker ring (i)"
+              ],
+              "inventory": [
+                "Bow of faerdhinen (c)",
+                "Trident of the seas (full)",
+                "Occult necklace",
+                "Super combat potion(4)",
+                "Ranging potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "bank": [
+                [
+                  "Ranging potion(4)",
+                  50
+                ]
+              ],
+              "varbits": {
+                "dag_island_quick_travel": 1
+              }
+            }
+          },
+          {
+            "params": {
+              "boss": "dagannoth-kings",
+              "skill": "average"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "ranged": 85,
+                "magic": 85,
+                "agility": 85
+              },
+              "equipment": [
+                "Abyssal whip",
+                "Dragon defender",
+                "Helm of neitiznot",
+                "Amulet of glory(4)",
+                "Fire cape",
+                "Fighter torso",
+                "Obsidian platelegs",
+                "Dragon boots",
+                "Barrows gloves",
+                "Berserker ring",
+                [
+                  "Diamond bolts (e)",
+                  150
+                ]
+              ],
+              "inventory": [
+                "Dragon crossbow",
+                "Trident of the seas (full)",
+                "Super combat potion(4)",
+                "Ranging potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "bank": [
+                [
+                  "Ranging potion(4)",
+                  50
+                ],
+                [
+                  "Diamond bolts (e)",
+                  2000
+                ]
+              ],
+              "varbits": {
+                "dag_island_quick_travel": 1
+              }
+            }
+          },
+          {
+            "params": {
+              "boss": "dagannoth-kings",
+              "skill": "learner"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "ranged": 75,
+                "magic": 75,
+                "agility": 85
+              },
+              "equipment": [
+                "Abyssal whip",
+                "Dragon defender",
+                "Helm of neitiznot",
+                "Amulet of glory(4)",
+                "Obsidian cape",
+                "Fighter torso",
+                "Rune platelegs",
+                "Rune boots",
+                "Barrows gloves",
+                "Berserker ring",
+                [
+                  "Diamond bolts (e)",
+                  150
+                ]
+              ],
+              "inventory": [
+                "Rune crossbow",
+                "Trident of the seas (full)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "bank": [
+                [
+                  "Diamond bolts (e)",
+                  2000
+                ]
+              ],
+              "varbits": {
+                "dag_island_quick_travel": 1
+              }
+            }
           }
         ]
       }

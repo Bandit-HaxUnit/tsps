@@ -8,7 +8,7 @@ const { scenario: world } = require("./helpers/scenario.cjs");
 const { loadNpcDefinitions } = require("./helpers/seeded-fights.cjs");
 const Cues = require("../plugins/bots/bot-scripts/boss-fighter/Cues.BotScripts");
 const Supplies = require("../plugins/bots/bot-scripts/boss-fighter/Supplies.BotScripts");
-const { attackDue, look, newVisit, reasonToLeave } = require("../plugins/bots/bot-scripts/boss-fighter/Fight.BotScripts");
+const { attackDue, look, newVisit, nextOfSquad, reasonToLeave } = require("../plugins/bots/bot-scripts/boss-fighter/Fight.BotScripts");
 const { skillOf } = require("../plugins/bots/bot-scripts/boss-fighter/Skill.BotScripts");
 const { bossTable, script } = require("../plugins/bots/bot-scripts/BossFighter.script");
 const { DataServer } = require("../plugins/player-sdk/data/DataServer.PlayerSdk");
@@ -34,16 +34,27 @@ test("the boss table names the game's own ids, tiles and minions", () => {
   assert.deepEqual([scurrius.entrance.tile.x, scurrius.entrance.tile.y], Lair.OUTSIDE_TILE.slice(0, 2));
 });
 
-test("cues: protects from the next attack to land, through its landing tick, then from melee again", () => {
+test("cues: protects from the next attack to land, on its landing tick already from the one after it, then from melee again", () => {
   const memory = Cues.newMemory();
   const flying = [{ id: MAGIC, tick: 100, target: { index: 1 } }, { id: RANGED, tick: 103, target: { index: 1 } }, { id: RANGED, tick: 100, target: { index: 2 } }];
   Cues.remember(memory, scurrius, seen(103, flying), SHARP, never);
   assert.equal(memory.attacks.length, 2, "another player's projectile is not mine");
-  assert.equal(Cues.incomingStyle(memory, scurrius, 104), "magic");
-  assert.equal(Cues.incomingStyle(memory, scurrius, 105), "ranged");
+  assert.equal(Cues.incomingStyle(memory, scurrius, 103), "magic");
+  // It lands now: a prayer clicked now is up for the tick after.
+  assert.equal(Cues.incomingStyle(memory, scurrius, 104), "ranged");
+  assert.equal(Cues.incomingStyle(memory, scurrius, 107), "ranged", "nothing after it: no reason to change yet");
   assert.equal(Cues.incomingStyle(memory, scurrius, 108), "melee");
   Cues.remember(memory, scurrius, seen(104, flying), SHARP, never);
   assert.equal(memory.attacks.length, 2, "a cue is remembered once");
+});
+
+test("cues: of two attacks that land together the harder is prayed against", () => {
+  const boss = { ...scurrius, projectiles: { 1: { style: "ranged", hits: 30, landsAfter: 3 }, 2: { style: "magic", hits: 50, landsAfter: 3 } } };
+  for (const ids of [[1, 2], [2, 1]]) {
+    const memory = Cues.newMemory();
+    Cues.remember(memory, boss, seen(100, ids.map((id) => ({ id, tick: 100, target: { index: 1 } }))), SHARP, never);
+    assert.equal(Cues.incomingStyle(memory, boss, 101), "magic", String(ids));
+  }
 });
 
 test("cues: a slow player notices late, a mistake is never noticed", () => {
@@ -213,7 +224,17 @@ test("cues: a row that attacks one after another is prayed against in turn, each
     styles.push(Cues.incomingStyle(memory, boss, tick));
   }
   // They attack at 103, 105 and 107; a prayer clicked after a tick is up from the next one's end.
-  assert.deepEqual(styles, ["ranged", "ranged", "ranged", "magic", "magic", "melee", "melee", "magic"]);
+  assert.deepEqual(styles, ["ranged", "ranged", "ranged", "magic", "magic", "melee", "melee", "melee"]);
+});
+
+test("a squad: the one it is on, then whoever is on the player, then by the table's order", () => {
+  const boss = { names: ["Supreme", "Prime", "Rex"] };
+  const me = { index: 4 };
+  const king = (index, name, on = null) => ({ index, name, interactingPlayer: on !== null, interactingIndex: on });
+  const next = (mainIndex, ...kings) => nextOfSquad(boss, { mainIndex }, kings, me).name;
+  assert.equal(next(null, king(3, "Rex"), king(2, "Prime"), king(1, "Supreme")), "Supreme");
+  assert.equal(next(null, king(3, "Rex", 4), king(2, "Prime", 9), king(1, "Supreme")), "Rex");
+  assert.equal(next(2, king(1, "Supreme", 4), king(2, "Prime"), king(3, "Rex", 4)), "Prime");
 });
 
 test("fighting from: the nearest tile in reach of the target that no pool lies on", () => {
@@ -321,6 +342,8 @@ test("restocking: a part-used potion comes back as a full one", () => {
   assert.equal(Supplies.bankName(sdk, "Prayer potion(2)"), "Prayer potion(4)");
   assert.equal(Supplies.bankName(sdk, "Shark"), "Shark");
   assert.equal(Supplies.bankName(sdk, "Lobster"), null);
+  const used = { client: { read: { getBankItems: () => [{ name: "Trident of the seas" }] } } };
+  assert.equal(Supplies.bankName(used, "Trident of the seas (full)"), "Trident of the seas", "it has cast since");
 });
 
 // ---- Real fights -----------------------------------------------------------------------------------------------------------

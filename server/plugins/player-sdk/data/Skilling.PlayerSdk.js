@@ -34,7 +34,7 @@ class QueriesDataSkilling {
   /**
    * What a player learns about a boss's fight from the wiki, by the boss's name; null for one TSPS has not described:
    * `{ minions, minionWeapon?, healers?, lair?, centre?, floor?, projectiles, fallingGraphics, animations?, entrance?, exit?, arena?, calledBy?, wokenBy?, haunts?, healing?, quest?, prize?, remains?, lairs?, follow?, retrieval?, walls?, shelter?, names?, forms?, finish?, orbs?, cage?, tramples? }`. `projectiles` and
-   * `fallingGraphics` are by id: the `style` to protect from, `immuneFor` how long the boss then takes no damage, or the `area` (tiles around where it lands) to step out of, and `landsAfter`
+   * `fallingGraphics` are by id: the `style` to protect from (`hits`: its hardest hit, for a fight in which two can land on one tick), `immuneFor` how long the boss then takes no damage, or the `area` (tiles around where it lands) to step out of, and `landsAfter`
    * in ticks. `pools` are the ids of objects that hurt
    * whoever stands on them. `fromAfar`: the style it uses on a player
    * out of its melee reach. `oneKill`: it comes up once each time the player goes in. `animations` are the boss's wind-ups by id: a `style`, or the `shape` of what it hits (`front`: the tiles
@@ -50,7 +50,8 @@ class QueriesDataSkilling {
    * killed leaves `remains` (the NPC ids, the option on them, the bag slots it fills); one that moves between `lairs` has the object in
    * each that leads after it in `follow`.
    * A fight of several bodies or phases (`names`) has `forms`, by NPC id: the `style` that hurts it, what it `uses`, whether it
-   * `repeats` its last style, and which is the `last`; a form not listed takes nothing. `finish` is the item used on it at or below
+   * `repeats` its last style, and which is the `last`; a form not listed takes nothing. With `squad` they are several bosses in one lair instead,
+   * each a kill of its own, `names` in the order to take them on. `finish` is the item used on it at or below
    * `threshold` hitpoints. `orbs` are graphics to walk into before they arrive, `cage` the graphic on each wall of a cell with one
    * opening, and `tramples` a body that hurts whoever is under it.
    * `walls` are NPCs that hurt whoever stands on them, `shelter` the NPC that marks the one tile a blast spares and how many ticks it `lasts`.

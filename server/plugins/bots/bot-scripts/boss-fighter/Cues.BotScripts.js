@@ -110,7 +110,7 @@ function remember(memory, boss, { tick, myIndex, projectiles, graphics, me = nul
       memory.immune = { from: tick + randomBetween(skill.reactionTicks, random), until: projectile.tick + attack.immuneFor };
     }
     if (!attack?.style || !aimedAt(projectile, myIndex) || !firstSight(`p${projectile.id}@${projectile.tick}`)) continue;
-    memory.attacks.push({ style: attack.style, landsAt: projectile.tick + flightTicks(projectile, attack), noticedAt: noticedAt(tick, skill, random) });
+    memory.attacks.push({ style: attack.style, hits: attack.hits, landsAt: projectile.tick + flightTicks(projectile, attack), noticedAt: noticedAt(tick, skill, random) });
   }
   for (const graphic of graphics) {
     const orb = boss.orbs?.[graphic.id];
@@ -141,7 +141,7 @@ function remember(memory, boss, { tick, myIndex, projectiles, graphics, me = nul
   // A row that attacks one after another: the prayer that counts is the one up as each attacks, so the next is up the tick before.
   const row = callers.filter((npc) => firstSight(`r${npc.index}`)).sort((a, b) => a.x - b.x);
   row.forEach((npc, place) => {
-    memory.attacks.push({ style: boss.row.styles[npc.id], landsAt: tick + boss.row.first + place * boss.row.every - 1, noticedAt: noticedAt(tick, skill, random) });
+    memory.attacks.push({ style: boss.row.styles[npc.id], landsAt: tick + boss.row.first + place * boss.row.every, noticedAt: noticedAt(tick, skill, random) });
   });
   // One that comes to burst by the player: out of its blast before it goes off.
   for (const npc of bursters) {
@@ -191,11 +191,13 @@ const shelterNow = (memory, tick) => (memory.shelter && tick >= memory.shelter.f
 const orbToTake = (memory, tick, me) => memory.orbs.filter((orb) => orb.noticedAt <= tick)
   .sort((a, b) => Math.max(Math.abs(a.x - me.x), Math.abs(a.y - me.y)) - Math.max(Math.abs(b.x - me.x), Math.abs(b.y - me.y)))[0] ?? null;
 
-/** The style to protect against now: the next noticed attack to land, else what the boss does between them (`afar`: to one out of its reach). */
+/** The style to protect against now: the next noticed attack to land (of two at once the one that hits harder), else what the boss does between them (`afar`: to one out of its reach). */
 function incomingStyle(memory, boss, tick, afar = false) {
-  const next = memory.attacks
+  const coming = memory.attacks
     .filter((attack) => attack.noticedAt <= tick && attack.landsAt >= tick)
-    .sort((a, b) => a.landsAt - b.landsAt)[0];
+    .sort((a, b) => a.landsAt - b.landsAt || (b.hits ?? 0) - (a.hits ?? 0));
+  // What lands now is past changing: a click now is for the next tick. With nothing after it, no reason to change.
+  const next = coming.find((attack) => attack.landsAt > tick) ?? coming[0];
   return next?.style ?? ((boss.repeats && memory.last) || (afar && boss.fromAfar) || boss.restingStyle);
 }
 
