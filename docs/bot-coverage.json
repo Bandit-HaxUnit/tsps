@@ -828,7 +828,19 @@
       "covers": [
         "Bosses/Maggot King"
       ],
-      "status": "todo"
+      "status": "done",
+      "plans": [
+        "server/plugins/bots/plans/solo/boss_fighter_solo.json",
+        "server/plugins/bots/plans/default/default-boss_fighter.json"
+      ],
+      "tests": [
+        "server/tests/boss-fighter-bosses.test.cjs"
+      ],
+      "live": {
+        "date": "2026-12-26",
+        "result": "Started in Darkmeyer: through Castle Drakan's gates and portal to his lair, 2 kills with the corpse opened, home through the portal and the front door to the bank, and back into the lair; no deaths"
+      },
+      "notes": "Headless: expert 10/10 (about 800 ticks), average and learner 0/10 (out of food, about half his health gone). New shared cues: unprayed (no protection prayer while he screeches) and beat (what comes in a steady rhythm is waited for). Needed a content fix, kept on its own branch: fix/castle-drakan-ways-out (the gates, the front door and the portal back did nothing after the quest)."
     },
     {
       "id": "revenant-maledictus",

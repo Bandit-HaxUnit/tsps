@@ -7,7 +7,7 @@
 const randomBetween = ([min, max], random) => min + Math.floor(random() * (max - min + 1));
 
 function newMemory() {
-  return { seen: new Map(), attacks: [], falling: [], pools: new Set(), moving: null, immune: null, last: null, cage: null, orbs: [], shelter: null, begun: null, turns: [], styles: [], stood: new Map() };
+  return { seen: new Map(), attacks: [], falling: [], pools: new Set(), moving: null, immune: null, last: null, cage: null, orbs: [], shelter: null, begun: null, unprayed: null, beats: new Map(), turns: [], styles: [], stood: new Map() };
 }
 
 /** For how many ticks a player remembers where it stood. */
@@ -119,11 +119,11 @@ function remember(memory, boss, { tick, myIndex, projectiles, graphics, me = nul
   memory.stood.delete(tick - STOOD_TICKS);
   // What falls in one tick falls together: the player sees the whole shower or misses it.
   const showers = new Map();
-  const falls = (seenTick, landsAfter, tiles, lasts = 0) => {
+  const falls = (seenTick, landsAfter, tiles, lasts = 0, expected = false) => {
     const key = `${seenTick}+${landsAfter}+${lasts}`;
     if (!showers.has(key)) {
       const landsAt = seenTick + landsAfter;
-      const noticed = noticedAt(tick, skill, random);
+      const noticed = noticedAt(tick, expected ? { ...skill, reactionTicks: [0, 0] } : skill, random);
       // What stays on the floor is seen by anyone, if only once it lies there.
       showers.set(key, { landsAt, until: landsAt + lasts, noticedAt: lasts ? Math.min(noticed, Math.max(tick, landsAt)) : noticed, tiles: new Set() });
     }
@@ -162,7 +162,11 @@ function remember(memory, boss, { tick, myIndex, projectiles, graphics, me = nul
     }
     const fall = boss.fallingGraphics[graphic.id];
     if (!fall || !firstSight(`g${graphic.id}@${graphic.tick}:${graphic.x},${graphic.y}`)) continue;
-    falls(graphic.tick, fall.landsAfter, tilesAround(graphic, fall.area ?? 0), fall.lasts);
+    // What comes in a steady beat is waited for from the second on.
+    const before = memory.beats.get(graphic.id) ?? [];
+    const last = before.find((at) => at < graphic.tick);
+    if (fall.beat && before[0] !== graphic.tick) memory.beats.set(graphic.id, [graphic.tick, ...before].slice(0, 2));
+    falls(graphic.tick, fall.landsAfter, tilesAround(graphic, fall.area ?? 0), fall.lasts, !!fall.beat && graphic.tick - last <= fall.beat);
   }
   if (shelter && firstSight(`s${shelter.x},${shelter.y}`)) {
     // Nobody misses the only safe tile: at worst it is seen late.
@@ -175,6 +179,9 @@ function remember(memory, boss, { tick, myIndex, projectiles, graphics, me = nul
     if (windUp.keepMoving) {
       // Nobody misses a volley: at worst it is noticed late.
       memory.moving = { from: tick + randomBetween(skill.reactionTicks, random), until: body.animationTick + windUp.keepMoving };
+    } else if (windUp.unprayed) {
+      memory.unprayed = { from: noticedAt(tick, skill, random), until: body.animationTick + windUp.landsAfter };
+      if (windUp.switches) memory.turns.push({ noticedAt: noticedAt(tick, skill, random) });
     } else if (windUp.switches) {
       memory.turns.push({ noticedAt: noticedAt(tick, skill, random) });
     } else if (windUp.style) {
@@ -215,7 +222,10 @@ function remember(memory, boss, { tick, myIndex, projectiles, graphics, me = nul
     memory.last = attack.style;
     memory.styles.push(attack.style);
   }
-  if (memory.turns.some((turn) => turn.noticedAt <= tick)) memory.last = OTHER_STYLE[memory.last] ?? memory.last;
+  if (memory.turns.some((turn) => turn.noticedAt <= tick)) {
+    // Between the two it can come hand to hand for a while: it is the other of the last one from afar.
+    memory.last = OTHER_STYLE[memory.last] ?? OTHER_STYLE[memory.styles.findLast((style) => OTHER_STYLE[style])] ?? memory.last;
+  }
   memory.turns = memory.turns.filter((turn) => turn.noticedAt > tick && turn.noticedAt < Infinity);
   memory.attacks = memory.attacks.filter((attack) => attack.landsAt >= tick);
   memory.orbs = memory.orbs.filter((orb) => orb.until >= tick && (orb.stays || !(me && orb.x === me.x && orb.y === me.y)));
@@ -302,6 +312,8 @@ function bystanderStyle(boss, { main, attackers, myIndex }) {
 
 /** The style to protect against now: the next noticed attack to land (of two at once the one that hits harder), else what the boss does between them (`afar`: to one out of its reach). */
 function incomingStyle(memory, boss, tick, afar = false) {
+  // It punishes a protection prayer: none, until a click for the tick after it is over.
+  if (memory.unprayed && tick >= memory.unprayed.from && tick < memory.unprayed.until) return null;
   // The prayer that counts is the one up as it attacks: what flies is past changing, what comes next is what it last did, or the other.
   // One that keeps to a style until it takes turns: known by the first of the other style since it came up.
   if (boss.nextStyle) return boss.nextStyle;

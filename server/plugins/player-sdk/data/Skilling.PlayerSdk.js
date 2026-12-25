@@ -86,7 +86,8 @@ class QueriesDataSkilling {
    * `blocks`, `focus` which one holds the weapon, `frozen` while one does), `storms` and the `braziers` they put `out`, `clones` to turn to before
    * they strike `strikesAfter` ticks up, and the `shield` to stand behind, outside its `ring`.
    * A wind-up of shape `half` covers half the floor, on the hand (`side`) it swings from; one with `strikes` lands on each of those ticks, and with `flick` the
-   * prayer blocks all of it only when it goes up just as it lands. An orb that `stays` is a mark to stand on until what was thrown gets there.
+   * prayer blocks all of it only when it goes up just as it lands. A falling graphic with a `beat` comes again within that many ticks, so
+   * it is no surprise after the first. One that is `unprayed` hurts only whoever has a protection prayer up. An orb that `stays` is a mark to stand on until what was thrown gets there.
    * `lair.except` are bounds inside a lair that are not part of it.
    * `retrieval` is the object that keeps what a death in the lair lost, and shuts the lair until it is empty.
    */

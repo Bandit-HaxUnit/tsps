@@ -29,6 +29,7 @@ function freshCrab({ World }) {
 const SHARK = 385;
 
 const FIGHTS = {
+  "maggot-king": { at: [2679, 7850], maxTicks: 2500 },
   "mad-angel": { at: [2539, 2216] },
   // One round: each of the three once, and the chest.
   "moons-of-peril": { at: [1414, 9632], kills: 3, maxTicks: 1500 },
@@ -253,6 +254,50 @@ test("the Hueycoatl: from Quetzacalli Gorge up into the Darkfrost, over the chai
   const food = await twoTrips(t, "hueycoatl", { at: [1519, 3229], minFood: 19, maxTicks: 6000, passes: [[1519, 3229]] });
   assert.equal(food.length, 2);
   assert.ok(Math.min(...food) >= 21, `it went in with ${food} sharks`);
+});
+
+test("the Maggot King: from Darkmeyer through Castle Drakan's portal to his lair, his corpse opened, home and back", async (t) => {
+  let lay = false;
+  let opened = false;
+  const food = await twoTrips(t, "maggot-king", { at: [3604, 3366], minFood: 20, maxTicks: 6000, passes: [[3604, 3366], [2679, 7850]],
+    onTick: (sdk) => {
+      const corpse = sdk.client.read.getNearbyNpcs({ radius: 20 }).some((npc) => npc.name === "Maggot King Corpse");
+      // It goes only once it has been opened, or with the lair.
+      opened ||= lay && !corpse && inLair(sdk, bossTable(sdk.data, "maggot-king"));
+      lay = corpse;
+    } });
+  assert.equal(food[1], food[0], "it packed the trip it set out with again");
+  assert.ok(opened, "it opened his corpse before it left");
+});
+
+test("the Maggot King's cues: no protection prayer while he screeches, the other style after it, and slams waited for", async (t) => {
+  const s = await bossScenario(t, { ...FIGHTS["maggot-king"], seed: 1, params: { boss: "maggot-king", skill: "average" } });
+  const { ranged, screech } = require("../plugins/bosses/maggotking/data/maggot-king.json").combat.animations;
+  const boss = { ...bossTable(s.sdk.data, "maggot-king"), size: 5 };
+  const skill = { reactionTicks: [1, 1], mistakePercent: 0 };
+  const memory = Cues.newMemory();
+  const me = { x: 2911, y: 8034, z: 0 };
+  const seen = (tick, animation, animationTick, graphics = []) => Cues.remember(memory, boss, {
+    tick, myIndex: 1, projectiles: [], graphics, me, bodies: [{ index: 1, x: 2909, y: 8039, size: 5, animation, animationTick }],
+  }, skill, () => 0.5);
+  seen(100, ranged, 100);
+  seen(101, ranged, 100);
+  assert.equal(Cues.incomingStyle(memory, boss, 101), "ranged");
+  seen(110, screech, 110);
+  assert.equal(Cues.incomingStyle(memory, boss, 110), "ranged", "not noticed yet");
+  for (let tick = 111; tick < 115; tick++) {
+    seen(tick, screech, 110);
+    assert.equal(Cues.incomingStyle(memory, boss, tick), null, String(tick));
+  }
+  seen(115, screech, 110);
+  assert.equal(Cues.incomingStyle(memory, boss, 115), "magic");
+  const slam = (tick) => ({ id: 3998, tick, x: me.x, y: me.y });
+  seen(120, -1, 0, [slam(120)]);
+  assert.equal(Cues.landsOnIn(memory, me, 120), null, "the first is a surprise");
+  seen(125, -1, 0, [slam(125)]);
+  assert.equal(Cues.landsOnIn(memory, me, 125), 2, "the next is not");
+  seen(150, -1, 0, [slam(150)]);
+  assert.equal(Cues.landsOnIn(memory, me, 150), null, "after a while it is one again");
 });
 
 test("the Mad Angel's cues: the half each swing covers, a mark to stay on, and Protect from Magic just as the lightning lands", async (t) => {
