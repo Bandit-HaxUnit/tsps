@@ -329,6 +329,15 @@ test("every shipped default plan's setup resolves in a real core, and `tools` gi
   assert.ok(names.includes("Rune axe") && names.includes("Rune pickaxe"), names.join(", "));
 });
 
+test("an attribute with parts is the player's own copy: the game can change it, and the plan it came from stays as it was", async (t) => {
+  const { core, player } = await scenario(t, { at: [3222, 3218] });
+  const patches = Object.freeze({ herbs: Object.freeze({ stage: 3 }) });
+  applySetup(player, { attributes: { "agent-test:farm": Object.freeze({ patches }) } }, core);
+  player.getAttribute("agent-test:farm").patches.herbs.stage = 4;
+  assert.equal(player.getAttribute("agent-test:farm").patches.herbs.stage, 4);
+  assert.equal(patches.herbs.stage, 3);
+});
+
 test("a script may set its own persisted attribute but never its account's setup", async (t) => {
   const { ClientQueries } = require("../plugins/player-sdk/runtime/Queries.PlayerSdk");
   const s = await scenario(t, { at: [3222, 3218] });

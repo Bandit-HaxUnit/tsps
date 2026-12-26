@@ -33,7 +33,7 @@ class QueriesDataSkilling {
 
   /**
    * What a player learns about a boss's fight from the wiki, by the boss's name; null for one TSPS has not described:
-   * `{ minions, minionWeapon?, healers?, lair?, centre?, floor?, projectiles, fallingGraphics, animations?, entrance?, exit?, arena?, calledBy?, wokenBy?, haunts?, healing?, quest?, prize?, remains?, lairs?, follow?, retrieval?, walls?, shelter?, names?, forms?, finish?, orbs?, cage?, tramples?, pursuers?, cover?, atOnce?, stalkers?, refuses?, rooms?, phases?, poolTiles?, poolsMild?, teleport? }`. `projectiles` and
+   * `{ minions, minionWeapon?, healers?, lair?, centre?, floor?, projectiles, fallingGraphics, animations?, entrance?, exit?, arena?, calledBy?, wokenBy?, haunts?, healing?, quest?, prize?, remains?, lairs?, follow?, binds?, planted?, retrieval?, walls?, shelter?, names?, forms?, finish?, orbs?, cage?, tramples?, pursuers?, cover?, atOnce?, stalkers?, refuses?, rooms?, phases?, poolTiles?, poolsMild?, teleport? }`. `projectiles` and
    * `fallingGraphics` are by id: the `style` to protect from (`hits`: its hardest hit, for a fight in which two can land on one tick), `immuneFor` how long the boss then takes no damage, or the `area` (tiles around where it lands) to step out of, and `landsAfter`
    * in ticks. `pools` are the ids of objects that hurt
    * whoever stands on them. `fromAfar`: the style it uses on a player
@@ -49,6 +49,8 @@ class QueriesDataSkilling {
    * item to open for the reward after the kill. An entrance or exit with `confirm` asks first: the answer to click. A boss that is never
    * killed leaves `remains` (the NPC ids, the option on them, the bag slots it fills); one that moves between `lairs` has the object in
    * each that leads after it in `follow`.
+   * `remains` with an `object` lie in that scenery instead, and a boss that is `planted` comes up once for each seed grown. `binds` holds the player
+   * fast from what the game `says` until it says they are `freed`, or for as long as it `lasts`: every click to move works it loose.
    * A fight of several bodies or phases (`names`) has `forms`, by NPC id: the `style` that hurts it, what it `uses`, whether it
    * `repeats` its last style, and which is the `last`; a form not listed takes nothing. With `squad` they are several bosses in one lair instead,
    * each a kill of its own, `names` in the order to take them on. `finish` is the item used on it at or below

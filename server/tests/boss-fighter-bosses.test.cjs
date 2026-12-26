@@ -29,6 +29,7 @@ function freshCrab({ World }) {
 const SHARK = 385;
 
 const FIGHTS = {
+  hespori: { at: [1253, 3741] },
   "maggot-king": { at: [2679, 7850], maxTicks: 2500 },
   "mad-angel": { at: [2539, 2216] },
   // One round: each of the three once, and the chest.
@@ -254,6 +255,38 @@ test("the Hueycoatl: from Quetzacalli Gorge up into the Darkfrost, over the chai
   const food = await twoTrips(t, "hueycoatl", { at: [1519, 3229], minFood: 19, maxTicks: 6000, passes: [[1519, 3229]] });
   assert.equal(food.length, 2);
   assert.ok(Math.min(...food) >= 21, `it went in with ${food} sharks`);
+});
+
+test("the Hespori: harvested, struggled free of its vines, its patch dug up, and the trip is over", async (t) => {
+  let held = 0;
+  let freed = 0;
+  for (const seed of [1, 2, 3, 4]) {
+    const params = { boss: "hespori", skill: "average" };
+    const s = await bossScenario(t, { ...FIGHTS.hespori, seed, params });
+    const lines = new Map();
+    const { status, logs } = await s.runScript("boss_fighter", params, { maxTicks: 900, until: (sdk) => {
+      for (const line of sdk.client.read.getChat({ limit: 12 })) lines.set(line.serial, line.text);
+      return false;
+    } });
+    const said = [...lines.values()];
+    held += said.filter((text) => text.includes("entangles you in some vines")).length;
+    freed += said.filter((text) => text.includes("break free of the vines")).length;
+    assert.ok(logs.some((line) => line.startsWith("Kill 1")), `seed ${seed}: ${logs.join(" | ")}`);
+    assert.equal(status, "finished", "one kill for each seed grown: it does not go back for another");
+    const { read } = s.sdk.client;
+    assert.ok(read.getInventory().some((item) => /seed/i.test(item.name)), "what the Hespori left is in the bag");
+    assert.ok(read.getPlayer().y < 4000, "out of the cave");
+  }
+  // Sent in again with nothing grown, it waits by the patch.
+  const bare = { boss: "hespori", skill: "average" };
+  const s = await bossScenario(t, { ...FIGHTS.hespori, seed: 1, params: bare });
+  Object.values(s.player.getAttribute("farming:state").patches)[0].status = "growing";
+  s.player.getPacketSender().sendVarbit(7908, 4);
+  const idle = await s.runScript("boss_fighter", bare, { maxTicks: 200 });
+  assert.deepEqual([idle.status, idle.logs], ["cancelled", []]);
+  assert.ok(s.sdk.client.read.getPlayer().y > 10000, "in the cave");
+  assert.ok(held > 0, "the vines were thrown in one of these fights");
+  assert.equal(freed, held, "every time it worked itself loose before they closed");
 });
 
 test("the Maggot King: from Darkmeyer through Castle Drakan's portal to his lair, his corpse opened, home and back", async (t) => {

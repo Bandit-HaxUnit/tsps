@@ -8512,6 +8512,320 @@
                 ]
               ]
             }
+          },
+          {
+            "params": {
+              "boss": "hespori",
+              "skill": "expert"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "ranged": 99,
+                "farming": 99,
+                "agility": 70
+              },
+              "attributes": {
+                "farming:state": {
+                  "offset": 0,
+                  "patches": {
+                    "34630:1246:10086:0": {
+                      "crop": "HESPORI",
+                      "status": "grown",
+                      "stage": 3,
+                      "weeds": 0,
+                      "compost": 0,
+                      "watered": false,
+                      "checked": false,
+                      "protected": false,
+                      "lives": 0,
+                      "plantExperiencePending": true,
+                      "nextAt": 0,
+                      "plantedAt": 0
+                    }
+                  },
+                  "tools": {},
+                  "autoWeed": false
+                }
+              },
+              "varbits": {
+                "7908": 7
+              },
+              "equipment": [
+                "Bow of faerdhinen (c)",
+                "Crystal helm",
+                "Necklace of anguish",
+                "Ava's assembler",
+                "Crystal body",
+                "Crystal legs",
+                "Pegasian boots",
+                "Barrows gloves",
+                "Archers ring (i)"
+              ],
+              "inventory": [
+                "Spade",
+                "Ranging potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Anti-venom+(4)",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "bank": [
+                [
+                  "Ranging potion(4)",
+                  20
+                ],
+                [
+                  "Prayer potion(4)",
+                  50
+                ],
+                [
+                  "Anti-venom+(4)",
+                  20
+                ],
+                [
+                  "Rune arrow",
+                  2000
+                ],
+                [
+                  "Diamond bolts (e)",
+                  2000
+                ]
+              ]
+            }
+          },
+          {
+            "params": {
+              "boss": "hespori",
+              "skill": "average"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "ranged": 85,
+                "farming": 85,
+                "agility": 70
+              },
+              "attributes": {
+                "farming:state": {
+                  "offset": 0,
+                  "patches": {
+                    "34630:1246:10086:0": {
+                      "crop": "HESPORI",
+                      "status": "grown",
+                      "stage": 3,
+                      "weeds": 0,
+                      "compost": 0,
+                      "watered": false,
+                      "checked": false,
+                      "protected": false,
+                      "lives": 0,
+                      "plantExperiencePending": true,
+                      "nextAt": 0,
+                      "plantedAt": 0
+                    }
+                  },
+                  "tools": {},
+                  "autoWeed": false
+                }
+              },
+              "varbits": {
+                "7908": 7
+              },
+              "equipment": [
+                "Rune crossbow",
+                [
+                  "Diamond bolts (e)",
+                  300
+                ],
+                "Archer helm",
+                "Amulet of fury",
+                "Ava's accumulator",
+                "Black d'hide body",
+                "Black d'hide chaps",
+                "Snakeskin boots",
+                "Barrows gloves",
+                "Archers ring",
+                "Book of law"
+              ],
+              "inventory": [
+                "Spade",
+                "Ranging potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Anti-venom+(4)",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "bank": [
+                [
+                  "Ranging potion(4)",
+                  20
+                ],
+                [
+                  "Prayer potion(4)",
+                  50
+                ],
+                [
+                  "Anti-venom+(4)",
+                  20
+                ],
+                [
+                  "Rune arrow",
+                  2000
+                ],
+                [
+                  "Diamond bolts (e)",
+                  2000
+                ]
+              ]
+            }
+          },
+          {
+            "params": {
+              "boss": "hespori",
+              "skill": "learner"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "ranged": 75,
+                "farming": 65,
+                "agility": 70
+              },
+              "attributes": {
+                "farming:state": {
+                  "offset": 0,
+                  "patches": {
+                    "34630:1246:10086:0": {
+                      "crop": "HESPORI",
+                      "status": "grown",
+                      "stage": 3,
+                      "weeds": 0,
+                      "compost": 0,
+                      "watered": false,
+                      "checked": false,
+                      "protected": false,
+                      "lives": 0,
+                      "plantExperiencePending": true,
+                      "nextAt": 0,
+                      "plantedAt": 0
+                    }
+                  },
+                  "tools": {},
+                  "autoWeed": false
+                }
+              },
+              "varbits": {
+                "7908": 7
+              },
+              "equipment": [
+                "Magic shortbow (i)",
+                [
+                  "Rune arrow",
+                  500
+                ],
+                "Archer helm",
+                "Amulet of glory(4)",
+                "Ava's accumulator",
+                "Black d'hide body",
+                "Black d'hide chaps",
+                "Snakeskin boots",
+                "Black d'hide vambraces"
+              ],
+              "inventory": [
+                "Spade",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Anti-venom+(4)",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish"
+              ],
+              "bank": [
+                [
+                  "Ranging potion(4)",
+                  20
+                ],
+                [
+                  "Prayer potion(4)",
+                  50
+                ],
+                [
+                  "Anti-venom+(4)",
+                  20
+                ],
+                [
+                  "Rune arrow",
+                  2000
+                ],
+                [
+                  "Diamond bolts (e)",
+                  2000
+                ]
+              ]
+            }
           }
         ]
       }

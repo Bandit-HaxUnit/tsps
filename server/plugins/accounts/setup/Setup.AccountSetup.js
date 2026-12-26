@@ -359,7 +359,8 @@ function applySetup(player, setup, core) {
   if (plan.running !== undefined) Actions.setRunning(player, plan.running);
   if (plan.autoRetaliate !== undefined) Actions.setAutoRetaliate(player, plan.autoRetaliate);
   if (plan.skull !== undefined) Actions.setSkull(player, plan.skull);
-  for (const [key, value] of plan.attributes ?? []) Actions.setAttribute(player, key, value);
+  // Each player gets a copy of their own: a saved plan is frozen and shared, and the game changes what it finds here.
+  for (const [key, value] of plan.attributes ?? []) Actions.setAttribute(player, key, structuredClone(value));
   if (plan.poisonImmunity !== undefined) Actions.poisonImmunity(player, plan.poisonImmunity);
   if (plan.venom === false || plan.poison === false) Actions.poison(player, 0);
   if (plan.poison) Actions.poison(player, plan.poison * POISON_SEVERITY_PER_DAMAGE);

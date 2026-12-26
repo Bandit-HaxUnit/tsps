@@ -32,6 +32,8 @@ const RESPAWN_WAIT_TICKS = 30;
 /** Climbing in or out of the arena, and a boss that was called coming up, take this long before a click is made again. */
 const WAY_TICKS = 6;
 const CALL_TICKS = 25;
+/** Digging up a patch takes about this long. */
+const DIG_TICKS = 10;
 /** A boss that moves on to another place is followed when it has been out of sight this long. */
 const FOLLOW_TICKS = 8;
 const SLAYER_TOO_LOW = "You need a higher Slayer level to know how to wound this monster.";
@@ -104,7 +106,7 @@ const beaten = (sdk, boss) => !!boss.quest && sdk.client.queries.questComplete(s
 
 /** What the script remembers of this visit; a fresh one each time it goes in. */
 function newVisit() {
-  return { memory: Cues.newMemory(), course: Phases.newCourse(), deadIndex: null, killedAt: -Infinity, leaving: null, refusal: null, heldBy: null, clicked: {}, lootTries: new Map(), healTries: 0, wounded: false, mainIndex: null, fighting: null, lastSeen: null, searched: new Set(), felled: new Set(), guard: null, struckAt: -Infinity, emptySince: null, remains: null, down: null, fallen: null, emptied: null };
+  return { memory: Cues.newMemory(), course: Phases.newCourse(), deadIndex: null, killedAt: -Infinity, leaving: null, refusal: null, heldBy: null, clicked: {}, lootTries: new Map(), healTries: 0, wounded: false, mainIndex: null, fighting: null, lastSeen: null, searched: new Set(), felled: new Set(), guard: null, struckAt: -Infinity, emptySince: null, remains: null, bound: null, down: null, fallen: null, emptied: null };
 }
 
 /** Whether a quest's boss has not shown itself for long enough to be dead already, the quest not yet handed in. */
@@ -154,7 +156,7 @@ function look(sdk, boss, visit, me, mode, tick) {
   const fightable = (npc) => npc.hitpoints <= 0 || npc.options.includes("Attack");
   const isMain = boss.forms ? (npc) => !!boss.forms[npc.id] : (npc) => npc.name === boss.npc && fightable(npc);
   // Of two that fight side by side, the weaker one: the first to fall is the one it is on.
-  const mains = npcs.filter((npc) => npc.index !== visit.deadIndex && isMain(npc)).sort((a, b) => (boss.remains?.npcs.length > 1 ? a.hitpoints - b.hitpoints : 0));
+  const mains = npcs.filter((npc) => npc.index !== visit.deadIndex && isMain(npc)).sort((a, b) => (boss.remains?.npcs?.length > 1 ? a.hitpoints - b.hitpoints : 0));
   let main = (boss.squad ? nextOfSquad(boss, visit, mains, me) : mains[0]) ?? null;
   // Its bar fades while it waits for the item that finishes it, and a faded bar shows as full: once empty it stays empty until it shows otherwise.
   if (main && boss.finish) {
@@ -260,6 +262,7 @@ const lootHeld = (sdk) => sdk.client.read.getInventory().filter((item) => !sdk.d
  */
 function takeRemains(sdk, boss, visit, tick) {
   if (!boss.remains) return false;
+  if (boss.remains.object) return digUp(sdk, boss, visit, tick);
   const bodies = sdk.client.read.getNearbyNpcs({ radius: SIGHT }).filter((npc) => boss.remains.npcs.includes(npc.id));
   // Of a boss of several, all of them have to be down.
   if (bodies.length < boss.remains.npcs.length) return false;
@@ -276,6 +279,29 @@ function takeRemains(sdk, boss, visit, tick) {
   if (visit.remains.taken || BAG_SLOTS - slots < boss.remains.slots) return false;
   if (clickDue(visit, "remains", tick, WAY_TICKS)) sdk.client.write.interactNpc(left.index, boss.remains.option);
   return true;
+}
+
+/** The same for one that leaves it in the scenery it grew from: cleared until that is bare. */
+function digUp(sdk, { remains }, visit, tick) {
+  const { read } = sdk.client;
+  const plot = read.findNearbyLoc(remains.object, { radius: SIGHT, option: remains.option });
+  if (!plot) {
+    if (visit.remains) visit.remains.taken = true;
+    return false;
+  }
+  visit.remains ??= { taken: false };
+  if (BAG_SLOTS - read.getInventory().length < remains.slots) return false;
+  if (clickDue(visit, "remains", tick, DIG_TICKS)) sdk.client.write.interactLoc(plot.x, plot.y, plot.id, remains.option);
+  return true;
+}
+
+/** Whether the player is held fast by something that lets go once it has struggled enough (`binds`), as the game last said. */
+function isBound(sdk, visit, { binds }, tick) {
+  if (!binds) return false;
+  const said = sdk.client.read.getChat({ limit: 12 }).findLast((line) => line.text.includes(binds.says) || line.text.includes(binds.freed));
+  if (!said?.text.includes(binds.says)) return false;
+  if (visit.bound?.serial !== said.serial) visit.bound = { serial: said.serial, since: tick };
+  return tick - visit.bound.since < binds.lasts;
 }
 
 /** Clicks one of the lair's objects, when it is due and in view: of several alike the one by its `tile`, or else the nearest. */
@@ -520,6 +546,10 @@ function turn(ctx, onMap, skill, random = Math.random) {
   if (!drank && !resting && skill.boosts) Supplies.boost(sdk, own);
   const dressing = !!form && !visit.leaving && Supplies.dressFor(sdk, form.style);
   if (main && !dressing && own === "melee" && skill.picksStyle && clickDue(visit, "style", tick, STYLE_TICKS)) Supplies.pickStyle(sdk, main.id);
+  if (main && isBound(sdk, visit, boss, tick)) {
+    write.walk(me.x + (me.x > main.x ? 1 : -1), me.y, true);
+    return;
+  }
   const pruning = boss.minionWeapon && minions.length > 0 && !visit.leaving;
   if (pruning ? wieldFor(sdk, boss.minionWeapon) : !(boss.forms && visit.wounded && !visit.leaving) && !form && Supplies.wearAgain(sdk, state.worn)) return;
 
@@ -591,7 +621,7 @@ function turn(ctx, onMap, skill, random = Math.random) {
     full: !!boss.remains && BAG_SLOTS - read.getInventory().length < boss.remains.slots,
     nearly: !!main && visit.wounded && main.hitpoints > 0 && main.hitpoints <= main.maxHitpoints * NEARLY_DEAD_RATIO && me.hitpoints > me.maxHitpoints * NERVE_RATIO,
     ammoLow: Supplies.ammoLow(sdk, state.ammo ?? []) || Supplies.runesOut(sdk),
-    enoughKills: (params.kills > 0 && state.kills >= params.kills) || beaten(sdk, boss) || (!!boss.quest && (state.kills > 0 || gone(visit, main, tick))),
+    enoughKills: (params.kills > 0 && state.kills >= params.kills) || beaten(sdk, boss) || (!!boss.planted && !!visit.remains?.taken) || (!!boss.quest && (state.kills > 0 || gone(visit, main, tick))),
   });
   // A way out that is shut while the boss lives: it fights on.
   if (why && !(boss.exit?.shut && main)) {

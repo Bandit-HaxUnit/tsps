@@ -360,7 +360,19 @@
       "covers": [
         "Bosses/Hespori"
       ],
-      "status": "todo"
+      "status": "done",
+      "plans": [
+        "server/plugins/bots/plans/solo/boss_fighter_solo.json",
+        "server/plugins/bots/plans/default/default-boss_fighter.json"
+      ],
+      "tests": [
+        "server/tests/boss-fighter-bosses.test.cjs"
+      ],
+      "live": {
+        "date": "2026-12-26",
+        "result": "Started at the Farming Guild's bank: into the cave, the patch harvested, Hespori killed with its flowers first, the patch dug up for the seeds, out, and back in to wait for the next seed; 3 kills by 3 bots, no deaths"
+      },
+      "notes": "Headless: expert 10/10 (about 200 ticks), average 10/10, learner 8/10. The plan hands the bot a grown patch (attribute and varbit), since a seed takes most of a day; the bot waits by a bare one. New shared facts: binds (struggles free of the vines), remains with an object, planted. Fixed on the way: a setup gave every player the plan's own frozen attribute object, which the game could not change."
     },
     {
       "id": "the-hueycoatl",
