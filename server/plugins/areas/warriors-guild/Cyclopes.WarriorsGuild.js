@@ -487,3 +487,4 @@ module.exports = function attachCyclopes(pluginApi) {
   api.onCustomEvent("npc-drops:roll", dropDefenders);
   api.onNpcHitModify(meleeOnly);
 };
+Object.assign(module.exports, { ENTRY_TOKENS, TOKENS_PER_MINUTE, DEFENDER_TIER_VARBIT, TOP_DOORS, TOP_LOBBY, BASEMENT_DOOR, BASEMENT_ROOM, METALS });
