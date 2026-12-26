@@ -17,6 +17,7 @@ const BOSS_FIGHTS = [
   "minigames/Barrows.plugin",
   "minigames/TzhaarFightCaves.plugin",
   "minigames/TzHaarKetRak.plugin",
+  "minigames/Inferno.plugin",
   "minigames/wintertodt/Facts.Wintertodt",
   "minigames/tempoross/Facts.Tempoross",
   "bosses/zalcano/Facts.Zalcano",
