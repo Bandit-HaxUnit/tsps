@@ -137,4 +137,4 @@ function register(api) {
   for (const [key, [name]] of Object.entries(FOLK)) api.onNpcInteraction(name, { "Talk-to": talk, ...(shop[key] ? { Trade: ({ player, npcId, npc }) => { if (keyOf(npcId ?? npc?.getId()) !== key) return false; Services.open(player, shop[key]); return true; } } : {}) });
   for (const side of Object.values(S.SIDES)) api.onNpcInteraction(`${side} fighter`, { "Talk-to": greet }); for (const name of ["Ithrenn", "Maevara"]) api.onNpcInteraction(name, { "Talk-to": beside });
 }
-module.exports = { FOLK, TALK, RESTING, POOL, BESIDE, everyone, topicsFor, talk, greet, beside, spawn, tick, register, setTaskDone: (f) => { taskDone = f; } };
+module.exports = { FOLK, TALK, CHATTER, AFTER, RESTING, POOL, BESIDE, everyone, topicsFor, talk, greet, beside, spawn, tick, register, setTaskDone: (f) => { taskDone = f; } };

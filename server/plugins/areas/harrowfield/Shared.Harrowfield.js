@@ -27,7 +27,7 @@ function lineOf(player, index, who, text) {
 /** Plays [who, text] lines, then `then`. who: "player", "box" or { id, name }. */
 function say(player, lines, then = null) {
   const { DialogueChainBuilder, ActionDialogue } = core(), builder = new DialogueChainBuilder();
-  for (const line of Talk.voiced(player, lines, (index, who, text) => lineOf(player, index, who, text))) builder.add(line);
+  for (const line of Talk.voiced(player, lines, (index, who, text) => lineOf(player, index, who, text), Talk.NARRATORS.harrowfield)) builder.add(line);
   if (then) builder.add(new ActionDialogue(lines.length, { execute: () => { Talk.hush(player); player.getPacketSender().sendInterfaceRemoval(); then(); } }));
   player.getDialogueManager().startDialogues(builder);
 }

@@ -22,14 +22,16 @@ function add(folder) {
   for (const [name, seconds] of Object.entries(found)) {
     const file = path.join(folder, `${name}.mp3`); if (!fs.existsSync(file)) continue;
     if (recordings.has(name)) throw new Error(`two spoken lines are called ${name}`);
-    recordings.set(name, { audio: fs.readFileSync(file).toString("base64") }); lengths[name] = seconds;
+    recordings.set(name, { get audio() { return fs.readFileSync(file).toString("base64"); } });   // read when it is asked for: there are a great many
+    lengths[name] = seconds;
   }
 }
 const send = (player, data) => { player.getSession?.()?.sendClientPacket?.(api.core.encodePluginMessage("voice", data)); };
 /** How long a line lasts in ticks, 0 without a recording. */
 const ticks = (name) => Math.ceil((lengths[name] ?? 0) / TICK_SECONDS);
 const load = (player, names) => { const known = names.filter((name) => recordings.has(name)); if (known.length) send(player, { load: known }); };
-const play = (player, name) => { if (recordings.has(name)) send(player, { play: name }); };
 const stop = (player) => { if (recordings.size) send(player, { stop: true }); };
+/** Says a line; one without a recording only ends the line before it. */
+const play = (player, name) => { if (recordings.has(name)) send(player, { play: name }); else stop(player); };
 
 module.exports = { register, add, ticks, load, play, stop };

@@ -7,6 +7,7 @@
 const { base: BASE, npcs: NPC, locs: LOC } = require("./ids.json");
 const PLACE = require("./place.json");
 const { pages } = require("../faelwyn/Shared.Faelwyn");
+const Spoken = require("../people/Talk.People");
 
 let api = null;
 const bind = (value) => { api = value; };
@@ -22,8 +23,9 @@ const HEAD = 588;
 /** Plays [who, text] lines, then `then`. who: "player", "box" or { id, name }. */
 function say(player, lines, then = null) {
   const { DialogueChainBuilder, ActionDialogue, NpcDialogue, PlayerDialogue, StatementDialogue } = core(), builder = new DialogueChainBuilder(), said = lines.flatMap(pages);
-  said.forEach(([who, text], k) => builder.add(who === "box" ? new StatementDialogue(k, text) : who === "player" ? new PlayerDialogue(k, text, HEAD) : new NpcDialogue(k, who.id, text, who.name, HEAD)));
-  if (then) builder.add(new ActionDialogue(said.length, { execute: () => { player.getPacketSender().sendInterfaceRemoval(); then(); } }));
+  const line = (k, who, text) => (who === "box" ? new StatementDialogue(k, text) : who === "player" ? new PlayerDialogue(k, text, HEAD) : new NpcDialogue(k, who.id, text, who.name, HEAD));
+  for (const one of Spoken.voiced(player, said, line)) builder.add(one);
+  if (then) builder.add(new ActionDialogue(said.length, { execute: () => { Spoken.hush(player); player.getPacketSender().sendInterfaceRemoval(); then(); } }));
   player.getDialogueManager().startDialogues(builder);
 }
 const choose = (player, title, ...options) => api.sendMultiChatboxPrompt(player, title, ...options.flatMap(([label, action]) => [label, () => action()]));

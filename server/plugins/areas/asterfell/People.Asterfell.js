@@ -195,4 +195,4 @@ function register(api) {
   for (const [key, [name]] of Object.entries(FOLK)) api.onNpcInteraction(name, { "Talk-to": talk, ...(trade[key] ? { Trade: ({ player, npcId, npc }) => { if (keyOf(npcId ?? npc?.getId()) !== key) return false; Services.open(player, trade[key]); return true; } } : {}) });
   for (const name of ["Villager", "Pilgrim"]) api.onNpcInteraction(name, { "Talk-to": villager });
 }
-module.exports = { FOLK, OTHERS, TALK, KEPT, CHATTER, everyone, talk, topicsFor, spawn, tick, register };
+module.exports = { FOLK, OTHERS, TALK, KEPT, CHATTER, UNDER, GONE, AFTER, everyone, talk, topicsFor, spawn, tick, register };

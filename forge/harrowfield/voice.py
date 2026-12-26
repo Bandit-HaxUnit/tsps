@@ -49,16 +49,9 @@ TALKERS = {"lampholm": {
     "lk": ("Algenib", "A very old, gentle lamp keeper talking quietly to a visitor: kind, calm, a little amused, slightly absent-minded, soft gravelly voice, natural conversational pace, never ominous", None),
     "lm": ("Orus", "A man in his thirties, an adventurer, in friendly conversation: relaxed low baritone, clear chest voice, curious, natural, brief, everyday tone, not theatrical, not whispering", None),
     "lf": ("Sulafat", "A young adventurer in friendly conversation: curious, open, natural, brief, everyday tone, not theatrical", None)}}
-TALKERS["people"] = {
-    "pm": TALKERS["lampholm"]["lm"], "pf": TALKERS["lampholm"]["lf"],
-    "reeve": ("Gacrux", "The reeve of a farming village, a woman of seventy: brisk, dry, warm underneath, plain-spoken, natural conversational pace, a little stern about superstition because it is true", None),
-    "maren": ("Vindemiatrix", "An old woman who keeps a lighthouse and has not slept for eleven years: very tired, soft, slow, slightly slurred with sleep, carrying an old guilt quietly, never theatrical", None),
-    "yf_mayor": ("Sadaltager", "The jolly mayor of a snowed-in Christmas village, a man of sixty: hearty and welcoming, a little too cheerful, nervous under it, changing the subject quickly when it gets near the truth", None),
-    "m_isaura": ("Despina", "An ageing countess at an endless masked ball: elegant, languid, amused, speaking from behind a porcelain mask, vain and lonely, light aristocratic tone without a foreign accent", None),
-    "st_tam": ("Enceladus", "A young, gentle, devout monk who welcomes strangers in the snow: soft and breathy, eager, kind, sincere, believing every word, with a small shiver of fear", None),
-    "sv_odile": ("Autonoe", "The keeper of a gallery of portraits, a woman of sixty-five: chatty, fussy, sweet, precise, lowering her voice when she says what she should not", None),
-    "fw_orrivane": ("Alnilam", "An elven gate captain: deadpan, dry, firm, very old and very bored, unhurried, with a spark of humour kept strictly under control", None),
-    "fw_vespine": ("Kore", "An elven gate captain of the rival house: cool, sharp, precise, teasing, a smile in the voice that is also a warning", None)}
+"""Everybody in the custom areas: forge/people/voices.json."""
+TALKERS["people"] = {who: (*said, None)[:3] for who, said in json.load(open(os.path.join(HERE, "../people/voices.json"))).items()}
+TALKERS["people"].update(pm=TALKERS["lampholm"]["lm"], pf=TALKERS["lampholm"]["lf"])
 def speaker(name):
     if AREA_NAME == "faelwyn": return SPEAKERS["faelwyn"]["m" if "mae" in name else "i"]
     who = SPEAKERS[AREA_NAME]; return who[name[0]] if isinstance(who, dict) else who
@@ -121,16 +114,21 @@ def talk(names):
         del lengths[old]; mp3 = os.path.join(OUT, f"{old}.mp3"); os.path.exists(mp3) and os.remove(mp3)
     def one(name):
         who, text = said[name]; voice, style, shape = TALKERS[AREA_NAME][who]; wav = os.path.join(raw, f"{name}.wav")
-        for left in (2, 1, 0):
+        left = 2; waits = 40
+        while True:
             try: record_router(text, voice, style, wav); return keep(name, wav, shape)
+            except urllib.error.HTTPError as e:                # money is set aside for every request under way: 402 "in_flight" only means wait
+                if e.code == 402 and waits and b"in_flight" in e.read(): waits -= 1; time.sleep(float(e.headers.get("Retry-After") or 3)); continue
+                if e.code == 402 or not left: raise
             except Exception:
                 if not left: raise
-                time.sleep(2)
+            left -= 1; time.sleep(2)
     todo = [n for n in said if (n in names if names else n not in lengths)]
     with ThreadPoolExecutor(4) as pool:
-        for n, job in [(n, pool.submit(one, n)) for n in todo]:
+        for k, (n, job) in enumerate([(n, pool.submit(one, n)) for n in todo]):
             if job.exception(): print("not recorded:", n, job.exception()); continue
             lengths[n] = job.result(); print(n, lengths[n], "s", said[n][1][:60], flush=True)
+            if k % 25 == 24: json.dump(lengths, open(index, "w"), indent=2, sort_keys=True)   # a long run that is cut off can go on from here
     json.dump(lengths, open(index, "w"), indent=2, sort_keys=True); print(len(lengths), "of", len(said))
 
 def main(args):

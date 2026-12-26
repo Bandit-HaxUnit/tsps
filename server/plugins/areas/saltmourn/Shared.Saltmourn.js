@@ -43,7 +43,7 @@ function pages([who, text]) {
 function say(player, lines, then = null) {
   const { DialogueChainBuilder, ActionDialogue } = core(), builder = new DialogueChainBuilder();
   const said = lines.flatMap(pages);
-  for (const line of Talk.voiced(player, said, (index, who, text) => lineOf(player, index, who, text))) builder.add(line);
+  for (const line of Talk.voiced(player, said, (index, who, text) => lineOf(player, index, who, text), Talk.NARRATORS.saltmourn)) builder.add(line);
   if (then) builder.add(new ActionDialogue(said.length, { execute: () => { Talk.hush(player); player.getPacketSender().sendInterfaceRemoval(); then(); } }));
   player.getDialogueManager().startDialogues(builder);
 }

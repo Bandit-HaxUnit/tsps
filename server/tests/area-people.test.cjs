@@ -40,3 +40,24 @@ test("every page the storytellers can say, and every question to them, has been 
   const listed = JSON.parse(require("node:child_process").execFileSync(process.execPath, [path.join(root, "../forge/people/talk.cjs")], { encoding: "utf8" })), have = JSON.parse(fs.readFileSync(path.join(Talk.FOLDER, "lines.json"), "utf8"));
   assert.deepEqual(Object.keys(listed).filter((name) => !have[name]).map((name) => listed[name].join(": ")), []);
 });
+test("everybody with a voice has directions for it, and nobody shares one inside an area", () => {
+  const said = JSON.parse(fs.readFileSync(path.join(root, "../forge/people/voices.json"), "utf8"));
+  for (const [area, all] of Object.entries(Talk.SPEAKERS)) {
+    const keys = all.flatMap((one) => (typeof one === "string" ? [one] : Object.keys(one))), used = keys.map((key) => { assert.ok(said[key], `${key} has a voice`); return said[key][0]; });
+    assert.equal(new Set(used).size, used.length, `${area}: ${used.filter((v, k) => used.indexOf(v) !== k)}`);
+  }
+});
+test("a clock in a line doesn't change which recording it has", () => { assert.equal(Talk.nameOf("fw_aspen", "In 4:37. I wait."), Talk.nameOf("fw_aspen", "In 12:05. I wait.")); assert.notEqual(Talk.nameOf("fw_aspen", "In 4 days."), Talk.nameOf("fw_aspen", "In 5 days.")); });
+test("a recording is read when somebody asks for it", () => {
+  const Voice = require("../plugins/areas/tour/Voice.Tour"); let endpoint; Voice.register({ registerContentEndpoint: (_, get) => { endpoint = get; } }); Voice.add(Talk.FOLDER);
+  const [name] = Object.keys(JSON.parse(fs.readFileSync(path.join(Talk.FOLDER, "lines.json"), "utf8"))), sent = JSON.parse(JSON.stringify(endpoint(null, [name])));
+  assert.equal(sent.audio, fs.readFileSync(path.join(Talk.FOLDER, `${name}.mp3`)).toString("base64")); assert.equal(endpoint(null, ["nobody"]), undefined);
+});
+test("a message box is read by the narrator of its area, and changing numbers don't make it silent", () => {
+  const Voice = require("../plugins/areas/tour/Voice.Tour"), heard = [], { play, load, stop } = Voice; Object.assign(Voice, { play: (_, n) => heard.push(n), load: () => {}, stop: () => {} });
+  try {
+    const player = {}; for (const narrator of [undefined, Talk.NARRATORS.harrowfield]) for (const line of Talk.voiced(player, [["box", "It is warm."]], () => ({ send() {} }), narrator)) line.send(player);
+    assert.deepEqual(heard, [Talk.nameOf("nar", "It is warm."), Talk.nameOf("narf", "It is warm.")]);
+    const needle = (n) => Talk.nameOf("nar", `The needle stands at ${n}. The red line is at 7. Above 12 somebody has written: 'NO.'`); assert.equal(needle(3), needle(11));
+  } finally { Object.assign(Voice, { play, load, stop }); }
+});

@@ -187,4 +187,4 @@ function register(api) {
   for (const [key, [name]] of Object.entries(FOLK)) api.onNpcInteraction(name, { "Talk-to": talk, ...(key === "garrick" || key === "jessamy" ? { Trade: ({ player, npcId, npc }) => { if (keyOf(npcId ?? npc?.getId()) !== key) return false; Services.open(player, key === "garrick" ? "smithy" : "inn"); return true; } } : {}) });
   for (const name of Object.values(NAMES)) api.onNpcInteraction(name, { "Talk-to": greet }); api.onNpcInteraction("The First Hierarch", { "Talk-to": portrait });
 }
-module.exports = { FOLK, OTHERS, WATCH, TALK, DENY, everyone, topicsFor, talk, greet, spawn, takes, tick, register, who };
+module.exports = { FOLK, OTHERS, WATCH, TALK, DENY, FIRST, END, everyone, topicsFor, talk, greet, spawn, takes, tick, register, who };

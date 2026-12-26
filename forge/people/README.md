@@ -12,5 +12,9 @@ Masks, crowns, antlers and staffs that the game doesn't have are small models of
 - `bakes.json` is generated and is in git: it keeps the numbers of repainted clothes the same.
 - `forge/library/install.cjs` ends by running this, so a new library install keeps everybody dressed.
 - Model numbers: pieces 1010000+, couples 1010500+, repainted clothes 1011000+. The areas have 1001000-1009999. The installer refuses a number that is taken.
-- Spoken dialogue: `SPEAKERS` in `server/plugins/areas/people/Talk.People.js`, `talk.cjs` lists the pages, and
-  `python3 forge/harrowfield/voice.py --area people --talk` records what is missing. A changed page is silent until it is recorded; a test names it.
+- Spoken dialogue: who has a voice is in `SPEAKERS` (`server/plugins/areas/people/Talk.People.js`), what each sounds like in `voices.json`, and
+  `talk.cjs` lists every page they and the player can say. `python3 forge/harrowfield/voice.py --area people --talk` records what is missing,
+  and forgets what nobody says any more. A changed page is silent until it is recorded; a test names it.
+  Message boxes are read by the narrator of the area's tour (`nar`, `narf`); `boxes.cjs` takes their texts from the sources, and what is put
+  together from parts is listed in `talk.cjs`. Text that changes (a clock, a needle) has one general recording: `VARIES` in `Talk.People.js`.
+  `node forge/people/talk.cjs --unheard` shows conversation in the sources that is on no list, after adding a scene.
