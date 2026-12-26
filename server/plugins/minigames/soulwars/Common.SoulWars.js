@@ -77,7 +77,7 @@ const ATTACK_OPTION_SLOT = 1;
 
 /** "Attack" on other players: recorded from the start of a game to its end, gone while a ghost. */
 function attackOption(player, shown) {
-  player.getPacketSender().sendPlayerOption?.(ATTACK_OPTION_SLOT, shown ? "Attack" : "", shown);
+  player.getPacketSender().sendPlayerOption(ATTACK_OPTION_SLOT, shown ? "Attack" : "", shown);
 }
 
 function later(ticks, action) {

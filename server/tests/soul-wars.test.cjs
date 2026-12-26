@@ -169,6 +169,7 @@ function fakePlayer({ combat = 100, total = 1500, at = new Location(2192, 2842, 
         clearHintArrow: () => { p.hint = null; return sender; },
         sendPositionalHint: (tile) => { p.hint = { tile }; return sender; },
         sendEntityHint: (npc) => { p.hint = { npc }; return sender; },
+        sendPlayerOption: (slot, option) => { (p.playerOptions ??= new Map()).set(slot, option); return sender; },
         sendMultiIcon: () => sender, sendInterfaceRemoval: () => sender,
         sendGlobalGraphic: (graphic, tile) => { (p.globalGraphics ??= []).push({ id: graphic.getId(), tile }); return sender; },
       };
@@ -472,6 +473,21 @@ test("a death: no items lost, bones dropped, back in the team's graveyard as a g
   for (const fn of hooks.death) fn({ player: a, killer: null, handled: false });
   const [gx, gy] = game.area.templateOf(a.location);
   assert.ok(Common.data.graveyards.east.respawn.some(([rx, ry]) => rx === gx && ry === gy), 'the held graveyard');
+});
+
+test("players get \"Attack\" on each other for the length of a game, and lose it while a ghost (rsprox 79, 3277)", () => {
+  const { game, players } = startGame(2);
+  const [a, b] = players;
+  const attack = (p) => [...(p.playerOptions ?? [])].some(([, option]) => option === 'Attack');
+  assert.deepEqual(players.map(attack), [true, true], 'from the start');
+  for (const fn of hooks.death) fn({ player: a, killer: b, handled: false });
+  assert.deepEqual(players.map(attack), [false, true], 'not as a ghost');
+  ticks(17);
+  assert.deepEqual(players.map(attack), [true, true], 'back with the body');
+  for (let i = 0; i < 5; i++) game.scored('red');
+  ticks(2);
+  assert.equal(game.over, true);
+  assert.deepEqual(players.map(attack), [false, false], 'gone with the game');
 });
 
 test('a sanctuary lets the living out only; the ghost waits', () => {
