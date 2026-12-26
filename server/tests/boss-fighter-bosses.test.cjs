@@ -289,16 +289,22 @@ test("the Hespori: harvested, struggled free of its vines, its patch dug up, and
   assert.equal(freed, held, "every time it worked itself loose before they closed");
 });
 
-test("the Maggot King: from Darkmeyer through Castle Drakan's portal to his lair, his corpse opened, home and back", async (t) => {
-  let lay = false;
+test("the Maggot King: from Darkmeyer through Castle Drakan's portal to his lair, his corpse opened, to the bank chest and back", async (t) => {
+  let bodyAt = null;
   let opened = false;
-  const food = await twoTrips(t, "maggot-king", { at: [3604, 3366], minFood: 20, maxTicks: 6000, passes: [[3604, 3366], [2679, 7850]],
+  let built = false;
+  // Few enough that it never turns back for food before he has been fought.
+  const food = await twoTrips(t, "maggot-king", { at: [3604, 3366], minFood: 17, maxTicks: 6000, passes: [[3604, 3366], [2577, 7832], [2679, 7850]],
     onTick: (sdk) => {
-      const corpse = sdk.client.read.getNearbyNpcs({ radius: 20 }).some((npc) => npc.name === "Maggot King Corpse");
-      // It goes only once it has been opened, or with the lair.
-      opened ||= lay && !corpse && inLair(sdk, bossTable(sdk.data, "maggot-king"));
-      lay = corpse;
+      const body = sdk.client.read.getNearbyNpcs({ radius: 20 }).some((npc) => npc.name === "Maggot King Corpse");
+      const held = sdk.client.read.getInventory().reduce((sum, item) => sum + item.count, 0);
+      if (body) bodyAt ??= held;
+      opened ||= bodyAt !== null && held > bodyAt;
+      if (!body) bodyAt = null;
+      const { x } = sdk.client.read.getPlayer();
+      built ||= sdk.client.read.isBankOpen() && x < 3000;
     } });
+  assert.ok(built, "at the chest built in Sangvesti, not all the way back to Darkmeyer");
   assert.equal(food[1], food[0], "it packed the trip it set out with again");
   assert.ok(opened, "it opened his corpse before it left");
 });

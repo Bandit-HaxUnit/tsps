@@ -240,6 +240,18 @@ async function mealFirst(sdk, list) {
   await openEmpty(sdk);
 }
 
+/** Takes `amount` of an item out. What came into the bag meanwhile (Ava's device draws arrows to it) goes back for the last of it. */
+async function takeOut(sdk, list, name, amount) {
+  const { read, actions } = sdk.client;
+  const taken = await actions.withdrawItem(name, amount);
+  const left = amount - (taken.success ? taken.withdrawn ?? amount : 0);
+  if (left <= 0) return true;
+  const stray = read.getInventory().find((item) => item.name !== name && !list.some((packed) => bankName(sdk, packed.name) === item.name || packed.name === item.name));
+  if (!stray || !(await actions.depositItem(stray.name, "all")).success) return false;
+  const rest = await actions.withdrawItem(name, left);
+  return rest.success && (rest.withdrawn ?? left) >= left;
+}
+
 /** At a bank: puts everything away and takes the trip's list out again. With `ammo`, what it fired of that is worn again. Returns the names that ran short. */
 async function restock(sdk, list, ammo = []) {
   const actions = sdk.client.actions;
@@ -248,8 +260,8 @@ async function restock(sdk, list, ammo = []) {
   const short = await refillAmmo(sdk, ammo);
   for (const { name, amount } of list) {
     const from = bankName(sdk, name);
-    const taken = from ? await actions.withdrawItem(from, amount) : null;
-    if (!taken?.success || (taken.withdrawn ?? amount) < amount) short.push(name);
+    if (from && (await takeOut(sdk, list, from, amount))) continue;
+    short.push(name);
   }
   await actions.closeBank();
   return short;

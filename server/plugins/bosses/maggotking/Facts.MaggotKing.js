@@ -23,6 +23,7 @@ const bossFight = {
   restingStyle: "ranged",
   repeats: true,
   bank: Banks.DARKMEYER,
+  builtBank: Banks.SANGVESTI,
   lair,
   floor: lair,
   centre: DATA.arrival,

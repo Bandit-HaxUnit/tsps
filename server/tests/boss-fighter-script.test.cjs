@@ -627,6 +627,25 @@ test("home hurt, it eats from the bank before it packs, so the trip starts well 
   assert.equal(s.sdk.client.read.countInventoryItems(/^shark$/i), 5);
 });
 
+test("an arrow Ava's device draws in while it packs goes back in the bank, and the last of the food comes along", async (t) => {
+  const s = await scenario(t, { at: [3254, 3420], inventory: [], bank: [["Prayer potion(4)", 7], ["Shark", 50]] });
+  let drawn = false;
+  const run = await s.run((sdk) => Supplies.restock(sdk, [{ name: "Prayer potion(4)", amount: 7 }, { name: "Shark", amount: 21 }]), {
+    maxTicks: 100,
+    until: (sdk) => {
+      if (!drawn && sdk.client.read.countInventoryItems(/^prayer potion/i) === 7) {
+        drawn = true;
+        s.player.getInventory().addItem(new s.core.Item(888, 1));
+      }
+      return false;
+    },
+  });
+  assert.equal(drawn, true);
+  assert.deepEqual(run.result, [], run.why);
+  assert.equal(s.sdk.client.read.countInventoryItems(/^shark$/i), 21);
+  assert.equal(s.sdk.client.read.countInventoryItems(/^mithril arrow$/i), 0);
+});
+
 test("after a death without its gear it stops and says so", async (t) => {
   const s = await scenario(t, { at: AT_THE_BARS, seed: 1, ...kitFor("learner") });
   let died = false;

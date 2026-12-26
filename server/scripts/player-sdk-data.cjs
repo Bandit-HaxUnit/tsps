@@ -137,6 +137,7 @@ async function build() {
     haunts: fight.haunts?.map(tile),
     centre: fight.centre && tile(fight.centre),
     bank: tile(fight.bank),
+    ...(fight.builtBank && { builtBank: { ...fight.builtBank, tile: tile(fight.builtBank.tile) } }),
     ...(fight.arena && { arena: { ...fight.arena, way: way(fight.arena.way) } }),
   }))]).sort(([a], [b]) => (a < b ? -1 : 1)));
 

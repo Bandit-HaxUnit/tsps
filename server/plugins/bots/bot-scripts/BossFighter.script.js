@@ -224,6 +224,12 @@ async function gather(ctx) {
   }
 }
 
+/** Where it restocks: at the bank chest near the lair if the player has built it (`builtBank`), else at the nearest bank. */
+const bankOf = (ctx) => {
+  const { bank, builtBank } = bossOf(ctx);
+  return builtBank && ctx.sdk.client.read.getVarbit(builtBank.varbit) ? builtBank.tile : bank;
+};
+
 /** Of rooms that each stay empty for this player once their boss is down (`beaten`), the first that is still to do; -1 with none. */
 const roomToDo = ({ sdk, state }) => state.boss.rooms.findIndex((room) => !sdk.client.read.getVarbit(room.beaten));
 const takesEachOnce = ({ state }) => !!state.boss.rooms?.[0].beaten;
@@ -431,7 +437,7 @@ const bossFighter = {
       when: ({ state }) => state.needsRestock,
       async run(ctx) {
         const { sdk, state, log } = ctx;
-        await walkTo(ctx, bossOf(ctx).bank, 1, "the bank");
+        await walkTo(ctx, bankOf(ctx), 1, "the bank");
         if (state.diedAt !== null) return undefined;
         await mend(ctx);
         const short = await Supplies.restock(sdk, state.packed, state.ammo);

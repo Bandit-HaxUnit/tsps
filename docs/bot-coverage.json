@@ -850,9 +850,9 @@
       ],
       "live": {
         "date": "2026-12-26",
-        "result": "Started in Darkmeyer: through Castle Drakan's gates and portal to his lair, 2 kills with the corpse opened, home through the portal and the front door to the bank, and back into the lair; no deaths"
+        "result": "Started in Darkmeyer: through Castle Drakan's gates and portal to his lair, 2 kills with the corpse opened, home through the portal and the front door to the bank, and back into the lair; no deaths. Again with the bank chest built in Sangvesti in the kit: 2 kills, out of food, restocked, back in and a third kill"
       },
-      "notes": "Headless: expert 10/10 (about 800 ticks), average and learner 0/10 (out of food, about half his health gone). New shared cues: unprayed (no protection prayer while he screeches) and beat (what comes in a steady rhythm is waited for). Needed a content fix, kept on its own branch: fix/castle-drakan-ways-out (the gates, the front door and the portal back did nothing after the quest)."
+      "notes": "Headless: expert 10/10 (about 800 ticks), average and learner 0/10 (out of food, about half his health gone). New shared cues: unprayed (no protection prayer while he screeches) and beat (what comes in a steady rhythm is waited for). Needed a content fix, kept on its own branch: fix/castle-drakan-ways-out (the gates, the front door and the portal back did nothing after the quest). It restocks at Sangvesti's bank chest when the player has built it (new shared fact builtBank), else in Darkmeyer, where vyrewatch can keep it from the booth."
     },
     {
       "id": "revenant-maledictus",

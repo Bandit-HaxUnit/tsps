@@ -6,6 +6,8 @@ module.exports = Object.freeze({
   CASTLE_WARS: [2442, 3083, 0],
   CAM_TORUM: [1453, 9567, 1],
   DARKFROST: [1526, 3292, 0],
+  /** The chest a player builds in Sangvesti; it stands there for them while its varbit is 1. */
+  SANGVESTI: { tile: [2577, 7832, 0], varbit: 15621 },
   DARKMEYER: [3604, 3366, 0],
   DRAYNOR_VILLAGE: [3093, 3243, 0],
   EDGEVILLE: [3094, 3492, 0],

@@ -49,6 +49,7 @@ class QueriesDataSkilling {
    * item to open for the reward after the kill. An entrance or exit with `confirm` asks first: the answer to click. A boss that is never
    * killed leaves `remains` (the NPC ids, the option on them, the bag slots it fills); one that moves between `lairs` has the object in
    * each that leads after it in `follow`.
+   * `builtBank` is a bank chest nearer the lair that is there once the player has built it (its `varbit` at 1).
    * `remains` with an `object` lie in that scenery instead, and a boss that is `planted` comes up once for each seed grown. `binds` holds the player
    * fast from what the game `says` until it says they are `freed`, or for as long as it `lasts`: every click to move works it loose.
    * A fight of several bodies or phases (`names`) has `forms`, by NPC id: the `style` that hurts it, what it `uses`, whether it
