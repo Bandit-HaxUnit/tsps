@@ -10,6 +10,7 @@
  *   straw    at two thirds and one third he kneels, out of reach, while straw men walk to him; each that arrives heals him
  */
 const S = require("./Shared.Harrowfield");
+const Moves = require("../people/Moves.People");
 const { NPC } = S;
 
 const MIDDLE = [46, 76], RADIUS = 9.4, NEAR = 13, SWEEP = 6.4, PACE = 6, PACE_LOW = 5, LOW = 0.25;
@@ -44,7 +45,7 @@ class Fight {
   // ---------------------------------------------------------------- seen and heard
   graphic(name, tile, { delay = 0, height = 0 } = {}) { const { Graphic } = S.core(); for (const p of this.watchers) p.getPacketSender().sendGraphic(Object.assign(new Graphic(named("fx", `harrowfield_${name}`)), { delay, height }), place(tile)); }
   get watchers() { return this.seen ??= this.players; }
-  pose(name) { this.king.performAnimation(new (S.core().Animation)(named("seq", `library_harvest_${name}`))); }
+  pose(name) { Moves.play(S.core(), this.king, name, () => named("seq", `library_harvest_${name}`)); }
   say(text) { this.king.forceChat(text); for (const p of this.players) p.sendMessage(`<col=b06a00>The Harvest King:</col> ${text}`); }
   tell(text) { for (const p of this.players) p.sendMessage(`<col=b06a00>${text}</col>`); }
   shake(amount) { for (const p of this.players) for (const slot of [0, 1, 2]) p.getPacketSender().sendCameraShake(slot, 0, amount, 40); if (amount) this.in(2, () => this.shake(0)); }
@@ -123,7 +124,7 @@ class Fight {
     for (let k = 0; k < many; k++) {
       const a = (turn + 360 * k / many) * Math.PI / 180, tile = { dx: Math.round(8 * Math.sin(a)), dy: Math.round(8 * Math.cos(a)) }, npc = S.api().spawnNpc({ id: NPC.straw_man, ...spot(tile), wanderRadius: 0 });
       if (!npc) continue;
-      npc.__skipDefaultRespawn = true; npc.setScriptedMovement(true); for (const flag of ["combat:no-retaliate", "movement:walk-through-entities"]) npc.setFlag(flag); npc.setMaxHitpoints(STRAW.HITPOINTS); npc.setHitpoints(STRAW.HITPOINTS); npc.setDefenceLevel(20);
+      npc.__skipDefaultRespawn = true; npc.setScriptedMovement(true); npc.setCrawling(true); for (const flag of ["combat:no-retaliate", "movement:walk-through-entities"]) npc.setFlag(flag); npc.setMaxHitpoints(STRAW.HITPOINTS); npc.setHitpoints(STRAW.HITPOINTS); npc.setDefenceLevel(20);
       this.straw.set(npc, this.clock + 3 + k); this.graphic("reap", tile);
     }
     this.next = Infinity;

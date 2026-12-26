@@ -49,6 +49,16 @@ TALKERS = {"lampholm": {
     "lk": ("Algenib", "A very old, gentle lamp keeper talking quietly to a visitor: kind, calm, a little amused, slightly absent-minded, soft gravelly voice, natural conversational pace, never ominous", None),
     "lm": ("Orus", "A man in his thirties, an adventurer, in friendly conversation: relaxed low baritone, clear chest voice, curious, natural, brief, everyday tone, not theatrical, not whispering", None),
     "lf": ("Sulafat", "A young adventurer in friendly conversation: curious, open, natural, brief, everyday tone, not theatrical", None)}}
+TALKERS["people"] = {
+    "pm": TALKERS["lampholm"]["lm"], "pf": TALKERS["lampholm"]["lf"],
+    "reeve": ("Gacrux", "The reeve of a farming village, a woman of seventy: brisk, dry, warm underneath, plain-spoken, natural conversational pace, a little stern about superstition because it is true", None),
+    "maren": ("Vindemiatrix", "An old woman who keeps a lighthouse and has not slept for eleven years: very tired, soft, slow, slightly slurred with sleep, carrying an old guilt quietly, never theatrical", None),
+    "yf_mayor": ("Sadaltager", "The jolly mayor of a snowed-in Christmas village, a man of sixty: hearty and welcoming, a little too cheerful, nervous under it, changing the subject quickly when it gets near the truth", None),
+    "m_isaura": ("Despina", "An ageing countess at an endless masked ball: elegant, languid, amused, speaking from behind a porcelain mask, vain and lonely, light aristocratic tone without a foreign accent", None),
+    "st_tam": ("Enceladus", "A young, gentle, devout monk who welcomes strangers in the snow: soft and breathy, eager, kind, sincere, believing every word, with a small shiver of fear", None),
+    "sv_odile": ("Autonoe", "The keeper of a gallery of portraits, a woman of sixty-five: chatty, fussy, sweet, precise, lowering her voice when she says what she should not", None),
+    "fw_orrivane": ("Alnilam", "An elven gate captain: deadpan, dry, firm, very old and very bored, unhurried, with a spark of humour kept strictly under control", None),
+    "fw_vespine": ("Kore", "An elven gate captain of the rival house: cool, sharp, precise, teasing, a smile in the voice that is also a warning", None)}
 def speaker(name):
     if AREA_NAME == "faelwyn": return SPEAKERS["faelwyn"]["m" if "mae" in name else "i"]
     who = SPEAKERS[AREA_NAME]; return who[name[0]] if isinstance(who, dict) else who

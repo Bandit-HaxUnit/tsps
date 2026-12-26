@@ -61,7 +61,7 @@ function houses() {
   const at = (kit, x, y, w, d, doors, top, h, floor = WOOD) => house(kit, x, y, w, d, doors, top, floor, { h, pad: 0 });
   // ---- by the market
   at("cream", 70, 52, 12, 9, ["e4"], "top_inn", A); all([["counter", 71, 57], ["counter", 72, 57], ["counter", 73, 57], ["barrel", 70, 58], ["barrel", 70, 59], ["shelves", 72, 60], ["shelves", 73, 60], ["fireplace", 76, 60], ["table", 76, 54], ["chair", 76, 55], ["chair", 77, 53, 2], ["table", 79, 58], ["chair", 79, 57, 2], ["table", 71, 53], ["chair", 71, 54], ["range", 74, 52, 2], ["candelabrum", 81, 60], ["candelabrum", 81, 52], ["rug", 78, 55]]);
-  at("white", 110, 52, 10, 8, ["w4"], "top_c", A); for (let y = 52; y <= 59; y++) put("booth", 114, y, 3); all([["chest", 118, 52], ["chest", 118, 58], ["books", 119, 54, 1], ["books", 119, 56, 1], ["desk", 116, 55, 1], ["candelabrum", 110, 52], ["candelabrum", 110, 59]]);
+  at("white", 110, 52, 10, 8, ["w4"], "top_c", A); for (let y = 52; y <= 58; y++) put("booth", 114, y, 3); all([["chest", 118, 52], ["chest", 118, 58], ["books", 119, 54, 1], ["books", 119, 56, 1], ["desk", 116, 55, 1], ["candelabrum", 110, 52], ["candelabrum", 110, 59]]);
   at("cream", 124, 52, 9, 8, ["w4"], "top_d", A); all([["furnace", 130, 57], ["anvil", 128, 56], ["barrel", 132, 52], ["crates", 130, 52], ["shelves", 126, 59], ["sacks", 124, 59], ["table", 126, 52], ["weaponrack", 128, 59]]);
   at("white", 60, 54, 7, 6, ["e3"], "top_a", A); all([["candlevat", 61, 58], ["candlevat", 64, 58], ["table", 61, 55], ["shelves", 60, 57, 3], ["candles", 63, 55], ["bed", 65, 54], ["toyknight", 64, 56], ["crates", 60, 54]]);
   // ---- west: the barracks and three homes
@@ -70,7 +70,7 @@ function houses() {
   at("white", 48, 118, 7, 6, ["e3"], "top_a", A); all([["bed", 48, 122], ["table", 50, 119], ["chair", 50, 120], ["loom", 51, 123], ["shelves", 48, 118, 2], ["rug", 50, 121]]);
   at("cream", 48, 129, 6, 7, ["e3"], "top_b", A); all([["bed", 48, 134], ["table", 49, 130], ["chair", 49, 131], ["barrel", 48, 129], ["shelves", 52, 135]]);
   // ---- east: the House of Rest, two homes
-  at("white", 133, 70, 11, 9, ["w4"], "top_rest", A); all([["sickbed", 136, 70], ["sickbed", 138, 70], ["sickbed", 140, 70], ["sickbed", 142, 70], ["sickbed", 136, 76], ["sickbed", 138, 76], ["sickbed", 140, 76], ["sickbed", 142, 76], ["table", 134, 77], ["shelves", 133, 70, 2], ["shelves", 134, 70, 2], ["candelabrum", 143, 73], ["altar", 142, 73]]);
+  at("white", 133, 70, 11, 9, ["s2"], "top_rest", A); all([["sickbed", 136, 70], ["sickbed", 138, 70], ["sickbed", 140, 70], ["sickbed", 142, 70], ["sickbed", 136, 76], ["sickbed", 138, 76], ["sickbed", 140, 76], ["sickbed", 142, 76], ["table", 134, 77], ["shelves", 133, 70, 2], ["shelves", 134, 70, 2], ["candelabrum", 143, 73], ["altar", 142, 73]]);
   at("cream", 137, 84, 7, 6, ["w3"], "top_a", A); all([["bed", 142, 84], ["bed", 142, 88], ["table", 138, 85], ["chair", 138, 86], ["fireplace", 139, 89], ["chest", 137, 89]]);
   at("white", 138, 96, 6, 7, ["w3"], "top_b", A); all([["bed", 142, 96], ["table", 140, 101], ["chair", 140, 100, 2], ["books", 138, 102], ["books", 139, 102], ["rug", 139, 98]]);
   // ---- on the first terrace: the Hall of the Hierarchs and the archive

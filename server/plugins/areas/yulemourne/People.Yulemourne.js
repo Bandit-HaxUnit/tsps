@@ -14,8 +14,8 @@ const { NPC } = S;
 const ME = "player";
 /** key: [name, wander, ...tiles]. The names are the ones their rows carry. */
 const FOLK = {
-  mayor: ["Mayor Barnabas Holle", 2, [87, 93]], toymaker: ["Tobias Wick", 1, [110, 107]], baker: ["Gerta Crumb", 1, [84, 70]], innkeeper: ["Ilse Kettle", 1, [111, 88]], priest: ["Father Anselm", 1, [60, 105]],
-  stablehand: ["Wren Hobb", 2, [48, 82]], widow: ["Edda Linde", 1, [70, 73]], child: ["Pip", 5, [96, 82]],
+  mayor: ["Mayor Barnabas Holle", 2, [87, 93]], toymaker: ["Tobias Wick", 2, [110, 107]], baker: ["Gerta Crumb", 2, [84, 70]], innkeeper: ["Ilse Kettle", 2, [111, 88]], priest: ["Father Anselm", 2, [60, 105]],
+  stablehand: ["Wren Hobb", 2, [48, 82]], widow: ["Edda Linde", 2, [70, 73]], child: ["Pip", 5, [96, 82]],
   watch_old: ["Watchman Harl", 6, [94, 46]], watch_young: ["Watchwoman Senna", 7, [104, 78]],
 };
 const CAROLLERS = { carol_lamp: [90, 79], carol_book: [92, 79], carol_bell: [94, 79] };

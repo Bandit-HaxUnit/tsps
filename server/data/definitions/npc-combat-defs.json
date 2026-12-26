@@ -10909,9 +10909,9 @@
       "attackType": "slash",
       "deathTicks": 3,
       "anims": {
-        "attack": 50448,
-        "block": 50446,
-        "death": 50447
+        "attack": 390,
+        "block": 403,
+        "death": 836
       }
     },
     "60211": {
@@ -10923,9 +10923,9 @@
       "projectile": 109,
       "deathTicks": 3,
       "anims": {
-        "attack": 50457,
-        "block": 50446,
-        "death": 50447
+        "attack": 811,
+        "block": 420,
+        "death": 836
       }
     },
     "60212": {
@@ -10995,9 +10995,9 @@
       "attackType": "slash",
       "deathTicks": 3,
       "anims": {
-        "attack": 50448,
-        "block": 50446,
-        "death": 50447
+        "attack": 1712,
+        "block": 420,
+        "death": 836
       }
     },
     "60218": {
@@ -11009,9 +11009,9 @@
       "projectile": 109,
       "deathTicks": 3,
       "anims": {
-        "attack": 50457,
-        "block": 50446,
-        "death": 50447
+        "attack": 811,
+        "block": 420,
+        "death": 836
       }
     },
     "60219": {
@@ -11021,9 +11021,9 @@
       "attackType": "crush",
       "deathTicks": 3,
       "anims": {
-        "attack": 50448,
-        "block": 50446,
-        "death": 50447
+        "attack": 401,
+        "block": 420,
+        "death": 836
       }
     },
     "60220": {
@@ -11035,9 +11035,9 @@
       "projectile": 127,
       "deathTicks": 3,
       "anims": {
-        "attack": 50451,
-        "block": 50446,
-        "death": 50447
+        "attack": 711,
+        "block": 424,
+        "death": 836
       }
     },
     "60221": {
@@ -11047,9 +11047,9 @@
       "attackType": "slash",
       "deathTicks": 3,
       "anims": {
-        "attack": 50448,
-        "block": 50446,
-        "death": 50447
+        "attack": 395,
+        "block": 403,
+        "death": 836
       }
     },
     "60222": {
@@ -11121,9 +11121,9 @@
       "attackType": "slash",
       "deathTicks": 3,
       "anims": {
-        "attack": 50624,
-        "block": 50622,
-        "death": 50623
+        "attack": 8056,
+        "block": 420,
+        "death": 836
       }
     },
     "60240": {
@@ -11133,9 +11133,9 @@
       "attackType": "crush",
       "deathTicks": 3,
       "anims": {
-        "attack": 50450,
-        "block": 50446,
-        "death": 50447
+        "attack": 401,
+        "block": 420,
+        "death": 836
       }
     },
     "60241": {
@@ -11265,9 +11265,9 @@
       "attackType": "slash",
       "deathTicks": 3,
       "anims": {
-        "attack": 50448,
-        "block": 50446,
-        "death": 50447
+        "attack": 390,
+        "block": 403,
+        "death": 836
       }
     },
     "60271": {
@@ -11277,9 +11277,9 @@
       "attackType": "stab",
       "deathTicks": 3,
       "anims": {
-        "attack": 50449,
-        "block": 50446,
-        "death": 50447
+        "attack": 428,
+        "block": 420,
+        "death": 836
       }
     },
     "60272": {
@@ -11291,9 +11291,9 @@
       "projectile": 109,
       "deathTicks": 3,
       "anims": {
-        "attack": 50451,
-        "block": 50446,
-        "death": 50447
+        "attack": 711,
+        "block": 424,
+        "death": 836
       }
     },
     "60273": {
@@ -11303,9 +11303,9 @@
       "attackType": "crush",
       "deathTicks": 3,
       "anims": {
-        "attack": 50802,
-        "block": 50798,
-        "death": 50799
+        "attack": 5865,
+        "block": 5866,
+        "death": 836
       }
     },
     "60274": {
@@ -11329,9 +11329,9 @@
       "attackType": "crush",
       "deathTicks": 3,
       "anims": {
-        "attack": 50850,
-        "block": 50846,
-        "death": 50847
+        "attack": 7516,
+        "block": 420,
+        "death": 836
       }
     },
     "60278": {
@@ -11341,9 +11341,9 @@
       "attackType": "crush",
       "deathTicks": 3,
       "anims": {
-        "attack": 50848,
-        "block": 50846,
-        "death": 50847
+        "attack": 423,
+        "block": 424,
+        "death": 836
       }
     },
     "60303": {
@@ -11391,9 +11391,9 @@
       "projectile": 109,
       "deathTicks": 3,
       "anims": {
-        "attack": 50451,
-        "block": 50446,
-        "death": 50447
+        "attack": 711,
+        "block": 424,
+        "death": 836
       }
     },
     "60308": {
@@ -11403,9 +11403,9 @@
       "attackType": "slash",
       "deathTicks": 3,
       "anims": {
-        "attack": 50864,
-        "block": 50862,
-        "death": 50863
+        "attack": 390,
+        "block": 403,
+        "death": 836
       }
     },
     "60309": {
@@ -11463,9 +11463,9 @@
       "attackType": "slash",
       "deathTicks": 3,
       "anims": {
-        "attack": 50960,
-        "block": 50958,
-        "death": 50959
+        "attack": 1712,
+        "block": 420,
+        "death": 836
       }
     },
     "60315": {
@@ -11475,9 +11475,9 @@
       "attackType": "crush",
       "deathTicks": 5,
       "anims": {
-        "attack": 50976,
-        "block": 50974,
-        "death": 50975
+        "attack": 440,
+        "block": 420,
+        "death": 836
       }
     },
     "60316": {
@@ -11487,9 +11487,9 @@
       "attackType": "crush",
       "deathTicks": 5,
       "anims": {
-        "attack": 50976,
-        "block": 50974,
-        "death": 50975
+        "attack": 440,
+        "block": 420,
+        "death": 836
       }
     },
     "60352": {
@@ -11499,9 +11499,9 @@
       "attackType": "slash",
       "deathTicks": 3,
       "anims": {
-        "attack": 51008,
-        "block": 51006,
-        "death": 51007
+        "attack": 390,
+        "block": 403,
+        "death": 836
       }
     },
     "60353": {
@@ -11511,9 +11511,9 @@
       "attackType": "slash",
       "deathTicks": 3,
       "anims": {
-        "attack": 51026,
-        "block": 51022,
-        "death": 51023
+        "attack": 440,
+        "block": 420,
+        "death": 836
       }
     },
     "60354": {
@@ -11585,9 +11585,9 @@
       "attackType": "crush",
       "deathTicks": 3,
       "anims": {
-        "attack": 51137,
-        "block": 51134,
-        "death": 51135
+        "attack": 428,
+        "block": 420,
+        "death": 836
       }
     },
     "60361": {
@@ -11597,9 +11597,9 @@
       "attackType": "stab",
       "deathTicks": 5,
       "anims": {
-        "attack": 51153,
-        "block": 51150,
-        "death": 51151
+        "attack": 8145,
+        "block": 403,
+        "death": 836
       }
     },
     "60362": {
@@ -11609,9 +11609,9 @@
       "attackType": "stab",
       "deathTicks": 5,
       "anims": {
-        "attack": 51153,
-        "block": 51150,
-        "death": 51151
+        "attack": 8145,
+        "block": 403,
+        "death": 836
       }
     },
     "60363": {
@@ -11621,9 +11621,9 @@
       "attackType": "stab",
       "deathTicks": 5,
       "anims": {
-        "attack": 51153,
-        "block": 51150,
-        "death": 51151
+        "attack": 8145,
+        "block": 403,
+        "death": 836
       }
     },
     "60364": {
@@ -11645,9 +11645,9 @@
       "attackType": "crush",
       "deathTicks": 4,
       "anims": {
-        "attack": 51169,
-        "block": 51166,
-        "death": 51167
+        "attack": 428,
+        "block": 420,
+        "death": 836
       }
     },
     "60383": {
@@ -11731,9 +11731,9 @@
       "attackType": "crush",
       "deathTicks": 3,
       "anims": {
-        "attack": 51282,
-        "block": 51278,
-        "death": 51279
+        "attack": 401,
+        "block": 424,
+        "death": 836
       }
     },
     "60390": {
@@ -11781,9 +11781,9 @@
       "attackType": "crush",
       "deathTicks": 4,
       "anims": {
-        "attack": 51361,
-        "block": 51358,
-        "death": 51359
+        "attack": 428,
+        "block": 420,
+        "death": 836
       }
     },
     "60626": {
@@ -11795,9 +11795,9 @@
       "projectile": 109,
       "deathTicks": 4,
       "anims": {
-        "attack": 51361,
-        "block": 51358,
-        "death": 51359
+        "attack": 428,
+        "block": 420,
+        "death": 836
       }
     },
     "60628": {
@@ -11809,9 +11809,9 @@
       "projectile": 109,
       "deathTicks": 4,
       "anims": {
-        "attack": 51377,
-        "block": 51374,
-        "death": 51375
+        "attack": 9868,
+        "block": 9865,
+        "death": 9872
       }
     },
     "60630": {
@@ -11857,9 +11857,9 @@
       "attackType": "crush",
       "deathTicks": 3,
       "anims": {
-        "attack": 51442,
-        "block": 51438,
-        "death": 51439
+        "attack": 401,
+        "block": 424,
+        "death": 836
       }
     },
     "60634": {
@@ -11883,9 +11883,9 @@
       "attackType": "crush",
       "deathTicks": 3,
       "anims": {
-        "attack": 51490,
-        "block": 51486,
-        "death": 51487
+        "attack": 401,
+        "block": 424,
+        "death": 836
       }
     },
     "60637": {
@@ -11933,9 +11933,9 @@
       "attackType": "crush",
       "deathTicks": 3,
       "anims": {
-        "attack": 51554,
-        "block": 51550,
-        "death": 51551
+        "attack": 401,
+        "block": 424,
+        "death": 836
       }
     },
     "60642": {
@@ -11945,9 +11945,9 @@
       "attackType": "slash",
       "deathTicks": 3,
       "anims": {
-        "attack": 51568,
-        "block": 51566,
-        "death": 51567
+        "attack": 390,
+        "block": 403,
+        "death": 836
       }
     },
     "60643": {
@@ -11959,9 +11959,9 @@
       "projectile": 10,
       "deathTicks": 3,
       "anims": {
-        "attack": 51572,
-        "block": 51566,
-        "death": 51567
+        "attack": 426,
+        "block": 424,
+        "death": 836
       }
     },
     "60644": {
@@ -11971,9 +11971,9 @@
       "attackType": "slash",
       "deathTicks": 3,
       "anims": {
-        "attack": 51570,
-        "block": 51566,
-        "death": 51567
+        "attack": 390,
+        "block": 403,
+        "death": 836
       }
     },
     "60645": {
@@ -11985,9 +11985,9 @@
       "projectile": 109,
       "deathTicks": 3,
       "anims": {
-        "attack": 51571,
-        "block": 51566,
-        "death": 51567
+        "attack": 1162,
+        "block": 420,
+        "death": 836
       }
     },
     "60646": {
@@ -11999,9 +11999,9 @@
       "projectile": 10,
       "deathTicks": 3,
       "anims": {
-        "attack": 51572,
-        "block": 51566,
-        "death": 51567
+        "attack": 426,
+        "block": 424,
+        "death": 836
       }
     },
     "60647": {
@@ -12013,9 +12013,9 @@
       "projectile": 109,
       "deathTicks": 3,
       "anims": {
-        "attack": 51577,
-        "block": 51566,
-        "death": 51567
+        "attack": 811,
+        "block": 420,
+        "death": 836
       }
     },
     "60656": {
@@ -12025,9 +12025,9 @@
       "attackType": "slash",
       "deathTicks": 3,
       "anims": {
-        "attack": 51584,
-        "block": 51582,
-        "death": 51583
+        "attack": 1712,
+        "block": 420,
+        "death": 836
       }
     },
     "60658": {
@@ -12039,9 +12039,9 @@
       "projectile": 109,
       "deathTicks": 3,
       "anims": {
-        "attack": 51587,
-        "block": 51582,
-        "death": 51583
+        "attack": 1162,
+        "block": 420,
+        "death": 836
       }
     },
     "60660": {

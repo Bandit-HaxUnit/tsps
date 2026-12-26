@@ -49,7 +49,7 @@ def head(key, b, v, grow=2.35):
     if any(v["flat"]): g["render_types"] = [v["flat"][k] for k in keep]
     write(os.path.join(OUT, "head", key + ".bin"), native_codec.model(g)); print("   head", len(keep), "f", [(min(p[a] for p in verts), max(p[a] for p in verts)) for a in range(3)])
 def make(c):
-    t = time.time(); m = c["make"](); looks.append((c["key"], m, c["size"])); m.save(os.path.join(OUT, "model", c["key"] + ".bin")); b = c["build"]; v = m.out
+    t = time.time(); m = c["make"](); m.body = c["build"]; looks.append((c["key"], m, c["size"])) if os.environ.get("LOOK") else None; m.save(os.path.join(OUT, "model", c["key"] + ".bin")); b = c["build"]; v = m.out
     if b.name in ("gaunt", "ringknight", "hierarch", "azrekhan", "elf", "elflord"): head(c["key"], b, v)
     write_json(os.path.join(OUT, "view", c["key"] + ".json"), dict(v=[x for p in v["vertices"] for x in p], f=[x for p in v["faces"] for x in p], c=v["colors"], flat=v["flat"], l=v["labels"]))
     if b.name not in done:
@@ -61,8 +61,11 @@ def make(c):
     listed[c["key"]] = dict(row, build=b.name, id=number("creatures", c["key"]), faces=len(v["faces"]), colours=len(set(v["colors"])), height=-min(p[1] for p in xs), anims=[*b.anims()], head=[round(x) for x in game(b.at("head" if "head" in b.bones else "root"))])
     print(f"{c['key']:22} {len(xs):5} v {len(v['faces']):5} f {len(set(v['colors'])):3} colours {time.time() - t:5.1f} s", flush=True)
     save()
+def tidy():
+    """Blender keeps what nobody uses any more: a whole library of it is many gigabytes."""
+    import bpy, gc; gc.collect(); [bpy.data.meshes.remove(me) for me in [*bpy.data.meshes] if not me.users]
 for c in chosen:                                              # one that fails doesn't stop the others
-    try: make(c)
+    try: make(c); tidy()
     except Exception as e: import traceback; failed.append(c["key"]); traceback.print_exc()
 if os.environ.get("LOOK"):                                    # LOOK=folder: a front and a side picture of each
     from types import SimpleNamespace

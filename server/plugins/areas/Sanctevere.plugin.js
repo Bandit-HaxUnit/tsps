@@ -16,6 +16,7 @@ const Boss = require("./sanctevere/Boss.Sanctevere");
 const Ansgar = require("./sanctevere/Ansgar.Sanctevere");
 const First = require("./sanctevere/First.Sanctevere");
 const Creatures = require("./sanctevere/Creatures.Sanctevere");
+const Ore = require("./Ore.Areas");
 const Services = require("./sanctevere/Services.Sanctevere");
 const People = require("./sanctevere/People.Sanctevere");
 const Endings = require("./sanctevere/Endings.Sanctevere");
@@ -24,7 +25,7 @@ const Tour = require("./sanctevere/Tour.Sanctevere");
 
 const HOME = [96, 44];
 /** Lines let down from the western jetty: net and bait. */
-const FISHING = [[1530, [29, 70]], [1530, [29, 72]]];
+const FISHING = [[1530, [32, 70]], [1530, [32, 71]]];
 /** Its own music in the rooms under it, where more than one may join a fight. */
 const SONG = { under: 84, chapel: 277, hall: 380 };
 function areas() {
@@ -53,7 +54,7 @@ module.exports = {
   register(api) {
     S.bind(api);
     Object.assign(Under, { chapel: (player) => Ansgar.enter(player, Under.go, Under.box), leave }); Services.setBelow(Under.shortcut, Under.deep);
-    for (const unit of [Story, Suspicion, Under, Services, People, Boss, Endings, Pet, Tour]) unit.register(api);
+    Ore.register(api, S); for (const unit of [Story, Suspicion, Under, Services, People, Boss, Endings, Pet, Tour]) unit.register(api);
     S.setWatcher(Tour.isTouring); Mood.setRooms((player, room) => (room === "hall" && First.boss.fight?.unmasked ? "unmasked" : null));
     for (const option of ["Pray-at", "Look-behind"]) api.onObjectInteraction("High altar", { [option]: altar });
     for (const area of areas()) api.registerArea(area);

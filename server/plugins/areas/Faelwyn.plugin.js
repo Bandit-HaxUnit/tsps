@@ -17,6 +17,7 @@ const War = require("./faelwyn/War.Faelwyn");
 const Dead = require("./faelwyn/Dead.Faelwyn");
 const Hazards = require("./faelwyn/Hazards.Faelwyn");
 const Boss = require("./faelwyn/Boss.Faelwyn");
+const Ore = require("./Ore.Areas");
 const Services = require("./faelwyn/Services.Faelwyn");
 const Tasks = require("./faelwyn/Tasks.Faelwyn");
 const People = require("./faelwyn/People.Faelwyn");
@@ -27,7 +28,7 @@ const Tour = require("./faelwyn/Tour.Faelwyn");
 
 const HOME = [96, 38];
 /** Lines let down from the jetty on the mere: net and bait. */
-const FISHING = [[1530, [128, 61]], [1530, [128, 64]]];
+const FISHING = [[1530, [128, 62]], [1530, [128, 63]]];
 /** Music, by what is going on; and everywhere in the forest more than one may join a fight. */
 function areas() {
   const { Area, Boundary } = S.core(), box = (x0, y0, x1, y1, z) => new Boundary(S.BASE.x + x0, S.BASE.x + x1, S.BASE.y + y0, S.BASE.y + y1, z);
@@ -52,7 +53,7 @@ module.exports = {
     S.bind(api); S.setWatcher(Tour.isTouring);
     Dead.onLaid((player, side) => Tasks.did(player, "dead", side)); Hazards.onDisarm((player) => Tasks.did(player, "traps")); Services.onPick((player, side) => Tasks.did(player, "flowers", side)); Creatures.setTogether((npc) => npc?.__together === true);
     Mood.setVoice((player) => (S.onCrown(player.getLocation()) && Boss.fight() ? "storm" : S.onCrown(player.getLocation()) ? null : Respect.hunted(player) && !Respect.inField(player.getLocation()) ? "hunted" : Truce.active() ? "truce" : War.raining() ? "rain" : null));
-    for (const unit of [Trees, Story, Respect, War, Dead, Hazards, Boss, Services, Tasks, People, Endings, Pet, Tour]) unit.register(api);
+    Ore.register(api, S); for (const unit of [Trees, Story, Respect, War, Dead, Hazards, Boss, Services, Tasks, People, Endings, Pet, Tour]) unit.register(api);
     for (const area of areas()) api.registerArea(area);
     api.onCustomEvent("npc-drops:add", Creatures.addDrops);
     api.onServerStartup(() => start(api));

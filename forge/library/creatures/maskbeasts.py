@@ -14,7 +14,7 @@ class Ballerina(Biped):
     def anims(self):
         a = super().anims(); arms = lambda u: {"armUL": turn(-20, 0, 40 + 30 * u), "armLL": turn(-30), "armUR": turn(-20, 0, -40 - 30 * u), "armLR": turn(-30)}
         idle = lambda t: {"root": move(0, -2 * abs(S(T * t))), "torso": turn(0, 6 * S(T * t), 3 * S(T * t)), "head": turn(-3, -10 * S(T * t), 7 * S(T * t)), "armUL": turn(-16, 0, 28 + 8 * S(T * t)), "armLL": turn(-34), "armUR": turn(-16, 0, -28 + 8 * S(T * t)), "armLR": turn(-34), "legUL": turn(0, 0, 3), "legLL": turn(0)}
-        walk = lambda t: {"root": tm((3, 0, 4 * S(T * t)), (0, -4 * abs(S(T * t)), 0)), "legUL": turn(-26 * S(T * t)), "legLL": turn(4), "legUR": turn(26 * S(T * t)), "legLR": turn(4), "torso": turn(-3, -8 * S(T * t)), "head": turn(-6, 8 * S(T * t)), **arms(.5 + .5 * S(T * t))}
+        walk = lambda t: {"root": tm((3, 0, 4 * S(T * t)), (0, -4 * abs(S(T * t)), 0)), "legUL": turn(-26 * S(T * t)), "legLL": turn(4), "legUR": turn(26 * S(T * t)), "legLR": turn(4), "torso": turn(-3, -8 * S(T * t)), "head": turn(-6, 8 * S(T * t)), **arms(.5 + .5 * S(T * t)), **self.hem(T * t)}
         kick = {"legUR": turn(-66, 0, -6), "legLR": turn(6), "torso": turn(-10)}
         spin = once(48, 3, (0, {}), (.2, {"root": tm((0, 40, 0), (0, 6, 0)), "legUL": turn(-14), "legLL": turn(24), **arms(0)}), (.4, {"root": tm((0, -60, 0), (0, -8, 0)), **kick, **arms(1)}), (.6, {"root": tm((0, -190, 0), (0, -8, 0)), **kick, **arms(1)}), (.8, {"root": tm((0, -256, 0), (0, 2, 0)), "legUL": turn(-8), "legLL": turn(12), **arms(.4)}), (1, {"root": turn(0, -256)}))
         return dict(a, idle=loop(80, 4, idle), walk=loop(34, 3, walk), swing=spin)

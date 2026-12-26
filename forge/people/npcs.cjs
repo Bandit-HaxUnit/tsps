@@ -1,0 +1,4 @@
+// npcs.cjs OUT NAME|ID... : the game's own people as they are, to look at. A name takes the first of that name.
+const D = require("./dress.cjs"), fs = require("fs"), path = require("path"), { execFileSync } = require("child_process"); const [out, ...names] = process.argv.slice(2), N = D.W.npcs, L = [], T = "/tmp/claude-1000/s/816999698304/scratchpad/npcs.json";
+for (const q of names) { const n = /^\d+$/.test(q) ? N.find((v) => v.id === +q) : N.find((v) => v.name.toLowerCase() === q.toLowerCase()); if (!n) { console.log("no", q); continue; } L.push({ label: `${n.name} ${n.id} i${n.idle} w${n.walk} [${n.models}]`, models: n.models, from: n.from, to: n.to, seq: n.idle, frame: 0, scale: n.scale }); }
+fs.writeFileSync(T, JSON.stringify(L)); console.log(execFileSync("npx", ["tsx", "scripts/people-look.ts", T, path.resolve(out), process.env.COLS ?? "14", process.env.TALL ?? "200"], { cwd: path.join(__dirname, "../../client"), encoding: "utf8" }).slice(0, 6000));

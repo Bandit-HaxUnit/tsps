@@ -245,6 +245,7 @@ class Creature(Model):
                 a, b, d = ids[a], ids[b], ids[d]
                 if len({a, b, d}) == 3: faces.append((a, b, d)); colours.append(hsl(*col)); flat.append(0)
         o = len(verts); verts += self.game_verts; labels += self.skins; faces += [(a + o, c + o, b + o) for a, b, c in self.mesh.f]; colours += self.mesh.c; flat += [1 if x else 0 for x in self.mesh.flat]
+        hems = getattr(getattr(self, "body", None), "hems", None); labels = hems(verts, labels) if hems else labels
         self.out = dict(vertices=verts, faces=faces, colors=colours, flat=flat, labels=labels)
         g = dict(vertices=verts, faces=faces, colors=colours, priority=4, vertex_skins=labels)
         if any(flat): g["render_types"] = flat

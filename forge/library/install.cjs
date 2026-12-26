@@ -54,6 +54,7 @@ function install(keys) {
   for (const a of assets) if (a.name.startsWith(`${PREFIX}_`)) for (const id of a.framemaps) if (skeletons.has(id)) throw new Error(`${a.name}: skeleton number ${id} is already used by something else`);
   rows.sort((a, b) => a.kind.localeCompare(b.kind) || a.id - b.id); Document.write(root, { ...document, rows, assets }); fs.writeFileSync(COMBAT, `${JSON.stringify(combat, null, 2)}\n`);
   const used = new Set(assets.map((a) => a.file)); for (const a of old) if (!used.has(a.file)) fs.rmSync(path.join(store, a.file), { recursive: true, force: true });
+  require("../people/install.cjs").apply(chosen);          // people wear the game's own bodies and clothes (forge/people)
   return chosen.map((c) => c.key);
 }
 module.exports = { library, installed, install };

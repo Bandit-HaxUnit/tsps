@@ -57,8 +57,9 @@ function papers(name, event) {
 }
 /** Reading what one oughtn't to only matters if somebody sees it. */
 const spotted = (player, amount, why) => { if (amount && Suspicion.witnesses(player).length) Suspicion.add(player, amount, why); };
+const PAPERS = new Set(["desk", "lectern"]);           // what lies on these underground is Under.Sanctevere's
 const readPiece = (name) => (event) => {
-  if (!S.ours(event, name)) return false; if (!place(event)) return deep(event, name); const { player } = event, it = { ...READING[name], ...(name === "desk" || name === "lectern" ? papers(name, event) : {}) }, pages = it.pages.map((page) => (typeof page === "function" ? page(player) : page));
+  if (!S.ours(event, name)) return false; if (!place(event) && PAPERS.has(name)) return deep(event, name); const { player } = event, it = { ...READING[name], ...(name === "desk" || name === "lectern" ? papers(name, event) : {}) }, pages = it.pages.map((page) => (typeof page === "function" ? page(player) : page));
   spotted(player, it.wrong, "Somebody saw what you were reading"); S.say(player, pages.map((page) => ["box", page]), it.clue && (!it.needs || it.needs(player)) && !Story.of(player).last ? () => Story.learn(player, it.clue) : null); return true;
 };
 const BOOKS = ["'Lives of the Hierarchs', volume nine. He was wise and gentle, and he died in his sleep.", "'Lives of the Hierarchs', volume thirty-one. She was wise and gentle, and she died in her sleep.", "'On Silence'. It is blank. It has been taken out a great many times.", "'Why the North Fell to War, and the South, and the East, and We Did Not'. The last chapter has been cut out, neatly, with a small knife.", "'A Child's Book of Bells'. Somebody has coloured in the great one."];

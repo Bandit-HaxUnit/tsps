@@ -235,7 +235,7 @@ class Fight {
   follow() {
     if (this.clock % (this.phase === 2 ? 1 : 2)) return; const to = this.target(); if (!to) return; this.face(to);
     const [x, y] = local(this.yule), [px, py] = local(to), gap = (p, a) => (p < a ? p - a : p > a + SIZE - 1 ? p - a - SIZE + 1 : 0), gx = gap(px, x), gy = gap(py, y); if (Math.max(Math.abs(gx), Math.abs(gy)) <= 1) return;
-    const nx = Math.max(ROAM[0], Math.min(ROAM[2], x + Math.sign(gx))), ny = Math.max(ROAM[1], Math.min(ROAM[3], y + Math.sign(gy))); if (nx !== x || ny !== y) this.yule.getMovementQueue().walkStep(nx - x, ny - y);
+    const nx = Math.max(ROAM[0], Math.min(ROAM[2], x + Math.sign(gx))), ny = Math.max(ROAM[1], Math.min(ROAM[3], y + Math.sign(gy))); if (nx !== x || ny !== y) this.yule.setCrawling(this.phase !== 2).getMovementQueue().walkStep(nx - x, ny - y);
   }
   /** A blow that would take him past a part of the fight only brings him to it. */
   survives() {

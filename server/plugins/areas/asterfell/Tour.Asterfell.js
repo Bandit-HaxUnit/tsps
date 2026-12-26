@@ -42,12 +42,14 @@ const KEEP = [
   { name: "akeepc", ticks: 13, caption: "And every night, at a quarter past two, somebody a very long way off begins the song again. From the beginning. In case it is listening now.", stand: [140, 138], before: village, mood: "silence", play: calling, from: [142, 141, 260], to: [141, 143, 330], look: [139, 138, 150], lookTo: [139, 138, 215], level: true },
 ];
 
+/** Who turns to where their own shot is taken from; the others look down the road. */
+const FACES = { pim: [97, 97], corin: [97, 97], rosa: [84, 64], tam: [99, 83], hesper: [142, 142] };
 const PEOPLE = { tam: [97, 76], rosa: [81, 60], corin: [101, 108], hesper: [139, 140], pim: [106, 88], v2: [90, 66], v3: [104, 66] };
 /** The first shot opens a village of the player's own. */
 function open(player, state, tour) {
   if (state.scene) return; const a = S.world(32, 32), b = S.world(159, 159), box = ({ x, y }) => [x, x + 63, y, y + 63, 0];
   state.scene = tour.scenes.open(player, "Asterfell tour", [[a.x, b.x, a.y, b.y, 0], ...Object.values(S.ROOMS).map(box)]); state.people = {};
-  for (const [key, tile] of Object.entries(PEOPLE)) state.people[key] = put(tour, state, `st_${key}`, tile, key === "pim" || key === "corin" ? [97, 97] : [tile[0], tile[1] - 5]);
+  for (const [key, tile] of Object.entries(PEOPLE)) state.people[key] = put(tour, state, `st_${key}`, tile, FACES[key] ?? [tile[0], tile[1] - 5]);
 }
 function star(player, state, tour, away) {
   if (Boolean(state.away) === away) return; state.away = away; const at = S.world(CRATER.x, CRATER.y), { GameObject } = S.core();
@@ -63,7 +65,7 @@ function put({ scenes }, state, key, [x, y], [u, v]) {
 }
 const move = (npc, build, name) => { if (npc) E.pose(npc, build, name); }, show = (player, name, [x, y], options) => E.graphic([player], name, S.at(x, y), options), says = (npc, text) => npc?.forceChat(text);
 const crowd = (tour, state, list, to) => list.map(([key, x, y]) => put(tour, state, `st_${key}`, [x, y], to));
-function faithful(player, state, tour) { state.faithful = crowd(tour, state, [["v4", 94, 75], ["v5", 100, 75], ["v1", 95, 78]], [97, 72]); tour.step(player, state, 6, () => says(state.people.tam, "You came!")); }
+function faithful(player, state, tour) { state.faithful = crowd(tour, state, [["v4", 94, 75], ["v5", 100, 75], ["v1", 95, 78]], [97, 76]); tour.step(player, state, 6, () => says(state.people.tam, "You came!")); }
 const ROUND = [["v0", 93, 90], ["v1", 95, 89], ["v4", 99, 89], ["v5", 101, 90]];
 function cries(player, state, tour, wait) {
   Voice.load(player, ["starcry", "starblood"]); const all = crowd(tour, state, ROUND, [97, 97]);

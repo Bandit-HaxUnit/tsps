@@ -68,7 +68,7 @@ def ringdove():
 class Shamble(Biped):
     def anims(self):
         a = super().anims(); hang = {"torso": turn(16), "head": turn(10, 0, 14), "armUL": turn(-22), "armLL": turn(-14), "armUR": turn(-30), "armLR": turn(-22)}; a["idle"] = loop(108, 6, lambda t: layered({**hang, "root": move(3 * S(T * t), 0, 0)}, {"torso": turn(2 * S(T * t), 0, 4 * S(T * t)), "head": turn(3 * S(T * t - .7), 6 * S(T * t), 0), "armUL": turn(5 * S(T * t)), "armUR": turn(-5 * S(T * t))}))
-        def walk(t): q = T * t; return {**hang, "root": tm((4, 6 * S(q), 6 * S(q)), (0, -2 * abs(S(q)), 0)), "torso": turn(18, -8 * S(q), 5 * S(q)), "head": turn(8, 6 * S(q), 14), "armUL": turn(-46 + 5 * S(q)), "armUR": turn(-54 - 5 * S(q)), "legUL": turn(-15 * S(q)), "legLL": turn(8 + 14 * max(0, C(q))), "legUR": turn(9 * S(q)), "legLR": turn(4)}
+        def walk(t): q = T * t; return {**hang, **self.hem(q), "root": tm((4, 6 * S(q), 6 * S(q)), (0, -2 * abs(S(q)), 0)), "torso": turn(18, -8 * S(q), 5 * S(q)), "head": turn(8, 6 * S(q), 14), "armUL": turn(-46 + 5 * S(q)), "armUR": turn(-54 - 5 * S(q)), "legUL": turn(-15 * S(q)), "legLL": turn(8 + 14 * max(0, C(q))), "legUR": turn(9 * S(q)), "legLR": turn(4)}
         a["walk"] = loop(78, 4, walk); return a
 HOLL = rig("hollowed", Shamble, hip=.78, knee=.41, waist=.86, neck=1.28, shoulder=(.20, 1.18), elbow=(.30, .92), hand=(.36, .64), hips=.085, lean=.12)
 @wildl("hollowed", "Hollowed", "Below", 74, HOLL, "Somebody was in there. They have been drawn off, a little at a time, and what is left is mostly wax.", attack="slam", style="crush", scale=138, light=(16, 26))

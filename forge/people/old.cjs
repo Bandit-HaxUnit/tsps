@@ -1,0 +1,4 @@
+// old.cjs OUT KEY... : the library's own models, to compare with
+const fs=require("fs"),path=require("path"),{execFileSync}=require("child_process"),{library}=require("../library/install.cjs");const [out,...k]=process.argv.slice(2),all=new Map(library().map(c=>[c.key,c])),T="/tmp/claude-1000/s/816999698304/scratchpad/old.json";
+fs.writeFileSync(T,JSON.stringify(k.map(q=>{const c=all.get(q),s=Math.min(1,c.scale/150);return{label:q,models:[c.model],files:{[c.model]:path.join(__dirname,"../library/out/model",q+".bin")},ambient:c.light[0],contrast:c.light[1],scale:[128*s,128*s],tall:c.size>1?500:250}})));
+console.log(execFileSync("npx",["tsx","scripts/people-look.ts",T,path.resolve(out),process.env.COLS??"13",process.env.TALL??"230"],{cwd:path.join(__dirname,"../../client"),encoding:"utf8"}));

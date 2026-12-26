@@ -34,6 +34,7 @@ const pick = (list) => list[Math.floor(Math.random() * list.length)];
 /** Whether an object event is about one of Asterfell's own pieces: other places have signposts and bookcases too. */
 const ours = (event, name) => event.objectId === LOC[name];
 
+const Talk = require("../people/Talk.People");
 const HEAD = 588;                                            // chatneu1; the custom heads don't move
 function lineOf(player, index, who, text) {
   const { NpcDialogue, PlayerDialogue, StatementDialogue } = core();
@@ -52,8 +53,8 @@ function pages([who, text]) {
 function say(player, lines, then = null) {
   const { DialogueChainBuilder, ActionDialogue } = core(), builder = new DialogueChainBuilder();
   const said = lines.flatMap(pages);
-  said.forEach(([who, text], index) => builder.add(lineOf(player, index, who, text)));
-  if (then) builder.add(new ActionDialogue(said.length, { execute: () => { player.getPacketSender().sendInterfaceRemoval(); then(); } }));
+  for (const line of Talk.voiced(player, said, (index, who, text) => lineOf(player, index, who, text))) builder.add(line);
+  if (then) builder.add(new ActionDialogue(said.length, { execute: () => { Talk.hush(player); player.getPacketSender().sendInterfaceRemoval(); then(); } }));
   player.getDialogueManager().startDialogues(builder);
 }
 const choose = (player, ...options) => api.sendMultiChatboxPrompt(player, "Select an option", ...options.flatMap(([label, action]) => [label, () => action()]));

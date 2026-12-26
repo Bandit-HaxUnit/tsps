@@ -98,6 +98,7 @@ class Fight {
     if (this.clock % every) return; const to = this.target(); if (!to) return; this.face(to);
     const [x, y] = this.middle, [px, py] = this.boss.local(to), gx = px - x, gy = py - y, [x0, y0, x1, y1] = this.spec.roam; if (Math.max(Math.abs(gx), Math.abs(gy)) <= 1) return;
     const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), ways = [[Math.sign(gx), Math.sign(gy)], [Math.sign(gx), 0], [0, Math.sign(gy)]].map(([a, b]) => [clamp(x + a, x0, x1), clamp(y + b, y0, y1)]).find(([u, v]) => (u !== x || v !== y) && this.boss.open(u, v));
+    this.npc.setCrawling(every > 1);  // one step in two ticks is drawn as one slow walk, not as step and stop
     if (ways) this.npc.getMovementQueue().walkStep(ways[0] - x, ways[1] - y);
   }
   /** The nearest free tile he may stand on. */

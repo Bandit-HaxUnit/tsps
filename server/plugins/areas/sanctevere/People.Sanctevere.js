@@ -16,8 +16,8 @@ const { NPC } = S;
 const ME = "player";
 /** key: [name, wander, tile] */
 const FOLK = {
-  tobias: ["Tobias", 1, [63, 56]], wren: ["Wren", 3, [99, 62]], isaure: ["Almoner Isaure", 1, [135, 74]], odile: ["Keeper Odile", 2, [74, 73]], fennick: ["Old Fennick", 3, [141, 117]], jessamy: ["Jessamy Vale", 0, [72, 58]],
-  hob: ["Hob the ringer", 1, [102, 98]], garrick: ["Garrick", 1, [127, 55]], bettany: ["Sister Bettany", 2, [139, 74]], roswitha: ["Captain Roswitha Thorne", 1, [59, 88]], ansgar_free: ["Hierarch Ansgar", 1, [96, 125]],
+  tobias: ["Tobias", 2, [63, 56]], wren: ["Wren", 3, [99, 62]], isaure: ["Almoner Isaure", 2, [135, 74]], odile: ["Keeper Odile", 2, [74, 73]], fennick: ["Old Fennick", 3, [141, 117]], jessamy: ["Jessamy Vale", 0, [72, 58]],
+  hob: ["Hob the ringer", 2, [102, 98]], garrick: ["Garrick", 2, [127, 55]], bettany: ["Sister Bettany", 2, [139, 74]], roswitha: ["Captain Roswitha Thorne", 2, [59, 88]], ansgar_free: ["Hierarch Ansgar", 2, [96, 125]],
 };
 const lost = (who) => (s) => s.gone.includes(who) && !s.last, early = (s) => !s.last, past = (end) => (s) => s.last === end;
 /** What they say to whoever asks after somebody who has been taken. */

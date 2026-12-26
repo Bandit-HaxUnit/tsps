@@ -88,7 +88,7 @@ function rounds() {
     if (!lives(w.npc)) { w.due ||= clock + 60; if (clock >= w.due) { w.due = 0; w.wake(); } continue; }
     const fighting = Boolean(w.npc.getCombat().getTarget()); w.npc.setScriptedMovement(!fighting); if (fighting) continue;
     const l = S.within(w.npc.getLocation(), S.ROOMS.under); if (!l) continue; if (near(l, w.loop[w.next], 0)) w.next = (w.next + 1) % w.loop.length;
-    const to = w.loop[w.next]; w.ahead = [Math.sign(to[0] - l[0]), Math.sign(to[1] - l[1])]; if (w.kind === "listener" ? clock % 2 === 0 : clock % 3 !== 0) walk(w.npc, [l[0] + w.ahead[0], l[1] + w.ahead[1]]);
+    const to = w.loop[w.next]; w.ahead = [Math.sign(to[0] - l[0]), Math.sign(to[1] - l[1])]; w.npc.setCrawling(true); if (clock % 2 === 0) walk(w.npc, [l[0] + w.ahead[0], l[1] + w.ahead[1]]);
   }
 }
 function bones() {

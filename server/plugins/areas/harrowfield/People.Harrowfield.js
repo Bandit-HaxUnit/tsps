@@ -8,9 +8,9 @@ const { NPC } = S;
 const ME = "player";
 /** key: [name, wander, tile, ...more tiles]. The names are the ones their rows carry. */
 const FOLK = {
-  reeve: ["Reeve Aldith Marrow", 2, [88, 119]], innkeeper: ["Marl Tunstead", 1, [71, 106]], village_smith: ["Ottoline Brand", 2, [74, 89]], harvest_priest: ["Mother Quill", 2, [107, 70]], miller: ["Pask the miller", 2, [58, 109]],
-  tithe_keeper: ["Tithe-keeper", 0, [101, 104], [103, 104], [105, 104], [107, 104]], farmer: ["Farmer Hob", 4, [70, 57]], goodwife: ["Tansy Threadgold", 1, [102, 90]], herbwife: ["Sedge Ashdown", 5, [84, 89]], village_child: ["Pip", 7, [90, 95]], fisher: ["Wenna Reedcutter", 1, [108, 45]],
-  carter: ["Tam Wayland", 1, [95, 101]], gravedigger: ["Old Sorrel", 3, [112, 73]], hedge_witch_twin: ["Granny Nettle", 1, [134, 71]], skep_keeper_twin: ["Bram Skepwright", 3, [100, 48]], mill_cat: ["Mill cat", 5, [57, 105]],
+  reeve: ["Reeve Aldith Marrow", 2, [88, 119]], innkeeper: ["Marl Tunstead", 2, [71, 106]], village_smith: ["Ottoline Brand", 2, [74, 89]], harvest_priest: ["Mother Quill", 2, [107, 70]], miller: ["Pask the miller", 2, [58, 109]],
+  tithe_keeper: ["Tithe-keeper", 0, [101, 104], [103, 104], [105, 104], [107, 104]], farmer: ["Farmer Hob", 4, [70, 57]], goodwife: ["Tansy Threadgold", 2, [102, 90]], herbwife: ["Sedge Ashdown", 5, [84, 89]], village_child: ["Pip", 7, [90, 95]], fisher: ["Wenna Reedcutter", 2, [108, 45]],
+  carter: ["Tam Wayland", 2, [95, 101]], gravedigger: ["Old Sorrel", 3, [112, 73]], hedge_witch_twin: ["Granny Nettle", 2, [134, 71]], skep_keeper_twin: ["Bram Skepwright", 3, [100, 48]], mill_cat: ["Mill cat", 5, [57, 105]],
 };
 
 /** What each says: a greeting, then things to ask: [label, lines, what happens after]. */

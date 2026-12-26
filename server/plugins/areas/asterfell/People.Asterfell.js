@@ -15,8 +15,8 @@ const { NPC } = S;
 const ME = "player", WOOL = 1759, STAR = [97, 97];
 /** key: [name, wander, tile] */
 const FOLK = {
-  tam: ["Brother Tam", 1, [97, 76]], rosa: ["Rosa Quill", 1, [81, 60]], wenna: ["Wenna", 1, [69, 93]], corin: ["Old Corin", 3, [54, 104]], hesper: ["Hesper", 1, [139, 140]],
-  ysolde: ["Ysolde", 1, [68, 114]], pim: ["Pim", 4, [106, 88]], harl: ["Harl", 1, [68, 79]], aldith: ["Pilgrim Aldith", 1, [123, 61]], oriel_free: ["Elder Oriel", 1, [97, 138]],
+  tam: ["Brother Tam", 2, [97, 76]], rosa: ["Rosa Quill", 2, [81, 60]], wenna: ["Wenna", 2, [69, 93]], corin: ["Old Corin", 3, [54, 104]], hesper: ["Hesper", 2, [139, 140]],
+  ysolde: ["Ysolde", 2, [68, 114]], pim: ["Pim", 4, [106, 88]], harl: ["Harl", 2, [68, 79]], aldith: ["Pilgrim Aldith", 2, [123, 61]], oriel_free: ["Elder Oriel", 2, [97, 138]],
 };
 const oriel = (s) => s.oriel, home = (s) => s.last === "home", keep = (s) => s.last === "keep", line = (who) => (s) => s.oriel && !s.lines.includes(who);
 const sung = (who) => (player) => Story.sing(player, who);
@@ -166,7 +166,7 @@ function talk({ player, npcId, npc }) {
 
 // ---------------------------------------------------------------- everybody else
 /** [who, wander, tile] */
-const OTHERS = [["v0", 4, [88, 78]], ["v1", 4, [55, 97]], ["v2", 3, [90, 66]], ["v3", 3, [111, 79]], ["v1", 3, [96, 128]], ["v0", 3, [48, 110]], ["v2", 3, [70, 86]], ["v3", 3, [104, 65]], ["v4", 3, [122, 56]], ["v5", 2, [128, 60]], ["v4", 2, [119, 105]], ["v5", 0, [96, 80]]];
+const OTHERS = [["v0", 4, [88, 78]], ["v1", 4, [55, 97]], ["v2", 3, [90, 66]], ["v3", 3, [111, 79]], ["v1", 3, [97, 130]], ["v0", 3, [48, 110]], ["v2", 3, [70, 86]], ["v3", 3, [104, 65]], ["v4", 3, [122, 56]], ["v5", 2, [128, 60]], ["v4", 2, [119, 105]], ["v5", 0, [96, 80]]];
 const CHATTER = ["Lovely day. You can hardly feel it.", "Have you been weighed yet?", "My sister went into the light. We had cake.", "It only hurts because it's working.", "We're so glad that you're here.", "You'll stay, won't you?", "The elder says: this winter, for certain."];
 const UNDER = { blood: ["*prays, and wipes their nose, and goes on praying*", "Take it, take it, there's more."], pain: ["*holds their ribs, smiling*", "That was somebody else's. I don't mind."], light: ["*stands in the light with both arms out*", "It's warm! It's only warm!"] };
 const GONE = ["What do we do in the evenings?", "I had a cough. It's gone.", "Did we do something wrong?", "I slept. I slept all night."], AFTER = ["Is it over?", "Did you feel that? I felt that.", "Every time a little closer."];

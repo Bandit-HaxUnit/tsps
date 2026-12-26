@@ -19,6 +19,7 @@ const Newborn = require("./asterfell/Newborn.Asterfell");
 const Oriel = require("./asterfell/Oriel.Asterfell");
 const People = require("./asterfell/People.Asterfell");
 const Pet = require("./asterfell/Pet.Asterfell");
+const Ore = require("./Ore.Areas");
 const Services = require("./asterfell/Services.Asterfell");
 const Tour = require("./asterfell/Tour.Asterfell");
 
@@ -45,7 +46,7 @@ module.exports = {
   register(api) {
     S.bind(api);
     Object.assign(Hollow, { fights: (player, room) => FIGHTS[room]?.fight?.rule ?? null, fightShade: (player, room) => FIGHTS[room]?.dark(player) ?? false, vigil: (player) => Oriel.enter(player, Hollow.go, Hollow.box), leave: (event) => { if (!S.ours(event, "hdoor_star") || S.roomAt(event.player.getLocation()) !== "vigil") return false; Hollow.go(event.player, Hollow.at(52, 16)); return true; } });
-    for (const unit of [Star, Story, Hollow, Services, People, Boss, Endings, Pet, Tour]) unit.register(api);
+    Ore.register(api, S); for (const unit of [Star, Story, Hollow, Services, People, Boss, Endings, Pet, Tour]) unit.register(api);
     S.setWatcher(Tour.isTouring);
     api.onNpcInteraction("Star ewe", { Shear: Creatures.shear });
     for (const area of areas()) api.registerArea(area);

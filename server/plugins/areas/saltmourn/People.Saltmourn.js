@@ -13,10 +13,10 @@ const { NPC } = S;
 const ME = "player";
 /** key: [name, wander, ...tiles]. The names are the ones their rows carry. */
 const FOLK = {
-  maren: ["Maren Holt", 2, [138, 91]], pell: ["Old Pell", 1, [55, 86]], isla: ["Isla Brack", 1, [51, 92]], corwin: ["Father Corwin", 1, [73, 135]], nan_tully: ["Nan Tully", 1, [62, 93]],
-  dunstan: ["Dunstan Reeve", 1, [62, 100]], vane_girl: ["Vane girl", 6, [89, 121]], purser: ["The Purser", 0, [46, 102], [50, 102]], bess: ["Bess Tarry", 1, [95, 135]],
-  salt_fisher: ["Fisher", 2, [53, 83], [62, 82], [43, 90]], salt_fisherwife: ["Fisher", 2, [46, 92], [59, 89]], dockhand: ["Dockhand", 4, [63, 88], [49, 89], [56, 95]], harpooner: ["Harbour watch", 1, [66, 93], [101, 117], [104, 121]],
-  finch: ["Finch", 1, [87, 100]], ship_cat: ["One-eyed cat", 6, [59, 95]], harbour_seal: ["Harbour seal", 3, [45, 80]], salt_gull: ["Herring gull", 7, [48, 91], [57, 86], [64, 95], [61, 83], [88, 118], [140, 90], [43, 73]],
+  maren: ["Maren Holt", 2, [138, 91]], pell: ["Old Pell", 2, [55, 86]], isla: ["Isla Brack", 2, [51, 92]], corwin: ["Father Corwin", 2, [73, 135]], nan_tully: ["Nan Tully", 2, [62, 93]],
+  dunstan: ["Dunstan Reeve", 2, [62, 100]], vane_girl: ["Vane girl", 6, [89, 121]], purser: ["The Purser", 0, [46, 102], [50, 102]], bess: ["Bess Tarry", 2, [95, 135]],
+  salt_fisher: ["Fisher", 2, [53, 83], [62, 82], [43, 90]], salt_fisherwife: ["Fisher", 2, [46, 92], [59, 89]], dockhand: ["Dockhand", 4, [63, 88], [49, 89], [56, 95]], harpooner: ["Harbour watch", 2, [66, 93], [101, 117], [104, 121]],
+  finch: ["Finch", 2, [87, 100]], ship_cat: ["One-eyed cat", 6, [59, 95]], harbour_seal: ["Harbour seal", 3, [45, 80]], salt_gull: ["Herring gull", 7, [48, 91], [57, 86], [64, 95], [61, 83], [88, 118], [140, 90], [43, 73]],
 };
 const shop = (key) => (player) => Services.open(player, key);
 /** key: [greeting, or a function of the player that gives one; topics: [label, lines, { needs, gives, after }]] */

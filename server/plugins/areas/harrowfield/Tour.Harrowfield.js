@@ -2,6 +2,7 @@
 
 /** ::harrowtour, a film of the village (areas/tour). The last shot plays in a scene of the player's own, so no real fight on the ring is disturbed. */
 const path = require("path");
+const Moves = require("../people/Moves.People");
 const S = require("./Shared.Harrowfield");
 const King = require("./King.Harrowfield");
 const { createTour } = require("../tour/Tour");
@@ -24,10 +25,10 @@ const SHOTS = [
 
 /** The king climbs out of the ring and shows what he can do. Nobody is hurt. */
 function kingRises(player, state, { scenes, step, shake: rumble, clear }, wait) {
-  const [mx, my] = King.MIDDLE, at = (ticks, run) => step(player, state, wait + ticks, run), { Animation, Graphic } = S.core();
+  const [mx, my] = King.MIDDLE, at = (ticks, run) => step(player, state, wait + ticks, run), { Graphic } = S.core();
   const scene = scenes.open(player, "Harrowfield tour", [[S.BASE.x + 32, S.BASE.x + 159, S.BASE.y + 32, S.BASE.y + 159, 0]]);
   let king = null;
-  const pose = (name) => king?.performAnimation(new Animation(King.named("seq", `library_harvest_${name}`)));
+  const pose = (name) => king && Moves.play(S.core(), king, name, () => King.named("seq", `library_harvest_${name}`));
   const show = (name, tiles, delay = () => 0) => { for (const t of tiles) player.getPacketSender().sendGraphic(Object.assign(new Graphic(King.named("fx", `harrowfield_${name}`)), { delay: delay(t), height: 0 }), S.at(mx + t.dx, my + t.dy)); };
   const shake = (amount) => rumble(player, amount);
   const front = King.TILES.filter((t) => t.dy < 0 && Math.hypot(t.dx, t.dy) <= 6.4), rows = King.TILES.filter((t) => ((t.dx + 20) >> 1) & 1);

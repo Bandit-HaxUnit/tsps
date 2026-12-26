@@ -2,6 +2,7 @@
 
 /** What the fights share: things that happen later, what is seen and heard, and ground that is marked before it is hit. */
 const S = require("./Shared.Yulemourne");
+const Moves = require("../people/Moves.People");
 
 const found = new Map();
 /** An animation ("seq") or graphic ("fx") of ours by name. */
@@ -27,7 +28,7 @@ function graphic(players, name, location, { delay = 0, height = 0 } = {}) {
   const { Graphic } = S.core();
   for (const p of players) p.getPacketSender().sendGraphic(Object.assign(new Graphic(named("fx", `yulemourne_${name}`)), { delay, height }), location);
 }
-const pose = (npc, build, move) => npc.performAnimation(new (S.core().Animation)(named("seq", `library_${build}_${move}`)));
+const pose = (npc, build, move) => Moves.play(S.core(), npc, move, () => named("seq", `library_${build}_${move}`));
 function shake(players, amount) {
   for (const p of players) for (const slot of [0, 1, 2]) p.getPacketSender().sendCameraShake(slot, 0, amount, 40);
   if (amount) later(2, () => shake(players.filter((p) => p.isRegistered?.()), 0));

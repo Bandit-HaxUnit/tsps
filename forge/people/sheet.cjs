@@ -1,0 +1,6 @@
+// sheet.cjs kits m|f PART...  : every kit of a part on a body ;  sheet.cjs wear m|f "Item;Item+Item;..." OUT : things as they are worn
+const D = require("./dress.cjs"), fs = require("fs"), path = require("path"), { execFileSync } = require("child_process"); const [what, sex, list, out, cols = "9", tall = "250"] = process.argv.slice(2); let L = [];
+const put = (label, p) => { try { const r = D.dress(p); L.push({ label, models: r.models, from: r.from, to: r.to, seq: 808, frame: 0, ...(process.env.YAW ? { yaw: +process.env.YAW } : {}) }); } catch (e) { console.log("!", label, e.message); } };
+if (what === "kits") { const n = D.PART[list] + (sex === "f" ? 7 : 0); for (const k of D.W.kits.filter((q) => q.part === n)) put(`${k.id}`, { sex, kits: { [list]: k.id } }); }
+else for (const s of list.split(";")) put(s, { sex, wear: s.split("+").map((q) => q.trim()).map((q) => /^\d+$/.test(q) ? +q : q) });
+fs.writeFileSync("/tmp/claude-1000/s/816999698304/scratchpad/sheet.json", JSON.stringify(L)); console.log(execFileSync("npx", ["tsx", "scripts/people-look.ts", "/tmp/claude-1000/s/816999698304/scratchpad/sheet.json", path.resolve(out), cols, tall], { cwd: path.join(__dirname, "../../client"), encoding: "utf8" }));

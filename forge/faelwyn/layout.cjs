@@ -76,7 +76,7 @@ function bases() {
 }
 function settlements() {
   // ---- Linden Low
-  at("pale", 60, 50, 7, 6, ["e2"], "pale_top_a"); all([["booth", 63, 50, 3], ["booth", 63, 51, 3], ["booth", 63, 52, 3], ["booth", 63, 53, 3], ["booth", 63, 54, 3], ["booth", 63, 55, 3], ["chest", 60, 50], ["books", 60, 53, 3], ["candelabrum", 66, 55]]);
+  at("pale", 60, 50, 7, 6, ["e2"], "pale_top_a"); all([["booth", 63, 50, 3], ["booth", 63, 51, 3], ["booth", 63, 52, 3], ["booth", 63, 53, 3], ["booth", 63, 54, 3], ["chest", 60, 50], ["books", 60, 53, 3], ["candelabrum", 66, 55]]);
   at("pale", 60, 61, 6, 7, ["e3"], "pale_top_b"); all([["bed", 60, 66], ["bed", 62, 66], ["table", 61, 63], ["chair", 61, 62, 2], ["range", 62, 61, 2], ["shelves", 60, 61, 2]]);
   at("pale", 81, 60, 7, 6, ["w3"], "pale_top_a"); all([["counter", 84, 61], ["counter", 84, 62], ["counter", 84, 63], ["counter", 84, 64], ["shelves", 87, 61, 1], ["shelves", 87, 63, 1], ["barrel", 86, 65], ["sacks", 85, 65]]);
   all([["signpost", 82, 53], ["bench", 70, 64], ["campfire", 69, 67], ["woodpile", 66, 58], ["target", 64, 58], ["banner_silver", 68, 48], ["roofhorn", 79, 49], ["well", 66, 68], ["cairn", 80, 68]]);
@@ -97,7 +97,7 @@ function field() {
   for (let y = 58; y <= 80; y++) for (let x = 85; x <= 107; x++) if (Math.hypot(x - 96, y - 69) < 12) used[i(x, y)] |= 2;
 }
 const GRAVE = [89, 155];
-const TRAPS = [["snare", 88, 42], ["snare", 104, 45], ["spikes", 82, 40], ["spikes", 110, 41], ["snare", 72, 43], ["snare", 120, 42], ["spikes", 90, 51], ["spikes", 102, 52], ["snare", 60, 42], ["spikes", 133, 41], ["spikes", 92, 143], ["snare", 60, 144], ["spikes", 131, 144], ["snare", 78, 150], ["snare", 108, 150]].filter(([n, x, y]) => PIECES[n]);
+const TRAPS = [["snare", 88, 42], ["snare", 104, 45], ["spikes", 82, 40], ["spikes", 110, 41], ["snare", 72, 43], ["snare", 120, 42], ["spikes", 90, 51], ["spikes", 102, 52], ["snare", 60, 42], ["spikes", 133, 41], ["spikes", 92, 143], ["snare", 60, 131], ["spikes", 131, 144], ["snare", 78, 150], ["snare", 108, 150]].filter(([n, x, y]) => PIECES[n]);
 function build() {
   treetops(); citadel(); bases(); settlements(); field();
   for (const [x, y] of [[96, 38]]) keep(x - 6, y - 8, x + 6, y + 6); for (const [n, x, y] of TRAPS) { put(n, x, y, 0, { loose: true }); keep(x - 1, y - 1, x + 1, y + 1); }

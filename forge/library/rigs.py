@@ -26,12 +26,20 @@ class Biped(Build):
         for s, n in ((1, "L"), (-1, "R")):
             b["armU" + n] = ("torso", (s * shoulder[0], -lean * .6, shoulder[1])); b["armL" + n] = ("armU" + n, (s * elbow[0], -lean * .6 + .02, elbow[1])); b["hand" + n] = ("armL" + n, (s * hand[0], -lean * .6 - .03, hand[1]))
             b["legU" + n] = ("root", (s * hips, 0, hip)); b["legL" + n] = ("legU" + n, (s * hips * 1.1, -.01, knee))
+            b["hem" + n] = ("root", (0, 0, hip))              # what hangs from the hips over that leg: a robe, a gown, the tails of a coat
         super().__init__(name, b)
+    HEM = 12                                                  # how far it goes with the leg
+    def hem(self, a): return {"hemL": turn(-self.HEM * S(a)), "hemR": turn(self.HEM * S(a))}
+    def hems(self, vertices, labels):
+        """The low part of whatever is fixed to the hips goes to the hem of its side; a strip in the middle stays, so the cloth pulls and doesn't tear."""
+        if "hemL" not in self.bones or "legUL" not in self.bones: return labels
+        root, l, r = (self.rig.label[n] for n in ("root", "hemL", "hemR")); low = -self.k["hip"] * .62 * 128
+        return [k if k != root or y < low or abs(x) < 2.5 else l if x > 0 else r for (x, y, _), k in zip(vertices, labels)]
     def anims(self):
         w = self.heavy; hold = 4 if w < .5 else 5; u = self.k["hip"] / .76; slow = 1 + .7 * w
         breathe = lambda t: layered({"torso": turn(1.5 * S(T * t)), "head": turn(-1.2 * S(T * t), 2 * S(T * t)), "armUL": turn(1.5 * S(T * t + .6), 0, 1.5 + S(T * t)), "armUR": turn(1.5 * S(T * t + .3), 0, -1.5 - S(T * t)), "armLL": turn(-4), "armLR": turn(-4), "cape": turn(1.5 * S(T * t - .8)), "root": move(0, .8 * S(T * t))})
         def walk(t):
-            a = T * t; s = 17 - 3 * w; out = {"root": tm((2 + 2 * w, 3 * S(a), (1 + 3 * w) * S(a)), (0, -2.2 * u * abs(S(a)) + 1.5, 0)), "torso": turn(2, -6 * S(a)), "head": turn(-2, 3 * S(a)), "cape": turn(9 + 3 * S(2 * a))}
+            a = T * t; s = 17 - 3 * w; out = {"root": tm((2 + 2 * w, 3 * S(a), (1 + 3 * w) * S(a)), (0, -2.2 * u * abs(S(a)) + 1.5, 0)), "torso": turn(2, -6 * S(a)), "head": turn(-2, 3 * S(a)), "cape": turn(9 + 3 * S(2 * a)), **self.hem(a)}
             for n, p in (("L", 0), ("R", math.pi)): out["legU" + n] = turn(-s * S(a + p)); out["legL" + n] = turn(5 + 15 * max(0, C(a + p))); out["armU" + n] = turn(s * .8 * S(a + p), 0, 2 if n == "L" else -2); out["armL" + n] = turn(-9 - 5 * max(0, -S(a + p)))
             return out
         stance = {"legUL": turn(-9), "legLL": turn(8), "legUR": turn(8), "legLR": turn(4)}

@@ -18,9 +18,9 @@ const { NPC } = S, ME = "player";
 /** key: [name, wander, tile, what looks at] */
 const FOLK = {
   pell: ["Pell Marrow", 0, [99, 40], [96, 38]], aspen: ["Aspen", 0, [94, 75], [96, 69]],
-  orrivane: ["Captain Orrivane", 0, [67, 93], [70, 95]], tessaly: ["Tessaly Reed", 0, [60, 106], [57, 106]], halewin: ["Old Halewin", 1, [37, 93], [40, 95]],
-  vespine: ["Vespine", 0, [124, 93], [122, 95]], quillon: ["Quillon Ash", 0, [132, 106], [135, 106]], ennoveth: ["Loremistress Ennoveth", 1, [155, 95], [151, 95]],
-  mender: ["Mender of Mournmere", 1, [126, 74], [128, 74]], keeper: ["Keeper of the Linden", 0, [85, 62], [82, 62]],
+  orrivane: ["Captain Orrivane", 0, [67, 93], [70, 95]], tessaly: ["Tessaly Reed", 0, [60, 106], [57, 106]], halewin: ["Old Halewin", 2, [37, 93], [40, 95]],
+  vespine: ["Vespine", 0, [124, 93], [122, 95]], quillon: ["Quillon Ash", 0, [132, 106], [135, 106]], ennoveth: ["Loremistress Ennoveth", 2, [155, 95], [151, 95]],
+  mender: ["Mender of Mournmere", 2, [126, 74], [128, 74]], keeper: ["Keeper of the Linden", 0, [85, 62], [82, 62]],
 };
 const knows = (clue) => (s) => s.clues.includes(clue), last = (end) => (s) => s.last === end, trusted = (side) => (s) => s.respect[side] >= Story.TRUST;
 const errand = (side) => ["Is there anything I can do for you?", [], { after: (player) => Tasks.offer(player, side) }];

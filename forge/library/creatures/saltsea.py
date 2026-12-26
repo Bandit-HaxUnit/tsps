@@ -183,7 +183,7 @@ class Mermaid(Biped):
     """A woman to the waist and a coiled tail under her. No legs: she glides."""
     def __init__(self, name, **k):
         super().__init__(name, **k)
-        for n in ("legUL", "legLL", "legUR", "legLR"): del self.bones[n]
+        for n in ("legUL", "legLL", "legUR", "legLR", "hemL", "hemR"): del self.bones[n]
         z = self.k["hip"]; self.bones["tail1"] = ("root", (0, .30, z * .40)); self.bones["tail2"] = ("tail1", (.45, .62, z * .24)); self.bones["fan"] = ("tail2", (.95, .30, z * .22)); [self.bones.__setitem__("hair" + n, ("head", (s * .12, .02 - self.k["lean"], self.k["neck"] + .24))) for s, n in ((1, "L"), (-1, "R"))]
     def anims(self):
         base = super().anims(); out = {}; keep = lambda p: {b: v for b, v in p.items() if b in self.bones}

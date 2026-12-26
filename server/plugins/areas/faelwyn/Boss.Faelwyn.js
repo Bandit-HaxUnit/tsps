@@ -177,7 +177,7 @@ class Fight {
   /** One step nearer, unless they are in the middle of something. */
   walks(side, to, reach) {
     if (!to || this.held[side] > this.clock) return; const [x, y] = this.middle(side), gx = to[0] - x, gy = to[1] - y; if (Math.max(Math.abs(gx), Math.abs(gy)) <= reach) return;
-    const step = [[Math.sign(gx), Math.sign(gy)], [Math.sign(gx), 0], [0, Math.sign(gy)]].find(([a, b]) => (a || b) && open(x + a, y + b)); if (step) up[side].getMovementQueue().walkStep(...step);
+    const step = [[Math.sign(gx), Math.sign(gy)], [Math.sign(gx), 0], [0, Math.sign(gy)]].find(([a, b]) => (a || b) && open(x + a, y + b)); if (step) up[side].setCrawling(true).getMovementQueue().walkStep(...step);  // one step in two ticks is drawn as one slow walk, not as step and stop
   }
   tick() {
     if (this.over) return; this.clock++; this.seen = null; const due = this.queue.filter((e) => e.at <= this.clock); this.queue = this.queue.filter((e) => e.at > this.clock); for (const e of due) { if (this.over) return; e.run(); }

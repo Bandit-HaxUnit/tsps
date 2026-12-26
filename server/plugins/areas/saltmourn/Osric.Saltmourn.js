@@ -165,7 +165,7 @@ class Fight {
     const seats = [[7, 14], [25, 14], [7, 24], [25, 24], [7, 36], [25, 36], [7, 28], [25, 28]].sort(() => Math.random() - .5), many = Math.min(seats.length, 3 + Math.min(4, this.players.length - 1));
     for (const [k, [x, y]] of seats.slice(0, many).entries()) {
       const l = S.under(x, y), npc = S.api().spawnNpc({ id: NPC.drowned_sailor, x: l.getX(), y: l.getY(), z: 0, wanderRadius: 0 }); if (!npc) continue;
-      npc.__skipDefaultRespawn = true; npc.__saltmournCalled = true; npc.setScriptedMovement(true); for (const flag of ["combat:no-retaliate", "movement:walk-through-entities"]) npc.setFlag(flag); npc.setMaxHitpoints(DROWNED.HITPOINTS); npc.setHitpoints(DROWNED.HITPOINTS); npc.setDefenceLevel(15);
+      npc.__skipDefaultRespawn = true; npc.__saltmournCalled = true; npc.setCrawling(true); npc.setScriptedMovement(true); for (const flag of ["combat:no-retaliate", "movement:walk-through-entities"]) npc.setFlag(flag); npc.setMaxHitpoints(DROWNED.HITPOINTS); npc.setHitpoints(DROWNED.HITPOINTS); npc.setDefenceLevel(15);
       this.drowned.set(npc, this.clock + 5 + 3 * k); this.graphic("hands", x, y);
     }
     this.next = Infinity;
@@ -199,7 +199,7 @@ class Fight {
   follow() {
     if (this.waves.length || this.clock % (this.phase === 2 ? 1 : 2)) return; const to = this.target(); if (!to) return;
     const [x, y] = local(this.osric), [px, py] = local(to), gap = (p, a) => p < a ? p - a : p > a + SIZE - 1 ? p - a - SIZE + 1 : 0, gx = gap(px, x), gy = gap(py, y); if (Math.max(Math.abs(gx), Math.abs(gy)) <= 1) return;
-    const nx = Math.max(AISLE[0], Math.min(AISLE[2], x + Math.sign(gx))), ny = Math.max(AISLE[1], Math.min(this.phase === 2 ? 32 : AISLE[3], y + Math.sign(gy))); if (nx !== x || ny !== y) this.osric.getMovementQueue().walkStep(nx - x, ny - y);
+    const nx = Math.max(AISLE[0], Math.min(AISLE[2], x + Math.sign(gx))), ny = Math.max(AISLE[1], Math.min(this.phase === 2 ? 32 : AISLE[3], y + Math.sign(gy))); if (nx !== x || ny !== y) this.osric.setCrawling(this.phase !== 2).getMovementQueue().walkStep(nx - x, ny - y);
   }
   /** A blow that would take him past a part of the fight only brings him to it. */
   survives() {

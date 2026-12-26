@@ -17,8 +17,8 @@ const { NPC } = S;
 const ME = "player", LANDING = [96, 48], AGAIN = 100;           // ticks before somebody may be asked again after a wrong guess
 /** key: [name, wander, tile] */
 const FOLK = {
-  perla: ["Nonna Perla", 1, [96, 47]], ottone: ["Maestro Ottone", 0, [85, 107]], ginevra: ["Ginevra Morosin", 1, [47, 96]], agnese: ["Sister Agnese", 2, [148, 86]],
-  isaura: ["Contessa Isaura", 1, [106, 60]], bellino: ["Bellino", 3, [53, 91]], orsello: ["Cardinal Orsello", 1, [139, 85]], falena: ["Madame Falena", 1, [52, 114]],
+  perla: ["Nonna Perla", 2, [96, 47]], ottone: ["Maestro Ottone", 0, [85, 107]], ginevra: ["Ginevra Morosin", 2, [47, 96]], agnese: ["Sister Agnese", 2, [148, 86]],
+  isaura: ["Contessa Isaura", 2, [106, 60]], bellino: ["Bellino", 3, [53, 91]], orsello: ["Cardinal Orsello", 2, [139, 85]], falena: ["Madame Falena", 2, [52, 114]],
 };
 const BOATMEN = [[98, 41], [90, 84], [59, 97], [61, 57], [136, 60], [142, 92], [99, 136], [50, 104]];
 const dances = (s) => s.corvane && !s.accused;

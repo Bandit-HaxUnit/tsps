@@ -64,6 +64,7 @@ function drink(event) {
 function tick() { clock++; }
 function register(api) {
   for (const [name, [label, option]] of Object.entries(READING)) api.onObjectInteraction(label, { [option]: read(name) });
+  api.onObjectRoute((event) => { if (event.objectId === S.LOC.seren) event.approachRange = 4; });   // Seren stands in the water: she is looked at from the edge
   api.onObjectInteraction("Bookcase", { Search: search }); api.onObjectInteraction("Desk", { Read: desk }); for (const label of Object.values(LABEL)) api.onObjectInteraction(label, { Pick: pick }); api.onObjectInteraction("Moonwell", { "Drink-from": drink });
 }
 module.exports = { SHOPS, READING, FLOWERS, open, openShops, close, box, heal, refill, onPick, tick, register };

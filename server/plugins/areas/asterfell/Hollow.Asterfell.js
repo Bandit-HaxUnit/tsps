@@ -118,7 +118,8 @@ function strike(event) {
   if (echo.lit.every(Boolean)) { for (const p of all) solve(p, "echo", "All five ring at once. It goes through the floor, through your feet, and away upwards. Far above, something stops crying for a moment, and listens."); return true; }
   sting(player, [3, 6], [11, 34], "The last one was too much. You sit down against the wall until your teeth stop ringing."); if (!Story.opened(player, "echo")) player.sendMessage(`It hurts it, and it hurts you, and it hurts the ones beside it. ${echo.lit.filter(Boolean).length} of the five are ringing.`); return true;
 }
-const quietEcho = () => { if (people("echo").length || echo.lit.every((v, k) => v === RINGING[k])) return; echo.lit = [...RINGING]; showEcho(); };
+let ringing = false;                                         // the map has all five cold: two of them ring from the start
+const quietEcho = () => { if (!ringing) { ringing = true; showEcho(); } if (people("echo").length || echo.lit.every((v, k) => v === RINGING[k])) return; echo.lit = [...RINGING]; showEcho(); };
 
 // ---------------------------------------------------------------- four: carrying the light
 const LIFE = 40, WANDER = [[[27, 38], [27, 45]], [[33, 46], [33, 35]], [[36, 42], [36, 36]], [[30, 43], [40, 43]]], lampsLit = new Set();
