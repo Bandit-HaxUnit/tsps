@@ -2758,6 +2758,12 @@ module.exports = function registerDesertTreasureIQuest(api) {
     varbitId: VARBIT_DESERT_TREASURE,
     startedValue: STAGE_STARTED,
     completionValue: STAGE_COMPLETE,
+    completionJingleId: 153,
+    completionJingleLengthMs: 9955,
+    scrollItemZoom: 400,
+    scrollItemPosition: [78, 125],
+    scrollItemId: ANCIENT_STAFF,
+    rewardText: ["3 Quest Points", "20,000 Magic XP", "Ability to use", "Ancient Magicks"],
     questPoints: 3,
     xpRewards: [{ skillId: Skill.MAGIC.getIndex(), amount: 20000, label: "Magic" }],
     otherRewards: [
@@ -2857,13 +2863,13 @@ module.exports = function registerDesertTreasureIQuest(api) {
   api.onZoneEnter(smokeDungeon.SMOKE_ZONE, smokeDungeon.enterSmoke);
   api.onZoneExit(smokeDungeon.SMOKE_ZONE, smokeDungeon.leaveSmoke);
   api.onCustomEvent("combat:damage-apply", smokeDungeon.smokeLands);
-  api.onNpcHitModify(smokeDungeon.fareedMagic);
+  api.onNpcImmune(smokeDungeon.FAREED_ID, smokeDungeon.fareedMagic);
   api.onCombatHitResolved(smokeDungeon.fareedHeat);
   // Ice Path: spiked boots.
   api.onCanEquip(icePath.canWearBoots);
   api.onZoneExit(icePath.ICE_PATH_ZONE, icePath.checkBoots);
   // Kamil and Damis.
-  api.onNpcHitModify(bossRules.kamilMagic);
+  api.onNpcImmune(bossRules.KAMIL_ID, bossRules.kamilMagic);
   // The Stranger.
   api.onCombatHitPrepare(stranger.strangerAttacks);
   api.onNpcDeath(stranger.strangerDied);

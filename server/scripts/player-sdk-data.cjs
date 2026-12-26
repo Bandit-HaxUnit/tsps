@@ -150,6 +150,7 @@ async function build() {
     ...(at.object && { object: typeof at.object === "string" ? at.object : core.CacheDefinitions.getObject(at.object).name }),
     ...(at.tile && { tile: tile(at.tile) }),
     ...(at.inside && { inside: tile(at.inside) }),
+    ...(at.outer && { outer: { ...way(at.outer), to: tile(at.outer.to) } }),
   };
   // The Slayer gear a monster asks for, by its name (player-sdk-skill-methods.cjs slayerNeeds): the combat rows' `needs`.
   const slayerNeeds = require("./player-sdk-skill-methods.cjs").slayerNeeds(core);

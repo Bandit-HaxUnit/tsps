@@ -110,6 +110,7 @@ class QueriesDataSkilling {
    * it is no surprise after the first. One that is `unprayed` hurts only whoever has a protection prayer up. An orb that `stays` is a mark to stand on until what was thrown gets there.
    * `lair.except` are bounds inside a lair that are not part of it.
    * `retrieval` is the object that keeps what a death in the lair lost, and shuts the lair until it is empty.
+   * An entrance's `outer` is a door on the way there that no planned route takes (someone there turns the unprepared away), and `to` where it leads.
    */
   bossFight(npc) {
     return require("./DataServer.PlayerSdk").DataServer.bossFight(npc);

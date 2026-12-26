@@ -376,6 +376,7 @@ import {
     shouldFadeOutLoginMusicForTransition,
     shouldStartScheduledLoginMusic,
 } from "./login";
+import { takeUrlLogin } from "./login/urlLogin";
 import { NpcMovementSync } from "./movement/NpcMovementSync";
 import { ContinuousMovement, type ContinuousMovementRefusal } from "./movement/ContinuousMovement";
 import { PlayerMovementSync } from "./movement/PlayerMovementSync";
@@ -587,6 +588,9 @@ function invalidateWidgetContent(manager: WidgetManager | undefined, w: any, sou
         manager.invalidateWidgetRender(w, source);
     }
 }
+
+// Taken before anything loads, so the address is clean even when loading fails.
+let urlLogin = takeUrlLogin();
 
 export class OsrsClient {
     private static readonly CLIENT_TICK_MS = 20;
@@ -1448,7 +1452,10 @@ export class OsrsClient {
                 const constructionOpen = this.widgetManager?.rootInterface === 458 ||
                     [...(this.widgetManager?.interfaceParents.values() ?? [])]
                         .some((parent) => parent.group === 458);
-                if (this.isLoggedIn() && constructionOpen &&
+                // A phone's text field takes letters and Backspace itself: they go where its caret is.
+                const editsField = !!(event.target as HTMLElement | null)?.dataset?.mobileChatInput &&
+                    (event.key.length === 1 || event.key === "Backspace");
+                if (this.isLoggedIn() && constructionOpen && !editsField &&
                     (event.key.length === 1 || ["Enter", "Backspace", "Escape", "Tab", "PageUp", "PageDown"].includes(event.key))) {
                     this.inputManager.onKeyDown(event, true);
                     this.widgetInputController.handleConstructionKeyboardInput();
@@ -1645,6 +1652,7 @@ export class OsrsClient {
         this.mobileChatKeyboard = new MobileChatKeyboard({
             inputManager: this.inputManager,
             varManager: this.varManager,
+            getSearchText: () => this.customInterfaces?.getSearchText(),
         });
     }
 
@@ -2670,9 +2678,7 @@ export class OsrsClient {
         this.initWidgetInputController();
         this.initWidgetTransmitProcessor();
         this.initNotificationDisplay();
-        this.cs2Vm.context.showMobileKeyboard = (hint, keyboardType) => {
-            this.mobileChatKeyboard.show(hint, keyboardType);
-        };
+        this.cs2Vm.context.showMobileKeyboard = (text) => this.mobileChatKeyboard.show(text);
         this.cs2Vm.context.hideMobileKeyboard = () => this.mobileChatKeyboard.hide();
         // iOS permits keyboard focus in a user activation before the frame loop runs the script.
         const keyboardButtons = new KeyboardButtonProbe((id) => this.cs2Vm.context.loadScript(id));
@@ -6288,6 +6294,7 @@ export class OsrsClient {
         }
         if (this.loginState.canAttemptLogin()) {
             this.loginState.loginWithToken = false;
+            this.loginState.virtualKeyboardVisible = false;
             this.updateGameState(GameState.CONNECTING);
             this.sendLoginRequest();
         } else {
@@ -6987,21 +6994,14 @@ export class OsrsClient {
     }
 
     /**
-     * Attempt auto-login if credentials were provided via URL params (?username=X&password=Y).
+     * Attempt auto-login if a local page was opened with URL params (?username=X&password=Y).
      * Called after loading completes.
      */
     private tryAutoLogin(): void {
         try {
-            const params = new URLSearchParams(window.location.search);
-            const username = params.get("username");
-            const password = params.get("password");
-            if (!username || !password) return;
-
-            // Clear URL params to prevent re-login on refresh
-            const url = new URL(window.location.href);
-            url.searchParams.delete("username");
-            url.searchParams.delete("password");
-            window.history.replaceState({}, "", url.toString());
+            if (!urlLogin) return;
+            const { username, password } = urlLogin;
+            urlLogin = undefined;
 
             // Keep URL-param auto-login on the active environment's default server.
             const serverAddress = getDefaultServerAddress();
