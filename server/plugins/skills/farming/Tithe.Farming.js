@@ -39,6 +39,9 @@ class TitheArea extends core.PrivateArea {
     }
 }
 const GAMES = new WeakMap();
+/** The farm door's way out, and how the seed table offers a crop. */
+const LEAVE = "Leave and discard this batch";
+const seedChoice = ({ name, level }) => `${name} seeds (level ${level})`;
 const OUTSIDE_DOOR = { x: 1804, y: 3501, z: 0 };
 /**
  * The plot in the south alcove, from the cache map (planted in the same recording at 1143). generate-farming-data.ts keeps
@@ -308,7 +311,7 @@ function titheObject(event) {
     if (id === core.ObjectIdentifiers.FARM_DOOR) {
         event.handled = true;
         if (inField(player)) {
-            Patches.choose(player, [["Leave and discard this batch", () => {
+            Patches.choose(player, [[LEAVE, () => {
                 if (!player.getLocation().isWithinDistance(object.getLocation(), 3)) return;
                 leave(player); player.moveTo(new core.Location(OUTSIDE_DOOR.x, OUTSIDE_DOOR.y, OUTSIDE_DOOR.z));
             }], ["Stay", () => {}]]);
@@ -322,7 +325,7 @@ function titheObject(event) {
     }
     if (id === core.ObjectIdentifiers.SEED_TABLE) {
         event.handled = true;
-        Patches.choose(player, CROPS.map(c => [`${c.name} seeds (level ${c.level})`, () => {
+        Patches.choose(player, CROPS.map(c => [seedChoice(c), () => {
             if (seedTableRefused(player, c, object)) return;
             askSeedAmount(player, c, object);
         }]));
@@ -422,4 +425,4 @@ function titheDialogueAction(event) {
     event.wait = () => Rewards.open(event);
 }
 
-Object.assign(module.exports, { scoreFor, graveOutside, titheLogin, titheLogout, titheProcess, titheObject, titheItem, titheItemOnNpc, titheNpc, titheDialogueAction });
+Object.assign(module.exports, { CROPS, FIELD, ALCOVE_PLOT, OUTSIDE_DOOR, LEAVE, seedChoice, scoreFor, graveOutside, titheLogin, titheLogout, titheProcess, titheObject, titheItem, titheItemOnNpc, titheNpc, titheDialogueAction });
