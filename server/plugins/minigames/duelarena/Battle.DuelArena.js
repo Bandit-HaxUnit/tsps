@@ -396,6 +396,11 @@ function bypassPrayerUnlocks(event) {
   if (fightOf.has(event.player)) event.bypass = true;
 }
 
+/** The load-out's items, whatever quests the account did (Wiki, Emir's Arena: duellists "use a separate profile"). */
+function waiveQuests(request) {
+  if (fightOf.has(request.player)) request.waived = true;
+}
+
 function excludePvpStats(event) {
   if ([event.killer, event.victim].some((player) => player && fightOf.has(player))) event.allow = false;
 }
@@ -445,6 +450,7 @@ function attachBattle(api, { leftFight }) {
   api.onCustomEvent("player:death-bones", noBones);
   api.onCanGainExperience(noExperience);
   api.onCustomEvent("prayer:unlocks-bypass", bypassPrayerUnlocks);
+  api.onCustomEvent("quest:equipment-waived", waiveQuests);
   api.onCustomEvent("pvp:count-stats", excludePvpStats);
   api.onServerShutdown(shutdown);
 }
