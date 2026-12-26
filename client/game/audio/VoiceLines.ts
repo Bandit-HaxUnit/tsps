@@ -7,7 +7,7 @@ export type VoiceLinesHost = {
     duckMusic(level: number): void;
 };
 
-const CHANNEL = "voice", NAME = /^[a-z0-9-]{1,64}$/, DUCKED = 0.35, RAMP_STEPS = 10, RAMP_STEP_MS = 40, MAX_KEPT = 40;
+const CHANNEL = "voice", NAME = /^[a-z0-9_-]{1,64}$/, DUCKED = 0.35, RAMP_STEPS = 10, RAMP_STEP_MS = 40, MAX_KEPT = 40;
 
 /**
  * Spoken lines the server asks for on the "voice" plugin channel: { load: [names] }, { play: name } or { stop: true }.

@@ -40,6 +40,10 @@ const test = (async () => {
     await new Promise((resolve) => setTimeout(resolve, 500));
     assert.equal(levels.at(-1), 1, "and back up after it");
 
+    voice.handle({ channel: "voice", data: { load: ["sv_keeper_f-22c28999ae"] } });
+    await settle();
+    assert.equal(fetched.at(-1), "/api/voice/sv_keeper_f-22c28999ae", "the keys of people have underscores in them");
+
     voice.handle({ channel: "voice", data: { play: "slow" } });
     await settle();
     voice.handle({ channel: "voice", data: { stop: true } });

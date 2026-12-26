@@ -61,3 +61,7 @@ test("a message box is read by the narrator of its area, and changing numbers do
     const needle = (n) => Talk.nameOf("nar", `The needle stands at ${n}. The red line is at 7. Above 12 somebody has written: 'NO.'`); assert.equal(needle(3), needle(11));
   } finally { Object.assign(Voice, { play, load, stop }); }
 });
+test("the client accepts the name of every recording", () => {
+  const source = require("node:fs").readFileSync(require("node:path").join(__dirname, "../../client/game/audio/VoiceLines.ts"), "utf8"), accepted = new RegExp(/NAME = \/(.+?)\/,/.exec(source)[1]);
+  assert.deepEqual(Object.keys(require("../plugins/areas/people/talk/lines.json")).filter((name) => !accepted.test(name)), []);
+});
