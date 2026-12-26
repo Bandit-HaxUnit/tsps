@@ -8844,6 +8844,250 @@
                 ]
               ]
             }
+          },
+          {
+            "params": {
+              "boss": "revenant-maledictus",
+              "skill": "expert"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "ranged": 99
+              },
+              "equipment": [
+                {
+                  "item": "Craw's bow",
+                  "meta": {
+                    "revenant-weapon:charges": 16000
+                  }
+                },
+                "Armadyl helmet",
+                "Necklace of anguish",
+                "Ava's assembler",
+                "Armadyl chestplate",
+                "Armadyl chainskirt",
+                "Pegasian boots",
+                {
+                  "item": 21816,
+                  "meta": {
+                    "charges": 16000
+                  }
+                },
+                "Archers ring (i)"
+              ],
+              "inventory": [
+                "Ranging potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "bank": [
+                [
+                  "Coins",
+                  1000000
+                ],
+                [
+                  "Ranging potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ],
+                [
+                  "Rune arrow",
+                  4000
+                ]
+              ]
+            }
+          },
+          {
+            "params": {
+              "boss": "revenant-maledictus",
+              "skill": "average"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "ranged": 85
+              },
+              "equipment": [
+                {
+                  "item": "Craw's bow",
+                  "meta": {
+                    "revenant-weapon:charges": 16000
+                  }
+                },
+                "Archer helm",
+                "Amulet of fury",
+                "Ava's accumulator",
+                "Black d'hide body",
+                "Black d'hide chaps",
+                "Snakeskin boots",
+                {
+                  "item": 21816,
+                  "meta": {
+                    "charges": 16000
+                  }
+                },
+                "Archers ring"
+              ],
+              "inventory": [
+                "Ranging potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark",
+                "Shark"
+              ],
+              "bank": [
+                [
+                  "Coins",
+                  1000000
+                ],
+                [
+                  "Ranging potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ],
+                [
+                  "Rune arrow",
+                  4000
+                ]
+              ]
+            }
+          },
+          {
+            "params": {
+              "boss": "revenant-maledictus",
+              "skill": "learner"
+            },
+            "setup": {
+              "replace": [
+                "inventory",
+                "equipment"
+              ],
+              "skills": {
+                "ranged": 75
+              },
+              "equipment": [
+                "Magic shortbow (i)",
+                [
+                  "Rune arrow",
+                  800
+                ],
+                "Archer helm",
+                "Amulet of glory(4)",
+                "Ava's accumulator",
+                "Black d'hide body",
+                "Black d'hide chaps",
+                "Snakeskin boots",
+                {
+                  "item": 21816,
+                  "meta": {
+                    "charges": 16000
+                  }
+                }
+              ],
+              "inventory": [
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Prayer potion(4)",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish",
+                "Swordfish"
+              ],
+              "bank": [
+                [
+                  "Coins",
+                  1000000
+                ],
+                [
+                  "Ranging potion(4)",
+                  50
+                ],
+                [
+                  "Prayer potion(4)",
+                  200
+                ],
+                [
+                  "Rune arrow",
+                  4000
+                ]
+              ]
+            }
           }
         ]
       }

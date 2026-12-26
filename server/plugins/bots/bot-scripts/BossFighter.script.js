@@ -57,6 +57,7 @@ const BOSSES = Object.freeze(Object.fromEntries([
   require("./boss-fighter/data/mad-angel.json"),
   require("./boss-fighter/data/maggot-king.json"),
   require("./boss-fighter/data/hespori.json"),
+  require("./boss-fighter/data/revenant-maledictus.json"),
 ].map((boss) => [boss.id, boss])));
 
 const ENTER_TRIES = 8;

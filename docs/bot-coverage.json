@@ -859,7 +859,19 @@
       "covers": [
         "Bosses/Revenant maledictus"
       ],
-      "status": "todo"
+      "status": "done",
+      "plans": [
+        "server/plugins/bots/plans/solo/boss_fighter_solo.json",
+        "server/plugins/bots/plans/default/default-boss_fighter.json"
+      ],
+      "tests": [
+        "server/tests/boss-fighter-bosses.test.cjs"
+      ],
+      "live": {
+        "date": "2026-12-26",
+        "result": "Started at Ferox Enclave: paid the caves' fee, killed southern orks until the game said a superior revenant had been awoken, found it in the eastern pyrefiends' chamber and killed it; 1 kill, no deaths"
+      },
+      "notes": "Headless, woken the natural way each time: expert 10/10 (about 1,000 ticks), average 9/10 (about 1,400), learner 0/10 (without a Wilderness weapon the revenants heal nearly as fast as it hurts them, so the boss does not come in time). New shared fact: rousedBy (what is killed until the boss comes, what the game says then, how long it stays). A setup's items can now carry meta, such as charges. After a kill no revenant counts towards the next for 45 minutes, so the bot goes on killing orks meanwhile. Not tested headless: a second trip."
     },
     {
       "id": "barbarian-assault",

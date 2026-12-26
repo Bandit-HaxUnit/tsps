@@ -329,6 +329,21 @@ test("every shipped default plan's setup resolves in a real core, and `tools` gi
   assert.ok(names.includes("Rune axe") && names.includes("Rune pickaxe"), names.join(", "));
 });
 
+test("a carried or worn item can come with what it remembers of itself, its charges say", async (t) => {
+  const { core, player } = await scenario(t, { at: [3222, 3218] });
+  const bracelet = { item: 21816, meta: { charges: 16000 } };
+  applySetup(player, { equipment: [bracelet], inventory: [bracelet, { ...bracelet, slot: 9 }] }, core);
+  const bag = player.getInventory().getItems();
+  const items = [player.getEquipment().getItems()[9], bag[0], bag[9]];
+  assert.deepEqual(items.map((item) => [item.getId(), item.getMetaValue("charges")]), items.map(() => [21816, 16000]));
+  // Set up again, a worn one is charged anew.
+  items[0].setMetaValue("charges", 3);
+  applySetup(player, { equipment: [bracelet] }, core);
+  assert.equal(player.getEquipment().getItems()[9].getMetaValue("charges"), 16000);
+  assert.throws(() => planSetup({ bank: [bracelet] }, core), /only carried or worn items can have meta/);
+  assert.throws(() => planSetup({ inventory: [{ ...bracelet, meta: 5 }] }, core), /bad meta/);
+});
+
 test("an attribute with parts is the player's own copy: the game can change it, and the plan it came from stays as it was", async (t) => {
   const { core, player } = await scenario(t, { at: [3222, 3218] });
   const patches = Object.freeze({ herbs: Object.freeze({ stage: 3 }) });

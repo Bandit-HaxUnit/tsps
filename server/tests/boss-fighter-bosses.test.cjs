@@ -28,7 +28,16 @@ function freshCrab({ World }) {
 // Where the fight starts, and the NPC id of a boss that npc-spawns.json places (a lair of its own spawns its own).
 const SHARK = 385;
 
+/** No boss up, none just beaten, and nothing counted towards the next. */
+function freshCaves() {
+  Object.assign(require("../plugins/npcs/revenants/Maledictus.Revenants").state, { total: 0, quietUntil: 0, boss: null });
+}
+
+/** Where the revenants of the caves stand. */
+const REVENANTS = require("../data/definitions/npc-spawns.json").filter(({ name, x, y }) => /^Revenant /.test(name) && x >= 3136 && x <= 3271 && y >= 10036 && y <= 10249).map(({ x, y }) => [x, y]);
+
 const FIGHTS = {
+  "revenant-maledictus": { at: [3130, 3631], maxTicks: 4000, world: freshCaves, passes: REVENANTS },
   hespori: { at: [1253, 3741] },
   "maggot-king": { at: [2679, 7850], maxTicks: 2500 },
   "mad-angel": { at: [2539, 2216] },
@@ -650,4 +659,34 @@ test("the Abyssal Sire from a tired start, as after the walk there: no run energ
 test("a whole trip: from the Shantay Pass down two ropes of its own to the Kalphite Queen, home and back", async (t) => {
   const food = await twoTrips(t, "kalphite-queen", { at: [3308, 3120], minFood: 14, maxTicks: 5000, passes: [[3308, 3120], [3304, 3117]] });
   assert.deepEqual(food, [15, 15]);
+});
+
+test("the Revenant maledictus: orks until the caves say it has come, then straight to its chamber, and out by the stairs", async (t) => {
+  const { state, SPAWNS } = require("../plugins/npcs/revenants/Maledictus.Revenants");
+  const params = { boss: "revenant-maledictus", skill: "expert", kills: 1 };
+  const s = await bossScenario(t, { ...FIGHTS["revenant-maledictus"], seed: 2, params });
+  const orks = new Set();
+  let others = 0;
+  let orksOnceUp = 0;
+  let up = null;
+  const run = await s.runScript("boss_fighter", params, {
+    maxTicks: 4000,
+    until: (sdk) => {
+      const me = sdk.client.read.getPlayer();
+      const target = sdk.client.read.getNearbyNpcs({ radius: 25 }).find((npc) => npc.index === me.targetIndex);
+      const wasUp = up !== null;
+      if (state.boss) up ??= state.boss.getLocation().clone();
+      if (target?.name === "Revenant ork") {
+        orks.add(target.index);
+        if (wasUp && state.boss && sdk.client.read.tick() % 5 === 0 && me.y > 10110) orksOnceUp += 1;
+      } else if (target && target.name !== "Revenant maledictus") others += 1;
+      return false;
+    },
+  });
+  assert.equal(run.status, "finished", run.why);
+  assert.ok(orks.size > 0, "it fought orks first");
+  assert.ok(SPAWNS.some(({ x, y }) => x === up.getX() && y === up.getY()), "it came up in one of its chambers");
+  assert.deepEqual([others, orksOnceUp], [0, 0], "nothing else on the way");
+  assert.ok(run.logs.some((line) => /^Kill 1/.test(line)));
+  assert.ok(s.sdk.client.read.getPlayer().y < 10000, "out of the caves");
 });

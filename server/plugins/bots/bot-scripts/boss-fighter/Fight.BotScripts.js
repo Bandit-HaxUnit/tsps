@@ -106,7 +106,7 @@ const beaten = (sdk, boss) => !!boss.quest && sdk.client.queries.questComplete(s
 
 /** What the script remembers of this visit; a fresh one each time it goes in. */
 function newVisit() {
-  return { memory: Cues.newMemory(), course: Phases.newCourse(), deadIndex: null, killedAt: -Infinity, leaving: null, refusal: null, heldBy: null, clicked: {}, lootTries: new Map(), healTries: 0, wounded: false, mainIndex: null, fighting: null, lastSeen: null, searched: new Set(), felled: new Set(), guard: null, struckAt: -Infinity, emptySince: null, remains: null, bound: null, down: null, fallen: null, emptied: null };
+  return { memory: Cues.newMemory(), course: Phases.newCourse(), deadIndex: null, killedAt: -Infinity, leaving: null, refusal: null, heldBy: null, clicked: {}, lootTries: new Map(), healTries: 0, wounded: false, mainIndex: null, fighting: null, lastSeen: null, searched: new Set(), felled: new Set(), guard: null, struckAt: -Infinity, emptySince: null, remains: null, bound: null, quarry: null, down: null, fallen: null, emptied: null };
 }
 
 /** Whether a quest's boss has not shown itself for long enough to be dead already, the quest not yet handed in. */
@@ -318,6 +318,28 @@ function wake(sdk, boss, visit, tick) {
   const pools = sdk.client.read.getNearbyNpcs({ radius: SIGHT });
   const pool = boss.wokenBy.npcs.flatMap((id) => pools.filter((npc) => npc.id === id))[0];
   if (pool && clickDue(visit, `wake ${pool.index}`, tick, WAY_TICKS)) sdk.client.write.interactNpc(pool.index, boss.wokenBy.option);
+}
+
+/** Whether the game has told the player that the boss came up somewhere in the lair (`rousedBy.says`), and it is not dead or gone since. */
+function isUp(sdk, visit, { rousedBy }, tick) {
+  const said = sdk.client.read.getChat({ types: ["game"], limit: 30 }).findLast((line) => line.text.includes(rousedBy.says));
+  return !!said && said.tick > visit.killedAt && tick - said.tick < rousedBy.stays;
+}
+
+/** What to fight until the boss comes (`rousedBy`): the one it is on, else the nearest that is on nobody else. */
+function rouser({ rousedBy }, visit, npcs, me) {
+  const free = (npc) => npc.interactingIndex < 0 || !npc.interactingPlayer || npc.interactingIndex === me.index;
+  const quarry = npcs.filter((npc) => rousedBy.npcs.includes(npc.name) && npc.hitpoints > 0 && free(npc))
+    .sort((a, b) => (b.index === visit.quarry) - (a.index === visit.quarry) || a.distance - b.distance)[0] ?? null;
+  visit.quarry = quarry?.index ?? null;
+  return quarry;
+}
+
+/** Goes to a boss that came up: where the hint arrow points once it is near enough for one, else round its places. */
+function goToRoused(sdk, boss, visit, me, tick) {
+  const hint = sdk.client.read.getHintArrow();
+  if (hint?.kind === "tile") walkTowards(sdk, visit, me, hint, tick);
+  else search(sdk, boss, visit, me, tick);
 }
 
 /** Minions only one kind of weapon kills: takes it from the bag to hand; true when it clicked. */
@@ -647,7 +669,9 @@ function turn(ctx, onMap, skill, random = Math.random) {
   const lives = form?.guards && !guard && read.getNearbyLocs({ radius: EXIT_SIGHT }).filter((loc) => loc.id === form.guards.object && !visit.felled.has(`${loc.x},${loc.y}`)).sort((a, b) => apart(me, a) - apart(me, b))[0];
   // Called up by some forms (`helpers`), and worth a shot before they grow or pile up.
   if (form?.helpers && !resting) pests.push(...attackers.filter((npc) => form.helpers.includes(npc.id) && (!stand || Cues.inReach(me, npc, npc.size ?? 1, reach))));
-  const target = holder(sdk, visit, main, attackers) ?? pests.sort((a, b) => a.distance - b.distance)[0] ?? guard ?? main;
+  const up = !!boss.rousedBy && isUp(sdk, visit, boss, tick);
+  const quarry = boss.rousedBy && !main && !up ? rouser(boss, visit, around, me) : null;
+  const target = holder(sdk, visit, main, attackers) ?? pests.sort((a, b) => a.distance - b.distance)[0] ?? guard ?? main ?? quarry;
   // It stays by a body that is yet to lie there: from the middle of a large lair it may be out of sight.
   if ((looting || (awaited && boss.remains)) && !minions.length) return;
   if (target === main && main && Cues.isImmune(visit.memory, tick)) {
@@ -699,6 +723,8 @@ function turn(ctx, onMap, skill, random = Math.random) {
     if (boss.wokenBy) wake(sdk, boss, visit, tick);
     if (boss.calledBy && !visit.wounded) clickObject(sdk, visit, "call", boss.calledBy, tick, CALL_TICKS);
     if (boss.follow && tick - (visit.seenAt ??= tick) > FOLLOW_TICKS) clickObject(sdk, visit, "follow", boss.follow, tick, WAY_TICKS);
+    else if (boss.rousedBy && !up) goToCentre(sdk, boss, visit, me, tick);
+    else if (boss.rousedBy) goToRoused(sdk, boss, visit, me, tick);
     else if (boss.haunts) search(sdk, boss, visit, me, tick);
     else goToCentre(sdk, boss, visit, me, tick);
   } else if (longWayTo(sdk, boss, me, target, reach)) {
