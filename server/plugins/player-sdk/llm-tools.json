@@ -904,6 +904,11 @@
     "description": "Chat and game messages, oldest first: `{ serial, tick, type, from, text }`. `types` filters (game, typed, public, private, request, special); `limit` keeps the newest.",
     "section": "read"
   },
+  "read_getChatChannel": {
+    "signature": "sdk.client.read.getChatChannel()",
+    "description": "The chat-channel the player is in, as its tab lists it: `{ name, owner, rank, kickRank, members: [{ name, world, rank }] }` (`rank` is the player's own; the owner's is 7), or null outside one.",
+    "section": "read"
+  },
   "read_getChatFrom": {
     "signature": "sdk.client.read.getChatFrom(name, limit = 100)",
     "description": "Recent chat from one player.",
@@ -1571,7 +1576,7 @@
   },
   "write_interactPlayer": {
     "signature": "sdk.client.write.interactPlayer(index, option = \"Attack\")",
-    "description": "Click Attack, Trade with, Follow (or a 1-based slot) on another player by index.",
+    "description": "Click Attack, Trade with, Follow, another option the player menu shows here (Challenge) or a 1-based slot on another player by index.",
     "section": "write"
   },
   "write_interactionStop": {
