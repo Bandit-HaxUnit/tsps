@@ -88,12 +88,12 @@ function restoreLevels(sdk, style) {
   return !!skill && read.level(self(sdk), skill) <= read.maxLevel(self(sdk), skill) - DRAINED_LEVELS && drink(sdk, REVIVES);
 }
 
-/** Has its run on while there is energy for it, and drinks for more when that is nearly gone; true when it drank. */
-function keepRunning(sdk) {
+/** Has its run on while there is energy for it, and drinks for more once that is below `tired`; true when it drank. */
+function keepRunning(sdk, tired = TIRED_ENERGY) {
   const { read, write } = sdk.client;
   const energy = read.runEnergy(self(sdk));
   if (energy >= RUN_FROM_ENERGY && !read.runToggled(self(sdk))) write.setRun(true);
-  return energy < TIRED_ENERGY && drink(sdk, ENERGY);
+  return energy < tired && drink(sdk, ENERGY);
 }
 
 function boost(sdk, style) {

@@ -336,6 +336,7 @@ module.exports._test = {
   setCore(value) {
     core = value;
   },
+  SIGHT_TILES,
   CAUGHT_MESSAGE,
   CAUGHT_TICKS,
   CATCH,

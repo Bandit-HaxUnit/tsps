@@ -714,6 +714,11 @@
     "description": "The requirements this player does not meet, as readable reasons (`[]`: it meets them all), checked as planTravel checks a transport's: from what the client was sent (its skill levels, what it carries and wears, the quest list's and the diary tab's variables). `requirement`: `{ skills, items, quests, varbits, varps }`, each in the transports' own format (`skills: \"40 Agility; 30 Thieving\"`, `items: \"1925=1|ROPE=1\"` (`\"WORN_616=1\"`: worn, not only carried), `quests: \"Dragon Slayer I\"`, `varbits: \"4560>2\"`), or friendlier: `skills: { agility: 40 }`, `quests: [\"Dragon Slayer I\"]`, `items: [{ id: 954, count: 1 }]` (all of them).",
     "section": "queries"
   },
+  "queries_walkMap": {
+    "signature": "sdk.client.queries.walkMap({ minX, maxX, minY, maxY })",
+    "description": "How a walk goes inside a box on this plane, for a script that plans its own steps (a maze, a floor of hazards): by tile (\"x,y\"), the tiles `{ x, y }` one step away, walls and corners counted. A box is `{ minX, maxX, minY, maxY }`, at most 64 tiles a side; tiles nobody can stand on are left out.",
+    "section": "queries"
+  },
   "queries_weaponInterface": {
     "signature": "sdk.client.queries.weaponInterface(handle)",
     "description": "The attack-style tab of the weapon the player wields (\"SHORTBOW\", \"STAFF\", \"UNARMED\"...; sdk.data.item's names), or null.",
