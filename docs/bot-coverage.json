@@ -1974,7 +1974,7 @@
       "covers": [
         "Raids/Tombs of Amascut"
       ],
-      "status": "doing",
+      "status": "done",
       "notes": "Entry level, a team of five. Ten seeds of the whole raid passed the bar of eight.",
       "plans": [
         "server/plugins/bots/plans/tombs-of-amascut-team.json",
@@ -1986,7 +1986,7 @@
       ],
       "live": {
         "date": "2026-12-27",
-        "result": "tombs-of-amascut-team on the worktree server: four of the five bots logged the whole raid (every path, both wardens, Kill 1) and the team went into a second. The script of the fifth failed once on the way and was started again; its error and its log were lost, so its first raid is not confirmed. Second raid being watched for the cause."
+        "result": "tombs-of-amascut-team on the worktree server: the team cleared two whole raids in a row (every path, both wardens, the chest) and went into a third. All five bots logged a kill in the second raid, with no script error. In the first, one bot's script failed once on the way and was started again by the host; its error was lost, it did not come back and its cause was not found."
       }
     },
     {

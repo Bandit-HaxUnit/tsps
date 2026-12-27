@@ -8,8 +8,9 @@
 const Gear = require("./Gear.BotScripts");
 
 const VALUABLE_GEAR_VALUE = 3_000_000;
-/** Clicks on a prayer that never came on, after which it is left alone (a minigame that shuts it, a spell that stops it). */
+/** Clicks on a prayer that never came on, after which it is left alone for a while (a minigame that shuts it, a spell or bolt that stops it for some ticks). */
 const REFUSALS = 2;
+const RETRY_TICKS = 5;
 const STYLES = new Set(["melee", "ranged", "magic"]);
 const between = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
 
@@ -44,10 +45,12 @@ function set(sdk, state, id, on) {
     if (on) refused[id] = 0;
     return;
   }
-  if (on && (refused[id] ?? 0) >= REFUSALS) return;
+  const tick = sdk.client.read.tick();
+  const refusedAt = (state.prayerRefusedAt ??= {});
+  if (on && (refused[id] ?? 0) >= REFUSALS && tick - refusedAt[id] < RETRY_TICKS) return;
   // One that is on to be switched off again was not refused: flicked for a tick, it is never seen on twice.
   refused[id] = on ? (refused[id] ?? 0) + 1 : 0;
-  const tick = sdk.client.read.tick();
+  if (on) refusedAt[id] = tick;
   if (state.prayerClicks?.tick !== tick) state.prayerClicks = { tick, on: {} };
   sdk.client.write.togglePrayer(id);
   state.prayerClicks.on[id] = on;
