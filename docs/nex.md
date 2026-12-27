@@ -146,7 +146,7 @@ Projectiles start at 46 cycles and land 10 a tile later, angle 5, progress 84 (c
 | Embrace Darkness | "Embrace darkness!", seq 9182, sound 5240, "Darkness begins to surround Nex.". Script 5313 every tick, 50 (darkest) to 200 by distance, easing 40 a tick, 255 at the end; after 7 ticks at 50 "The darkness starts to engulf you!" and 9-17 a tick (synth 5295); 31 ticks or the phase's end, "The darkness recedes.". | The distances for each shade are ours. |
 | Blood Siphon | "A siphon will solve this!", seq 9183, spotanim 2015; 8 ticks kneeling, every hit healing her. One reaver (11294) solo or duo: spotanim 2017, sound 4497; Blood Blitz with seq 9194, projectile 372, impact 373; death seq 9192. | Wiki: hitting a reaver heals you half; a reaver per three players (ours) up to 8. Reaver max hit 20 is ours; a reaver heals itself a quarter of its damage (RSPS-only). |
 | Blood Sacrifice | "I demand a blood sacrifice!", sound 5223, synth 5192 and the tint (0-210, hue 0, saturation 6, lightness 28, weight 112) on the marked player, "Nex has marked you for a blood sacrifice! RUN!". 6 ticks later "You managed to escape..." or "You failed to escape...": seq 9188, sound 5182, projectile 2002 to each player hit, impact 2003 + 5239, "Nex unleashes a blood sacrifice!" to the others, her heal. | Wiki: 7 tiles to escape; up to 50 to the marked player and 12 to those beside them, a third of their prayer; she heals the damage. |
-| Containment | "Contain this!", seq 9186; 5 ticks later icicles (42943) around her 5x5 and 26209 under her, sound 5199; anyone inside: "Nex's icicles spike you to the spot!", the injured message, seq 1114, synth 5297, the hit a tick later; gone after 10. | Wiki: up to 60, halved by Protect from Missiles. RSPS-only: anyone inside is held (no moving or acting) for 10 ticks. |
+| Containment | "Contain this!", seq 9186; 5 ticks later icicles (42943) around her 5x5, on open tiles only (the altar and the pillars keep theirs), and 26209 under her, sound 5199; anyone inside: "Nex's icicles spike you to the spot!", the injured message, seq 1114, synth 5297, the hit a tick later; gone after 10. | Wiki: up to 60, halved by Protect from Missiles. RSPS-only: anyone inside is held (no moving or acting) for 10 ticks. |
 | Ice Prison | "Die now, in a prison of ice!", seq 9188, sound 5244, projectile 2006; on landing stalagmites (42944) around the target and 26209 under them, "You've been trapped in an ice prison!" and the injured message; 8 ticks later "The ice prison shatters and pierces your flesh!" (synth 5287) and the hit a tick after. Attack on a stalagmite: "You're frozen and unable to free yourself!" from inside, "Your weapon is unsuitable to break the ice." (bows, two-handers), "You fail to destroy the icicle!" / "You manage to destroy the icicle!" (sound 5272), "You've been freed from the ice prison!". | Wiki: up to 75; stab or crush. RSPS-only: stalagmites only on free tiles, anyone standing on one pushed a tile outward (seq 1157), the trapped player held (no moving or acting) until it shatters, the breaker's own attack animation; the break chance (25% rising to 100% with the stab or crush bonus up to 130) is RSPS-only too. |
 
 ### The mages (`Mages.Nex.js`)
@@ -223,6 +223,18 @@ Her kill count goes through `combat-achievements:kill` (Nex Veteran and Nex Mast
 | `::nexspecial <name>` | A special now (virus, dash, smash, darkness, siphon, sacrifice, containment, prison). |
 | `::nexhp <n>` | Her hitpoints. |
 | `::nexend` | Ends the fight without a kill. |
+
+## Bots
+
+`boss_fighter` plays her with a team (`nex-team`, eight players): its facts are `Facts.Nex.js` (`sdk.data.server.bossFight("Nex")`), its turns `Coven.BotScripts.js`.
+
+- They shoot from 7 to 10 tiles, beside the aisles and two tiles apart, from tiles with a clear line to her: out of her melee, the drag, the dash, the icicles and Wrath, and far enough for a sacrifice.
+- Protect from Magic throughout, from Missiles in the shadow phase; a step off a shadow; no shot while she kneels for the siphon (the reavers instead).
+- The mage she calls is killed at once. The chamber is wider than a client sees, so one that is out of sight is gone to at its corner.
+- In the ice phase they stay above 75 hitpoints: that is the most her prison hits for. Nobody breaks a teammate out of it (they carry bows, and only a stab or crush weapon breaks a stalagmite).
+- A brew takes the ranging boost away, so while one lasts they eat; the last three fish are for a bite and a brew at once. With four bites and doses left they go, and drink those on the way out.
+- Eight with the expert kit bring her down in nine of ten seeded fights with nobody lost, six only sometimes. The average and learner kits run out of food in her ice phase, so the plan has no such choice.
+- After a kill: out by the altar, back through the inner door for an ecumenical key and to Ashuelot Reis's bank, so each packs two keys.
 
 ## Not done
 

@@ -8,6 +8,7 @@
 const Fight = require("./boss-fighter/Fight.BotScripts");
 const Moons = require("./boss-fighter/Moons.BotScripts");
 const Colosseum = require("./boss-fighter/Colosseum.BotScripts");
+const Coven = require("./boss-fighter/Coven.BotScripts");
 const Delve = require("./boss-fighter/Delve.BotScripts");
 const Brew = require("./boss-fighter/Brew.BotScripts");
 const Tephra = require("./boss-fighter/Tephra.BotScripts");
@@ -73,6 +74,7 @@ const BOSSES = Object.freeze(Object.fromEntries([
   require("./boss-fighter/data/duke-sucellus.json"),
   require("./boss-fighter/data/leviathan.json"),
   require("./boss-fighter/data/the-whisperer.json"),
+  require("./boss-fighter/data/nex.json"),
 ].map((boss) => [boss.id, boss])));
 
 /** Tiles that count as at the outer door, or as within it; ticks for getting through. */
@@ -100,6 +102,8 @@ const READY_HITPOINTS_RATIO = 0.75;
 /** How long a team waits at the way in for the last of it, and how near they stand. */
 const GATHER_TICKS = 500;
 const GATHER_TILES = 8;
+/** How long it waits for a fight that others are at. */
+const BUSY_TICKS = 2000;
 /** How long a player who died waits for its gear to be handed back before the script ends. */
 const REGEAR_TICKS = 60;
 /** A plan that gears its bot again after a death starts the script anew within this many ticks. */
@@ -286,6 +290,12 @@ async function makeReady({ sdk, state }) {
 async function gather(ctx) {
   const { state, params, sdk } = ctx;
   const { actions, read } = sdk.client;
+  // Shut while others are at it (`entrance.busy`): there is no going in until they are done.
+  const { busy } = bossOf(ctx).entrance;
+  for (let waited = 0; waited < BUSY_TICKS && busy && state.diedAt === null && read.getNearbyLocs({ radius: GATHER_TILES }).some((loc) => loc.id === busy); waited++) {
+    await actions.waitForTicks(1);
+    lookAfter(ctx);
+  }
   for (let waited = 0; waited < GATHER_TICKS && state.diedAt === null; waited++) {
     if (read.getNearbyPlayers({ radius: GATHER_TILES }).length >= params.party - 1) return;
     await actions.waitForTicks(1);
@@ -412,6 +422,7 @@ const bossFighter = {
         else if (boss.colosseum) Colosseum.turn(ctx, boss, skillOf(ctx.params), Fight);
         else if (boss.delve) Delve.turn(ctx, boss, skillOf(ctx.params), Fight);
         else if (boss.horde) Waves.turn(ctx, boss, skillOf(ctx.params), Fight);
+        else if (boss.coven) Coven.turn(ctx, boss, skillOf(ctx.params), Fight);
         else if (boss.tephra) Tephra.turn(ctx, boss, skillOf(ctx.params), Fight);
         else if (Brew.sleeperOf(ctx.sdk, boss)) Brew.turn(ctx, boss, skillOf(ctx.params), Fight);
         else {
@@ -441,8 +452,9 @@ const bossFighter = {
         const { item, key = item } = bossOf(ctx).entrance;
         const ready = Supplies.foodCount(sdk) >= params.minFood && (!key || sdk.client.read.getInventory().some((held) => held.name === key));
         // Wave after wave or level after level is a whole trip: what is left of it, food or not, does not last another.
-        const { colosseum, delve, horde } = bossOf(ctx);
-        ctx.state.needsRestock = ![Fight.KILLED, Fight.TAKEN].includes(leaving) || !ready || !!(colosseum || delve || horde);
+        // A bank right by the way in (`coven`) is passed anyway, and what lets the player in is not had again without it.
+        const { colosseum, delve, horde, coven } = bossOf(ctx);
+        ctx.state.needsRestock = ![Fight.KILLED, Fight.TAKEN].includes(leaving) || !ready || !!(colosseum || delve || horde || coven);
         await ctx.sdk.client.actions.waitForTicks(1);
         return undefined;
       },
