@@ -13890,8 +13890,8 @@
                 "Super combat potion(4)",
                 "Bastion potion(4)",
                 "Watering can(8)",
-                "Super restore(4)",
-                "Super restore(4)",
+                "Sanfew serum(4)",
+                "Sanfew serum(4)",
                 "Super restore(4)",
                 "Super restore(4)",
                 "Super restore(4)",
@@ -13918,6 +13918,10 @@
                 [
                   "Super restore(4)",
                   400
+                ],
+                [
+                  "Sanfew serum(4)",
+                  200
                 ],
                 [
                   "Saradomin brew(4)",
@@ -14036,6 +14040,10 @@
                   400
                 ],
                 [
+                  "Sanfew serum(4)",
+                  200
+                ],
+                [
                   "Saradomin brew(4)",
                   500
                 ],
@@ -14146,6 +14154,10 @@
                 [
                   "Super restore(4)",
                   400
+                ],
+                [
+                  "Sanfew serum(4)",
+                  200
                 ],
                 [
                   "Saradomin brew(4)",
