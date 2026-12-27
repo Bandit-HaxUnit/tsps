@@ -11,14 +11,14 @@ def flat(c, pts, z, col, bone, alpha=0): c.hull([(x, y, z + d) for x, y in pts f
 def ring_(c, r, w, z, col, bone, n=20, alpha=0): [flat(c, [(S_(a) * r, C_(a) * r), (S_(b) * r, C_(b) * r), (S_(b) * (r - w), C_(b) * (r - w)), (S_(a) * (r - w), C_(a) * (r - w))], z, col, bone, alpha) for a, b in [(360 * k / n, 360 * (k + 1) / n) for k in range(n)]]
 def tongue(c, x, y, z, s, col, bone="core"): c.tube([((x, y, z), .05 * s), ((x, y, z + .12 * s), .12 * s), ((x, y, z + .48 * s), 0)], 5, col, bone=bone)
 def disc_(c, x, y, z, r, col, tilt=0, bone="core"): c.hull([(x + S_(a) * r, y + C_(a) * r, z + d + S_(a) * tilt) for a in range(0, 360, 45) for d in (0, .035)], col, bone=bone)
-def cone(c, far, wide, col, alpha, z=.03):
-    """Light on the floor before a lamp: it widens and thins. The bearer looks along -y."""
-    n = 4
-    for k in range(n): a, b = .5 + (far - .5) * k / n, .5 + (far - .5) * (k + 1) / n; flat(c, [(-wide * a, -a), (wide * a, -a), (wide * b, -b), (-wide * b, -b)], z, col, "all", min(235, alpha + 26 * k))
-@effect("beam", "steady", 120)                                # a guard who is only walking about
-def beam(): c = Model(FX, 1); cone(c, 6.4, .52, WARM, 130); cone(c, 6.0, .24, PALE_, 140, .05); return c
-@effect("beam_red", "steady", 120)                            # and one who is looking for somebody
-def beam_red(): c = Model(FX, 2); cone(c, 6.4, .52, RED, 120); cone(c, 6.0, .24, (2, 7, 60), 130, .05); return c
+LAMP = Rig(30725, {"all": (None, (0, 0, 0))}, faces=1)         # light only: it comes and goes, and is never quite there
+"""One tile of a guard's light. The server puts one on every tile a guard can see, every tick; each comes up over one tick and goes over
+the next, so that they run into each other. No light, no eyes: what is lit is exactly what is seen (Heist.GildedClaw.js, shine)."""
+GLOW, ANGRY = (7, 7, 50), (0, 7, 34)
+LIT = {"lit_near": (GLOW, 14), "lit_mid": (GLOW, 11), "lit_far": (GLOW, 8), "red_near": (ANGRY, 16), "red_mid": (ANGRY, 13), "red_far": (ANGRY, 10)}
+def lit(name):
+    col, _ = LIT[name]; c = Model(LAMP, 1); c.face([(-.5, -.5, .03), (.5, -.5, .03), (.5, .5, .03), (-.5, .5, .03)], col, bone="all", face=1, alpha=246); return c      # 254 would never come back: the client leaves such faces out
+for n_ in LIT: EFFECTS[n_] = dict(name=n_, anim=n_, ambient=70, make=lambda n_=n_: lit(n_))
 @effect("splash", "rise", 105)
 def splash(): c = Model(FX, 3); [c.tube([((S_(a) * r, C_(a) * r, 0), .08), ((S_(a) * r * 1.7, C_(a) * r * 1.7, .55 + .3 * (k % 3)), .05), ((S_(a) * r * 2.3, C_(a) * r * 2.3, .5 + .25 * (k % 3)), 0)], 5, [WATER_, FOAM][k % 2], bone="core") for k, a in enumerate(range(0, 360, 24)) for r in [.32]]; ring_(c, .95, .16, .05, FOAM, "ring", 22); ring_(c, .60, .10, .05, FOAM, "ring", 18); return c
 @effect("smoke", "linger", 90)
@@ -68,5 +68,6 @@ ANIMS = dict(
 def build(out, look=None):
     import json, os; from kit import animation, preview; [os.makedirs(os.path.join(out, d), exist_ok=True) for d in ("anim", "effect")]
     for n, (cycles, hold, pose) in ANIMS.items(): animation(os.path.join(out, "anim"), FX, "gildedclaw_fx_" + n, cycles, hold, pose, loop=n in ("fly", "steady"))
-    for n, e in EFFECTS.items(): m = e["make"](); m.save(os.path.join(out, "effect", n + ".bin")); look and preview(look + "fx_" + n + "-%d.png", [([m], None, -30)], size=260, ortho=dict(smoke=5, glass=5, spin=4, beam=9, beam_red=9, splash=3, bang=3).get(n, 2.4), look=(0, -3 if "beam" in n else 0, .6), pitch=60, background=(.10, .08, .16), samples=4)
+    for n, (_, much) in LIT.items(): animation(os.path.join(out, "anim"), LAMP, "gildedclaw_" + n, 60, 4, lambda t: {}, alpha=lambda t, much=much: {1: -much * (1 - abs(2 * t - 1))}, loop=False, ends=True)
+    for n, e in EFFECTS.items(): m = e["make"](); m.save(os.path.join(out, "effect", n + ".bin")); look and preview(look + "fx_" + n + "-%d.png", [([m], None, -30)], size=260, ortho=dict(smoke=5, glass=5, spin=4, splash=3, bang=3).get(n, 2.4), look=(0, 0, .6), pitch=60, background=(.10, .08, .16), samples=4)
     json.dump([{k: v for k, v in e.items() if k != "make"} for e in EFFECTS.values()], open(os.path.join(out, "effects.json"), "w"), indent=1)

@@ -74,6 +74,7 @@ for (const area of Object.keys(PREFIX)) {
     const talks = (key, topics) => { for (const [label, lines] of topics) { say(PLAYER, label); them(key, lines ?? []); } };
     for (const [key, [, topics]] of Object.entries(People.TALK)) for (const [label, lines] of topics) if (!lines) say(PLAYER, label);
     them("vermeil", People.TUBE[0]); talks("vermeil", People.TUBE[1]); talks("pip", People.PIP); them("pip", [...People.PIP_SAYS, People.KEPT_COIN]); them("teller", People.KIND); crowd(["gc_guest_m", "gc_guest_f"], People.GUEST_LINES); them("vermeil", Object.values(need(area, "Boss").SAY).flat()); for (const [, text] of source(area, "Story").matchAll(/\[BOX, "((?:[^"\\]|\\.)*)"/g)) more.push(JSON.parse(`"${text}"`));
+    const Speak = need(area, "Speak"); for (const { chat, ...rest } of [Speak.WORDS.guard]) crowd(["gc_guard", "gc_guard2", "gc_cook"], [...chat, ...Object.values(rest)]); for (const { chat, ...rest } of [Speak.WORDS.host]) them("vermeil", [...chat, ...Object.values(rest)]); for (const [text] of [...Object.values(Speak.EXCUSES), ...Object.values(Speak.BAGS)]) say(PLAYER, text);
     more.push("3 bags in 2:41. Your share is 2,970 chips.", "You have 100 chips.", ...Object.values(need(area, "Rules").JOBS).slice(1).map((job) => `Pip turns the menu over. There's another plan on the back: ${job.name.replace(/^The/, "the")}.`), LOOKS(), ...Object.values(need(area, "Boss").SAYS));
   }
   narrate(area, more);

@@ -4,6 +4,8 @@
 const path = require("path");
 const S = require("./Shared.GildedClaw");
 const E = require("./Effects.GildedClaw");
+const R = require("./Rules.GildedClaw");
+const { SIGHT } = require("./Guards.GildedClaw");
 const { createTour } = require("../tour/Tour");
 const { FOLK, GUESTS } = require("./People.GildedClaw");
 
@@ -32,7 +34,9 @@ function splash(player, state, tour) { tour.step(player, state, 5, () => { show(
 function calls(player, state, tour) { const { dealer, waiter, dealer2 } = state.people; tour.step(player, state, 3, () => says(waiter, "Free drinks! Free drinks!")); tour.step(player, state, 6, () => says(dealer, "The dragon! ...No, my mistake.")); tour.step(player, state, 9, () => says(dealer2, "The house has nineteen.")); }
 function bows(player, state, tour) { const him = state.people.vermeil; tour.step(player, state, 5, () => { if (him) E.pose(him, "invoke"); says(him, "Good evening! Lose generously!"); }); }
 function chatter(player, state, tour) { const { fizzwick, biscuit, celestine } = state.people; tour.step(player, state, 5, () => says(celestine, "La la LA!")); tour.step(player, state, 8, () => says(biscuit, "Eep!")); tour.step(player, state, 10, () => says(fizzwick, "Nobody move. ...It's fine.")); }
-function patrols(player, state, tour) { const one = put(tour, state, "guard2", [63, 95], [74, 95]), two = put(tour, state, "guard", [70, 97], [70, 95]); for (let t = 2; t < 12; t++) tour.step(player, state, t, () => { walk(one, 1, 0); if (one) E.wear(one, "beam"); }); tour.step(player, state, 9, () => says(two, "Hm? ...No.")); }
+/** The light of a guard who walks east: the floor in front, as far as the room goes (in a job: Guards.shine). */
+function light(player, npc) { const at = npc && S.local(npc.getLocation()); if (!at) return; const [x, y] = at, room = R.roomAt(x, y); for (let d = 0; d <= SIGHT; d++) for (let v = -Math.floor(d * .7); v <= d * .7; v++) if (R.roomAt(x + d, y + v) === room) E.graphic([player], `lit_${d <= 2 ? "near" : d <= 5 ? "mid" : "far"}`, S.at(x + d, y + v)); }
+function patrols(player, state, tour) { const one = put(tour, state, "guard2", [63, 95], [74, 95]), two = put(tour, state, "guard", [70, 97], [70, 95]); for (let t = 2; t < 12; t++) tour.step(player, state, t, () => { walk(one, 1, 0); light(player, one); }); tour.step(player, state, 9, () => says(two, "Hm? ...No.")); }
 function bang(player, state, tour) { const f = put(tour, state, "fizzwick", [76, 124], [74, 127]), p = put(tour, state, "pip", [72, 123], [74, 127]); tour.step(player, state, 3, () => says(p, "Quietly, please.")); tour.step(player, state, 5, () => says(f, "Of course! Quietly!")); tour.step(player, state, 7, () => { show(player, "bang", [74, 128]); E.sound([player], 2512); E.shake([player], 5); }); tour.step(player, state, 8, () => show(player, "smoke", [74, 128])); tour.step(player, state, 10, () => says(f, "...That was the quiet one.")); }
 
 const tour = createTour({ command: "clawtour", help: "Watch a film of the Gilded Claw (again to stop)", name: "The Gilded Claw", area: AREA, shots: SHOTS, returnTo: "gildedclaw.tour-return", voice: path.join(__dirname, "voice"), title: { title: "The Gilded Claw", under: "Everybody is welcome in" }, credits: { title: "The Gilded Claw", under: "Out is through the fountain." } });

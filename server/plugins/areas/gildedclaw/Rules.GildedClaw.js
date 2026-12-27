@@ -13,7 +13,7 @@ const ROLES = {
   dunstan: { npc: "gc_dunstan", name: "Dunstan", full: "Big Dunstan", carry: 5, good: "Five bags, and he holds doors", bad: "Can't walk quietly", ability: "hold", does: "Hold the door" },
   celestine: { npc: "gc_celestine", name: "Celestine", full: "Celestine", carry: 1, good: "A whole room looks at her", bad: "Doesn't like to stop", ability: "sing", does: "Make a scene" },
   fizzwick: { npc: "gc_fizzwick", name: "Fizzwick", full: "Fizzwick", carry: 1, good: "Quick, and he brings smoke", bad: "Everybody hears it", ability: "smoke", does: "Throw smoke" },
-  biscuit: { npc: "gc_biscuit", name: "Biscuit", full: "Biscuit", carry: 0, good: "Uses the vents, steals keys", bad: "Stops for food", ability: "fetch", does: "Fetch a guard's keys" },
+  biscuit: { npc: "gc_biscuit", name: "Biscuit", full: "Biscuit", carry: 0, good: "Uses the vents, steals keys", bad: "Stops for food", ability: "fetch", does: "Fetch some keys" },
   marlow: { npc: "gc_marlow", name: "Marlow", full: "Lucky Marlow", carry: 1, good: "Reads codes, charms guards", bad: "The guards know his face", ability: "charm", does: "Talk a guard round" },
 };
 const CREW = Object.keys(ROLES), SIZE = 3;

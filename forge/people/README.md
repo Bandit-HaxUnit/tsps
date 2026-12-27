@@ -18,3 +18,5 @@ Masks, crowns, antlers and staffs that the game doesn't have are small models of
   Message boxes are read by the narrator of the area's tour (`nar`, `narf`); `boxes.cjs` takes their texts from the sources, and what is put
   together from parts is listed in `talk.cjs`. Text that changes (a clock, a needle) has one general recording: `VARIES` in `Talk.People.js`.
   `node forge/people/talk.cjs --unheard` shows conversation in the sources that is on no list, after adding a scene.
+
+Running: every way of standing in `moves.cjs` has a `run` next to its `walk`, and the client plays it whenever somebody covers two tiles in a tick. Without one they glide. Who has none in the game gets their own walk, quicker: `client/scripts/people-faster.ts` (the gnome).

@@ -12,6 +12,7 @@ const Guards = require("./Guards.GildedClaw");
 const { Mate } = require("./Crew.GildedClaw");
 const Hud = require("./Hud.GildedClaw");
 const Goods = require("./Goods.GildedClaw");
+const Speak = require("./Speak.GildedClaw");
 const GEAR = { shoes: 50775, key: 50776, sack: 50777 };
 
 const heists = new Set(), of = (player) => [...heists].find((h) => h.players.includes(player)) ?? null;
@@ -42,7 +43,7 @@ function areaClass() {
 class Heist {
   /** plan: { job, wayIn, wayOut, seed, clues: [names], crew: [three roles] }; players: [{ player, role }], the first of them the leader ("you"). */
   constructor(plan, players) {
-    Object.assign(this, { plan, job: plan.job, night: R.night(plan.seed, plan.job), clues: new Set(plan.clues ?? []), clock: 0, alarm: 0, why: "", hunting: false, seenEver: false, dark: 0, tour: 0, keys: 0, over: false, queue: [], trail: [], moved: 0, players: [], mind: new Map(), out: [], objects: new Map(), held: new Map(), smokes: [], cool: new Map(), events: [] });
+    Object.assign(this, { plan, job: plan.job, night: R.night(plan.seed, plan.job), clues: new Set(plan.clues ?? []), clock: 0, alarm: 0, why: "", hunting: false, seenEver: false, dark: 0, tour: 0, keys: 0, over: false, queue: [], trail: [], moved: 0, players: [], mind: new Map(), out: [], objects: new Map(), held: new Map(), smokes: [], cool: new Map(), events: [], asked: new Map(), pace: 0 });
     this.area = new (areaClass())(this); this.spec = R.JOBS[plan.job]; this.target = TARGETS[this.spec.target]; this.left_ = this.spec.bags; this.opened = !this.target.shut; this.code = this.night.code; this.friends = players.filter((p) => p.role !== "you").map((p) => p.role);
     this.doors = new Map(Object.keys(R.PLACE.doors).map((k) => [k, "shut"])); this.doors.set("vault", "shut"); this.wards = plan.job === 2;
     this.put("chandelier", "chandelier", 94, 104); for (const k of this.doors.keys()) this.hang(k); if (this.target.shut) this.put("target", this.target.shut, ...this.target.tile);
@@ -98,14 +99,32 @@ class Heist {
   }
   full(cause) { this.why = "Everybody in the building knows"; if (hooks.full) hooks.full(this, cause); else for (const p of [...this.players]) this.caught(p); }
   tellAll(text) { for (const p of this.players) S.tell(p, text); }
-  hear(tile) { for (const g of this.guards) if (S.apart(g.tile, tile) <= 12) g.check(tile); }
+  /** A noise: whoever is near comes to look, through one door if it was loud. */
+  hear(tile, noise = 0) { const room = R.roomAt(...tile); for (const g of this.guards) { const way = R.route(g.room, room, (k) => this.isHeld(k)); if (S.apart(g.tile, tile) <= 12 && way && way.length <= (noise >= 5 ? 1 : 0)) g.check(tile); } }
   watch(player) {
-    const m = this.mind.get(player), tile = this.tileOf(player); if (!tile || this.hunting) return; if (this.welcome(player) || this.hidden(player)) { m.seen = 0; return; }
-    const by = this.guards.filter((g) => g.sees(tile)); if (!by.length) { if (this.clock % 3 === 0 && m.seen > 0) m.seen--; return; }
-    m.seen++; const g = by[0], place = Guards.NAMES[this.roomOf(player)], late = Guards.NOTICE + (this.clues.has("patrol") ? 1 : 0) + (Goods.worn(player, GEAR.shoes) ? 1 : 0); g.face(tile); const bags = this.bagsOf(player) > 0;
-    if (m.seen === 1) { g.shout(g.kind === "guest" ? "I say!" : S.pick(["Hm?", "Who's there?", "Hello?"])); S.tell(player, `${g.kind === "guest" ? "One of the players has" : "A guard has"} noticed you in ${place}. Get out of sight!`); g.halt(); return; }
-    if (m.seen < late) return; this.seenEver = true; if ((m.seen - late) % 2 === 0) { this.add((m.seen === late ? 7 : 4) + (bags ? 3 : 0), bags ? `Seen with a bag in ${place}` : `Seen in ${place}`); g.check(tile); }
+    const m = this.mind.get(player), tile = this.tileOf(player), from = m.at ?? tile, steps = tile ? S.apart(from, tile) : 0; m.at = tile; if (!tile || this.hunting) return; if (this.asked.has(player) || this.welcome(player) || this.hidden(player)) { m.seen = 0; return; }
+    if (steps >= 2 && !Goods.worn(player, GEAR.shoes)) this.running(tile); const half = steps === 2 ? [Math.round((from[0] + tile[0]) / 2), Math.round((from[1] + tile[1]) / 2)] : null;
+    const by = this.guards.filter((g) => g.sees(tile) || (half && g.sees(half))); if (!by.length) { if (this.clock % 3 === 0 && m.seen > 0) m.seen--; return; }
+    m.seen++; const g = by[0], place = Guards.where(this.roomOf(player)), late = (S.apart(g.tile, tile) <= Guards.CLOSE ? Guards.NOTICE - 1 : Guards.NOTICE) + (this.clues.has("patrol") ? 1 : 0) + (Goods.worn(player, GEAR.shoes) ? 1 : 0); g.stare(tile); const bags = this.bagsOf(player) > 0;
+    if (m.seen === 1) { g.shout(g.kind === "guest" ? "I say!" : S.pick(["Hm?", "Who's there?", "Hello?"])); S.tell(player, `${g.kind === "guest" ? "One of the players has" : "A guard has"} noticed you ${place}. Get out of sight!`); return; }
+    if (m.seen < late) return; this.seenEver = true; if (!m.known || (m.seen - late) % 2 === 0) { const first = !m.known; m.known = true; this.add((first ? 9 : 4) + (bags ? 3 : 0), bags ? `Seen with a bag ${place}` : `Seen ${place}`); g.check(tile); }
   }
+
+  /** Somebody runs where they shouldn't be: whoever is close looks round. */
+  running(tile) { if (this.clock < (this.steps ?? 0)) return; const g = this.guards.find((x) => x.kind === "guard" && x.state === "walk" && S.apart(x.tile, tile) <= HEAR && !x.sees(tile) && this.clear(x.tile, tile)); if (!g) return; this.steps = this.clock + 6; g.shout("Who's running?"); g.stare(tile); }
+  /** And the crew: they may be where you may, and are seen as you are. They duck of their own accord; it takes longer to be sure of them. */
+  passes(mate) { const room = R.roomAt(...mate.tile), hall = R.hall(room), lead = this.leader, led = this.mind.get(lead); if (room === "outside") return true; if (led?.guise > this.clock && !mate.bags) return true; if (this.tour > this.clock && !["counting", "hoard", "guards"].includes(room)) return true; if (mate.bags) return false; return hall === "hall" && room !== "stage" ? true : room === "kitchen" && this.plan.wayIn === "kitchen" && this.clock < FRIENDLY_KITCHEN && !this.inspector; }
+  spot(mate) {
+    if (this.hunting) return; const t = mate.tile; if (this.passes(mate) || this.smokes.some((s) => s.until > this.clock && S.apart(s.at, t) <= SMOKE)) { mate.seen = 0; return; } const g = this.guards.find((x) => x.kind !== "guest" && x.sees(t)); if (!g) { if (mate.seen > 0 && this.clock % 2 === 0) mate.seen--; return; }
+    mate.seen++; const name = R.ROLES[mate.who].name; g.stare(t); if (mate.seen === 1) { g.shout("Hm?"); mate.npc.forceChat(mate.who === "biscuit" ? "Eep?" : "Uh-oh."); this.tellAll(`A guard has noticed ${name}.`); return; }
+    // It counts once in a while for each of them, and never so much that it brings the guards running: that takes you.
+    if (mate.seen >= Guards.NOTICE + 2 && this.clock >= (this.told ?? 0) && this.clock >= (mate.told ?? 0)) { this.told = this.clock + 5; mate.told = this.clock + 15; this.seenEver = true; this.add(Math.max(0, Math.min(mate.bags ? 6 : 4, R.ALARM.HUNT - 6 - this.alarm)), `A guard saw ${name}`); }
+  }
+  /** Whether a guard's light is on a tile. */
+  litAt(tile) { return this.guards.some((g) => g.kind !== "guest" && g.sees(tile)); }
+  /** Away from somebody who had a question. */
+  bolt(player, g, why) { this.seenEver = true; this.add(this.bagsOf(player) ? 25 : 15, why); this.in(2, () => { if (!this.over && this.players.includes(player)) g.check(this.tileOf(player)); }); }
+  speak(player, npc) { Speak.speak(this, player, npc); }
 
   // ---------------------------------------------------------------- what is done
   /** Work somebody does themselves: they stand still for it. */
@@ -119,7 +138,7 @@ class Heist {
     const known = { code: this.clues.has("code") && this.code === this.night.code, safe: this.clues.has("combination"), vault: this.clues.has("wheels") }[kind], at = this.tileOf(player), role = this.role(player), free = this.mates.filter((m) => !m.busy).map((m) => m.who), mine = role !== "you" ? [role] : [];
     let ways = R.waysOf(kind, [...free, ...mine], { known, keys: this.keys > 0 }); if (ways.some((w) => w.known || w.key)) ways = ways.filter((w) => w.known || w.key || w.who !== "you"); if (mine.length && R.WAYS[kind][role]) ways = ways.filter((w) => w.who !== "you" || w.known || w.key);
     const secs = (t) => `${Math.max(1, Math.round(t * .6))} s`, loud = (n) => (n >= 15 ? "loud" : n >= 5 ? "heard" : n ? "nearly quiet" : "quiet");
-    const run = (w) => { if (this.over || !this.players.includes(player)) return; const noise = () => { if (w.noise) { this.add(w.noise, `${w.who === "you" || w.who === role ? "Somebody" : R.ROLES[w.who].name} made a noise at the ${title}`); this.hear(face); } if (w.key) this.keys--; }, finish = () => { if (this.over) return; noise(); done(w.who === "you" && role !== "you" ? role : w.who, w); };
+    const run = (w) => { if (this.over || !this.players.includes(player)) return; const noise = () => { if (w.noise) { this.add(w.noise, `${w.who === "you" || w.who === role ? "Somebody" : R.ROLES[w.who].name} made a noise at the ${title}`); this.hear(face, w.noise); } if (w.key) this.keys--; }, finish = () => { if (this.over) return; noise(); done(w.who === "you" && role !== "you" ? role : w.who, w); };
       if (w.who === "you" || w.who === role) { if (S.apart(this.tileOf(player), at) > 1) return; this.labour(player, w.ticks, `You ${w.who === "you" ? w.how : "set to work"}.`, finish); } else { const mate = this.mates.find((m) => m.who === w.who); if (mate && !mate.busy) mate.send({ at, face, ticks: w.ticks, run: finish }); } };
     S.choose(player, `The ${title}`, ...ways.slice(0, 5).map((w) => [`${w.who === "you" ? "You" : w.who === role ? "You" : R.ROLES[w.who].name}: ${w.how.replace(/^(\w+)/, (v) => v)} (${secs(w.ticks)}, ${loud(w.noise)})`, () => run(w)]));
   }
@@ -165,7 +184,7 @@ class Heist {
     if (key === "sing") { body.forceChat("La la LAAAAA!"); E.wear(body, "notes"); E.act(body, 866); this.in(4, () => E.wear(body, "notes")); for (const g of guards) g.distract(a.lasts, at); this.tellAll("Celestine has begun. Everybody in the room is looking at her."); }
     if (key === "charm") { body.forceChat("Say, friend. Pick a card."); nearest.distract(a.lasts, at); nearest.shout("...go on, then."); }
     if (key === "smoke") { this.smokes.push({ at: here, until: this.clock + a.lasts }); E.graphic(this.players, "smoke", S.jobAt(...here)); this.in(8, () => E.graphic(this.players, "smoke", S.jobAt(...here))); body.forceChat("Nobody breathe in!"); this.tellAll("You can't see a thing. Neither can they."); }
-    if (key === "hold") { this.held.set(door[0], this.clock + a.lasts); const [x, y] = this.sides(door[0], this.roomOf(player)).near; if (!self) { mate.jump([x, y]); mate.waiting = true; this.in(a.lasts, () => { mate.waiting = false; mate.says("follow"); }); } if (this.isOpen(door[0]) && this.doors.get(door[0]) !== "blown") { this.doors.set(door[0], "shut"); this.hang(door[0]); } this.tellAll(`Dunstan leans on the ${DOOR_NAMES[door[0]]}. Nobody's coming through that.`); }
+    if (key === "hold") { this.held.set(door[0], this.clock + a.lasts); const [x, y] = this.sides(door[0], this.roomOf(player)).near; if (!self) { mate.halt(); mate.walk([x, y], true); mate.waiting = true; mate.post = [x, y]; mate.leans = this.clock + a.lasts; this.in(a.lasts, () => { mate.waiting = false; mate.says("follow"); }); } if (this.isOpen(door[0]) && this.doors.get(door[0]) !== "blown") { this.doors.set(door[0], "shut"); this.hang(door[0]); } this.tellAll(`Dunstan leans on the ${DOOR_NAMES[door[0]]}. Nobody's coming through that.`); }
     if (key === "keys" || key === "fetch") { const extra = key === "fetch" && this.guards && ["kitchen", "laundry"].includes(R.roomAt(...at)) ? 10 : 0, give = () => { this.keys++; this.tellAll(key === "keys" ? "Pip has filed a key that ought to fit. It opens one lock." : "Biscuit is back, with a ring of keys in his mouth. It opens one lock."); }; if (extra) this.tellAll("Biscuit has found the pastry. This will take a moment longer.");
       if (self) this.labour(player, 12 + extra, "You set to work.", give); else mate.send({ at: key === "keys" ? here : at, ticks: 12 + extra, run: give }); }
     return null;
@@ -191,6 +210,12 @@ class Heist {
     const m = this.mind.get(player); if (!m || this.over) return; const planned = through === this.plan.wayOut || this.beaten === true, keeps = planned ? 1 : R.WAYS_OUT[through]?.keeps ?? .6, mine = player === this.leader ? this.mates.filter((x) => S.apart(x.tile, this.tileOf(player)) <= 16 || !x.waiting) : [], bags = m.bags + mine.reduce((n, x) => n + x.bags, 0), kept = Math.floor(bags * keeps + 1e-9);
     if (player === this.leader && this.players.length === 1) this.mates.forEach((x) => { x.bags = 0; }); else mine.forEach((x) => { x.bags = 0; }); this.out.push({ player, name: player.getUsername(), through, planned, bags: kept, dropped: bags - kept, caught: false }); this.goes(player); player.moveTo(S.at(...S.PLACE.spot.table)); player.sendMessage(this.beaten ? "'Do come again,' says Mr. Vermeil. He means it." : planned ? "The cart's where it should be. You're away!" : `You're out. But the cart isn't here${bags - kept ? `, and ${bags - kept} of the bags don't make it over the wall` : ""}.`); this.check();
   }
+  /** Nobody has to go through with it: back to the noodle shop, with nothing. */
+  giveUp(player) {
+    const go = (list) => () => { if (this.over || this.fight || !this.players.includes(player)) return; const all = list(); for (const p of all) this.quits(p, all.length > 1); this.check(); }, all = player === this.leader && this.players.length > 1;
+    S.choose(player, "Call it off? The bags stay here.", ...(all ? [["Everybody out", go(() => [...this.players])], ["Only me", go(() => [player])]] : [["Back to the noodle shop", go(() => [player])]]), ["Keep going", () => {}]);
+  }
+  quits(player, all = false) { const bags = this.bagsOf(player); this.out.push({ player, name: player.getUsername(), away: true, quit: true, bags: 0, dropped: bags }); this.goes(player); player.moveTo(S.at(...S.PLACE.spot.table)); player.sendMessage(`You call it off, and walk out as if you'd only come to look at the carpets.${bags ? " The bags stay where they are." : ""}`); if (this.players.length && !all) this.tellAll(`${player.getUsername()} has called it off. The job goes on.`); }
   caught(player) { const m = this.mind.get(player); if (!m || this.over) return; this.out.push({ player, name: player.getUsername(), caught: true, bags: 0, dropped: m.bags }); this.lost = (this.lost ?? 0) + m.bags; this.goes(player); S.tell(player, this.fight ? "Mr. Vermeil carries you to the fountain himself. (You keep everything of your own. The bags stay here.)" : "'Good evening,' says the guard, and opens the door for you. All the way. (You keep everything of your own. The bags stay here.)"); E.dunk(player); this.check(); }
   goes(player) { this.players = this.players.filter((p) => p !== player); this.mind.delete(player); player.setWalkOnly("gildedclaw", false); Hud.hide(player); E.act(player, -1); this.going = player; if (this.area.hasMember(player)) this.area.leave(player, false); this.going = null; player.updateMusic?.(); if (this.players.length && !this.fight) this.trail = [this.tileOf(this.leader)]; }
   /** Gone in some other way: logged out, teleported, dead. */
@@ -215,10 +240,10 @@ class Heist {
   tick() {
     if (this.over) return; this.clock++; const due = this.queue.filter((e) => e.at <= this.clock); this.queue = this.queue.filter((e) => e.at > this.clock); for (const e of due) { if (this.over) return; e.run(); }
     if (this.over) return; for (const p of [...this.players]) if (p.isRegistered?.() === false || p.getPrivateArea?.() !== this.area || !this.tileOf(p)) { if (this.area.hasMember(p)) this.area.leave(p, false); else this.left(p, false); } if (this.over) return;
-    const lead = this.tileOf(this.leader), last = this.trail.at(-1); if (!last || S.apart(last, lead) > 0) { this.trail.push(lead); if (this.trail.length > 14) this.trail.shift(); this.moved = 0; } else this.moved++;
+    const lead = this.tileOf(this.leader), last = this.trail.at(-1); if (!last || S.apart(last, lead) > 0) { this.trail.push(lead); if (this.trail.length > 24) this.trail.shift(); this.pace = last ? S.apart(last, lead) : 1; this.moved = 0; } else { this.moved++; this.pace = 0; }
     if (!this.fight) {
       for (const s of this.night.surprises) if (!s.done && this.clock >= s.at && this.inside().length) { s.done = true; this.surprise(s.key); }
-      for (const g of [...this.guards]) g.tick(); for (const p of [...this.players]) { if (this.over) return; this.watch(p); } this.noisy();
+      for (const g of [...this.guards]) g.tick(); for (const p of [...this.players]) { if (this.over) return; this.watch(p); } for (const m of this.mates) this.spot(m); Speak.waiting(this); this.noisy(); if (!this.over && !this.fight) Guards.shine(this);
       if (this.over || this.fight) return; if (this.alarm > 0 && this.clock - (this.lastNoise ?? 0) > 12 && this.clock % (this.hunting ? 3 : COOL) === 0 && !this.guards.some((g) => this.inside().some((p) => !this.hidden(p) && !this.welcome(p) && g.sees(this.tileOf(p))))) this.add(-1);
       if (this.clock > this.spec.minutes * 100 && this.clock % 8 === 0) this.add(1, "It's getting late, and somebody has begun to count");
     }

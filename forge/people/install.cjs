@@ -26,7 +26,7 @@ function apply(library) {
   for (const [c, p, row, r] of dressed) {
     const set = SETS[c.idle === "still" ? "still" : p.set ?? "plain"], moves = { ...set, ...(c.boss && set.walk !== 9866 ? { walk: SLOW } : {}), ...BUILDS[c.build] }, file = (id) => id >= D.BAKED ? own(id, `baked-${id}`) : id, plain = (m) => typeof m === "object" ? m.seq : m;
     const models = [...r.models.map(file), ...(p.piece ?? []).map((n) => own(Q.id(n), n))], heads = [...r.heads.map(file), ...(p.piece ?? []).filter((n) => Q.list.some((q) => q.name === `${n}_face`)).map((n) => own(Q.id(`${n}_face`), `${n}_face`))];
-    const [wide, tall] = p.scale ?? [128, 128], look = { modelIds: models, recolorFrom: r.from, recolorTo: r.to, idleSeqId: moves.idle, walkSeqId: moves.walk, ambient: 0, contrast: 0, widthScale: wide, heightScale: tall };
+    const [wide, tall] = p.scale ?? [128, 128], look = { modelIds: models, recolorFrom: r.from, recolorTo: r.to, idleSeqId: moves.idle, walkSeqId: moves.walk, runSeqId: moves.walk === SLOW ? -1 : typeof moves.run === "string" ? assets.find((a) => a.kind === "animation" && a.name === moves.run)?.id ?? -1 : moves.run ?? -1, ambient: 0, contrast: 0, widthScale: wide, heightScale: tall };
     for (const id of [c.npc, c.npc + TWIN]) { const q = id === c.npc ? row : c.twin && rows.get(id); if (!q) continue; const talks = q.fields.chatheadModelIds?.length; q.fields = { ...q.fields, ...look, ...(talks && heads.length ? { chatheadModelIds: heads } : {}) }; if (talks && !heads.length) console.log(`${c.key} keeps the old head`); table[id] = moves; }
     const fights = combat.npcs[c.npc]; if (fights) fights.anims = { attack: plain(moves[c.attack] ?? moves.swing), block: moves.block, death: moves.death };
   }

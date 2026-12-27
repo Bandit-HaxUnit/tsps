@@ -1,0 +1,10 @@
+// One of the game's own animations again, only quicker: for people who can walk and never learned to run (forge/people).
+//   cd client && npx tsx scripts/people-faster.ts SEQ TIMES FRAMEMAP OUTDIR      e.g. 12042 .6 30726 ../forge/gildedclaw/out/anim/gildedclaw_gnome_run
+import fs from "node:fs"; import path from "node:path"; import { getCacheLoaderFactory } from "../rs/cache/loader/CacheLoaderFactory"; import { CacheSystem } from "../rs/cache/CacheSystem"; import { loadCache, loadCacheInfos, loadCacheList } from "./cache/load-util";
+const [seq, times, map, out] = [+process.argv[2], +process.argv[3], +process.argv[4], process.argv[5]], info = loadCacheList(loadCacheInfos()).latest, cache: any = CacheSystem.fromFiles(info, loadCache(info).files), s = (getCacheLoaderFactory(info, cache) as any).getSeqTypeLoader().load(seq);
+const raw = (index: number, archive: number, file: number) => { const f = cache.getIndex(index).getArchive(archive).getFile(file); return Buffer.from(f.data.buffer ?? f.data, f.data.byteOffset ?? 0, f.data.byteLength); }, u16 = (n: number) => Buffer.from([n >> 8, n & 255]);
+const n = s.frameIds.length, used = new Map<number, number>(); fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(path.join(out, "frames"), { recursive: true }); let base = -1;
+s.frameIds.forEach((id: number) => { if (used.has(id)) return; const b = raw(0, id >>> 16, id & 0xffff); base = b.readUInt16BE(0); fs.writeFileSync(path.join(out, "frames", `0-${used.size}.dat`), Buffer.concat([u16(map), b.subarray(2)])); used.set(id, used.size); });
+fs.writeFileSync(path.join(out, `framemap-${map}.dat`), raw(1, base, 0)); const long = s.frameLengths.map((l: number) => Math.max(1, Math.round(l * times)));
+fs.writeFileSync(path.join(out, "seq.dat"), Buffer.concat([Buffer.from([1]), u16(n), ...long.map(u16), ...s.frameIds.map((id: number) => u16(used.get(id)!)), ...s.frameIds.map(() => u16(0)), Buffer.from([2]), u16(n), Buffer.from([5, 6, 0])]));
+console.log(`${seq}: ${n} frames on ${base}, ${s.frameLengths.reduce((a: number, b: number) => a + b, 0)} to ${long.reduce((a: number, b: number) => a + b, 0)} cycles`);
