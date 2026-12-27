@@ -51,7 +51,7 @@ test("a plan-wide onDeath is the default; a row's own wins", () => {
 test("onDeath false is nothing at all, also where the script's default plan says something", () => {
   const { onDeath } = JSON.parse(fs.readFileSync(path.join(__dirname, "../plugins/bots/plans/default/default-boss_fighter.json"), "utf8"));
   assert.deepEqual(onDeath, ["restore", "return"]);
-  for (const id of ["theatre-of-blood-team", "the-fractured-archive-team", "tombs-of-amascut-team"]) {
+  for (const id of ["theatre-of-blood-team", "the-fractured-archive-team", "tombs-of-amascut-team", "chambers-of-xeric-team"]) {
     const team = JSON.parse(fs.readFileSync(path.join(__dirname, `../plugins/bots/plans/${id}.json`), "utf8"));
     assert.equal(team.onDeath, false, `${id}: a raid keeps its own dead`);
     assert.deepEqual(Plans.normalize(team).onDeath, false);
