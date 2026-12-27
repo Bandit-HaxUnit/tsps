@@ -6,6 +6,7 @@
 const { gap } = require("./Stage.BotScripts");
 
 const SIGHT = 32;
+const TRY_TICKS = 60;
 /** How long making a party may take, and how long the way in after that. */
 const PARTY_TICKS = 600;
 const ENTER_TICKS = 100;
@@ -158,8 +159,8 @@ function follow({ read, write }, visit, fight, { npc, locs, loc, at = null, opti
   return !!way;
 }
 
-/** In the last room: the kill, what the player won (`chest()`: the way into it) all to the bank, and then the way out. */
-function collect({ sdk, state, params, log }, boss, fight, { landing, interface: open, bankAll, on }, tick, chest, says) {
+/** In the last room: the kill, what the player won (`chest()`: the way into it) all to the bank, and then the way out, once nothing `waits`. */
+function collect({ sdk, state, params, log }, boss, fight, { landing, interface: open, bankAll, on }, tick, chest, says, waits = null) {
   const { read, write } = sdk.client;
   const { visit } = state;
   if (visit.killedAt === -Infinity) {
@@ -180,9 +181,12 @@ function collect({ sdk, state, params, log }, boss, fight, { landing, interface:
     if (visit.opened > PASS_TICKS) write.closeModal();
     return;
   }
-  if (!visit.opened && follow(sdk.client, visit, fight, chest(), tick)) return;
-  visit.leaving = params.kills > 0 && state.kills >= params.kills ? fight.DONE : fight.KILLED;
-  follow(sdk.client, visit, fight, on, tick);
+  // One that stays shut however often it is tried was emptied before the script was started again.
+  visit.tried = (visit.tried ?? 0) + 1;
+  if (!visit.opened && visit.tried <= TRY_TICKS && follow(sdk.client, visit, fight, chest(), tick)) return;
+  // It has won, but only leaves once it is out: the way there may be a walk.
+  visit.won = params.kills > 0 && state.kills >= params.kills ? fight.DONE : fight.KILLED;
+  if (!waits?.()) follow(sdk.client, visit, fight, on, tick);
 }
 
 module.exports = { PASS_TICKS, SIGHT, answer, collect, follow, goIn, namesOf, plain };

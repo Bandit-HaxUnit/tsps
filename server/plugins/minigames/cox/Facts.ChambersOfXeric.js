@@ -132,7 +132,7 @@ function bossFight() {
         leads: VARBIT.PARTY_LEADER, says: "Chambers of Xeric: join my chat-channel", door: { id: OBJECT.ENTRANCE, tile: [1233, 3572, 0] }, outside: { ...OUTSIDE },
       },
       weakens: { weapon: "Elder maul", graphic: ELDER_MAUL_IMPACT, hits: 2, energy: 50 },
-      yes: ["Accept warning and proceed.", "Begin the raid.", "Yes"],
+      yes: ["Accept warning and proceed.", "Begin the raid.", "Yes", "Leave."],
       begin: { leads: VARBIT.TAB_LEADER, players: VARBIT.TAB_PLAYERS, stage: VARBIT.STAGE, button: uid(INTERFACE.PARTY_TAB, TAB.START) },
       // Behind the barrier the Great Olm wakes; its rope is where they climb down.
       olm: olm(),

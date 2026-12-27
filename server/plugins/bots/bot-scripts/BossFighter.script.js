@@ -470,7 +470,8 @@ const bossFighter = {
       name: "come out",
       when: ({ state }) => state.visit !== null,
       async run(ctx) {
-        const { leaving, killedAt } = ctx.state.visit;
+        const { killedAt, won } = ctx.state.visit;
+        const leaving = ctx.state.visit.leaving ?? won;
         ctx.state.visit = null;
         Fight.rest(ctx);
         // A lair with a way out is only left by it or by dying; in the open the player can also stray.
@@ -506,8 +507,9 @@ const bossFighter = {
       when: ({ state }) => state.diedAt !== null,
       async run(ctx) {
         const { sdk, state, log } = ctx;
-        const worn = wornNames(sdk);
-        if (state.worn.every((name) => worn.includes(name))) {
+        // What it changed out of for the last of the fight is in the bag.
+        const kept = [...wornNames(sdk), ...sdk.client.read.getInventory().map(({ name }) => name)];
+        if (state.worn.every((name) => kept.includes(name))) {
           state.diedAt = null;
           state.needsRestock = Supplies.foodCount(sdk) < state.packedFood;
           state.belongings = bossOf(ctx).retrieval ? "discard" : null;
@@ -570,7 +572,7 @@ const bossFighter = {
         for (let piece = 0; piece < state.worn.length && Supplies.wearAgain(sdk, state.worn); piece += 1) await sdk.client.actions.waitForTicks(1);
         const short = await Supplies.restock(sdk, state.packed, state.ammo);
         if (short.length) log(`The bank ran short of ${short.join(", ")}`);
-        if (Supplies.foodCount(sdk) < ctx.params.minFood) {
+        if (Supplies.foodCount(sdk) < Math.min(ctx.params.minFood, state.packedFood)) {
           log("Not enough food for another trip; stopping");
           return "stop";
         }
