@@ -8,6 +8,7 @@
 const Fight = require("./boss-fighter/Fight.BotScripts");
 const Moons = require("./boss-fighter/Moons.BotScripts");
 const Colosseum = require("./boss-fighter/Colosseum.BotScripts");
+const Delve = require("./boss-fighter/Delve.BotScripts");
 const Brew = require("./boss-fighter/Brew.BotScripts");
 const Tephra = require("./boss-fighter/Tephra.BotScripts");
 const Waves = require("./boss-fighter/Waves.BotScripts");
@@ -67,6 +68,7 @@ const BOSSES = Object.freeze(Object.fromEntries([
   require("./boss-fighter/data/jaltok-jad.json"),
   require("./boss-fighter/data/tzkal-zuk.json"),
   require("./boss-fighter/data/sol-heredit.json"),
+  require("./boss-fighter/data/doom-of-mokhaiotl.json"),
   require("./boss-fighter/data/vardorvis.json"),
   require("./boss-fighter/data/duke-sucellus.json"),
   require("./boss-fighter/data/leviathan.json"),
@@ -360,6 +362,7 @@ const bossFighter = {
     reactionTicks: { type: "number", label: "Slowest reaction in ticks; empty for the skill's", min: 0, max: 10 },
     mistakePercent: { type: "number", label: "Chance (percent) it misses a cue; empty for the skill's", min: 0, max: 100 },
     kills: { type: "number", label: "Kills to get (0 = forever)", default: 0, min: 0 },
+    delves: { type: "number", label: "How deep to go where a boss waits level after level (0 = as deep as the skill level can)", default: 0, min: 0, max: 8 },
     minFood: { type: "number", label: "Leave between kills with less food than this", default: 4, min: 1, max: 28 },
     party: { type: "number", label: "Go in together with so many players (1 = alone)", default: 1, min: 1, max: 40 },
     lootValue: { type: "number", label: "Least value (coins) of loot to pick up", default: 1000, min: 0 },
@@ -407,6 +410,7 @@ const bossFighter = {
         const boss = bossOf(ctx);
         if (boss.moon) Moons.turn(ctx, boss, skillOf(ctx.params), Fight);
         else if (boss.colosseum) Colosseum.turn(ctx, boss, skillOf(ctx.params), Fight);
+        else if (boss.delve) Delve.turn(ctx, boss, skillOf(ctx.params), Fight);
         else if (boss.horde) Waves.turn(ctx, boss, skillOf(ctx.params), Fight);
         else if (boss.tephra) Tephra.turn(ctx, boss, skillOf(ctx.params), Fight);
         else if (Brew.sleeperOf(ctx.sdk, boss)) Brew.turn(ctx, boss, skillOf(ctx.params), Fight);
@@ -436,7 +440,9 @@ const bossFighter = {
         const { sdk, params } = ctx;
         const { item, key = item } = bossOf(ctx).entrance;
         const ready = Supplies.foodCount(sdk) >= params.minFood && (!key || sdk.client.read.getInventory().some((held) => held.name === key));
-        ctx.state.needsRestock = ![Fight.KILLED, Fight.TAKEN].includes(leaving) || !ready;
+        // Wave after wave or level after level is a whole trip: what is left of it, food or not, does not last another.
+        const { colosseum, delve, horde } = bossOf(ctx);
+        ctx.state.needsRestock = ![Fight.KILLED, Fight.TAKEN].includes(leaving) || !ready || !!(colosseum || delve || horde);
         await ctx.sdk.client.actions.waitForTicks(1);
         return undefined;
       },
