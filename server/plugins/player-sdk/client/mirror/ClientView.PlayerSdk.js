@@ -14,8 +14,8 @@ const MAX_MESSAGES = 100;
 const MAX_CHAT = 500;
 const MAX_EVENTS = 200;
 const MAX_VISUALS = 64;
-/** A wave over a whole arena is some two hundred tiles in one tick (the Hueycoatl's tail). */
-const MAX_GRAPHICS = 512;
+/** Enough for two waves over a whole arena at once (Yama's: some 500 tiles each). */
+const MAX_GRAPHICS = 2048;
 
 /**
  * Every PacketSender method, classified:

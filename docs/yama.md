@@ -248,6 +248,13 @@ Not in, as there are no duo fights: one player's food or potion losing No toppin
 - Chat heads' expressions (the dialogue plays with the calm head).
 - The hiscores interface from "Do you keep any record of our fights?".
 
+## Bots
+
+`boss_fighter` plays him alone: his facts are `Facts.Yama.js` (`sdk.data.server.bossFight("Yama")`), its turns `Pact.BotScripts.js`. It fights from a distance with Tumeken's shadow,
+soaks every special on a glyph of its element, stands where it can hit both void flares, and takes the Judge blow by blow with whichever of the staff and Emberlight it does not pray
+against. The expert kit won all ten seeded fights, each in seven to eight minutes with food left; the average kit won four of six, and a learner, who soaks too late, none. The bot's setup
+has met the Voice and signed the contract, so it goes straight in. It plays no contracts and no pairs.
+
 ## Testing
 
 `node --test tests/yama.test.cjs tests/yama-contracts.test.cjs tests/yama-lockbox-overflow.test.cjs tests/yama-parity.test.cjs tests/yama-combat-achievements.test.cjs`
