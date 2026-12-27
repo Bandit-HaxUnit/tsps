@@ -3,7 +3,7 @@
 // Xarth: shot from where neither of the heaps that may fall next stands between, behind the last one for the wave that goes all round; and
 // once the floor burns, his corpses before they reach him.
 
-const { act, from, gap, key, keepUp, landing, pace, rank } = require("../raid/Stage.BotScripts");
+const { act, from, gap, key, keepUp, landing, pace, rank, weakening } = require("../raid/Stage.BotScripts");
 const { sheltered } = require("../theatre/Verzik.BotScripts");
 
 const WAVE_COST = 40;
@@ -83,22 +83,24 @@ function turn(stage) {
   if (last) for (let x = room.floor.minX; x <= room.floor.maxX; x++) for (let y = room.floor.minY; y <= room.floor.maxY; y++) if (covered(x, y)) shelters.push({ x, y });
   shelters = shelters.sort((a, b) => from(a, him) - from(b, him)).slice(0, 6);
   const open = (body, x, y) => from({ x, y }, body) <= stage.reach && !sheltered(him, [him], body, x, y);
-  const target = corpseFor(stage, him, corpses, open) ?? him;
+  // Fire keeps blows off him until the last heap is down.
+  const weakens = known.fell && weakening(stage, him, room.weakens);
+  const target = weakens ? him : corpseFor(stage, him, corpses, open) ?? him;
   const stand = post(stage, him);
   act(stage, {
     ...pace(stage),
     // He is in the way of a shot at what comes from behind him.
     hits: (x, y) => target === him || open(target, x, y),
-    target, style: "ranged", fast: true, floor: room.floor,
+    target, style: weakens ? "melee" : "ranged", fast: !weakens, special: weakens ? room.weakens.weapon : null, floor: room.floor,
     cost: (ahead, x, y) => {
       const now = tick + ahead + 1;
       let sum = fires.has(key(x, y)) ? FIRE_COST : 0;
-      if (from({ x, y }, him) <= 1) sum += SLASH_COST;
+      if (!weakens && from({ x, y }, him) <= 1) sum += SLASH_COST;
       if (falling.get(key(x, y)) === now) sum += SHOWER_COST;
       if (!known.fell && wave !== null && now >= wave && now <= wave + 1 && struck(x, y)) sum += WAVE_COST;
       // Where it will strike is where not to be found standing.
       else if (!known.fell && !last && struck(x, y)) sum += 1;
-      if (known.fell) sum += Math.max(0, gap(stand, { x, y }) - POST_TILES) * POST_COST;
+      if (known.fell && !weakens) sum += Math.max(0, gap(stand, { x, y }) - POST_TILES) * POST_COST;
       if (shelters.length) sum += Math.max(0, Math.min(...shelters.map((spot) => gap(spot, { x, y }))) - LEE_TILES) * DRAW;
       return sum;
     },

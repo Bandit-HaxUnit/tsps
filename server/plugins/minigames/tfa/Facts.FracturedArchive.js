@@ -9,6 +9,9 @@ const Guardian = require("./Guardian.FracturedArchive");
 const Ezekiel = require("./Ezekiel.FracturedArchive");
 const Dreadnoth = require("./Dreadnoth.FracturedArchive");
 const Xarth = require("./Xarth.FracturedArchive");
+const Ocellus = require("./Ocellus.FracturedArchive");
+const Quartermaster = require("./Quartermaster.FracturedArchive");
+const Omnishop = require("../../interface/Omnishop.plugin");
 
 /** Where a player reads the Grouping Board from. */
 const BOARD_SIDE = [4134, 5549, 0];
@@ -16,10 +19,58 @@ const BOARD_SIDE = [4134, 5549, 0];
 const GUARDIAN_FLOOR = { minX: 4112, maxX: 4141, minY: 5586, maxY: 5611 };
 /** Each room's map square, and the levels a raider stands on in it. */
 const square = (x, y, z) => ({ minX: x * 64, maxX: x * 64 + 63, minY: y * 64, maxY: y * 64 + 63, z });
+/** What a hit of an Elder maul's special shows on whom it hits (plugins/combat/specials/ElderMaul.SpecialAttack.js). */
+const ELDER_MAUL_IMPACT = 2805;
+/** The turns a crack's graphics are drawn in. */
+const TURNS = ["", "_90", "_180", "_270"];
 /** Tells of what is thrown, in client cycles, as the ticks after it. */
 const ticks = (cycles) => Math.floor(cycles / 30);
 
-function bossFight({ CacheDefinitions: cache }) {
+/** Ocellus, last: corner to corner, then between the portals, then from quarter to quarter of a floor that falls away. */
+function ocellus(named, { name }) {
+  const { TIME, CENTRE } = Ocellus;
+  const graphic = (id) => named("spotanim", id);
+  const animation = (id) => named("seq", id);
+  return {
+    title: name, box: square(64, 88, 1), floor: Ocellus.LAYOUT.arena, landing: { x: CENTRE.x, y: CENTRE.y - 9 },
+    start: { npc: named("npc", "tfa_ocellus_intro"), options: ["Proceed", "Talk-to"] },
+    on: { npc: named("npc", "tfa_blade_npc_vault_entry"), options: ["Travel"] },
+    walks: named("npc", "tfa_ocellus_p1"), waits: named("npc", "tfa_ocellus_p2"), blade: named("npc", "tfa_ocellus_p2_sword_hitbox"), fights: named("npc", "tfa_ocellus_p3"),
+    shots: { [graphic("vfx_ocellus_fire_attack01_projanim")]: "ranged", [graphic("vfx_ocellus_water_attack01_projanim")]: "magic", [graphic("vfx_ocellus_magic_projanim01")]: "magic" },
+    // The cracks to stand on as what is in them runs back to him, so many ticks after each shows; from the middle two at a time.
+    crack: { graphics: ["01", "02"].flatMap((kind) => ["", "_start"].flatMap((part) => TURNS.map((turn) => graphic(`vfx_ocellus_p1_floor_crack_${kind}${part}${turn}`)))), flows: TIME.CRACK_FLOWS, middle: { ...Ocellus.MIDDLE, first: TIME.MIDDLE_FIRST_FLOWS, second: TIME.MIDDLE_SECOND_FLOWS } },
+    explodes: 2,
+    // With enough of them missed, what he was given all goes into everybody.
+    spends: { says: "Embrace... annihilation...", lands: TIME.EXPEND_AFTER_LINE + 1, takes: Ocellus.DAMAGE.ANNIHILATION[1] },
+    // Every lit portal fires down the two rows it is as wide as.
+    portals: { lit: named("loc", "tfa_ocellus_quadrant_wall_active"), width: 2, lingers: 2, out: [graphic("vfx_ocellus_p2_safe_portal_spawn"), graphic("vfx_ocellus_p2_safe_portal_idle")] },
+    bursts: { graphic: graphic("vfx_ocellus_p2_aoe_dodge"), lands: TIME.POOL_BURSTS, late: 2 },
+    centre: { x: CENTRE.x, y: CENTRE.y }, clockwise: Ocellus.CLOCKWISE, crossings: Ocellus.CROSSINGS.map(({ from, to, path }) => ({ from, to, path })), stone: { name: "Gap", option: "Jump" },
+    slash: { animation: animation("npc_ocellus_phase3_melee_slash"), lands: 2, deep: 3 },
+    wave: { animation: animation("npc_ocellus_phase3_melee_superior_slash"), lands: 4, steps: 8 },
+    cog: { animation: animation("npc_ocellus_phase3_prayer_in"), every: 3 }, debris: { graphic: graphic("vfx_ocellus_falling_debris"), lands: 5 },
+    voids: ["bomb", "aoe", "aoe_insolence_1", "aoe_insolence_4", "aoe_insolence_7"].map((kind) => named("loc", `tfa_ocellus_void_degen_${kind}`)),
+    // It shows on whoever it holds, who cannot break it.
+    vine: { npc: named("npc", "tfa_ocellus_p3_void_vine"), holds: ["start", "idle"].map((part) => graphic(`vfx_ocellus_spell_entangle01_${part}`)) }, flares: ["heal", "buff", "basic"].map((kind) => named("npc", `tfa_ocellus_p3_bombportal_${kind}`)),
+    slam: { says: "Untether...", lands: 29, within: 1 },
+    falls: { says: ["Obliteration...", "Run... It matters not..."], lands: TIME.BARRIERS_DOWN_TO_END + 2 },
+    last: { says: "End...", deflects: { 15: "melee", 16: "ranged" }, orb: { grows: graphic("vfx_ocellus_soul_fragment_spawn_12_ticks"), ripe: 12, gone: 18 } },
+    charged: { graphics: { [graphic("vfx_ocellus_phase3_melee_hybrid")]: "melee", [graphic("vfx_ocellus_phase3_melee_hybrid_magic")]: "magic", [graphic("vfx_ocellus_phase3_melee_hybrid_ranged")]: "ranged" }, lands: 3 },
+  };
+}
+
+/** What the Quartermaster sells for the credits of each boss, as the list of it that is open shows it: another one once somebody has died. */
+function supplies(core, named) {
+  const { VIEW, listing } = Omnishop;
+  return {
+    seller: { npc: named("npc", "tfa_midraid_supplies_npc"), option: "Resupply" }, points: named("varbit", "tfa_supply_points"),
+    interface: VIEW.interface, items: core.CacheDefinitions.getComponentId(VIEW.list), buy: VIEW.buy, shop: core.CacheDefinitions.getVarpId(VIEW.shop),
+    stocks: Object.fromEntries(Quartermaster.SHOPS.map((shop) => listing(core, shop)).map(({ row, stock }) => [row, stock])),
+  };
+}
+
+function bossFight(core) {
+  const cache = core.CacheDefinitions;
   const { npc, loc, varbit, iface, component } = Shared.ids();
   const { named, LOBBY, SCRIPT, SLOT, TILE, MAX_PARTY_SIZE } = Shared;
   const { LIST_BUTTON, DETAILS_BUTTON } = Grouping;
@@ -50,6 +101,9 @@ function bossFight({ CacheDefinitions: cache }) {
       },
       slots: varbit.SLOTS, mySlot: varbit.PARTY_SLOT, dead: SLOT.DEAD,
       yes: ["Yes, and don't ask again.", "Yes."],
+      // Two of these bring any of them down to as little Defence as it can have.
+      weakens: { weapon: "Elder maul", graphic: ELDER_MAUL_IMPACT, hits: 2, energy: 50 },
+      supplies: supplies(core, named),
       won: "Challenge complete:",
       // Each room: the map square it is a part of, where a party arrives, what begins its fight and what leads on from it.
       rooms: {
@@ -85,6 +139,13 @@ function bossFight({ CacheDefinitions: cache }) {
           shower: named("spotanim", "vfx_xarth_aoe_hitanim_01"),
           blast: { animation: named("seq", "xarth_attack_flame_blast_01"), lands: Xarth.TIME.BLAST_WAVE },
         }),
+        ocellus: ocellus(named, ROOMS.OCELLUS),
+        // Each raider's own chest, by their number in the party: opened, it is a Rift to search. One of them may be told of the great one instead.
+        vault: {
+          box: square(64, 90, 2), landing: { x: 4127, y: 5794 }, chests: Array.from({ length: MAX_PARTY_SIZE }, (_, slot) => ["closed", "open"].map((state) => named("npc", `tfa_rewards_chest_vault_${slot + 1}_${state}`))),
+          special: { npcs: ["closed", "open"].map((state) => named("npc", `tfa_unique_chest_vault_${state}`)), says: "Something special waits for you" },
+          options: ["Search", "Open"], interface: iface.CHESTS, bankAll: component.CHEST_BANK_ALL, on: { npc: named("npc", "tfa_vault_exit_small"), option: "Quick-leave" },
+        },
       },
     },
   };

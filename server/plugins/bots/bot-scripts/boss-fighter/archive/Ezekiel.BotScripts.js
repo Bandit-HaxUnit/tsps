@@ -3,13 +3,14 @@
 // Ezekiel: cut down from behind his back, where his cleave does not reach, while the one he is after stands before him; off the lanes his
 // swords fly down and the star he stamps; and at the end, in the pen before him, on the one tile each of his strikes spares.
 
-const { act, from, inside, key, keepUp, landing, pace } = require("../raid/Stage.BotScripts");
+const { act, from, inside, key, keepUp, landing, pace, weakening } = require("../raid/Stage.BotScripts");
 
 const LANE_COST = 45;
 const STAR_COST = 25;
 const STRIKE_COST = 40;
 /** In his cleave's reach any tick may be the one. */
 const CLEAVE_COST = 6;
+const UNDER_COST = 5;
 /** The middle of the floor, where every lane goes through him. */
 const MIDDLE_COST = 0.4;
 
@@ -48,7 +49,7 @@ function finale(stage, him, swords) {
   const { room: { pen }, tick } = stage;
   const strikes = spared(stage.room, swords);
   act(stage, {
-    ...pace(stage), target: him, style: "melee", floor: pen,
+    ...pace(stage), target: him, style: "melee", fast: true, floor: pen,
     cost: (ahead, x, y) => {
       const strike = strikes.find(({ at }) => at === tick + ahead + 1);
       return strike && (x !== pen.maxX || y !== strike.y) ? STRIKE_COST : 0;
@@ -61,7 +62,10 @@ function turn(stage) {
   const him = npcs.find(({ id }) => id === room.npc);
   const swords = npcs.filter(({ id }) => id === room.pen.npc);
   const mine = him?.interactingPlayer && him.interactingIndex === me.index;
-  keepUp(stage, { protect: !swords.length && mine && from(me, him) <= 1 ? "melee" : "magic", style: "melee", target: him?.id });
+  const front = him?.interactingPlayer && players.find(({ index }) => index === him.interactingIndex);
+  // He throws at everybody only when the one he is after is out of his reach.
+  const cuts = him && !swords.length && from(me, him) <= 1 && (mine || (front && from(front, him) <= 1));
+  keepUp(stage, { protect: cuts ? "melee" : "magic", style: "melee", target: him?.id });
   if (!him) return;
   if (inside(room.pen, me) && swords.length) {
     finale(stage, him, swords);
@@ -70,12 +74,14 @@ function turn(stage) {
   const flown = lanes(stage);
   const star = new Map(graphics.filter(({ id }) => id === room.star.graphic).map((one) => [key(one.x, one.y), landing(one)]));
   const { width } = room.sword;
-  const front = him.interactingPlayer && players.find(({ index }) => index === him.interactingIndex);
+  const weakens = weakening(stage, him, room.weakens);
   act(stage, {
-    ...pace(stage), target: him, style: "melee", floor: room.floor,
+    ...pace(stage), target: him, style: "melee", fast: !weakens, special: weakens ? room.weakens.weapon : null, floor: room.floor,
     cost: (ahead, x, y) => {
       const now = tick + ahead + 1;
       let sum = !mine && front && from({ x, y }, him) === 1 && !behind(him, front, x, y) ? CLEAVE_COST : 0;
+      // Under him nobody is before him, and all round him are cut.
+      if (mine && from({ x, y }, him) === 0) sum += UNDER_COST;
       if (mine) sum += Math.max(Math.abs(x - (room.floor.minX + room.floor.maxX) / 2), Math.abs(y - (room.floor.minY + room.floor.maxY) / 2)) * MIDDLE_COST;
       const at = star.get(key(x, y));
       if (at !== undefined && now >= at && now <= at + 1) sum += STAR_COST;

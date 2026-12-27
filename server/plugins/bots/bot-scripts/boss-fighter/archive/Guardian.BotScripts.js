@@ -16,6 +16,8 @@ const SIDE_TILES = 3;
 /** How strongly the battery, or the one who is singled out, draws a player. */
 const DRAW = 6;
 const LINES = 30;
+/** So near a battery is always in view. */
+const SEEN_TILES = 12;
 
 /** Whom it is about to beam, by what the chat says: `{ mine, name, lands }`. */
 function singled({ read, tick, room: { focus } }) {
@@ -37,6 +39,15 @@ function fuses({ room: { mushroom }, known, locs, players, me, tick }) {
   });
 }
 
+/** The batteries that still stand: those in view, and those it saw where it cannot see now. */
+function batteries({ room: { battery }, known, npcs, me }) {
+  const seen = known.batteries ??= new Map();
+  const there = npcs.filter(({ id }) => id === battery.npc);
+  for (const [at, one] of seen) if (gap(me, one) <= SEEN_TILES && !there.some(({ x, y }) => key(x, y) === at)) seen.delete(at);
+  for (const { x, y, size } of there) seen.set(key(x, y), { x, y, size });
+  return [...seen.values()];
+}
+
 function turn(stage) {
   const { room, known, npcs, players, me, tick } = stage;
   const body = npcs.find(({ id }) => id === room.flying || id === room.grounded);
@@ -44,6 +55,7 @@ function turn(stage) {
   const beam = singled(stage);
   keepUp(stage, { protect: beam && beam.lands - tick <= 2 ? "magic" : up ? "ranged" : "melee", style: "ranged", target: body?.id });
   if (!body) return;
+  const standing = batteries(stage);
   const mushrooms = fuses(stage);
   const risen = known.vines ??= new Map();
   const vines = npcs.filter(({ id }) => id === room.vine.npc);
@@ -63,7 +75,7 @@ function turn(stage) {
   };
   let far;
   if (beam) {
-    const battery = npcs.filter(({ id }) => id === room.battery.npc).sort((a, b) => from(me, a) - from(me, b))[0];
+    const battery = standing.sort((a, b) => from(me, a) - from(me, b))[0];
     const them = players.find(({ name }) => name === beam.name);
     if (battery && beam.mine) far = (x, y) => Math.max(0, from({ x, y }, battery) - room.battery.reach + 1) * DRAW;
     else if (!battery && them) far = (x, y) => gap(them, { x, y }) * DRAW;
@@ -72,4 +84,4 @@ function turn(stage) {
   act(stage, { ...pace(stage), target: body, style: "ranged", fast: true, floor: room.floor, cost, far });
 }
 
-module.exports = { turn, singled };
+module.exports = { turn, singled, batteries };

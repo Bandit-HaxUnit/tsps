@@ -20,7 +20,7 @@ const CLUSTER = 3;
 function turn(stage) {
   const { room, known, npcs, locs, graphics, me, tick } = stage;
   const body = npcs.find(({ id, hitpoints }) => id === room.npc && hitpoints > 0);
-  if (body?.chat?.text === room.jump.says) known.jumps = true;
+  if (body?.chat === room.jump.says) known.jumps = true;
   const since = body?.animation === room.volley.animation ? tick - body.animationTick : Infinity;
   const falls = since >= room.volley.slams && since <= room.volley.lands;
   const jellies = npcs.filter(({ id, hitpoints }) => id === room.jelly && hitpoints > 0);

@@ -4,12 +4,14 @@
 // the Nexus, Ocellus and the chest in his vault (archive/). Whoever dies watches until the others have won the room.
 
 const Party = require("./raid/Party.BotScripts");
+const Shop = require("./raid/Shop.BotScripts");
 const Stage = require("./raid/Stage.BotScripts");
 const Supplies = require("./Supplies.BotScripts");
 
 const ROOMS = Object.freeze({
   guardian: require("./archive/Guardian.BotScripts"), ezekiel: require("./archive/Ezekiel.BotScripts"),
   dreadnoth: require("./archive/Dreadnoth.BotScripts"), xarth: require("./archive/Xarth.BotScripts"),
+  ocellus: require("./archive/Ocellus.BotScripts"),
 });
 const { PASS_TICKS, SIGHT, answer, plain } = Party;
 /** How long the one that goes first waits for the last of the party. */
@@ -36,6 +38,38 @@ function follow({ read, write }, visit, fight, { npc, locs, loc, option, options
   return !!way;
 }
 
+/** In the vault: what the player won, all of it to the bank, then the Rift out. */
+function collect(ctx, boss, fight, room, tick) {
+  const { sdk, state, log } = ctx;
+  const { read, write } = sdk.client;
+  const { visit } = state;
+  if (visit.killedAt === -Infinity) {
+    visit.killedAt = tick;
+    state.kills += 1;
+    log(`Kill ${state.kills}: ${boss.name}`);
+  }
+  if (answer(sdk.client, boss.archive.yes)) return;
+  // The chests are out of sight from where a party arrives.
+  visit.within ||= Stage.gap(read.getPlayer(), room.landing) <= GATHER_TILES;
+  if (!visit.within) {
+    write.walk(room.landing.x, room.landing.y);
+    return;
+  }
+  if (read.isInterfaceOpen(room.interface)) {
+    if (fight.clickDue(visit, "bank", tick)) write.clickComponent(room.bankAll);
+    visit.opened = (visit.opened ?? 0) + 1;
+    if (visit.opened > PASS_TICKS) write.closeModal();
+    return;
+  }
+  if (!visit.opened) {
+    const special = read.getChat({ limit: CHAT_LINES }).some((line) => line.tick >= visit.killedAt && plain(line.text).startsWith(room.special.says));
+    const chest = special ? room.special.npcs : room.chests[read.getVarbit(boss.archive.mySlot) - 1];
+    if (follow(sdk.client, visit, fight, { npc: chest, options: room.options }, tick)) return;
+  }
+  visit.leaving = ctx.params.kills > 0 && state.kills >= ctx.params.kills ? fight.DONE : fight.KILLED;
+  follow(sdk.client, visit, fight, room.on, tick);
+}
+
 /** One tick inside the Archive. */
 function turn(ctx, boss, skill, fight) {
   const { sdk, state, log } = ctx;
@@ -53,10 +87,17 @@ function turn(ctx, boss, skill, fight) {
   const name = Object.keys(archive.rooms).find((id) => at.z === archive.rooms[id].box.z && Stage.inside(archive.rooms[id].box, at));
   if (!name) return;
   const room = archive.rooms[name];
+  if (name === "vault") {
+    collect(ctx, boss, fight, room, tick);
+    return;
+  }
   visit.rooms ??= {};
   const known = visit.rooms[name] ??= { since: tick };
+  if (name !== "nexus") visit.shop = null;
   if (name === "nexus") {
     fight.pray(sdk, state, { style: null, fighting: false }, "melee", skill);
+    visit.shop ??= {};
+    if (Shop.buys(ctx, archive.supplies, visit.shop, tick, () => follow(sdk.client, visit, fight, archive.supplies.seller, tick))) return;
     if (!answer(sdk.client, archive.yes)) follow(sdk.client, visit, fight, { locs: room.doors, options: room.options }, tick);
     return;
   }
@@ -68,7 +109,7 @@ function turn(ctx, boss, skill, fight) {
     if (!answer(sdk.client, archive.yes)) follow(sdk.client, visit, fight, room.on, tick);
     return;
   }
-  const stage = Stage.stage(ctx, room, known, { skill, fight, safeHitpoints: boss.safeHitpoints });
+  const stage = Stage.stage(ctx, { ...room, weakens: archive.weakens }, known, { skill, fight, safeHitpoints: boss.safeHitpoints });
   const within = Stage.inside(room.floor, me);
   const idle = room.start.npc && stage.npcs.some(({ id }) => id === room.start.npc);
   if (within && !idle) {
