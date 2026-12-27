@@ -426,8 +426,9 @@ const bossFighter = {
     state.deaths = 0;
     state.diedAt = null;
     state.belongings = regeared && bossOf(ctx).retrieval ? "discard" : null;
-    state.needsRestock = food < Math.min(ctx.params.minFood, state.packedFood);
     state.visit = Fight.inLair(sdk, bossOf(ctx)) ? Fight.newVisit() : null;
+    // Started again part way through a raid it plays on with what it has: there is no way to a bank from inside.
+    state.needsRestock = !(state.visit && bossOf(ctx).lairs) && food < Math.min(ctx.params.minFood, state.packedFood);
   },
   tasks: [
     {
