@@ -162,6 +162,7 @@ function clientWorld(core, p, radius, { ships = false } = {}) {
       // The client knows a full bar until it is hit; a bar shows a fraction of the cache's maximum, and is gone again a while after (`healthShown`).
       healthShown: !!entry.bar,
       hitpoints: entry.bar ? Math.round(healthRatio(entry) * max) : max, maxHitpoints: max, headIcon: entry.headIcon ?? -1,
+      bars: entry.bars,
       combatLevel: definition?.getCombatLevel?.() ?? 0, size: Math.max(1, definition?.getSize?.() ?? 1), interactingIndex: facedIndex(entry), interactingPlayer: facesPlayer(entry),
       animation: entry.anim?.id ?? null, animationTick: entry.anim?.tick ?? null,
       graphics: entry.spots.map((spot) => ({ ...spot })),
