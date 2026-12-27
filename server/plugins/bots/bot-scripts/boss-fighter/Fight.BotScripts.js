@@ -820,7 +820,10 @@ function turn(ctx, onMap, skill, random = Math.random) {
   } else if (attackDue(sdk, visit, me, target, tick) && !wouldWalkInto(visit.memory, boss, { tick, me, target, main, reach })) write.interactNpc(target.index, "Attack");
 }
 
-/** Outside: every prayer the fight used goes off. */
-const rest = (ctx) => Prayers.allOff(ctx.sdk, ctx.state);
+/** Outside: every prayer the fight used goes off, and Auto Retaliate is as it was. */
+function rest(ctx) {
+  Siege.atEase(ctx.sdk, ctx.state);
+  return Prayers.allOff(ctx.sdk, ctx.state);
+}
 
 module.exports = { pickTeleport, struggle, STYLE_TICKS, placed, LOOT_LANDS_TICKS, loot, DONE, pray, clickDue, clickExit, TAKEN, CANNOT_HURT, NOT_ITS_TASK, KILLED, turn, lairOf, rest, inLair, beaten, newVisit, attackDue, reasonToLeave, wantsLoot, look, nextOfSquad };
