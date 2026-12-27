@@ -10,6 +10,7 @@ const Moons = require("./boss-fighter/Moons.BotScripts");
 const Colosseum = require("./boss-fighter/Colosseum.BotScripts");
 const Coven = require("./boss-fighter/Coven.BotScripts");
 const Delve = require("./boss-fighter/Delve.BotScripts");
+const Dream = require("./boss-fighter/Dream.BotScripts");
 const Brew = require("./boss-fighter/Brew.BotScripts");
 const Tephra = require("./boss-fighter/Tephra.BotScripts");
 const Waves = require("./boss-fighter/Waves.BotScripts");
@@ -75,6 +76,7 @@ const BOSSES = Object.freeze(Object.fromEntries([
   require("./boss-fighter/data/leviathan.json"),
   require("./boss-fighter/data/the-whisperer.json"),
   require("./boss-fighter/data/nex.json"),
+  require("./boss-fighter/data/the-nightmare.json"),
 ].map((boss) => [boss.id, boss])));
 
 /** Tiles that count as at the outer door, or as within it; ticks for getting through. */
@@ -102,6 +104,8 @@ const READY_HITPOINTS_RATIO = 0.75;
 /** How long a team waits at the way in for the last of it, and how near they stand. */
 const GATHER_TICKS = 500;
 const GATHER_TILES = 8;
+/** Whoever it saw by the way in so lately is still about, or has gone in. */
+const SEEN_TICKS = 40;
 /** How long it waits for a fight that others are at. */
 const BUSY_TICKS = 2000;
 /** How long a player who died waits for its gear to be handed back before the script ends. */
@@ -130,6 +134,7 @@ const justDied = (state, tick) => Number.isInteger(state.lastDeath) && tick - st
 function lookAfter(ctx) {
   const { sdk, params } = ctx;
   const me = sdk.client.read.getPlayer();
+  if (params.party > 1 && near(me, bossOf(ctx).entrance.tile, GATHER_TILES * 2)) mates(ctx);
   if (me.hitpoints <= 0) noteDeath(ctx);
   else if (!Supplies.curePoison(sdk) && me.hitpoints <= me.maxHitpoints * skillOf(params).eatAtRatio) Supplies.eat(sdk);
 }
@@ -286,6 +291,14 @@ async function makeReady({ sdk, state }) {
   }
 }
 
+/** How many of the team it has seen by the way in lately: those who saw everyone first have gone in already. */
+function mates({ sdk: { client: { read } }, state }) {
+  const tick = read.tick();
+  state.seen ??= new Map();
+  for (const { index } of read.getNearbyPlayers({ radius: GATHER_TILES })) state.seen.set(index, tick);
+  return [...state.seen.values()].filter((at) => tick - at <= SEEN_TICKS).length;
+}
+
 /** At the way in, waits until the whole team (`party`) is in sight, or for as long as it is worth waiting for the last of them. */
 async function gather(ctx) {
   const { state, params, sdk } = ctx;
@@ -297,7 +310,7 @@ async function gather(ctx) {
     lookAfter(ctx);
   }
   for (let waited = 0; waited < GATHER_TICKS && state.diedAt === null; waited++) {
-    if (read.getNearbyPlayers({ radius: GATHER_TILES }).length >= params.party - 1) return;
+    if (mates(ctx) >= params.party - 1) return;
     await actions.waitForTicks(1);
     lookAfter(ctx);
   }
@@ -423,6 +436,7 @@ const bossFighter = {
         else if (boss.delve) Delve.turn(ctx, boss, skillOf(ctx.params), Fight);
         else if (boss.horde) Waves.turn(ctx, boss, skillOf(ctx.params), Fight);
         else if (boss.coven) Coven.turn(ctx, boss, skillOf(ctx.params), Fight);
+        else if (boss.dream) Dream.turn(ctx, boss, skillOf(ctx.params), Fight);
         else if (boss.tephra) Tephra.turn(ctx, boss, skillOf(ctx.params), Fight);
         else if (Brew.sleeperOf(ctx.sdk, boss)) Brew.turn(ctx, boss, skillOf(ctx.params), Fight);
         else {
