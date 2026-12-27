@@ -8,10 +8,10 @@ const { ClientQueries, handles, players } = require("../../runtime/Queries.Playe
 
 // Installed on PlayerSDK by Sdk.PlayerSdk.js, which holds the class, its state and its shared helpers.
 class SdkReadScene {
-  /** NPCs the player can see within `radius` tiles: index, id, shownId (the form a multi-NPC is drawn in), name, position, options, health. */
-  getNearbyNpcs({ radius = DEFAULT_RADIUS } = {}) {
+  /** NPCs the player can see within `radius` tiles: index, id, shownId (the form a multi-NPC is drawn in), name, position, options, health. `ships`: those on other ships' decks too, each with `sea`, the tile it is over (x and y stay the deck's). */
+  getNearbyNpcs({ radius = DEFAULT_RADIUS, ships = false } = {}) {
     const p = this.player();
-    return this._withDistance(p, clientWorld(this.core, p, radius).npcs);
+    return this._withDistance(p, clientWorld(this.core, p, radius, { ships }).npcs);
   }
 
   /** The visible NPC with this index, or null. */
@@ -35,10 +35,13 @@ class SdkReadScene {
     return pickByName(this.getNearbyPlayers({ radius }), pattern);
   }
 
-  /** Map objects with options within `radius` tiles: id, name, position, options. */
-  getNearbyLocs({ radius = DEFAULT_RADIUS } = {}) {
+  /**
+   * Map objects with options within `radius` tiles: id, name, position, options. `ships`: also what is on the decks of the other ships in
+   * view; `sea` is then the tile it is over, and `x`, `y` stay its place on the deck, as a click names it.
+   */
+  getNearbyLocs({ radius = DEFAULT_RADIUS, ships = false } = {}) {
     const p = this.player();
-    return this._withDistance(p, clientWorld(this.core, p, radius).objects);
+    return this._withDistance(p, clientWorld(this.core, p, radius, { ships }).objects);
   }
 
   /** The map object with this id on this tile, or null. */
