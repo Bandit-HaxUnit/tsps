@@ -9,4 +9,4 @@ player does. The board, the place each report means and the captain come from `s
 - If nobody comes, or somebody else has the papers, it goes back to the board.
 - With `again` it goes on to the next meeting (one every half hour) and stocks up at the Shayzien bank when its food runs low.
 
-The two meetings in and behind Port Piscarilius' foodhall have no walking route in the planner from Shayzien.
+All 34 meeting places can be walked to; the stairs of five houses are ours to add (`server/scripts/shortest-path-corrections.json`).
