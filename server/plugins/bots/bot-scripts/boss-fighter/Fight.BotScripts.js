@@ -31,6 +31,8 @@ const HAUNT_TILES = 11;
 const RESPAWN_WAIT_TICKS = 30;
 /** Climbing in or out of the arena, and a boss that was called coming up, take this long before a click is made again. */
 const WAY_TICKS = 6;
+/** Different things on the screen a player clicks in a tick. */
+const STRUGGLE_CLICKS = 2;
 const CALL_TICKS = 25;
 /** Digging up a patch takes about this long. */
 const DIG_TICKS = 10;
@@ -313,6 +315,20 @@ function clickObject(sdk, visit, kind, { object, option, tile }, tick, every) {
   return !!at;
 }
 
+/** Held in something that is shown over the game: clicks away what still stands of it (`struggle`: the bits of a varp, a component each). True while it is held. */
+function struggle(sdk, { struggle: { interface: group, varp, components } }, visit, tick, skill, random) {
+  const { read, write } = sdk.client;
+  const standing = read.isInterfaceOpen(group) ? read.getVarp(varp) : 0;
+  if (!standing) {
+    visit.heldFrom = null;
+    return false;
+  }
+  visit.heldFrom ??= tick + skill.reactionTicks[0] + Math.floor(random() * (skill.reactionTicks[1] - skill.reactionTicks[0] + 1));
+  if (tick < visit.heldFrom) return true;
+  components.filter((_, bit) => standing & (1 << bit)).slice(0, STRUGGLE_CLICKS).forEach((component) => write.clickComponent((group << 16) | component));
+  return true;
+}
+
 /** Wakes a boss that lies under water until its pools are disturbed: the first of the pools (`wokenBy`, by NPC id) still there. */
 function wake(sdk, boss, visit, tick) {
   const pools = sdk.client.read.getNearbyNpcs({ radius: SIGHT });
@@ -420,6 +436,13 @@ function wouldWalkInto(memory, boss, { tick, me, target, main, reach }) {
 /** The tiles something covers, its south-west one given. */
 const tilesOf = (corner, size) => Cues.bodyTiles(corner, size).map((tile) => ({ x: Number(tile.split(",")[0]), y: Number(tile.split(",")[1]) }));
 
+/** On the menu of a teleport item that goes to several places (`pick`), picks the lair's; true when it did. */
+function pickTeleport(sdk, { teleport }) {
+  const place = teleport.pick ? sdk.client.read.getDialog()?.options?.indexOf(teleport.pick) ?? -1 : -1;
+  if (place >= 0) sdk.client.write.clickDialog(place);
+  return place >= 0;
+}
+
 /** The way out: the lair's exit, or for a boss in the open a walk to where the trip came in. */
 function clickExit(sdk, boss, visit, me, tick) {
   // What shuts the arena off may be gone with the boss (Cerberus' fire wall).
@@ -524,6 +547,7 @@ function turn(ctx, onMap, skill, random = Math.random) {
     ],
     shelter: boss.shelter ? around.find((npc) => npc.id === boss.shelter.npc) : null,
     callers: boss.row ? around.filter((npc) => boss.row.styles[npc.id]) : [],
+    sweepers: boss.sweeps ? around.filter((npc) => boss.sweeps[npc.id]) : [],
     bursters: boss.burster ? around.filter((npc) => npc.name === boss.burster.npc && npc.hitpoints > 0) : [],
     covers: boss.cover ? objects.filter((loc) => boss.cover.objects.includes(loc.id)) : [], blocked,
     otherSign: !!boss.cover?.unless && around.some((npc) => npc.id === boss.cover.unless),
@@ -568,6 +592,9 @@ function turn(ctx, onMap, skill, random = Math.random) {
   if (!drank && !resting && skill.boosts) Supplies.boost(sdk, own);
   const dressing = !!form && !visit.leaving && Supplies.dressFor(sdk, form.style);
   if (main && !dressing && own !== "magic" && skill.picksStyle && clickDue(visit, "style", tick, STYLE_TICKS)) Supplies.pickStyle(sdk, main.id);
+  if (boss.struggle && struggle(sdk, boss, visit, tick, skill, random)) return;
+  // A step would shut the menu again.
+  if (visit.leaving && boss.teleport && pickTeleport(sdk, boss)) return;
   if (main && isBound(sdk, visit, boss, tick)) {
     write.walk(me.x + (me.x > main.x ? 1 : -1), me.y, true);
     return;
@@ -739,4 +766,4 @@ function turn(ctx, onMap, skill, random = Math.random) {
 /** Outside: every prayer the fight used goes off. */
 const rest = (ctx) => Prayers.allOff(ctx.sdk, ctx.state);
 
-module.exports = { STYLE_TICKS, placed, LOOT_LANDS_TICKS, loot, DONE, pray, clickDue, clickExit, TAKEN, CANNOT_HURT, NOT_ITS_TASK, KILLED, turn, lairOf, rest, inLair, beaten, newVisit, attackDue, reasonToLeave, wantsLoot, look, nextOfSquad };
+module.exports = { pickTeleport, struggle, STYLE_TICKS, placed, LOOT_LANDS_TICKS, loot, DONE, pray, clickDue, clickExit, TAKEN, CANNOT_HURT, NOT_ITS_TASK, KILLED, turn, lairOf, rest, inLair, beaten, newVisit, attackDue, reasonToLeave, wantsLoot, look, nextOfSquad };

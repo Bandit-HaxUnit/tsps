@@ -45,6 +45,7 @@ const FIGHTS = {
   "sol-heredit": { at: [1809, 9507], maxTicks: 7000, passes: [[1805, 9508]] },
   // All 69 waves of the Inferno and TzKal-Zuk, from outside it.
   "tzkal-zuk": { at: [2496, 5115], maxTicks: 24000 },
+  vardorvis: { at: [1115, 3428], maxTicks: 1500 },
   zalcano: { at: [3283, 6058], maxTicks: 3000, team: 4 },
   "revenant-maledictus": { at: [3130, 3631], maxTicks: 4000, world: freshCaves, passes: REVENANTS },
   hespori: { at: [1253, 3741] },
@@ -398,6 +399,11 @@ test("the Mad Angel's cues: the half each swing covers, a mark to stay on, and P
 
 test("the Mad Angel: from Seers' Village by scroll to the cathedral, home by spell, packed again and back", async (t) => {
   const food = await twoTrips(t, "mad-angel", { at: [2725, 3493], minFood: 19, maxTicks: 4000, passes: [[2725, 3493], [2543, 2216]] });
+  assert.equal(food[1], food[0], "it packed the trip it set out with again");
+});
+
+test("Vardorvis: from Seers' Village by ring to the Stranglewood, home by spell, packed again and back", async (t) => {
+  const food = await twoTrips(t, "vardorvis", { at: [2725, 3493], minFood: 19, maxTicks: 4000, passes: [[2725, 3493]] });
   assert.equal(food[1], food[0], "it packed the trip it set out with again");
 });
 
