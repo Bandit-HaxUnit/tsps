@@ -1489,7 +1489,9 @@ function describeEncounters({ npcIds }) {
   for (const id of [N.ZEBAK_2, N.ZEBAK_3, N.CROCODILE_7]) npcIds.add(id);
 }
 
-module.exports = function registerZebak(api) {
+module.exports = Object.assign(registerZebak, { GROUND_MIN, GROUND_MAX, MIDDLE, PROJECTILE, ANIMATION, POISON, ROAR_AFTER, VOLLEY });
+
+function registerZebak(api) {
   Shared.bind(api);
   api.onCustomEvent("bestiary:encounters", describeEncounters);
   Raid.registerRoom("CRONDIS_BOSS", ZebakRoom);
@@ -1500,4 +1502,4 @@ module.exports = function registerZebak(api) {
   api.onNpcInteraction("<col=00ffff>Jug</col>", { Push: pushJug, Pull: pullJug, Hit: hitJug });
   Raid.onRaidArea("canAttack", swimmerCantAttack);
   Shared.onObject(api, ROCK_STEPS, climbRockSteps);
-};
+}

@@ -13,7 +13,7 @@ const ROOMS = Object.freeze({
   dreadnoth: require("./archive/Dreadnoth.BotScripts"), xarth: require("./archive/Xarth.BotScripts"),
   ocellus: require("./archive/Ocellus.BotScripts"),
 });
-const { PASS_TICKS, SIGHT, answer, plain } = Party;
+const { PASS_TICKS, answer, follow, plain } = Party;
 /** How long the one that goes first waits for the last of the party. */
 const LAST_TICKS = 100;
 const CHAT_LINES = 60;
@@ -21,22 +21,6 @@ const GATHER_TILES = 5;
 
 /** From the board into the Archive with the whole party. */
 const goIn = (ctx, boss, fight, lookAfter) => Party.goIn(ctx, boss, { party: boss.archive.party, says: boss.archive.yes }, fight, lookAfter);
-
-/** Clicks what leads on: the nearest thing or person of these, wherever it shows. */
-function follow({ read, write }, visit, fight, { npc, locs, loc, option, options = [option] }, tick) {
-  const me = read.getPlayer();
-  if (npc) {
-    const who = read.getNearbyNpcs({ radius: SIGHT }).filter(({ id }) => [npc].flat().includes(id)).sort((a, b) => Stage.gap(a, me) - Stage.gap(b, me))[0];
-    const says = who && options.find((name) => who.options.includes(name));
-    if (says && fight.clickDue(visit, "pass", tick, PASS_TICKS)) write.interactNpc(who.index, says);
-    return !!who;
-  }
-  const way = read.getNearbyLocs({ radius: SIGHT }).filter(({ id, name }) => (locs ? locs.includes(id) : name === loc)).sort((a, b) => Stage.gap(a, me) - Stage.gap(b, me))[0];
-  // One the raid put there itself shows no options before it is clicked.
-  const says = way && (way.options?.length ? options.find((name) => way.options.includes(name)) : options[0]);
-  if (says && fight.clickDue(visit, "pass", tick, PASS_TICKS)) write.interactLoc(way.x, way.y, way.id, says);
-  return !!way;
-}
 
 /** In the vault: what the player won, all of it to the bank, then the Rift out. */
 function collect(ctx, boss, fight, room, tick) {

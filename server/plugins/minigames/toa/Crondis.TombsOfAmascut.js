@@ -769,7 +769,11 @@ function describeEncounters({ npcIds }) {
   for (const id of [N.CROCODILE_5]) npcIds.add(id);
 }
 
-module.exports = function registerCrondisPuzzle(api) {
+module.exports = Object.assign(registerCrondisPuzzle, {
+  CONTAINER, CONTAINER_TILES, WATERFALL_FULL, ACID, ACID_TIMING, SPEAR_ROWS, SPEAR_PHASES, SPEAR_CYCLE, SPEAR_REACH, SPILL_MESSAGE, CONTAINER_FULL,
+});
+
+function registerCrondisPuzzle(api) {
   Shared.bind(api);
   api.onCustomEvent("bestiary:encounters", describeEncounters);
   Raid.registerRoom("CRONDIS_PUZZLE", CrondisPuzzleRoom);
@@ -782,7 +786,7 @@ module.exports = function registerCrondisPuzzle(api) {
   api.onPlayerDealtDamage(crocodileStruck);
   api.onGroundItemPickup(takeContainer, { atCast: true });
   registerCrocodileCombat(api);
-};
+}
 
 function registerCrocodileCombat(api) {
   const { CombatMethod, CombatType, Animation, NpcIdentifiers } = api.core;

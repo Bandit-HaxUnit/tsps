@@ -1119,7 +1119,21 @@
         "Minigames/Inferno",
         "Bosses/TzKal-Zuk"
       ],
-      "status": "todo"
+      "status": "done",
+      "plans": [
+        "server/plugins/bots/plans/solo/boss_fighter_solo.json",
+        "server/plugins/bots/plans/default/default-boss_fighter.json"
+      ],
+      "tests": [
+        "server/tests/boss-fighter-bosses.test.cjs",
+        "server/tests/boss-fighter-inferno.test.cjs",
+        "server/tests/boss-fighter-waves.test.cjs"
+      ],
+      "live": {
+        "date": "2026-12-27",
+        "result": "A solo boss_fighter bot on the expert kit cleared all 69 waves and TzKal-Zuk on the worktree server and logged its first kill."
+      },
+      "notes": "boss_fighter with boss tzkal-zuk, from outside the Inferno. Headless: 17 of 20 and 9 of 10 seeded runs won."
     },
     {
       "id": "last-man-standing",
@@ -1960,14 +1974,27 @@
       "covers": [
         "Raids/Tombs of Amascut"
       ],
-      "status": "todo"
+      "status": "doing",
+      "notes": "Entry level (a party without invocations, raid level 0) with a team of five is the default. The lobby, Nexus, the Path of Crondis and the four path bosses play; the other three puzzles and the Wardens are to do."
     },
     {
       "id": "the-fractured-archive",
       "covers": [
         "Raids/The Fractured Archive"
       ],
-      "status": "doing"
+      "status": "done",
+      "plans": [
+        "server/plugins/bots/plans/the-fractured-archive-team.json",
+        "server/plugins/bots/plans/default/default-boss_fighter.json"
+      ],
+      "tests": [
+        "server/tests/boss-fighter-bosses.test.cjs",
+        "server/tests/boss-fighter-archive.test.cjs"
+      ],
+      "live": {
+        "date": "2026-12-27",
+        "result": "Five bots of the team plan cleared all five rooms on the worktree server in 27:39 (one death, in the last room), took their rewards, restocked and entered a second raid by themselves."
+      }
     }
   ]
 }

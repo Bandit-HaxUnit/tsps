@@ -3,6 +3,8 @@
 // How a team of raiders gets in together: a party made on the board outside, whoever is first by name makes it and the others ask to
 // join, and then through the door, whoever leads first.
 
+const { gap } = require("./Stage.BotScripts");
+
 const SIGHT = 32;
 /** How long making a party may take, and how long the way in after that. */
 const PARTY_TICKS = 600;
@@ -138,4 +140,20 @@ async function goIn(ctx, boss, { party, says }, fight, lookAfter) {
   return "stop";
 }
 
-module.exports = { PASS_TICKS, SIGHT, answer, goIn, namesOf, plain };
+/** Clicks what leads on: the nearest thing or person of these, wherever it shows. */
+function follow({ read, write }, visit, fight, { npc, locs, loc, option, options = [option] }, tick) {
+  const me = read.getPlayer();
+  if (npc) {
+    const who = read.getNearbyNpcs({ radius: SIGHT }).filter(({ id }) => [npc].flat().includes(id)).sort((a, b) => gap(a, me) - gap(b, me))[0];
+    const says = who && options.find((name) => who.options.includes(name));
+    if (says && fight.clickDue(visit, "pass", tick, PASS_TICKS)) write.interactNpc(who.index, says);
+    return !!who;
+  }
+  const way = read.getNearbyLocs({ radius: SIGHT }).filter(({ id, name }) => (locs ? locs.includes(id) : name === loc)).sort((a, b) => gap(a, me) - gap(b, me))[0];
+  // One the raid put there itself shows no options before it is clicked.
+  const says = way && (way.options?.length ? options.find((name) => way.options.includes(name)) : options[0]);
+  if (says && fight.clickDue(visit, "pass", tick, PASS_TICKS)) write.interactLoc(way.x, way.y, way.id, says);
+  return !!way;
+}
+
+module.exports = { PASS_TICKS, SIGHT, answer, follow, goIn, namesOf, plain };
