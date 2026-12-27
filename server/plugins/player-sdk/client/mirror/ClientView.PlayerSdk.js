@@ -100,6 +100,12 @@ const INPUT_BOX_SCRIPTS = new Set([COUNT_BOX_SCRIPT, 109, 110, SEARCH_BOX_SCRIPT
 const emptyClientLog = () => ({ varbits: {}, varps: {}, interfaces: [], graphics: [], interactionModes: [] });
 
 /** A plain, size-bounded copy of one argument for the event log; never keeps game objects alive. */
+/** Who a projectile flies at, as its packet has it: a player's index below nought, an NPC's above, each one off; null for a tile. */
+function lockedOn(lockon) {
+  if (!Number.isInteger(lockon)) return lockon == null ? null : describe(lockon);
+  return lockon === 0 ? null : { index: Math.abs(lockon) - 1, player: lockon < 0 };
+}
+
 function describe(value, depth = 0, maxDepth = 2) {
   if (value == null || typeof value === "number" || typeof value === "boolean") return value;
   if (typeof value === "string") return value.length > 300 ? `${value.slice(0, 300)}…` : value;
@@ -347,7 +353,7 @@ function track(player, World) {
     }, MAX_GRAPHICS),
     sendProjectile: (start, end, offset, speed, projectileId, startHeight, endHeight, lockon) => push(state.projectiles, {
       id: projectileId, from: describe(start), to: describe(end), speed, startHeight, endHeight,
-      target: describe(lockon), tick: tick(),
+      target: lockedOn(lockon), tick: tick(),
     }, MAX_VISUALS),
     sendClientScript: (script, question) => inputBox(script, question),
     sendInterfaceScript: (script, args) => inputBox(script, args?.[0]),
