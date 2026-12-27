@@ -828,7 +828,20 @@
       "covers": [
         "Bosses/Yama"
       ],
-      "status": "todo"
+      "status": "done",
+      "plans": [
+        "server/plugins/bots/plans/solo/boss_fighter_solo.json",
+        "server/plugins/bots/plans/default/default-boss_fighter.json"
+      ],
+      "tests": [
+        "server/tests/boss-fighter-pact.test.cjs",
+        "server/tests/boss-fighter-bosses.test.cjs"
+      ],
+      "live": {
+        "date": "2026-12-27",
+        "result": "An expert bot travelled to the lair, killed Yama and left when its food ran out"
+      },
+      "notes": "Expert 10 of 10 seeds, average 4 of 6, learner none. No contracts and no pairs."
     },
     {
       "id": "zalcano",
