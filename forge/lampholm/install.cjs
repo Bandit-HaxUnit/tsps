@@ -6,7 +6,7 @@ const fs = require("node:fs"), path = require("node:path"), { createHash } = req
 const root = path.resolve(__dirname, "../../server"), out = path.join(__dirname, "out"), store = path.join(root, "data/assets");
 const Document = require(path.join(root, "plugins/tools/cache-editor/Document.CacheEditor.cjs")), Files = require(path.join(root, "plugins/world/CustomAnimationFiles.cjs"));
 const { encodeLocs } = require(path.join(root, "plugins/world/seasonal/Scene.BirthdayAnniversary.js")), town = require("./layout.cjs");
-const START = { model: 1009000, effect: 1009900, animation: 59000, graphic: 59000 }, FREE = [[64772, 64849]], NONE = [null, null, null, null, null], digest = (h) => h.digest("hex").slice(0, 32);
+const START = { model: 1009000, effect: 1009900, animation: 59000, graphic: 59000 }, FREE = [[64772, 64809]], NONE = [null, null, null, null, null], digest = (h) => h.digest("hex").slice(0, 32);
 const document = Document.read(root), mine = document.assets.filter((a) => /^lampholm[_/]/.test(a.name)), assets = document.assets.filter((a) => !mine.includes(a)), spare = FREE.flatMap(([a, b]) => Array.from({ length: b - a + 1 }, (_, k) => a + k)), room = new Set(spare), rows = document.rows.filter((r) => !(r.kind === "loc" && room.has(r.id)));   // numbers no other area uses
 const write = (file, bytes) => { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, bytes); }, anims = {}, locs = {}; let next = 0;
 const list = (name) => { const file = path.join(out, name); return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : []; };

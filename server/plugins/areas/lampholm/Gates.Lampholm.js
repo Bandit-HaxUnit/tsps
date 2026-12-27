@@ -15,6 +15,7 @@ const WORLDS = {
   asterfell: { name: "Asterfell", base: require("../asterfell/ids.json").base, back: [89, 54], hint: "Asterfell. ::startour shows you round." },
   sanctevere: { name: "Sanctevere", base: require("../sanctevere/ids.json").base, back: [100, 40], hint: "Sanctevere. ::sanctour shows you round. Watch what you ask." },
   faelwyn: { name: "Faelwyn", base: require("../faelwyn/ids.json").base, back: [91, 45], hint: "Faelwyn. ::faeltour shows you round. It isn't your war." },
+  gildedclaw: { name: "The Gilded Claw", base: require("../gildedclaw/ids.json").base, back: [43, 67], hint: "The Gilded Claw. ::clawtour shows you round. The noodle shop is on your right, and somebody in it is waiting for you." },
 };
 const STEP = 2;
 const going = new Set();
@@ -42,14 +43,13 @@ function dark({ player }) {
   S.say(player, [["box", "There is something on the other side, and it has noticed you. It is in pieces. It would like not to be."]], () => S.choose(player, "Step through the dark gate?", ["Fight the Sundered God.", go("")], ...request.open.slice(0, 3).map((name) => [`Join ${name}.`, go(name)]), ["Not today.", () => S.close(player)]));
   return true;
 }
-function unlit({ player }) { S.say(player, [["box", "One post, some good stone, and a lamp with a clean new wick. There's nothing on the other side yet. If you stand very still, you can hear somebody a long way off, hammering."]]); return true; }
 
 /** An event on one of our own pieces: other places may have a gate of the same name. */
 function handlers() {
-  const by = {}; for (const key of Object.keys(WORLDS)) { by[S.LOC[`gate_${key}`]] = enter(key); by[S.LOC[`back_${key}`]] = home(key); } by[S.LOC.gate_sundered] = dark; by[S.LOC.gate_unlit] = unlit; return by;
+  const by = {}; for (const key of Object.keys(WORLDS)) { by[S.LOC[`gate_${key}`]] = enter(key); by[S.LOC[`back_${key}`]] = home(key); } by[S.LOC.gate_sundered] = dark; return by;
 }
 function stand() { const { GameObject, ObjectManager } = S.core(); for (const [key, { base, back: [x, y] }] of Object.entries(WORLDS)) ObjectManager.register(new GameObject(S.LOC[`back_${key}`], new (S.core().Location)(base.x + x, base.y + y, 0), 10, 0, null), true); }
 function register(api, labels) { const by = handlers(), on = (event) => by[event.objectId]?.(event) ?? false; for (const [label, option] of labels) api.onObjectInteraction(label, { [option]: on }); }
 /** Gate labels as forge/lampholm/gates.py gives them. */
-const LABELS = [["Harvest gate", "Enter"], ["Drowned gate", "Enter"], ["Winter gate", "Enter"], ["Masked gate", "Enter"], ["Fallen gate", "Enter"], ["Blessed gate", "Enter"], ["Two-tree gate", "Enter"], ["Dark gate", "Enter"], ["Unfinished gate", "Look-at"], ["Lampholm gate", "Enter"]];
+const LABELS = [["Harvest gate", "Enter"], ["Drowned gate", "Enter"], ["Winter gate", "Enter"], ["Masked gate", "Enter"], ["Fallen gate", "Enter"], ["Blessed gate", "Enter"], ["Two-tree gate", "Enter"], ["Dark gate", "Enter"], ["Gilded gate", "Enter"], ["Lampholm gate", "Enter"]];
 module.exports = { WORLDS, LABELS, frontOf, landing, pass, enter, home, dark, stand, register: (api) => register(api, LABELS) };

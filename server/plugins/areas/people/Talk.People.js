@@ -19,6 +19,7 @@ const SPEAKERS = {
   sanctevere: ["sv_tobias", "sv_wren", "sv_jessamy", "sv_odile", "sv_isaure", "sv_fennick", "sv_hob", "sv_garrick", "sv_bettany", "sv_roswitha", "sv_ansgar", "sv_azrekhan", "sv_first",
     { sv_citizen_m: ["sv_c0", "sv_c2", "sv_c5", "sv_c7"], sv_citizen_f: ["sv_c1", "sv_c3", "sv_c4", "sv_c6"], sv_keeper_f: ["sv_keeper"], sv_keeper_m: ["sv_keeper2"], sv_knight: ["sv_knight", "sv_knight2"] }],
   faelwyn: ["fw_pell", "fw_aspen", "fw_orrivane", "fw_vespine", "fw_tessaly", "fw_quillon", "fw_halewin", "fw_ennoveth", "fw_mender", "fw_keeper", "fw_ithrenn", "fw_maevara", { fw_silver: ["fw_restsilver", "fw_restbow"], fw_dusk: ["fw_restdusk", "fw_restnight"] }],
+  gildedclaw: [...["pip", "dunstan", "celestine", "fizzwick", "biscuit", "marlow", "vermeil", "guard", "guard2", "captain", "dealer", "dealer2", "waiter", "teller", "prizes", "cook", "piano", "noodle", "noodler", "hotel", "hatter", "grocer", "lamp"].map((key) => `gc_${key}`), { gc_guest_m: ["gc_guest0", "gc_guest2", "gc_guest4"], gc_guest_f: ["gc_guest1", "gc_guest3", "gc_guest5"] }],
 };
 /** The same person in another state: at midnight, standing still, off guard. */
 const STATES = ["", "_hollow", "_still", "_free"];
@@ -29,6 +30,7 @@ for (const [area, all] of Object.entries(SPEAKERS)) {
 }
 /** Text with something in it that changes (a clock, a needle, what is in a bowl) is spoken in general, by one recording. */
 const VARIES = [
+  [/^\d+ bags? in .* Your share is [\d,]+ chips\.$/, "That's the last of the bags, counted twice. Your share is waiting for you."], [/^You have [\d,]+ chips\.$/, "These are your chips. They're worth exactly as much as he says they are."],
   [/\d+:\d\d/g, "0:00"], [/^So far there is only .* in your bowl\.$/, "That isn't all of it yet."], [/^A bowl, and .* cut into the stone/, "A bowl, and a sign cut into the stone"],
   [/^The needle stands at \d+\. The red line is at \d+\. Above \d+ somebody/, "There is a needle, and a red line. Above that somebody"], [/^There is a small brass '\d+' on the wheel, and an arrow/, "There is a small brass number on the wheel, and an arrow"],
 ];
@@ -36,7 +38,7 @@ const general = (text) => VARIES.reduce((said, [what, how]) => said.replace(what
 const nameOf = (who, text) => `${who}-${crypto.createHash("sha1").update(general(text)).digest("hex").slice(0, 10)}`;
 const ownVoice = (player) => (player.getAppearance?.()?.isMale?.() === false ? PLAYER.b : PLAYER.a);
 /** Message boxes are read by whoever tells the tour of that area. */
-const NARRATOR = "nar", NARRATORS = { harrowfield: "narf", saltmourn: "narf" };
+const NARRATOR = "nar", NARRATORS = { harrowfield: "narf", saltmourn: "narf", gildedclaw: "narg" };
 const voiceOf = (player, who, narrator) => (who === "player" ? ownVoice(player) : who === "box" ? narrator : voices.get(who?.id));
 /** Whose voice belongs to a chatbox, and is cut off when that is closed. */
 const talking = new Set();

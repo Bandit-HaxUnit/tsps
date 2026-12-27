@@ -85,14 +85,15 @@ def layered(*poses):
             for c, v in ch.items(): o[c] = tuple(a * b / 128 for a, b in zip(o[c], v)) if c == "scale" and c in o else tuple(a + b for a, b in zip(o.get(c, (0, 0, 0)), v)) if c != "scale" else v
     return out
 ANIMS = {}
-def animation(folder, rig, name, cycles, hold, pose, light=None, alpha=None, loop=True):
-    """pose(t) for t in 0..1. loop: t=1 is t=0. Otherwise the last frame is t=1 and is held."""
+def animation(folder, rig, name, cycles, hold, pose, light=None, alpha=None, loop=True, ends=False):
+    """pose(t) for t in 0..1. loop: t=1 is t=0. Otherwise the last frame is t=1 and is held, or with `ends` it
+    is over then: whoever plays a held one stands still for as long as it lasts, so a move made on the way somewhere has to end."""
     n = max(1, round(cycles / hold)); ts = [k / n if loop else (k / (n - 1) if n > 1 else 1) for k in range(n)]
     frames = [rig.frame(pose(t), light and light(t), alpha and alpha(t)) for t in ts]
     for k, b in enumerate(frames): write(os.path.join(folder, name, "frames", f"0-{k}.dat"), b)
     write(os.path.join(folder, name, f"framemap-{rig.id}.dat"), rig.data())
     seq = b"\x01" + u16(n) + u16(hold) * n + b"".join(u16(k) for k in range(n)) + u16(0) * n
-    write(os.path.join(folder, name, "seq.dat"), seq + b"\x02" + u16(n if loop else 1) + b"\x05\x06\x00")
+    write(os.path.join(folder, name, "seq.dat"), seq + (b"" if ends else b"\x02" + u16(n if loop else 1)) + b"\x05\x06\x00")
     ANIMS[name] = dict(rig=rig, pose=pose, cycles=n * hold, bytes=sum(map(len, frames)))
 
 class Model:

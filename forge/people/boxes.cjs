@@ -11,7 +11,7 @@ const isText = (n) => ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLitera
 
 function boxes(area, tables = {}) {
   const texts = new Set(), missed = [];
-  const plugin = `../${area[0].toUpperCase()}${area.slice(1)}.plugin.js`;
+  const plugin = `../${area === "gildedclaw" ? "GildedClaw" : area[0].toUpperCase() + area.slice(1)}.plugin.js`;
   for (const file of [plugin, ...fs.readdirSync(path.join(FOLDER, area)).filter((f) => f.endsWith(".js") && !/^(Tour|Shared)/.test(f))]) {
     const tree = ts.createSourceFile(file, fs.readFileSync(path.join(FOLDER, area, file), "utf8"), ts.ScriptTarget.Latest, true), named = new Map(), seen = new Set();
     const declare = (n) => { if (ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && n.initializer) named.set(n.name.text, [...(named.get(n.name.text) ?? []), n.initializer]); ts.forEachChild(n, declare); }; declare(tree);

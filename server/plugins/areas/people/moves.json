@@ -4092,5 +4092,663 @@
    "seq": 12251,
    "then": 12252
   }
+ },
+ "60671": {
+  "idle": 808,
+  "walk": 819,
+  "block": 424,
+  "death": 836,
+  "still": 7526,
+  "swing": 422,
+  "stab": 422,
+  "slam": 401,
+  "cast": 711,
+  "invoke": 1979,
+  "shoot": 711,
+  "ram": 2836,
+  "dance": {
+   "seq": 12251,
+   "then": 12252,
+   "ticks": 6
+  },
+  "kneel": {
+   "seq": 12251,
+   "then": 12252
+  }
+ },
+ "60672": {
+  "idle": 808,
+  "walk": 819,
+  "block": 424,
+  "death": 836,
+  "still": 7526,
+  "swing": 422,
+  "stab": 422,
+  "slam": 401,
+  "cast": 711,
+  "invoke": 1979,
+  "shoot": 711,
+  "ram": 2836,
+  "dance": {
+   "seq": 12251,
+   "then": 12252,
+   "ticks": 6
+  },
+  "kneel": {
+   "seq": 12251,
+   "then": 12252
+  }
+ },
+ "60673": {
+  "idle": 808,
+  "walk": 819,
+  "block": 424,
+  "death": 836,
+  "still": 7526,
+  "swing": 422,
+  "stab": 422,
+  "slam": 401,
+  "cast": 711,
+  "invoke": 1979,
+  "shoot": 711,
+  "ram": 2836,
+  "dance": {
+   "seq": 12251,
+   "then": 12252,
+   "ticks": 6
+  },
+  "kneel": {
+   "seq": 12251,
+   "then": 12252
+  }
+ },
+ "60674": {
+  "idle": 2331,
+  "walk": 12042,
+  "still": 2331,
+  "block": 2331,
+  "death": 2331
+ },
+ "60675": {
+  "idle": 5188,
+  "walk": 5187,
+  "still": 5188,
+  "block": 5188,
+  "death": 5188
+ },
+ "60676": {
+  "idle": 808,
+  "walk": 819,
+  "block": 424,
+  "death": 836,
+  "still": 7526,
+  "swing": 422,
+  "stab": 422,
+  "slam": 401,
+  "cast": 711,
+  "invoke": 1979,
+  "shoot": 711,
+  "ram": 2836,
+  "dance": {
+   "seq": 12251,
+   "then": 12252,
+   "ticks": 6
+  },
+  "kneel": {
+   "seq": 12251,
+   "then": 12252
+  }
+ },
+ "60677": {
+  "idle": 808,
+  "walk": 819,
+  "block": 424,
+  "death": 836,
+  "still": 7526,
+  "swing": 422,
+  "stab": 422,
+  "slam": 401,
+  "cast": 711,
+  "invoke": 1979,
+  "shoot": 711,
+  "ram": 2836,
+  "dance": {
+   "seq": 12251,
+   "then": 12252,
+   "ticks": 6
+  },
+  "kneel": {
+   "seq": 12251,
+   "then": 12252
+  }
+ },
+ "60678": {
+  "idle": 808,
+  "walk": 819,
+  "block": 424,
+  "death": 836,
+  "still": 7526,
+  "swing": 422,
+  "stab": 422,
+  "slam": 401,
+  "cast": 711,
+  "invoke": 1979,
+  "shoot": 711,
+  "ram": 2836,
+  "dance": {
+   "seq": 12251,
+   "then": 12252,
+   "ticks": 6
+  },
+  "kneel": {
+   "seq": 12251,
+   "then": 12252
+  }
+ },
+ "60679": {
+  "idle": 808,
+  "walk": 819,
+  "block": 424,
+  "death": 836,
+  "still": 7526,
+  "swing": 422,
+  "stab": 422,
+  "slam": 401,
+  "cast": 711,
+  "invoke": 1979,
+  "shoot": 711,
+  "ram": 2836,
+  "dance": {
+   "seq": 12251,
+   "then": 12252,
+   "ticks": 6
+  },
+  "kneel": {
+   "seq": 12251,
+   "then": 12252
+  }
+ },
+ "60680": {
+  "idle": 808,
+  "walk": 819,
+  "block": 424,
+  "death": 836,
+  "still": 7526,
+  "swing": 422,
+  "stab": 422,
+  "slam": 401,
+  "cast": 711,
+  "invoke": 1979,
+  "shoot": 711,
+  "ram": 2836,
+  "dance": {
+   "seq": 12251,
+   "then": 12252,
+   "ticks": 6
+  },
+  "kneel": {
+   "seq": 12251,
+   "then": 12252
+  }
+ },
+ "60681": {
+  "idle": 808,
+  "walk": 819,
+  "block": 424,
+  "death": 836,
+  "still": 7526,
+  "swing": 422,
+  "stab": 422,
+  "slam": 401,
+  "cast": 711,
+  "invoke": 1979,
+  "shoot": 711,
+  "ram": 2836,
+  "dance": {
+   "seq": 12251,
+   "then": 12252,
+   "ticks": 6
+  },
+  "kneel": {
+   "seq": 12251,
+   "then": 12252
+  }
+ },
+ "60682": {
+  "idle": 808,
+  "walk": 819,
+  "block": 424,
+  "death": 836,
+  "still": 7526,
+  "swing": 422,
+  "stab": 422,
+  "slam": 401,
+  "cast": 711,
+  "invoke": 1979,
+  "shoot": 711,
+  "ram": 2836,
+  "dance": {
+   "seq": 12251,
+   "then": 12252,
+   "ticks": 6
+  },
+  "kneel": {
+   "seq": 12251,
+   "then": 12252
+  }
+ },
+ "60683": {
+  "idle": 808,
+  "walk": 819,
+  "block": 424,
+  "death": 836,
+  "still": 7526,
+  "swing": 422,
+  "stab": 422,
+  "slam": 401,
+  "cast": 711,
+  "invoke": 1979,
+  "shoot": 711,
+  "ram": 2836,
+  "dance": {
+   "seq": 12251,
+   "then": 12252,
+   "ticks": 6
+  },
+  "kneel": {
+   "seq": 12251,
+   "then": 12252
+  }
+ },
+ "60684": {
+  "idle": 808,
+  "walk": 819,
+  "block": 424,
+  "death": 836,
+  "still": 7526,
+  "swing": 422,
+  "stab": 422,
+  "slam": 401,
+  "cast": 711,
+  "invoke": 1979,
+  "shoot": 711,
+  "ram": 2836,
+  "dance": {
+   "seq": 12251,
+   "then": 12252,
+   "ticks": 6
+  },
+  "kneel": {
+   "seq": 12251,
+   "then": 12252
+  }
+ },
+ "60685": {
+  "idle": 808,
+  "walk": 819,
+  "block": 424,
+  "death": 836,
+  "still": 7526,
+  "swing": 422,
+  "stab": 422,
+  "slam": 401,
+  "cast": 711,
+  "invoke": 1979,
+  "shoot": 711,
+  "ram": 2836,
+  "dance": {
+   "seq": 12251,
+   "then": 12252,
+   "ticks": 6
+  },
+  "kneel": {
+   "seq": 12251,
+   "then": 12252
+  }
+ },
+ "60686": {
+  "idle": 808,
+  "walk": 819,
+  "block": 424,
+  "death": 836,
+  "still": 7526,
+  "swing": 422,
+  "stab": 422,
+  "slam": 401,
+  "cast": 711,
+  "invoke": 1979,
+  "shoot": 711,
+  "ram": 2836,
+  "dance": {
+   "seq": 12251,
+   "then": 12252,
+   "ticks": 6
+  },
+  "kneel": {
+   "seq": 12251,
+   "then": 12252
+  }
+ },
+ "60687": {
+  "idle": 808,
+  "walk": 819,
+  "block": 424,
+  "death": 836,
+  "still": 7526,
+  "swing": 422,
+  "stab": 422,
+  "slam": 401,
+  "cast": 711,
+  "invoke": 1979,
+  "shoot": 711,
+  "ram": 2836,
+  "dance": {
+   "seq": 12251,
+   "then": 12252,
+   "ticks": 6
+  },
+  "kneel": {
+   "seq": 12251,
+   "then": 12252
+  }
+ },
+ "60688": {
+  "idle": 808,
+  "walk": 819,
+  "block": 424,
+  "death": 836,
+  "still": 7526,
+  "swing": 422,
+  "stab": 422,
+  "slam": 401,
+  "cast": 711,
+  "invoke": 1979,
+  "shoot": 711,
+  "ram": 2836,
+  "dance": {
+   "seq": 12251,
+   "then": 12252,
+   "ticks": 6
+  },
+  "kneel": {
+   "seq": 12251,
+   "then": 12252
+  }
+ },
+ "60689": {
+  "idle": 808,
+  "walk": 819,
+  "block": 424,
+  "death": 836,
+  "still": 7526,
+  "swing": 422,
+  "stab": 422,
+  "slam": 401,
+  "cast": 711,
+  "invoke": 1979,
+  "shoot": 711,
+  "ram": 2836,
+  "dance": {
+   "seq": 12251,
+   "then": 12252,
+   "ticks": 6
+  },
+  "kneel": {
+   "seq": 12251,
+   "then": 12252
+  }
+ },
+ "60690": {
+  "idle": 808,
+  "walk": 819,
+  "block": 424,
+  "death": 836,
+  "still": 7526,
+  "swing": 422,
+  "stab": 422,
+  "slam": 401,
+  "cast": 711,
+  "invoke": 1979,
+  "shoot": 711,
+  "ram": 2836,
+  "dance": {
+   "seq": 12251,
+   "then": 12252,
+   "ticks": 6
+  },
+  "kneel": {
+   "seq": 12251,
+   "then": 12252
+  }
+ },
+ "60691": {
+  "idle": 808,
+  "walk": 819,
+  "block": 424,
+  "death": 836,
+  "still": 7526,
+  "swing": 422,
+  "stab": 422,
+  "slam": 401,
+  "cast": 711,
+  "invoke": 1979,
+  "shoot": 711,
+  "ram": 2836,
+  "dance": {
+   "seq": 12251,
+   "then": 12252,
+   "ticks": 6
+  },
+  "kneel": {
+   "seq": 12251,
+   "then": 12252
+  }
+ },
+ "60692": {
+  "idle": 808,
+  "walk": 819,
+  "block": 424,
+  "death": 836,
+  "still": 7526,
+  "swing": 422,
+  "stab": 422,
+  "slam": 401,
+  "cast": 711,
+  "invoke": 1979,
+  "shoot": 711,
+  "ram": 2836,
+  "dance": {
+   "seq": 12251,
+   "then": 12252,
+   "ticks": 6
+  },
+  "kneel": {
+   "seq": 12251,
+   "then": 12252
+  }
+ },
+ "60693": {
+  "idle": 808,
+  "walk": 819,
+  "block": 424,
+  "death": 836,
+  "still": 7526,
+  "swing": 422,
+  "stab": 422,
+  "slam": 401,
+  "cast": 711,
+  "invoke": 1979,
+  "shoot": 711,
+  "ram": 2836,
+  "dance": {
+   "seq": 12251,
+   "then": 12252,
+   "ticks": 6
+  },
+  "kneel": {
+   "seq": 12251,
+   "then": 12252
+  }
+ },
+ "60694": {
+  "idle": 808,
+  "walk": 819,
+  "block": 424,
+  "death": 836,
+  "still": 7526,
+  "swing": 422,
+  "stab": 422,
+  "slam": 401,
+  "cast": 711,
+  "invoke": 1979,
+  "shoot": 711,
+  "ram": 2836,
+  "dance": {
+   "seq": 12251,
+   "then": 12252,
+   "ticks": 6
+  },
+  "kneel": {
+   "seq": 12251,
+   "then": 12252
+  }
+ },
+ "60695": {
+  "idle": 808,
+  "walk": 819,
+  "block": 424,
+  "death": 836,
+  "still": 7526,
+  "swing": 422,
+  "stab": 422,
+  "slam": 401,
+  "cast": 711,
+  "invoke": 1979,
+  "shoot": 711,
+  "ram": 2836,
+  "dance": {
+   "seq": 12251,
+   "then": 12252,
+   "ticks": 6
+  },
+  "kneel": {
+   "seq": 12251,
+   "then": 12252
+  }
+ },
+ "60696": {
+  "idle": 808,
+  "walk": 819,
+  "block": 424,
+  "death": 836,
+  "still": 7526,
+  "swing": 422,
+  "stab": 422,
+  "slam": 401,
+  "cast": 711,
+  "invoke": 1979,
+  "shoot": 711,
+  "ram": 2836,
+  "dance": {
+   "seq": 12251,
+   "then": 12252,
+   "ticks": 6
+  },
+  "kneel": {
+   "seq": 12251,
+   "then": 12252
+  }
+ },
+ "60697": {
+  "idle": 808,
+  "walk": 819,
+  "block": 424,
+  "death": 836,
+  "still": 7526,
+  "swing": 422,
+  "stab": 422,
+  "slam": 401,
+  "cast": 711,
+  "invoke": 1979,
+  "shoot": 711,
+  "ram": 2836,
+  "dance": {
+   "seq": 12251,
+   "then": 12252,
+   "ticks": 6
+  },
+  "kneel": {
+   "seq": 12251,
+   "then": 12252
+  }
+ },
+ "60698": {
+  "idle": 808,
+  "walk": 819,
+  "block": 424,
+  "death": 836,
+  "still": 7526,
+  "swing": 422,
+  "stab": 422,
+  "slam": 401,
+  "cast": 711,
+  "invoke": 1979,
+  "shoot": 711,
+  "ram": 2836,
+  "dance": {
+   "seq": 12251,
+   "then": 12252,
+   "ticks": 6
+  },
+  "kneel": {
+   "seq": 12251,
+   "then": 12252
+  }
+ },
+ "60699": {
+  "idle": 808,
+  "walk": 819,
+  "block": 424,
+  "death": 836,
+  "still": 7526,
+  "swing": 422,
+  "stab": 422,
+  "slam": 401,
+  "cast": 711,
+  "invoke": 1979,
+  "shoot": 711,
+  "ram": 2836,
+  "dance": {
+   "seq": 12251,
+   "then": 12252,
+   "ticks": 6
+  },
+  "kneel": {
+   "seq": 12251,
+   "then": 12252
+  }
+ },
+ "60700": {
+  "idle": 808,
+  "walk": 819,
+  "block": 424,
+  "death": 836,
+  "still": 7526,
+  "swing": 422,
+  "stab": 422,
+  "slam": 401,
+  "cast": 711,
+  "invoke": 1979,
+  "shoot": 711,
+  "ram": 2836,
+  "dance": {
+   "seq": 12251,
+   "then": 12252,
+   "ticks": 6
+  },
+  "kneel": {
+   "seq": 12251,
+   "then": 12252
+  }
  }
 }

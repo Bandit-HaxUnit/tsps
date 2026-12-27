@@ -25,6 +25,7 @@ NARRATOR = ("Gacrux", "slow, hushed and warm, a storyteller by a fire, slightly 
 """An area with a narrator of its own; the others share the one above."""
 NARRATORS = {"yulemourne": ("Alnilam", "A deep male storyteller telling an old dark tale by the fire: low chest voice, slow, hushed and warm, slightly ominous, unhurried pauses between sentences")}
 NARRATORS["mascarelle"] = NARRATORS["asterfell"] = NARRATORS["sanctevere"] = NARRATORS["faelwyn"] = NARRATORS["lampholm"] = NARRATORS["yulemourne"]
+NARRATORS["gildedclaw"] = ("Sadaltager", "A suave narrator of a caper film, amused and unhurried, a smile in the voice, smooth light baritone, perfectly dry, small pauses before the joke")
 
 """Who speaks <area>/spoken.json: directions for an invented voice (nobody's recording goes with them), and what is done to it: slower and lower, in a big hall."""
 SPEAKERS = {"yulemourne": ("a gigantic, ancient, weary old man, extremely deep gravelly bass, slow and gentle, almost kind, breath like cold wind, very quiet menace",
@@ -58,7 +59,7 @@ def speaker(name):
 def spoken(): return {n: (t, None, speaker(n)[0]) for n, t in json.load(open(os.path.join(AREA, "spoken.json"))).items()}
 
 def lines(area=None):
-    area = area or AREA_NAME; tour = open(os.path.join(AREA, "..", area, f"Tour.{area.title()}.js")).read()
+    area = area or AREA_NAME; tour = open(os.path.join(AREA, "..", area, f"Tour.{dict(gildedclaw='GildedClaw').get(area, area.title())}.js")).read()
     return {n: (c, *NARRATORS.get(area, NARRATOR)) for n, c in re.findall(r'\{ name: "([a-z]+)",.*?caption: "([^"]+)"', tour)}
 
 def record(text, voice, style, wav):

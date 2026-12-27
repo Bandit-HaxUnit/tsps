@@ -19,6 +19,7 @@ const SHOTS = [
   inside(WORLDS.asterfell.base, { name: "lpstar", ticks: 5, caption: "Asterfell, where a star came down, and still breathes.", stand: [97, 86], from: [91, 84, 540], to: [99, 82, 470], look: [97, 97, 90], level: true }),
   inside(WORLDS.sanctevere.base, { name: "lpring", ticks: 5, caption: "Sanctevere, where everybody is blessed, and watched.", stand: [96, 78], from: [96, 66, 420], to: [96, 78, 660], look: [96, 95, 500], lookTo: [96, 100, 850], level: true }),
   inside(WORLDS.faelwyn.base, { name: "lpelves", ticks: 5, caption: "Faelwyn, a thousand years at war.", stand: [96, 86], from: [96, 72, 520], to: [91, 77, 820], look: [96, 100, 700], lookTo: [96, 102, 950], level: true }),
+  inside(WORLDS.gildedclaw.base, { name: "lpclaw", ticks: 5, caption: "The Gilded Claw, where the drinks are free. Nothing else is.", stand: [96, 66], from: [84, 62, 620], to: [96, 60, 520], look: [96, 84, 330], level: true }),
   inside(S.BASE, { name: "lphome", ticks: 7, caption: "One lamp for each. Choose a gate, and step through.", stand: [32, 26], around: [32, 32], from: [29, 21, 300], to: [35, 21, 400], look: [32, 32, 330], lookTo: [32, 34, 360], level: true }),
 ];
 const tour = createTour({

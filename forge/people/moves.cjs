@@ -11,6 +11,7 @@ const SETS = {
   axe: { ...HUMAN, block: 403, swing: 395, stab: 395, slam: 401 }, anchor: { ...HUMAN, idle: 5869, walk: 5867, block: 5866, swing: 5865, stab: 5865, slam: 5865 }, maul: { ...HUMAN, idle: 813, walk: 1205, block: 420, swing: 1712, stab: 440, slam: 7516, cast: 811 },
   staff2: { ...HUMAN, idle: 813, walk: 1205, block: 420, swing: 440, stab: 428, slam: 7516, cast: 1162, shoot: 7855, ram: 7516 }, bow: { ...HUMAN, swing: 426, stab: 426, shoot: 426 },
   zombie: { ...HUMAN, walk: 12525, swing: 422, stab: 422, slam: 401, cast: 811 }, still: { ...HUMAN, idle: 7526, walk: 819 },
+  ferret: { idle: 5188, walk: 5187, still: 5188, block: 5188, death: 5188 },
   child: { idle: 2331, walk: 12042, still: 2331, block: 2331, death: 2331 },
   // a body of its own: the animations of men tear it apart
   mahjarrat: { idle: 9865, walk: 9866, still: 9865, block: 9865, death: 9872, swing: 9868, stab: 9868, slam: 9870, cast: 9869, invoke: 9870, shoot: 9869, dance: 9870, kneel: 9870, ram: 9870 },

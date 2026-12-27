@@ -5,15 +5,15 @@
  *   node talk.cjs            the list
  *   node talk.cjs --unheard  dialogue text in the sources that is on no list (to look through after adding a scene)
  */
-const fs = require("fs"), path = require("path"), dir = "../../server/plugins/areas", Talk = require(`${dir}/people/Talk.People`), out = {}, up = (s) => s[0].toUpperCase() + s.slice(1);
+const fs = require("fs"), path = require("path"), dir = "../../server/plugins/areas", Talk = require(`${dir}/people/Talk.People`), out = {}, up = (s) => (s === "gildedclaw" ? "GildedClaw" : s[0].toUpperCase() + s.slice(1));
 const need = (area, name) => require(`${dir}/${area}/${name}.${up(area)}`), source = (area, name) => fs.readFileSync(path.join(__dirname, dir, area, `${name}.${up(area)}.js`), "utf8");
-const PREFIX = { harrowfield: "", saltmourn: "", yulemourne: "yf_", mascarelle: "m_", asterfell: "st_", sanctevere: "sv_", faelwyn: "fw_" }, PLAYER = Object.values(Talk.PLAYER);
+const PREFIX = { harrowfield: "", saltmourn: "", yulemourne: "yf_", mascarelle: "m_", asterfell: "st_", sanctevere: "sv_", faelwyn: "fw_", gildedclaw: "gc_" }, PLAYER = Object.values(Talk.PLAYER);
 /** What is done and not said stands between stars or in brackets; a clock is said roughly. */
 const words = (text) => text.replace(/\*[^*]*\*|\([^)]*\)/g, " ").replace(/They have \d+:\d\d left/, "They have a few minutes left").replace(/In \d+:\d\d\./, "In a while.").replace(/\s+/g, " ").trim();
 const { boxes } = require("./boxes.cjs"), told = (text) => Talk.general(text).replace(/\*/g, "").replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
 /** Tables that boxes.cjs can't find from where they are shown. */
 const TABLES = { harrowfield: { Services: ["READING"] }, saltmourn: { Services: ["READING", "GRAVES"] }, yulemourne: { Services: ["READING"] }, mascarelle: { Services: ["READING"] }, asterfell: { Services: ["READING", "DIARY", "LETTER"] },
-  sanctevere: { Services: ["READING", "GALLERY", "ROLL"], Under: ["WORKS"] }, faelwyn: { Services: ["READING", "NOTE"] }, lampholm: {} };
+  sanctevere: { Services: ["READING", "GALLERY", "ROLL"], Under: ["WORKS"] }, faelwyn: { Services: ["READING", "NOTE"] }, gildedclaw: { Services: ["READING", "JOB_LABELS"] }, lampholm: {} };
 const STRING = /"((?:[^"\\]|\\.)*)"/g, strings = (code) => [...code.matchAll(STRING)].map((q) => JSON.parse(`"${q[1]}"`));
 
 /** Message boxes, by the narrator of the area. */
@@ -24,6 +24,8 @@ function narrate(area, more = []) {
 /** A table of a source file as it is, for texts that are put together from it. */
 const tableOf = (area, file, name) => { const code = source(area, file), at = code.search(new RegExp(`\\b${name} = [\\[{]`)); if (at < 0) throw new Error(`${area}/${file}: no ${name}`); let k = code.indexOf("=", at) + 1, deep = 0, quote = false; const from = k; for (; ; k++) { const c = code[k]; if (c === '"' && code[k - 1] !== "\\") quote = !quote; if (quote) continue; if ("[{".includes(c)) deep++; if ("]}".includes(c) && !--deep) break; } return new Function(`return ${code.slice(from, k + 1)}`)(); };
 
+/** What is seen in the fountain. */
+const LOOKS = () => need("gildedclaw", "Services").LOOKS;
 for (const area of Object.keys(PREFIX)) {
   const People = need(area, "People"), { NPC, pages = (l) => [l] } = need(area, "Shared"), prefix = PREFIX[area], { DENY = {}, KEPT = {} } = People;
   const voice = (key) => { const id = NPC[prefix + key] ?? NPC[key], who = Talk.voices.get(id); if (!who) throw new Error(`${area}: ${key} has no voice`); return who; };
@@ -67,6 +69,13 @@ for (const area of Object.keys(PREFIX)) {
     for (const sin of tableOf(area, "Services", "SINS")) say(PLAYER, sin);
   }
   if (area === "faelwyn") more.push(...sure("Boss"));
+  if (area === "gildedclaw") {
+    scene("Story", Object.fromEntries(["pip", "dunstan", "celestine", "fizzwick", "biscuit", "marlow", "vermeil"].map((key) => [key, `gc_${key}`])));
+    const talks = (key, topics) => { for (const [label, lines] of topics) { say(PLAYER, label); them(key, lines ?? []); } };
+    for (const [key, [, topics]] of Object.entries(People.TALK)) for (const [label, lines] of topics) if (!lines) say(PLAYER, label);
+    them("vermeil", People.TUBE[0]); talks("vermeil", People.TUBE[1]); talks("pip", People.PIP); them("pip", [...People.PIP_SAYS, People.KEPT_COIN]); them("teller", People.KIND); crowd(["gc_guest_m", "gc_guest_f"], People.GUEST_LINES); them("vermeil", Object.values(need(area, "Boss").SAY).flat()); for (const [, text] of source(area, "Story").matchAll(/\[BOX, "((?:[^"\\]|\\.)*)"/g)) more.push(JSON.parse(`"${text}"`));
+    more.push("3 bags in 2:41. Your share is 2,970 chips.", "You have 100 chips.", ...Object.values(need(area, "Rules").JOBS).slice(1).map((job) => `Pip turns the menu over. There's another plan on the back: ${job.name.replace(/^The/, "the")}.`), LOOKS(), ...Object.values(need(area, "Boss").SAYS));
+  }
   narrate(area, more);
 
   if (area === "yulemourne") crowd(["yf_carol_f", "yf_carol_m"], strings(source(area, "People").match(/function carol\(.*/)[0]).filter((text) => / /.test(text)));

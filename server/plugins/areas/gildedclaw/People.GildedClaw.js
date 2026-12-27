@@ -1,0 +1,75 @@
+"use strict";
+
+/** Who lives, works and loses on the Strip, and what they say. What helps with a job is only heard by whoever asks. */
+const S = require("./Shared.GildedClaw");
+const R = require("./Rules.GildedClaw");
+const E = require("./Effects.GildedClaw");
+const Purse = require("./Purse.GildedClaw");
+const Story = require("./Story.GildedClaw");
+const Goods = require("./Goods.GildedClaw");
+
+/** key: [name, how far they wander, tile, the tile they look at]. */
+const FOLK = {
+  pip: ["Pip Farrow", 0, [62, 51], [62, 49]], dunstan: ["Big Dunstan", 0, [66, 52], [65, 52]], celestine: ["Celestine", 1, [59, 51], [61, 50]], fizzwick: ["Fizzwick", 1, [66, 47], [64, 48]], biscuit: ["Biscuit", 3, [60, 53], [61, 52]], marlow: ["Lucky Marlow", 0, [63, 47], [62, 48]],
+  noodle: ["Auntie Mei", 0, [58, 46], [58, 48]], noodler: ["Hungry man", 0, [59, 54], [58, 54]], hotel: ["Night porter", 0, [121, 46], [121, 48]], hatter: ["Mr. Brimble", 0, [97, 48], [97, 50]], grocer: ["Shopkeeper", 0, [81, 48], [81, 50]], lamp: ["Lamp-trimmer", 6, [84, 64], [84, 66]],
+  dealer: ["Dealer", 0, [85, 111], [85, 107]], dealer2: ["Dealer", 0, [106, 111], [106, 107]], waiter: ["Waiter", 7, [96, 104], [96, 100]], teller: ["Cashier", 0, [74, 104], [77, 104]], prizes: ["Madam Trinket", 0, [109, 85], [109, 88]], piano: ["Mr. Keys", 0, [83, 115], [83, 117]], cook: ["Head chef", 0, [66, 90], [66, 92]],
+  guard: ["Casino guard", 0, [92, 85], [92, 82]], guard2: ["Casino guard", 5, [88, 100], [88, 98]], captain: ["Captain Harker", 0, [99, 85], [99, 82]],
+};
+const GUESTS = [["guest0", 3, [82, 66]], ["guest1", 2, [86, 103]], ["guest2", 3, [108, 65]], ["guest3", 2, [104, 97]], ["guest4", 1, [99, 114]], ["guest5", 4, [120, 62]], ["guest2", 1, [80, 88]], ["guest0", 2, [108, 115]], ["guest5", 1, [112, 53]]];
+/** key: [what they say first, [question, answer, what is found out]]. */
+const TALK = {
+  dunstan: [["Hello. Sorry, was I in the way? I'm usually in the way."], [["What do you do on a job?", ["I carry things. And if there's a door, I stand against it, and then it's a wall."]], ["Can you be quiet?", ["No. I've had lessons."]]]],
+  celestine: [["You may approach. I don't sign napkins before midnight."], [["What do you do on a job?", ["I sing, darling, and everybody looks at me, and nobody looks at you. You'll find it restful."]], ["What if they don't like it?", ["Then they look at me for longer."]]]],
+  fizzwick: [["Is something on fire? It's all right if it is."], [["What do you do on a job?", ["I open things! Not the way they'd like! And I've got smoke. Do you want to see the smoke? No? Later, then."]], ["Is it safe?", ["For whom?"]]]],
+  biscuit: [["Eep."], [["What do you do on a job?", ["Eep! Eep eep. Eep."]], ["Who's a good ferret?", ["Eep."]]]],
+  marlow: [["Evening. Pick a card. It's the four of crowns. It's always the four of crowns."], [["What do you do on a job?", ["I read numbers off door locks, and I talk to guards about their mothers. Keep me off the gaming floor, though. They've got a picture of me by the cashier."]], ["What's the best bet in there?", ["Twenty-One, if you can count. The teeth if you can't, because then at least it's over quickly."]]]],
+  noodle: [["Noodles? No? Nobody ever wants noodles. They want a table by the window and no questions."], [["How's business?", ["Terrible. He gives his away for nothing, over there. How do I compete with nothing? Mine only taste like nothing."]], ["Do you mind them planning in here?", ["Planning what? I only see six people who never order. I've told them: one bowl each, or I start listening."]]]],
+  noodler: [["I had a house, once. Lovely house. It had a red door. I put it on black."], [["Do you still play?", ["Oh, no. No, no. I only go in for the bread."]]]],
+  hotel: [["Welcome to the Claw Hotel. Your room is ready. It has always been ready. Nobody goes to bed here."], [["May I leave something with you?", ["The desks are the bank, if you'd like to put anything away. I would, before you go across the road. Everybody says so afterwards."]]]],
+  hatter: [["A hat! You need a hat. No, don't tell me what for. That's a tall hat, or a flat one?"], [["Do you sell hats?", ["I used to. Now I make them for his prize counter. You pay him in chips, and he pays me in chips. I've eleven thousand chips and no bread."]]]],
+  grocer: [["Open all night. It's always night, so that was easily decided."], [["Why's it always night?", ["He had the clocks taken out, the first week. Then somebody noticed it hadn't got light. Nobody's complained. It's flattering."]]]],
+  lamp: [["Forty-one lamps, and every one of them's lying in the road as well. I only get paid for the ones that stand up."], [["Seen anything odd lately?", ["The lamps in the casino flicker, some nights. And the guards change over in a temper. That's all I know, and I've told everybody."]]]],
+  dealer: [["Place your bets. Or don't. I'm paid the same."], [["May I just watch?", ["Watch all you like. ...You've noticed the staff door, haven't you? Everybody watches our fingers when we type the number in. I do wish they'd put it somewhere else."], "code"], ["Is the wheel fair?", ["Perfectly. There are thirty-six numbers and a dragon. The dragon's the bit that isn't."]]]],
+  dealer2: [["House rules: be polite, be lucky, or be quick."], [["What's behind the velvet door?", ["The high rollers. You have to lose more than a cottage to be let in. There's a strongbox at the back with everybody's cottages in it."]]]],
+  waiter: [["A drink? It's free. They're all free. That's how it works."], [["How can it be free?", ["You're the third person who's asked, and the other two are in the fountain."]]]],
+  teller: [["Welcome to the Gilded Claw. We don't use coins in here, only chips. You can't take those home, but then nobody has ever needed to."], [["May I have some chips?", null, "chips"], ["When's your birthday?", ["The nineteenth of... why? The last one who asked me that knew the combination of the safe by the end of the evening. It's not a birthday. It's a whole number of birthdays."], "combination"]]],
+  prizes: [["Everything on the shelves for chips. Nothing on the shelves for coins. It's nothing personal."], [["Show me the prizes.", null, "shop"], ["Do people ever win enough?", ["There's a cloak on the top shelf. I dust it on Tuesdays."]]]],
+  piano: [["Any requests? I know four songs. You've heard three."], [["Let me get you a drink.", ["That's kind. It's free, but it's kind. ...I hear everything from here, you know. Nobody minds what they say in front of a piano. Something's different tonight, I'll tell you that."], "surprise"], ["Do you ever stop?", ["I stopped once. Everybody noticed what time it was."]]]],
+  cook: [["Out of my kitchen! Unless you're the new one. Are you the new one? You're all the new one."], [["I'm the new one.", ["Then don't stand about! Noodles for the staff at the back door, and if the captain asks, there was never any more duck."]]]],
+  guard: [["Evening. In you go. Everybody's welcome in."], [["And out?", ["Out's through there as well. Or through the fountain. That's quicker, but it's up to him."]]]],
+  guard2: [["Move along. Or play. Playing's fine."], [["Busy night?", ["It's all walking. Up the corridor, down the corridor. If you put your ear to one of those doors you'd hear nothing but feet."]]]],
+  captain: [["Nothing has ever been stolen from the Gilded Claw. We've only been open five weeks, but it's still true."], [["Have you met Lucky Marlow?", ["That face! It's on the wall by the cashier, on the kitchen door, and in my dreams. If you see him, don't play cards with him, and tell me."]]]],
+};
+const GUEST = { guest0: "Gambler", guest1: "Gambler", guest2: "High roller", guest3: "High roller", guest4: "Tourist", guest5: "Tourist" };
+const GUEST_LINES = ["One more. Then home. One more.", "I'm up! I'm down on the week, but I'm up on the minute.", "He waved at me. From the balcony. I've lost my boat, but he waved at me.", "The trick's to stop while you're ahead. I've never been ahead, so I've never had to.", "Don't touch that one, it's due.", "It's so beautiful when they take it away."];
+const TUBE = [["Good evening! You have reached the private ear of Mr. Vermeil. How are you losing?"], [["You've a lovely place.", ["I have, haven't I? Do you know that I used to burn villages? Dreadful hours. And then I noticed that if the drinks are free, they bring it to you. In their own bags!"]], ["Tell me about yourself.", ["At last! I'm four hundred and eleven, I sing bass, and I designed the vault door myself. Three wheels: my height, my weight and my age, all rounded down. ...I shouldn't have said that. What a charming voice you have."], "wheels"], ["Would you sell Pip's coin?", ["Miss Farrow's? No, no. I've grown fond of it. I've eleven tons of the other kind; do have some of that. It's on the red tables."]]]];
+
+const everyone = [], NAMES = new Map(Object.entries(FOLK).map(([k, [name]]) => [k, name]));
+const keyOf = (id) => Object.keys(S.NPC).find((k) => S.NPC[k] === id)?.replace("gc_", "") ?? null, bye = "Goodbye.";
+/** Something has been found out about tonight. */
+function learn(player, clue) { const s = Purse.of(player); if (s.clues.includes(clue)) return false; s.clues = [...s.clues, clue]; Purse.save(player, s); player.sendMessage(`<col=1f6b3a>You've found something out: ${R.CLUES[clue].name.toLowerCase()}. It's on the plan, under "The house".</col>`); return true; }
+function ask(player, them, topics) { S.choose(player, them.name, ...topics.map(([label, lines, gives]) => [label, () => { if (gives === "shop") return doors.shop?.(player); const said = lines ?? [gift(player)]; S.say(player, [["player", label], ...said.map((t) => [them, t])], () => { if (R.CLUES[gives]) learn(player, gives); ask(player, them, topics); }); }]), [bye, () => player.getPacketSender().sendInterfaceRemoval()]); }
+const doors = {};
+const KIND = ["Here you are, with the compliments of the house. When they're gone, come back, and we'll be just as generous.", "You've got some left. Do come back when you haven't. We're very good with people who haven't."];
+const gift = (player) => (Purse.lend(player) ? KIND[0] : KIND[1]);
+function talk({ player, npcId, npc }) {
+  const id = npcId ?? npc?.getId(), key = keyOf(id); if (!key || !S.isHere(player)) return false; npc?.setPositionToFace?.(player.getLocation()); const them = { id, name: NAMES.get(key) ?? GUEST[key] ?? "Guest" };
+  if (/^guest/.test(key)) { S.say(player, [[them, S.pick(GUEST_LINES)]]); return true; } if (key === "pip") return pip(player, them); const [greets, topics] = TALK[key] ?? [["..."], []]; if (key === "biscuit") E.act(npc, 5188); S.say(player, [[them, S.pick(greets)]], topics.length ? () => ask(player, them, topics) : null); return true;
+}
+const PIP = [["What are the jobs?", ["Three of them. The cashier's safe, to see if we can. Then the high rollers' room. Then the vault, with him on top of it. One at a time. I'm not doing the vault first."]], ["How do we find things out?", ["Be a guest! Play something. Watch the dealer's fingers, buy the pianist a drink, listen at a door. Ask the cashier something personal. And he'll tell anybody about himself, if you use the tube."]], ["What if we're caught?", ["Then you go in the fountain. They let you keep whatever's yours. They're very polite about it. It's freezing."]]];
+const KEPT_COIN = "Have you still got it? Dad's coin?";
+const PIP_SAYS = ["You came back! Good. I've sharpened the pencil.", "Ready? I'm not. But I never am, so don't wait for that."];
+function pip(player, them) { const s = Purse.of(player); if (!s.met) { Story.meet(player); return true; } if (s.coin) { S.say(player, [[them, KEPT_COIN]], () => Story.decide(player)); return true; } if (s.ending === "vermeil") { Story.play(player, "sunday", () => ask(player, them, PIP)); return true; } S.say(player, [[them, S.pick(PIP_SAYS)]], () => ask(player, them, PIP)); return true; }
+/** The tube by the stage. */
+function tube(player) { const him = { id: S.NPC.gc_vermeil, name: "Mr. Vermeil" }; if (Purse.of(player).coin) return S.choose(player, "The speaking tube", ["I've brought your coin back.", () => Story.returns(player)], ["Say good evening", () => S.say(player, [[him, TUBE[0][0]]], () => ask(player, him, TUBE[1]))]); S.say(player, [[him, TUBE[0][0]]], () => ask(player, him, TUBE[1])); }
+
+const place = ([x, y]) => ({ x: S.BASE.x + x, y: S.BASE.y + y, z: 0 });
+function add(key, wander, tile, look) { const npc = S.api().spawnNpc({ id: S.NPC[`gc_${key}`], ...place(tile), wanderRadius: wander }); if (!npc) return; if (look && !wander) npc.setPositionToFace(S.at(...look)); everyone.push({ key, npc, tile, look, wander }); return npc; }
+function spawn() { for (const [key, [, wander, tile, look]] of Object.entries(FOLK)) add(key, wander, tile, look); for (const [key, wander, tile] of GUESTS) add(key, wander, tile); add("vermeil", 0, [94, 129], [96, 110]); }
+const CRIES = { waiter: ["Free drinks! Free drinks!", "Careful, madam, that's a table."], dealer: ["Red, seven.", "Black, twenty-two.", "The dragon! ...No, my mistake."], dealer2: ["Cards!", "The house has nineteen."], vermeil: ["Good evening! Lose generously!", "Is everybody comfortable? You look expensive!", "Who's winning? ...Really? How brave!"], lamp: ["Forty-one..."], noodle: ["Noodles! They're hot. That's all I'll say."], piano: ["*plays the second song again*"], biscuit: ["Eep!"], celestine: ["La la LA!"], fizzwick: ["Nobody move. ...It's fine."], grocer: ["Open all night!"] };
+let clock = 0;
+function tick() { clock++; if (clock % 8) return; const e = S.pick(everyone); if (!e) return; const cry = /^guest/.test(e.key) ? S.pick(GUEST_LINES) : S.pick(CRIES[e.key] ?? [""]); if (cry && !cry.startsWith("*")) { e.npc.forceChat(cry); if (e.key === "vermeil") E.act(e.npc, "bow"); } if (e.look && !e.wander) e.npc.setPositionToFace(S.at(...e.look)); }
+const MORE = { teller: { Chips: (p) => doors.chips?.(p), Bank: (p) => doors.bank?.(p) }, hotel: { Bank: (p) => doors.bank?.(p) }, prizes: { Trade: (p) => doors.shop?.(p) }, noodle: { Trade: (p) => doors.trade?.(p, "noodle") }, hatter: { Trade: (p) => doors.trade?.(p, "hatter") }, grocer: { Trade: (p) => doors.trade?.(p, "grocer") } };
+const more = (key) => Object.fromEntries(Object.entries(MORE[key] ?? {}).map(([op, run]) => [op, ({ player, npcId, npc }) => { if (keyOf(npcId ?? npc?.getId()) !== key || !S.isHere(player)) return false; run(player); return true; }]));
+function register(api) { for (const name of new Set([...NAMES.values(), ...Object.values(GUEST)])) api.onNpcInteraction(name, { "Talk-to": talk, ...more([...NAMES].find(([, n]) => n === name)?.[0]), ...(name === "Biscuit" ? { Pet: ({ player, npcId, npc }) => { if ((npcId ?? npc?.getId()) !== S.NPC.gc_biscuit) return false; E.act(player, 827); npc?.forceChat?.("Eep!"); player.sendMessage("Biscuit allows it."); return true; } } : {}) }); }
+module.exports = { FOLK, GUESTS, TALK, TUBE, PIP, PIP_SAYS, KEPT_COIN, KIND, GUEST_LINES, CRIES, everyone, learn, talk, tube, spawn, tick, register, doors, ask, keyOf };

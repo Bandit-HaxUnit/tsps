@@ -17,7 +17,7 @@ function person(at = [3222, 3218]) {
 const ticks = (n, unit = S) => { for (let k = 0; k < n; k++) unit.tick(); };
 
 test("every gate of the island leads to its area, and the area's own gate leads back to it", () => {
-  Gates.stand(); assert.equal(placed.length, 7);
+  Gates.stand(); assert.equal(placed.length, 8);
   for (const [key, { base, back }] of Object.entries(Gates.WORLDS)) {
     const p = person(); Gates.enter(key)({ player: p }); ticks(3); assert.deepEqual(tile(p.at), [base.x + back[0] + 1, base.y + back[1] - 1], key); assert.equal(p.held, false);
     assert.ok(placed.some((o) => o.id === S.LOC[`back_${key}`] && o.l.x === base.x + back[0])); Gates.home(key)({ player: p }); ticks(3); assert.deepEqual(tile(p.at), tile(S.at(...S.PLACE.gates[key].front)), key);
@@ -50,7 +50,7 @@ test("the dead arrive here unless their place has a rule of its own, and none of
   start = false; try { const r = person(), e = { player: r, handled: false }, t = {}; Arrive.respawn(e); Arrive.teleport(t); Arrive.login({ player: r, isNewAccount: true }); assert.ok(!e.handled && !t.destination && !S.isHere(r)); } finally { start = true; }
 });
 test("the film shows every area, each inside its own land, with a voice for every line", () => {
-  const lines = require("../plugins/areas/lampholm/voice/lines.json"); assert.equal(Tour.SHOTS.length, 9);
+  const lines = require("../plugins/areas/lampholm/voice/lines.json"); assert.equal(Tour.SHOTS.length, 10);
   for (const shot of Tour.SHOTS) { assert.ok(lines[shot.name] > 1, shot.name); assert.ok(fs.existsSync(path.join(__dirname, D, "voice", `${shot.name}.mp3`))); }
   for (const { base } of Object.values(Gates.WORLDS)) assert.ok(Tour.SHOTS.some(({ stand: [x, y] }) => x >= base.x && x < base.x + 192 && y >= base.y && y < base.y + 192));
 });
@@ -67,4 +67,8 @@ test("a page is spoken once in the right voice, a new page takes over, and walki
   Talk.say(p, [["player", "Goodbye."], [{ id: 1, name: "x" }, "There."]], () => after++); chain[0].send(p); chain[0].send(p); assert.deepEqual(heard, [Talk.nameOf("lf", "Goodbye.")]); chain[1].send(p); assert.equal(heard.at(-1), Talk.nameOf("lk", "There."));
   Talk.tick(); assert.equal(heard.length, 2); active = false; Talk.tick(); Talk.tick(); assert.deepEqual(heard.slice(2), ["stop"]);
   active = true; chain[0].send(p); chain[2].send(p); assert.equal(heard.at(-1), "stop"); assert.equal(after, 1); male = true; Talk.pick(p, "Goodbye."); active = false; Talk.tick(); assert.equal(heard.at(-1), Talk.nameOf("lm", "Goodbye."));
+});
+test("every gate that stands there is listened to, by the name it has in the game", { skip: !require("node:fs").existsSync(require("node:path").join(__dirname, "../../forge/lampholm/out/pieces.json")) && "not built" }, () => {
+  const pieces = require("../../forge/lampholm/out/pieces.json"), known = new Set(Gates.LABELS.map(([label, option]) => `${label}/${option}`));
+  for (const key of Object.keys(Gates.WORLDS)) for (const end of ["gate", "back"]) { const piece = pieces.find((p) => p.name === `${end}_${key}`); assert.ok(piece, `${end}_${key}`); for (const option of piece.actions.filter(Boolean)) assert.ok(known.has(`${piece.label}/${option}`), `nobody listens to ${piece.label}, ${option}`); }
 });

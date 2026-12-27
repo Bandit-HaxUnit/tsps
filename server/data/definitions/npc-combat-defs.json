@@ -12079,6 +12079,18 @@
         "block": 51630,
         "death": 51631
       }
+    },
+    "60702": {
+      "name": "Mr. Vermeil",
+      "maxHit": 35,
+      "attackSpeed": 6,
+      "attackType": "slash",
+      "deathTicks": 3,
+      "anims": {
+        "attack": 51669,
+        "block": 51662,
+        "death": 51663
+      }
     }
   },
   "refs": {

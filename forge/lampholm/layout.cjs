@@ -6,7 +6,7 @@ const BASE = { x: 12 * 64, y: 76 * 64 }, N = 64, C = 32, R = 14.7, WALK = 13.6, 
 const WHITE = 400, MARBLE = 253, GRAVEL = 145;
 const listed = path.join(__dirname, "out/pieces.json"), PIECES = Object.fromEntries((fs.existsSync(listed) ? JSON.parse(fs.readFileSync(listed)) : []).map((p) => [p.name, p]));
 /** Where every gate stands, as a bearing from the first lamp (0 north, 90 east): the way in is from the south. gates.py turns them the same way. */
-const RING = { harrowfield: 216, saltmourn: 252, yulemourne: 288, mascarelle: 324, sundered: 0, asterfell: 36, sanctevere: 72, faelwyn: 108, unlit: 144 }, OUT = 12;
+const RING = { harrowfield: 216, saltmourn: 252, yulemourne: 288, mascarelle: 324, sundered: 0, asterfell: 36, sanctevere: 72, faelwyn: 108, gildedclaw: 144 }, OUT = 12;
 const polar = (bearing, d) => [Math.round(C + d * Math.sin(bearing * Math.PI / 180)), Math.round(C + d * Math.cos(bearing * Math.PI / 180))];
 const map = createMap({ N, BASE, PIECES, seed: 5, land: () => FLOOR }), { i, overlay, under, flags, used } = map, put = (name, x, y, r = 0, o) => PIECES[name] && map.put(name, x, y, r, o);
 const from = (x, y) => Math.hypot(x - C, y - C);

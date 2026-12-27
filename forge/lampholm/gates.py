@@ -118,19 +118,20 @@ def sundered():
         c.hull([(s * x, y, z) for x, y, z in ((1.0, -.42, -.2), (1.74, -.38, -.2), (1.0, .42, -.2), (1.74, .38, -.2), (1.10, -.30, .62), (1.62, -.26, .50), (1.12, .3, .6), (1.6, .26, .52))], lambda n, p: tone(BLK, round(10 * n.z) + 3)); [c.tube([((s * (1.58 + .02 * k), -.40 + .05 * j, .52 - .06 * j), .02), ((s * (1.62 + .02 * k), -.48, .1), .02)], 4, IRONM) for k in range(2) for j in range(2)]
         for k in range(5): x = s * r.uniform(1.0, 1.8); y = r.uniform(-1.0, .5); c.tube([((x, y, 0), .07), ((x + r.uniform(-.1, .1), y, r.uniform(.25, .6)), 0)], 4, VIO if k % 2 else CRACK, face=2)
     c.tube([((-1.6, -.1, .4), .04), ((-1.9, -.2, 1.5), .035), ((-1.8, -.3, 2.2), .03), ((-1.55, -.36, 2.3), .025)], 5, IRONL); lamp(c, -1.55, -.36, 2.0, (0, 7, 50), .95, .3); return c
-@gate("unlit", "Unfinished gate", "One post, some good stone, and a lamp with a clean new wick. It leads nowhere. It doesn't look as if anybody is worried about that.", "Look-at")
-def unlit():
-    c = rigged(9); r = c.rng; ST, ST2 = (40, 1, 56), (40, 1, 46); step(c, ST2, ST)
-    for s, n in ((-1, 7), (1, 3)):
-        for k in range(n): w = .30 + r.uniform(-.015, .015); box(c, (s * 1.18 - w, -.28, .08 + .40 * k), (s * 1.18 + w, .28, .08 + .40 * k + .385), tone(ST, r.uniform(-7, 5)), rough=.012, turn=r.uniform(-2, 2))
-    c.hull([(-1.18 + dx, y, z) for dx, y, z in ((-.30, -.28, 2.90), (.30, -.28, 2.90), (-.30, .28, 2.90), (.30, .28, 2.90), (-.1, -.26, 3.26), (.66, -.26, 3.30), (-.1, .26, 3.26), (.66, .26, 3.30), (.70, -.26, 3.08), (.70, .26, 3.08))], tone(ST, 3))
-    box(c, (.25, -1.02, .02), (.85, -.50, .40), tone(ST, -3), turn=24, rough=.012); box(c, (-.45, -.98, .02), (.10, -.52, .36), tone(ST, 4), turn=-12, rough=.012); box(c, (.36, -.94, .40), (.84, -.52, .74), tone(ST, -6), turn=52, rough=.012)
-    for x in (.62, 1.72): beam(c, (x, .52, 0), (x, .50, 2.7), .08, W((6, 3, 34)))
-    [beam(c, (.50, .50, z), (1.84, .50, z), .07, W((6, 3, 40))) for z in (1.15, 2.4)]; box(c, (.52, .10, 1.36), (1.84, .62, 1.42), W((6, 3, 44))); beam(c, (.62, .5, .2), (1.72, .5, 1.1), .05, W((6, 3, 34)))
-    c.tube([((.98, -.56, .78), .05), ((.98, -.56, .92), .05)], 6, (42, 1, 40)); beam(c, (.98, -.56, .85), (.70, -.72, .82), .04, W((6, 3, 40))); lathe(c, None, (-.80, -.72, 0), [(.14, 0), (.17, .26), (.155, .26), (.13, .1), (0, .1)], 9, W((6, 3, 36))); c.ball((-.80, -.72, .16), .12, (9, 0, 84), 1, (1, 1, .5))
-    c.tube([((-.60, -.16, 3.12), .03), ((-.42, -.30, 3.12), .025)], 5, IRONL); lamp(c, -.42, -.30, 2.78, s=1.05, hang=.35, lit=False); return c
-RING = {"harrowfield": 216, "saltmourn": 252, "yulemourne": 288, "mascarelle": 324, "sundered": 0, "asterfell": 36, "sanctevere": 72, "faelwyn": 108, "unlit": 144}
-WORLD = dict(harrowfield="Harrowfield", saltmourn="Saltmourn", yulemourne="Yulemourne", mascarelle="Mascarelle", asterfell="Asterfell", sanctevere="Sanctevere", faelwyn="Faelwyn")
+@gate("gildedclaw", "Gilded gate", "Red velvet, gold leaf and forty bulbs. There's a very long claw across the top, and it is beckoning.")
+def gildedclaw():
+    c = rigged(9); r = c.rng; GOLD, GOLD2, RED, REDD, COAL, BULB, CREAM = (7, 6, 58), (7, 6, 42), (0, 7, 34), (0, 7, 20), (0, 1, 12), (9, 5, 118), (9, 1, 104); step(c, COAL, RED); veil(c, arch(.98, 1.9, 2.75), [(2, 6, 30), (5, 6, 56), (9, 5, 100)])
+    for s in (-1, 1):
+        box(c, (s * 1.24 - .30, -.30, 0), (s * 1.24 + .30, .30, .34), COAL); box(c, (s * 1.24 - .22, -.22, .34), (s * 1.24 + .22, .22, 2.72), W(RED)); [box(c, (s * 1.24 + e * .20 - .035, -.25, .34), (s * 1.24 + e * .20 + .035, -.17, 2.72), GOLD) for e in (-1, 1)]; box(c, (s * 1.24 - .29, -.29, 2.66), (s * 1.24 + .29, .29, 2.86), W(GOLD)); [c.ball((s * 1.24, -.25, .55 + .235 * k), .062, BULB, 1) for k in range(9)]
+        for k in range(4): u = s * (1.0 - .13 * k); c.hull([(u - .09, -.17, 2.74), (u + .09, -.17, 2.74), (s * 1.0 - .06, -.24 - .05 * (k % 2), 1.30 + .10 * k), (s * 1.0 + .06, -.18, 1.30 + .10 * k), (u + s * .05, -.30, 2.05)], (RED, REDD)[k % 2])
+        c.tube([((s * 1.0, -.22, 1.30), .10), ((s * 1.0, -.22, 1.40), .10)], 7, GOLD); c.hull([(s * 1.0 - .10, -.24, .62), (s * 1.0 + .10, -.24, .62), (s * 1.0, -.18, 1.32), (s * 1.0, -.32, .70)], REDD)
+        c.tube([((s * 1.52, -.72, .04), .17), ((s * 1.52, -.72, .10), .17), ((s * 1.52, -.72, .12), .035), ((s * 1.52, -.72, .86), .035)], 8, GOLD); c.ball((s * 1.52, -.72, .92), .085, GOLD, 1); c.tube([((s * 1.52, -.72, .84), .04), ((s * 1.40, -.55, .64), .045), ((s * 1.28, -.32, .84), .04)], 6, RED, flat=False)
+    board = [(-1.62, 2.86), (1.62, 2.86), (1.62, 3.22), (.95, 3.50), (.55, 3.98), (-.55, 3.98), (-.95, 3.50), (-1.62, 3.22)]; c.hull([(x, y, z) for x, z in board for y in (-.16, .16)], W(COAL)); c.hull([(x * .93, y, 3.38 + (z - 3.38) * .84) for x, z in board for y in (-.21, .10)], W(RED))
+    for (x0, z0), (x1, z1) in zip(board, board[1:] + board[:1]): n = max(1, round(math.hypot(x1 - x0, z1 - z0) / .24)); [c.ball((x0 + (x1 - x0) * k / n, -.20, z0 + (z1 - z0) * k / n), .062, BULB if k % 2 else GOLD, 1) for k in range(n)]
+    [c.tube([((-.44 + .34 * k, -.25, 3.80 - .06 * k), .075), ((-.40 + .36 * k, -.31, 3.46 - .05 * k), .085), ((-.24 + .36 * k, -.29, 3.16 - .04 * k), .045), ((-.10 + .37 * k, -.27, 2.98 - .02 * k), 0)], 6, W(GOLD)) for k in range(3)]
+    [c.tube([((-.94 + .11 * (k % 3) + .04 * (k // 3), -.62, .06 + .045 * (k // 3)), .085), ((-.94 + .11 * (k % 3) + .04 * (k // 3), -.62, .10 + .045 * (k // 3)), .085)], 8, [RED, GOLD, CREAM][k % 3]) for k in range(9)]; c.tube([((1.24, -.1, 2.5), .035), ((1.66, -.1, 2.62), .03)], 5, IRONL); lamp(c, 1.66, -.1, 2.44, s=.95, hang=.2); return c
+RING = {"harrowfield": 216, "saltmourn": 252, "yulemourne": 288, "mascarelle": 324, "sundered": 0, "asterfell": 36, "sanctevere": 72, "faelwyn": 108, "gildedclaw": 144}
+WORLD = dict(harrowfield="Harrowfield", saltmourn="Saltmourn", yulemourne="Yulemourne", mascarelle="Mascarelle", asterfell="Asterfell", sanctevere="Sanctevere", faelwyn="Faelwyn", gildedclaw="The Gilded Claw")
 for k_, g_ in GATES.items():
-    piece(f"gate_{k_}", size=(3, 3), clip=1, label=g_["name"], examine=g_["examine"], actions=[g_["option"]], light=(30, 20), anim=None if k_ == "unlit" else "lampholm_gate")(lambda g=g_, a=RING[k_]: turned_(g["make"](), a))
+    piece(f"gate_{k_}", size=(3, 3), clip=1, label=g_["name"], examine=g_["examine"], actions=[g_["option"]], light=(30, 20), anim="lampholm_gate")(lambda g=g_, a=RING[k_]: turned_(g["make"](), a))
     if k_ in WORLD: piece(f"back_{k_}", size=(3, 1), clip=1, label="Lampholm gate", examine="It is the same gate, from the other side. There is a light in it.", actions=["Enter"], light=(30, 20), anim="lampholm_gate")(g_["make"])
