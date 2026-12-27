@@ -28,6 +28,7 @@ const BOOST_LEFT = 3;
 const SPARED_CURE = "Sanfew serum";
 const ANTIFIRE_MARGIN = 10;
 const RESTORE_AT_RATIO = 0.3;
+const SPENT_RATIO = 0.12;
 /** It goes for more ammunition with less than this much of what it set out with. */
 const AMMO_LEFT_RATIO = 0.2;
 /** Eats at the bank below this share of its hitpoints: food of the bank's, so the trip starts with all of its own. */
@@ -86,6 +87,16 @@ function restoreLevels(sdk, style) {
   const { read } = sdk.client;
   const skill = BOOSTS[style]?.skill;
   return !!skill && read.level(self(sdk), skill) <= read.maxLevel(self(sdk), skill) - DRAINED_LEVELS && drink(sdk, REVIVES);
+}
+
+/**
+ * A tick's food and potion of a fight that never lets up: a brew while it is `hurt`, food beside it once `dire`, or what the levels and the prayer
+ * need. With no prayer left to protect it a brew heals less than the next blow takes, so that goes first.
+ */
+function sustain(sdk, style, hurt, dire) {
+  if (dire) eat(sdk);
+  const drank = restorePrayer(sdk, SPENT_RATIO) || (hurt && brew(sdk)) || restoreLevels(sdk, style) || restorePrayer(sdk);
+  if (!drank) boost(sdk, style);
 }
 
 /** Has its run on while there is energy for it, and drinks for more once that is below `tired`; true when it drank. */
@@ -291,4 +302,4 @@ async function restock(sdk, list, ammo = []) {
   return short;
 }
 
-module.exports = { brew, restoreLevels, readySpell, runesOut, keepRunning, foodCount, eat, curePoison, antifire, wearAgain, dressFor, pickStyle, dropVial, restorePrayer, boost, packed, wornAmmo, ammoLow, restock, bankName };
+module.exports = { sustain, brew, restoreLevels, readySpell, runesOut, keepRunning, foodCount, eat, curePoison, antifire, wearAgain, dressFor, pickStyle, dropVial, restorePrayer, boost, packed, wornAmmo, ammoLow, restock, bankName };
