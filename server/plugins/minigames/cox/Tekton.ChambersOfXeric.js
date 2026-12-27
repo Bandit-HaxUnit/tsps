@@ -533,4 +533,4 @@ module.exports = function registerCoxTekton(api) {
   api.onCustomEvent("combat-special:missed-drain", missedDrain);
 };
 
-Object.assign(module.exports, { TektonRoom, anvilHeal, SWINGS, guaranteeFirstSpecial, landGuaranteedSpecial, missedDrain });
+Object.assign(module.exports, { TektonRoom, anvilHeal, SWINGS, guaranteeFirstSpecial, landGuaranteedSpecial, missedDrain, FORM, OBJECT, SPARK, SAFE_TILES, ANVIL_TILES });

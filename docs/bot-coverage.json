@@ -1948,7 +1948,7 @@
       "covers": [
         "Raids/Chambers of Xeric"
       ],
-      "status": "todo"
+      "status": "doing"
     },
     {
       "id": "theatre-of-blood",
@@ -1975,7 +1975,19 @@
         "Raids/Tombs of Amascut"
       ],
       "status": "doing",
-      "notes": "Entry level (a party without invocations, raid level 0) with a team of five is the default. The lobby, Nexus, the Path of Crondis and the four path bosses play; the other three puzzles and the Wardens are to do."
+      "notes": "Entry level, a team of five. Ten seeds of the whole raid passed the bar of eight.",
+      "plans": [
+        "server/plugins/bots/plans/tombs-of-amascut-team.json",
+        "server/plugins/bots/plans/default/default-boss_fighter.json"
+      ],
+      "tests": [
+        "server/tests/boss-fighter-bosses.test.cjs",
+        "server/tests/boss-fighter-tombs.test.cjs"
+      ],
+      "live": {
+        "date": "2026-12-27",
+        "result": "tombs-of-amascut-team on the worktree server: four of the five bots logged the whole raid (every path, both wardens, Kill 1) and the team went into a second. The script of the fifth failed once on the way and was started again; its error and its log were lost, so its first raid is not confirmed. Second raid being watched for the cause."
+      }
     },
     {
       "id": "the-fractured-archive",
