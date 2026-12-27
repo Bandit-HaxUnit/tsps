@@ -858,4 +858,4 @@ function rest(ctx) {
   return Prayers.allOff(ctx.sdk, ctx.state);
 }
 
-module.exports = { walkTowards, pickTeleport, struggle, STYLE_TICKS, placed, LOOT_LANDS_TICKS, loot, DONE, pray, clickDue, clickExit, TAKEN, CANNOT_HURT, NOT_ITS_TASK, KILLED, turn, lairOf, rest, inLair, beaten, newVisit, attackDue, reasonToLeave, wantsLoot, look, nextOfSquad };
+module.exports = { mapTile, walkTowards, pickTeleport, struggle, STYLE_TICKS, placed, LOOT_LANDS_TICKS, loot, DONE, pray, clickDue, clickExit, TAKEN, CANNOT_HURT, NOT_ITS_TASK, KILLED, turn, lairOf, rest, inLair, beaten, newVisit, attackDue, reasonToLeave, wantsLoot, look, nextOfSquad };

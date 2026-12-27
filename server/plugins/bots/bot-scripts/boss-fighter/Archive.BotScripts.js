@@ -1,0 +1,91 @@
+"use strict";
+
+// The Fractured Archive (`boss.archive`): a party made at the Grouping Board, the Archive Guardian, a boss behind a door of each section of
+// the Nexus, Ocellus and the chest in his vault (archive/). Whoever dies watches until the others have won the room.
+
+const Party = require("./raid/Party.BotScripts");
+const Stage = require("./raid/Stage.BotScripts");
+const Supplies = require("./Supplies.BotScripts");
+
+const ROOMS = Object.freeze({
+  guardian: require("./archive/Guardian.BotScripts"), ezekiel: require("./archive/Ezekiel.BotScripts"),
+  dreadnoth: require("./archive/Dreadnoth.BotScripts"), xarth: require("./archive/Xarth.BotScripts"),
+});
+const { PASS_TICKS, SIGHT, answer, plain } = Party;
+/** How long the one that goes first waits for the last of the party. */
+const LAST_TICKS = 100;
+const CHAT_LINES = 60;
+const GATHER_TILES = 5;
+
+/** From the board into the Archive with the whole party. */
+const goIn = (ctx, boss, fight, lookAfter) => Party.goIn(ctx, boss, { party: boss.archive.party, says: boss.archive.yes }, fight, lookAfter);
+
+/** Clicks what leads on: the nearest thing or person of these, wherever it shows. */
+function follow({ read, write }, visit, fight, { npc, locs, loc, option, options = [option] }, tick) {
+  const me = read.getPlayer();
+  if (npc) {
+    const who = read.getNearbyNpcs({ radius: SIGHT }).filter(({ id }) => [npc].flat().includes(id)).sort((a, b) => Stage.gap(a, me) - Stage.gap(b, me))[0];
+    const says = who && options.find((name) => who.options.includes(name));
+    if (says && fight.clickDue(visit, "pass", tick, PASS_TICKS)) write.interactNpc(who.index, says);
+    return !!who;
+  }
+  const way = read.getNearbyLocs({ radius: SIGHT }).filter(({ id, name }) => (locs ? locs.includes(id) : name === loc)).sort((a, b) => Stage.gap(a, me) - Stage.gap(b, me))[0];
+  // One the raid put there itself shows no options before it is clicked.
+  const says = way && (way.options?.length ? options.find((name) => way.options.includes(name)) : options[0]);
+  if (says && fight.clickDue(visit, "pass", tick, PASS_TICKS)) write.interactLoc(way.x, way.y, way.id, says);
+  return !!way;
+}
+
+/** One tick inside the Archive. */
+function turn(ctx, boss, skill, fight) {
+  const { sdk, state, log } = ctx;
+  const { read, write } = sdk.client;
+  const { visit } = state;
+  const { archive } = boss;
+  const tick = read.tick();
+  const me = read.getPlayer();
+  if (me.hitpoints <= 0) return;
+  // Dead is only until the others have won the room.
+  state.diedAt = null;
+  const slots = archive.slots.map((id) => read.getVarbit(id));
+  if (slots[read.getVarbit(archive.mySlot) - 1] === archive.dead) return;
+  const at = fight.mapTile(sdk);
+  const name = Object.keys(archive.rooms).find((id) => at.z === archive.rooms[id].box.z && Stage.inside(archive.rooms[id].box, at));
+  if (!name) return;
+  const room = archive.rooms[name];
+  visit.rooms ??= {};
+  const known = visit.rooms[name] ??= { since: tick };
+  if (name === "nexus") {
+    fight.pray(sdk, state, { style: null, fighting: false }, "melee", skill);
+    if (!answer(sdk.client, archive.yes)) follow(sdk.client, visit, fight, { locs: room.doors, options: room.options }, tick);
+    return;
+  }
+  known.won ||= read.getChat({ limit: CHAT_LINES }).some((line) => line.tick >= known.since && plain(line.text).startsWith(`${archive.won} ${room.title}`));
+  if (known.won) {
+    if (!known.told) log(`Cleared: ${name}`);
+    known.told = true;
+    fight.pray(sdk, state, { style: null, fighting: false }, "melee", skill);
+    if (!answer(sdk.client, archive.yes)) follow(sdk.client, visit, fight, room.on, tick);
+    return;
+  }
+  const stage = Stage.stage(ctx, room, known, { skill, fight, safeHitpoints: boss.safeHitpoints });
+  const within = Stage.inside(room.floor, me);
+  const idle = room.start.npc && stage.npcs.some(({ id }) => id === room.start.npc);
+  if (within && !idle) {
+    ROOMS[name].turn(stage);
+    return;
+  }
+  if (answer(sdk.client, archive.yes)) return;
+  const gathered = (who) => Stage.gap(who, room.landing) <= GATHER_TILES || Stage.inside(room.floor, who);
+  known.gathered ||= gathered(me);
+  if (!known.gathered) {
+    write.walk(room.landing.x, room.landing.y);
+    return;
+  }
+  const here = stage.players.filter(gathered).length + 1;
+  if (here < slots.filter(Boolean).length && tick - known.since < LAST_TICKS) return;
+  if (me.hitpoints < me.maxHitpoints * 0.75) Supplies.eat(sdk);
+  if (!room.start.npc || Stage.rank(stage) === 0) follow(sdk.client, visit, fight, room.start, tick);
+}
+
+module.exports = { goIn, turn };
