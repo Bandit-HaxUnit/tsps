@@ -9645,7 +9645,8 @@
               ],
               "skills": {
                 "ranged": 99,
-                "agility": 80
+                "agility": 80,
+                "defence": 99
               },
               "equipment": [
                 "Bow of faerdhinen (c)",
@@ -9655,8 +9656,8 @@
                 "Crystal body",
                 "Crystal legs",
                 "Pegasian boots",
-                "Barrows gloves",
-                "Archers ring (i)"
+                "Zaryte vambraces",
+                "Venator ring"
               ],
               "inventory": [
                 "Ranging potion(4)",
@@ -9670,6 +9671,10 @@
                 "Saradomin brew(4)",
                 "Saradomin brew(4)",
                 "Saradomin brew(4)",
+                "Saradomin brew(4)",
+                "Saradomin brew(4)",
+                "Saradomin brew(4)",
+                "Saradomin brew(4)",
                 "Super restore(4)",
                 "Super restore(4)",
                 "Super restore(4)",
@@ -9679,14 +9684,10 @@
                 "Super restore(4)",
                 "Super restore(4)",
                 "Super restore(4)",
-                "Super restore(4)",
-                "Super restore(4)",
-                "Super restore(4)",
-                "Shark",
-                "Shark",
-                "Shark",
-                "Shark",
-                "Shark"
+                "Anglerfish",
+                "Anglerfish",
+                "Anglerfish",
+                "Anglerfish"
               ],
               "bank": [
                 [
@@ -9700,6 +9701,10 @@
                 [
                   "Super restore(4)",
                   300
+                ],
+                [
+                  "Anglerfish",
+                  500
                 ]
               ],
               "attributes": {
