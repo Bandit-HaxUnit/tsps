@@ -2646,7 +2646,9 @@ function describeEncounters({ npcIds }) {
   for (const id of [N.ELIDINIS_WARDEN_3, N.ELIDINIS_WARDEN_4, N.ELIDINIS_WARDEN_7, N.ELIDINIS_WARDEN_8, N.TUMEKENS_WARDEN_3, N.TUMEKENS_WARDEN_4, N.TUMEKENS_WARDEN_7, N.TUMEKENS_WARDEN_8, N.COL_00FFFF_CORE_COL, N.COL_00FFFF_CORE_COL_2]) npcIds.add(id);
 }
 
-module.exports = function registerWardens(api) {
+module.exports = Object.assign(registerWardens, { OBELISK_MIDDLE, TRAP_OBJECTS, GRAPHIC, PROJECTILE, ANIMATION });
+
+function registerWardens(api) {
   Shared.bind(api);
   api.onCustomEvent("bestiary:encounters", describeEncounters);
   Raid.registerRoom("WARDENS_P1", WardensRoom);
@@ -2665,7 +2667,7 @@ module.exports = function registerWardens(api) {
   api.onObjectRoute(routeToCrystal);
   api.onPlayerDealtDamage(struckSiphon);
   registerWardenCombat(api);
-};
+}
 
 function registerWardenCombat(api) {
   const { CombatMethod, CombatType, NpcIdentifiers } = api.core;

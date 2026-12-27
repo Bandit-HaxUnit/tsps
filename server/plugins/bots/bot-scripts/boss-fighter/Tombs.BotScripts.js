@@ -6,13 +6,19 @@
 const Party = require("./raid/Party.BotScripts");
 const Stage = require("./raid/Stage.BotScripts");
 const Supplies = require("./Supplies.BotScripts");
+const Wardens = require("./tombs/Wardens.BotScripts");
 
 const ROOMS = Object.freeze({
   crondis: require("./tombs/Crondis.BotScripts"),
   akkha: require("./tombs/Akkha.BotScripts"),
+  apmeken: require("./tombs/Apmeken.BotScripts"),
   baba: require("./tombs/BaBa.BotScripts"),
+  het: require("./tombs/Het.BotScripts"),
   kephri: require("./tombs/Kephri.BotScripts"),
+  scabaras: require("./tombs/Scabaras.BotScripts"),
   zebak: require("./tombs/Zebak.BotScripts"),
+  wardens: Wardens,
+  lastWarden: { turn: Wardens.lastTurn },
 });
 const { answer, follow, plain } = Party;
 const CHAT_LINES = 60;
@@ -35,7 +41,7 @@ function goOn({ sdk, state }, boss, fight, way, known, tick) {
   known.leaves ??= tick;
   // Those on the way are here by their orb before they are.
   const together = tick - known.leaves > LAST_TICKS || (!slots.includes(tombs.elsewhere) && read.getNearbyPlayers({ radius: Party.SIGHT }).length + 1 >= slots.filter(Boolean).length);
-  if (mine === 1 ? !together : slots[mine - 1] !== tombs.elsewhere) return;
+  if (!way.anyone && (mine === 1 ? !together : slots[mine - 1] !== tombs.elsewhere)) return;
   if (answer(sdk.client, tombs.yes)) return;
   if (tick - (known.clicked ?? -Infinity) < FADE_TICKS && read.getPlayer().moving === false) return;
   if (follow(sdk.client, state.visit, fight, way, tick)) known.clicked = tick;
@@ -51,6 +57,15 @@ function nexus(ctx, boss, fight, skill, known, tick) {
   const locs = read.getNearbyLocs({ radius: Party.SIGHT });
   const open = room.doors.find(({ loc, x, y }) => locs.some((at) => at.name === loc && at.x === x && at.y === y && at.options.some((option) => room.options.includes(option))));
   goOn(ctx, boss, fight, { loc: open?.loc ?? "Entry", options: room.options, tile: open ?? room.below }, known, tick);
+}
+
+/** In the burial chamber: the player's own chest, or the sarcophagus for whoever found what is in it. */
+function collect(ctx, boss, fight, room, tick) {
+  const { read } = ctx.sdk.client;
+  const { sarcophagus, chests, mine } = room;
+  const found = read.getVarbit(sarcophagus.varbit) === sarcophagus.mine;
+  const own = chests.find(({ varbit }) => read.getVarbit(varbit) === mine);
+  Party.collect(ctx, boss, fight, room, tick, () => ({ locs: found ? sarcophagus.locs : own ? [own.loc] : [], options: room.options }), boss.tombs.yes);
 }
 
 /** One tick inside the tombs. */
@@ -73,6 +88,10 @@ function turn(ctx, boss, skill, fight) {
     nexus(ctx, boss, fight, skill, known, tick);
     return;
   }
+  if (name === "rewards") {
+    collect(ctx, boss, fight, room, tick);
+    return;
+  }
   // The others have done it while this one was a ghost, or not: then all of it begins again.
   if (said(sdk.client, known.since, tombs.lost)) {
     visit.room = { since: tick + 1 };
@@ -88,17 +107,19 @@ function turn(ctx, boss, skill, fight) {
     goOn(ctx, boss, fight, room.on, known, tick);
     return;
   }
+  // Who still stands, by their number in the party: whoever is out of sight is still one of them.
+  const orbs = tombs.slots.map((id) => read.getVarbit(id));
+  const raiders = orbs.flatMap((orb, slot) => (orb > 0 && orb !== tombs.dead ? [slot] : []));
+  const slot = read.getVarbit(tombs.mySlot) - 1;
+  const start = room.sides ? { ...room.start, at: room.sides[Math.max(0, raiders.indexOf(slot)) % room.sides.length] } : room.start;
   known.began ??= read.getChat({ limit: CHAT_LINES }).find((line) => line.tick >= known.since - FADE_TICKS && plain(line.text).startsWith(tombs.began))?.tick;
   if (Stage.inside(room.floor, me)) {
-    // Who still stands, by their number in the party: whoever is out of sight is still one of them.
-    const orbs = tombs.slots.map((id) => read.getVarbit(id));
-    const raiders = orbs.flatMap((orb, slot) => (orb > 0 && orb !== tombs.dead ? [slot] : []));
-    const slot = read.getVarbit(tombs.mySlot) - 1;
     ROOMS[name].turn(Stage.stage(ctx, { ...room, weakens: tombs.weakens, raiders, slot }, known, { skill, fight, safeHitpoints: boss.safeHitpoints }));
     return;
   }
-  if (known.began === undefined) goOn(ctx, boss, fight, room.start, known, tick);
-  else if (!answer(sdk.client, tombs.yes)) follow(sdk.client, visit, fight, room.start, tick);
+  // Where each raider says it is ready, nobody has to go first.
+  if (known.began === undefined && !room.ready) goOn(ctx, boss, fight, start, known, tick);
+  else if (!answer(sdk.client, tombs.yes)) follow(sdk.client, visit, fight, start, tick);
 }
 
 module.exports = { goIn, turn };

@@ -503,7 +503,9 @@ function askToLeave(player, raid) {
     "No.", () => {});
 }
 
-module.exports = function registerTombsRewards(api) {
+module.exports = Object.assign(registerTombsRewards, { CHEST_STATE, LOOT_COMPONENT, SARCOPHAGUS, SARCOPHAGUS_IDS, SARCOPHAGUS_STATE, SLOT_CHESTS, SPIRIT_SPOT, VARBIT_SARCOPHAGUS, VAULT_SPIRITS });
+
+function registerTombsRewards(api) {
   Shared.bind(api);
   Raid.registerRoom("REWARD", RewardRoom);
   api.onObjectInteraction(openChest);
@@ -521,4 +523,4 @@ module.exports = function registerTombsRewards(api) {
   api.persistAttribute(Rewards.ATTR_SARCOPHAGUS);
   api.persistAttribute(ATTR_MET_OSMUMTEN, 0);
   api.onPlayerLogin(sendMetOsmumten);
-};
+}

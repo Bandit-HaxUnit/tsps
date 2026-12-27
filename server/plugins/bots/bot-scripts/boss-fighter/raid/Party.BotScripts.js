@@ -15,6 +15,8 @@ const APPLIED_TICKS = 40;
 /** Whoever should make the party and has not done so for this long is passed over: not everyone by the board is there for a raid. */
 const PATIENCE_TICKS = 20;
 const PASS_TICKS = 5;
+/** So near the middle of the last room everything in it shows. */
+const GATHER_TILES = 5;
 
 const plain = (text) => String(text).replace(/<[^>]*>/g, "").replaceAll("\u00a0", " ").trim();
 
@@ -140,8 +142,8 @@ async function goIn(ctx, boss, { party, says }, fight, lookAfter) {
   return "stop";
 }
 
-/** Clicks what leads on: the nearest thing or person of these, wherever it shows. */
-function follow({ read, write }, visit, fight, { npc, locs, loc, option, options = [option] }, tick) {
+/** Clicks what leads on: the nearest thing or person of these, wherever it shows, or the thing on the tile `at`. */
+function follow({ read, write }, visit, fight, { npc, locs, loc, at = null, option, options = [option] }, tick) {
   const me = read.getPlayer();
   if (npc) {
     const who = read.getNearbyNpcs({ radius: SIGHT }).filter(({ id }) => [npc].flat().includes(id)).sort((a, b) => gap(a, me) - gap(b, me))[0];
@@ -149,11 +151,38 @@ function follow({ read, write }, visit, fight, { npc, locs, loc, option, options
     if (says && fight.clickDue(visit, "pass", tick, PASS_TICKS)) write.interactNpc(who.index, says);
     return !!who;
   }
-  const way = read.getNearbyLocs({ radius: SIGHT }).filter(({ id, name }) => (locs ? locs.includes(id) : name === loc)).sort((a, b) => gap(a, me) - gap(b, me))[0];
+  const way = read.getNearbyLocs({ radius: SIGHT }).filter(({ id, name, x, y }) => (locs ? locs.includes(id) : name === loc) && (!at || (x === at.x && y === at.y))).sort((a, b) => gap(a, me) - gap(b, me))[0];
   // One the raid put there itself shows no options before it is clicked.
   const says = way && (way.options?.length ? options.find((name) => way.options.includes(name)) : options[0]);
   if (says && fight.clickDue(visit, "pass", tick, PASS_TICKS)) write.interactLoc(way.x, way.y, way.id, says);
   return !!way;
 }
 
-module.exports = { PASS_TICKS, SIGHT, answer, follow, goIn, namesOf, plain };
+/** In the last room: the kill, what the player won (`chest()`: the way into it) all to the bank, and then the way out. */
+function collect({ sdk, state, params, log }, boss, fight, { landing, interface: open, bankAll, on }, tick, chest, says) {
+  const { read, write } = sdk.client;
+  const { visit } = state;
+  if (visit.killedAt === -Infinity) {
+    visit.killedAt = tick;
+    state.kills += 1;
+    log(`Kill ${state.kills}: ${boss.name}`);
+  }
+  if (answer(sdk.client, says)) return;
+  // The chests are out of sight from where a party arrives.
+  visit.within ||= gap(read.getPlayer(), landing) <= GATHER_TILES;
+  if (!visit.within) {
+    write.walk(landing.x, landing.y);
+    return;
+  }
+  if (read.isInterfaceOpen(open)) {
+    if (fight.clickDue(visit, "bank", tick)) write.clickComponent(bankAll);
+    visit.opened = (visit.opened ?? 0) + 1;
+    if (visit.opened > PASS_TICKS) write.closeModal();
+    return;
+  }
+  if (!visit.opened && follow(sdk.client, visit, fight, chest(), tick)) return;
+  visit.leaving = params.kills > 0 && state.kills >= params.kills ? fight.DONE : fight.KILLED;
+  follow(sdk.client, visit, fight, on, tick);
+}
+
+module.exports = { PASS_TICKS, SIGHT, answer, collect, follow, goIn, namesOf, plain };

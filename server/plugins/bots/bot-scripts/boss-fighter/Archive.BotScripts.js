@@ -13,7 +13,7 @@ const ROOMS = Object.freeze({
   dreadnoth: require("./archive/Dreadnoth.BotScripts"), xarth: require("./archive/Xarth.BotScripts"),
   ocellus: require("./archive/Ocellus.BotScripts"),
 });
-const { PASS_TICKS, answer, follow, plain } = Party;
+const { answer, follow, plain } = Party;
 /** How long the one that goes first waits for the last of the party. */
 const LAST_TICKS = 100;
 const CHAT_LINES = 60;
@@ -24,34 +24,9 @@ const goIn = (ctx, boss, fight, lookAfter) => Party.goIn(ctx, boss, { party: bos
 
 /** In the vault: what the player won, all of it to the bank, then the Rift out. */
 function collect(ctx, boss, fight, room, tick) {
-  const { sdk, state, log } = ctx;
-  const { read, write } = sdk.client;
-  const { visit } = state;
-  if (visit.killedAt === -Infinity) {
-    visit.killedAt = tick;
-    state.kills += 1;
-    log(`Kill ${state.kills}: ${boss.name}`);
-  }
-  if (answer(sdk.client, boss.archive.yes)) return;
-  // The chests are out of sight from where a party arrives.
-  visit.within ||= Stage.gap(read.getPlayer(), room.landing) <= GATHER_TILES;
-  if (!visit.within) {
-    write.walk(room.landing.x, room.landing.y);
-    return;
-  }
-  if (read.isInterfaceOpen(room.interface)) {
-    if (fight.clickDue(visit, "bank", tick)) write.clickComponent(room.bankAll);
-    visit.opened = (visit.opened ?? 0) + 1;
-    if (visit.opened > PASS_TICKS) write.closeModal();
-    return;
-  }
-  if (!visit.opened) {
-    const special = read.getChat({ limit: CHAT_LINES }).some((line) => line.tick >= visit.killedAt && plain(line.text).startsWith(room.special.says));
-    const chest = special ? room.special.npcs : room.chests[read.getVarbit(boss.archive.mySlot) - 1];
-    if (follow(sdk.client, visit, fight, { npc: chest, options: room.options }, tick)) return;
-  }
-  visit.leaving = ctx.params.kills > 0 && state.kills >= ctx.params.kills ? fight.DONE : fight.KILLED;
-  follow(sdk.client, visit, fight, room.on, tick);
+  const { read } = ctx.sdk.client;
+  const special = () => read.getChat({ limit: CHAT_LINES }).some((line) => line.tick >= ctx.state.visit.killedAt && plain(line.text).startsWith(room.special.says));
+  Party.collect(ctx, boss, fight, room, tick, () => ({ npc: special() ? room.special.npcs : room.chests[read.getVarbit(boss.archive.mySlot) - 1], options: room.options }), boss.archive.yes);
 }
 
 /** One tick inside the Archive. */
