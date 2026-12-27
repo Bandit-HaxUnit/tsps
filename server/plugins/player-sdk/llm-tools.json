@@ -656,7 +656,7 @@
   },
   "queries_onCooldown": {
     "signature": "sdk.client.queries.onCooldown(handle, kind)",
-    "description": "Whether an action of this kind was just done and cannot be repeated yet, from what the client saw: \"food\" and \"potion\" (an item left the inventory under the eating animation within 3 ticks; a potion is an item named with its dose), \"stun\" (the \"You've been stunned!\" line within 5 ticks).",
+    "description": "Whether an action of this kind was just done and cannot be repeated yet, from what the client saw: \"food\" and \"potion\" (an item left the inventory under the eating animation, and a click now would still come within its 3 ticks; a potion is an item named with its dose), \"stun\" (the \"You've been stunned!\" line within 5 ticks).",
     "section": "queries"
   },
   "queries_planSail": {
@@ -1011,7 +1011,7 @@
   },
   "read_getNearbyNpcs": {
     "signature": "sdk.client.read.getNearbyNpcs({ radius = DEFAULT_RADIUS, ships = false } = {})",
-    "description": "NPCs the player can see within `radius` tiles: index, id, shownId (the form a multi-NPC is drawn in), name, position, options, health, animation and graphics (the last few drawn on it: id, tick, slot). `ships`: those on other ships' decks too, each with `sea`, the tile it is over (x and y stay the deck's).",
+    "description": "NPCs the player can see within `radius` tiles: index, id, shownId (the form a multi-NPC is drawn in), name, position, options, health, the bars over it (`bars`: id, percent; a boss's countdown is one), animation and graphics (the last few drawn on it: id, tick, slot). `ships`: those on other ships' decks too, each with `sea`, the tile it is over (x and y stay the deck's).",
     "section": "read"
   },
   "read_getNearbyPlayers": {
